@@ -252,6 +252,33 @@ const restoreV3LineHeightUtilities = {
     },
 }
 
+/**
+ * v3's bare `outline` set only `outline-style: solid`; v4's also sets `outline-width: 1px`. No component
+ * uses the class (the scanner takes the word from comments), but every app copy ships it as an
+ * unlayered `!important` rule, and apps pair it with their own width: `outline outline-2` on the
+ * selected chat thread card, the directory versions table and the CRM time widget drew 1px instead of
+ * 2px whenever a v4 copy loaded after the app's stylesheet. Writing v3's rule back keeps the width the app's.
+ *
+ * Remove together with the transform shim.
+ */
+const BARE_OUTLINE_UTILITY = /\.(?:[\w-]+\\:)*outline(?![\w\\-])/
+
+const restoreV3BareOutlineUtility = {
+    postcssPlugin: 'asma-restore-v3-bare-outline-utility',
+    Once(root: PostcssRoot) {
+        root.walkRules((rule) => {
+            if (!BARE_OUTLINE_UTILITY.test(rule.selector)) return
+            rule.walkDecls((declaration) => {
+                if (declaration.prop === 'outline-style' && declaration.value.trim() === 'var(--tw-outline-style)') {
+                    declaration.value = 'solid'
+                } else if (declaration.prop === 'outline-width' && declaration.value.trim() === '1px') {
+                    declaration.remove()
+                }
+            })
+        })
+    },
+}
+
 const currentDirectory =
     typeof import.meta.dirname !== 'undefined' ? import.meta.dirname : path.dirname(fileURLToPath(import.meta.url))
 
@@ -299,6 +326,7 @@ export default defineConfig({
                 restoreV3SpaceBetween,
                 restoreV3TransformUtilities,
                 restoreV3LineHeightUtilities,
+                restoreV3BareOutlineUtility,
             ],
         },
     },
