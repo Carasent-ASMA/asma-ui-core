@@ -11,12 +11,14 @@ import { COMPACT_COLUMN_MAX_WIDTH } from 'src/table/helpers/columnSpacing'
 
 export function TableRow<TData extends { id: string | number }, TCustomData = Record<string, unknown>>({
     styledTableProps,
+    registerRowRef,
     row,
     index,
     hasFocusedRow,
     columnWindow: { paddingLeft, paddingRight, indexes },
 }: {
     styledTableProps: StyledTableProps<TData, TCustomData>
+    registerRowRef?: (id: string, element: HTMLTableRowElement | null) => void
     row: Row<TData>
     columnWindow: ColumnWindow
     index: number
@@ -74,9 +76,10 @@ export function TableRow<TData extends { id: string | number }, TCustomData = Re
     const setRowRef = useCallback(
         (node: HTMLTableRowElement | null) => {
             rowRef.current = node
+            registerRowRef?.(row.id, node)
             if (!disabledDnd) setNodeRef(node)
         },
-        [disabledDnd, setNodeRef],
+        [disabledDnd, setNodeRef, registerRowRef, row],
     )
 
     const cellBandMinHeight = isRowExpanded ? (collapsedRowHeight ?? rowHeight) : rowHeight

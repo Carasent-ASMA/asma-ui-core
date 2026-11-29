@@ -11,7 +11,7 @@ const isScrollContainer = (element: Element): boolean => {
  * horizontal scrollbar and the short-table footer. They are siblings of the table's wrappers, so each wrapper up to the
  * scroll box is looked at.
  */
-const stickyBottomHeight = (table: HTMLTableElement): number => {
+export const stickyBottomHeight = (table: HTMLTableElement): number => {
     let height = 0
 
     for (let wrapper: Element | null = table; wrapper && wrapper !== document.body; wrapper = wrapper.parentElement) {
@@ -66,9 +66,15 @@ export const scrollFocusIntoView = (element: HTMLElement): void => {
     const head = table?.tHead
     const inHead = Boolean(head?.contains(target))
     const { left, right } = fixedCellWidths(target)
+    let scroller = target.parentElement
+    while (scroller && !isScrollContainer(scroller)) scroller = scroller.parentElement
+    const padding = scroller ? getComputedStyle(scroller) : undefined
+    // The scroller already reserves its sticky bars. Only add margins for clearance it does not provide.
+    const top = !inHead && head && isSticky(head) ? head.getBoundingClientRect().height : 0
+    const bottom = !inHead && table ? stickyBottomHeight(table) : 0
 
-    target.style.scrollMarginTop = `${!inHead && head && isSticky(head) ? head.getBoundingClientRect().height : 0}px`
-    target.style.scrollMarginBottom = `${!inHead && table ? stickyBottomHeight(table) : 0}px`
+    target.style.scrollMarginTop = `${Math.max(0, top - (parseFloat(padding?.scrollPaddingTop ?? '') || 0))}px`
+    target.style.scrollMarginBottom = `${Math.max(0, bottom - (parseFloat(padding?.scrollPaddingBottom ?? '') || 0))}px`
     target.style.scrollMarginLeft = `${left}px`
     target.style.scrollMarginRight = `${right}px`
     target.scrollIntoView({ block: 'nearest', inline: 'nearest' })

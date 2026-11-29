@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { DndContext, closestCenter, type DragEndEvent, type UniqueIdentifier } from '@dnd-kit/core'
 import { restrictToParentElement, restrictToVerticalAxis } from '@dnd-kit/modifiers'
 import { arrayMove } from '@dnd-kit/sortable'
@@ -21,6 +21,7 @@ import { useElementHeightPx } from 'src/hooks/useElementHeightPx'
 
 import style from './StyledTable.module.scss'
 import { useColumnVirtualizer } from 'src/table/hooks/useColumnVirtualizer'
+import { useTableRestoration } from 'src/table/hooks/useTableRestoration'
 import { useTableTabStops } from 'src/table/hooks/useTableTabStops'
 import { handleTableKeyDown } from 'src/table/helpers/tableKeyboard'
 import { handleTableContextMenu } from 'src/table/helpers/rowActionsMenu'
@@ -187,6 +188,20 @@ export const StyledTable = <TData extends RowWithId, TCustomData = Record<string
         className,
     )
     const scrollRef = canShowStickyFooter ? wrapperRef : tableScrollRef
+    const rowRefs = useRef(new Map<string, HTMLTableRowElement>())
+    const registerRowRef = useCallback((id: string, element: HTMLTableRowElement | null): void => {
+        if (element) rowRefs.current.set(id, element)
+        else rowRefs.current.delete(id)
+    }, [])
+
+    useTableRestoration({
+        table, scrollRef, rowRefs,
+        owner: canShowStickyFooter ? 'wrapper' : 'table',
+        restoration: options.scrollRestoration,
+        openedRowId: options.openedRowId,
+        onOpenedRowMissing: options.onOpenedRowMissing,
+        loading,
+    })
 
     const { columnWindow, columnVirtualizer } = useColumnVirtualizer({ table, scrollRef, isMobileView })
     // Two tab stops for the whole table, the header's and the active row; the arrow keys reach the rest (ASMA-8875).
@@ -241,7 +256,7 @@ export const StyledTable = <TData extends RowWithId, TCustomData = Record<string
                     tableWidth={null}
                     columnWindow={columnWindow}
                 />
-                <TableBody table={table} styledTableProps={options} columnWindow={columnWindow} />
+                <TableBody registerRowRef={registerRowRef} table={table} styledTableProps={options} columnWindow={columnWindow} />
             </table>
             <Fetching fetching={!!fetching} />
         </div>
@@ -263,6 +278,7 @@ export const StyledTable = <TData extends RowWithId, TCustomData = Record<string
                     className={cn(style['asma-ui-table-styled-table'], tableClassName)}
                     data-x-overflow={hasInternalOverflow ? 'true' : 'false'}
                     style={{ height }}
+                    data-scroll-area={options.scrollRestoration?.areaId}
                 >
                     <OverlayShell enabled={canShowStickyFooter} className={style['table-shell']}>
                         <div ref={wrapperRef} className={tableWrapperClass}>
@@ -277,12 +293,13 @@ export const StyledTable = <TData extends RowWithId, TCustomData = Record<string
                                         {TableMarkup}
                                     </div>
 
-                                    <div ref={hScrollRef} className={style['table-hscroll']}>
+                                    <div ref={hScrollRef} className={style['table-hscroll']} data-table-scroll-obstruction=''>
                                         <div ref={hScrollContentRef} className={style['table-hscroll__content']} />
                                     </div>
 
                                     <div
                                         ref={inlineFooterRef}
+                                        data-table-scroll-obstruction=''
                                         className={cn(
                                             style['table-bottom'],
                                             isShortTable && style['table-bottom--sticky'],

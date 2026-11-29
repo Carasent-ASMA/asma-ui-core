@@ -31,6 +31,13 @@ $focus-right: inset -3px 0 0 0 $focus-ring;
     // A transparent shadow remains valid when composed with the focused row's shadow layers.
     --action-cell-shadow: 0 0 transparent;
     --fixed-cell-shadow: 0 0 transparent;
+    --table-hscroll-h: 12px;
+
+    .table-wrapper,
+    .table-scroll {
+        scroll-padding-top: var(--table-scroll-top, 0px);
+        scroll-padding-bottom: var(--table-scroll-bottom, 0px);
+    }
 
     // Distance of the 4px resize bar from the right edge of its 24px grab zone. UX confirmed the bar stays at the
     // edge (ASMA-8597, comment 94738), as the Figma "Resize" frame draws it.
@@ -197,6 +204,7 @@ $focus-right: inset -3px 0 0 0 $focus-ring;
     }
 
     .t-row {
+        scroll-margin-block: 4px;
         margin-top: 1px;
         display: table-row;
 
