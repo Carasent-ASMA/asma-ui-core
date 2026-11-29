@@ -2,7 +2,7 @@ import { afterEach, describe, it, vi } from 'vitest'
 import { expect, page, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { RestorationTable, restoredRow, rowClearsStickyBars } from 'src/test-utils/tableRestorationFixture'
-import type { TableScrollPosition } from '../types'
+import type { TableScrollPosition, TableScrollRestoration } from '../types'
 
 afterEach(async () => {
     cleanup()
@@ -85,6 +85,68 @@ describe('ASMA-9108 scoped scroll and focus restoration', () => {
         const above = restoredRow(view.container, 'row-2')
         await expect(above).toHaveFocus()
         await expect(rowClearsStickyBars(above)).toBe(true)
+    })
+
+    // The inline footer (`.table-bottom`) is `position: sticky; bottom: auto`: it sticks sideways only, so it never covers a
+    // row and must not add clearance. Only the 1px `.table-hscroll` pins to the bottom of the scroll box.
+    describe.each([
+        { layout: 'desktop stickyFooter=false', width: 1280, height: 720, stickyFooter: false },
+        { layout: 'mobile 390×844', width: 390, height: 844, stickyFooter: true },
+    ])('inline footer on $layout', ({ width, height, stickyFooter }) => {
+        const scrollBox = (row: HTMLTableRowElement): HTMLElement => {
+            let node = row.parentElement
+            while (node && !['auto', 'scroll'].includes(getComputedStyle(node).overflowY)) node = node.parentElement
+            if (!node) throw new Error('Missing scroll owner')
+            return node
+        }
+
+        it('leaves an already visible row near the bottom where it is', async () => {
+            await page.viewport(width, height)
+            const view = mount(<RestorationTable stickyFooter={stickyFooter} />)
+            const row = restoredRow(view.container, 'row-8')
+            const scroller = scrollBox(row)
+            scroller.scrollTop += row.getBoundingClientRect().bottom - (scroller.getBoundingClientRect().bottom - 12)
+            const top = scroller.scrollTop
+            const scroll = vi.spyOn(row, 'scrollIntoView')
+            view.rerender(<RestorationTable stickyFooter={stickyFooter} openedRowId='row-8' />)
+            await expect(row).toHaveFocus()
+            await expect(scroll).not.toHaveBeenCalled()
+            await expect(scroller.scrollTop).toBe(top)
+        })
+
+        it('clears the horizontal scrollbar below an obscured row by its margin, not by the footer height', async () => {
+            await page.viewport(width, height)
+            const view = mount(<RestorationTable stickyFooter={stickyFooter} />)
+            const row = restoredRow(view.container, 'row-20')
+            view.rerender(<RestorationTable stickyFooter={stickyFooter} openedRowId='row-20' />)
+            await expect(row).toHaveFocus()
+            const bar = view.container.querySelector<HTMLElement>('[class*="table-hscroll"]')!
+            await waitFor(() => expect(bar.getBoundingClientRect().top - row.getBoundingClientRect().bottom).toBeCloseTo(4, 0))
+        })
+    })
+
+    it('applies an area\'s position again when switching away and back, and restores its opened row again', async () => {
+        const scrollRef = vi.fn()
+        const a = (): TableScrollRestoration => ({ areaId: 'a', scrollRef, position: { areaId: 'a', owner: 'wrapper', top: 300, left: 0 } })
+        const b = (): TableScrollRestoration => ({ areaId: 'b', scrollRef, position: { areaId: 'a', owner: 'wrapper', top: 300, left: 0 } })
+        const view = mount(<RestorationTable restoration={a()} openedRowId='row-9' />)
+        const scroller = scrollRef.mock.lastCall![0] as HTMLDivElement
+        await expect(scroller.scrollTop).toBe(300)
+        await expect(restoredRow(view.container, 'row-9')).toHaveFocus()
+        view.rerender(<RestorationTable restoration={b()} openedRowId='row-9' />)
+        scroller.scrollTop = 0
+        ;(document.activeElement as HTMLElement).blur()
+        view.rerender(<RestorationTable restoration={a()} openedRowId='row-9' />)
+        await expect(scroller.scrollTop).toBe(300)
+        await expect(restoredRow(view.container, 'row-9')).toHaveFocus()
+    })
+
+    it('keeps the scroller ref attached when only onPositionChange changes', async () => {
+        const scrollRef = vi.fn()
+        const view = mount(<RestorationTable restoration={{ areaId: 'people', scrollRef, onPositionChange: () => undefined }} />)
+        const calls = scrollRef.mock.calls.length
+        view.rerender(<RestorationTable restoration={{ areaId: 'people', scrollRef, onPositionChange: () => undefined }} />)
+        await expect(scrollRef.mock.calls).toHaveLength(calls)
     })
 
     it('waits for loading, reports a missing row once, and restores when rows arrive', async () => {

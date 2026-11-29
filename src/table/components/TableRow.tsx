@@ -79,7 +79,7 @@ export function TableRow<TData extends { id: string | number }, TCustomData = Re
             registerRowRef?.(row.id, node)
             if (!disabledDnd) setNodeRef(node)
         },
-        [disabledDnd, setNodeRef, registerRowRef, row],
+        [disabledDnd, setNodeRef, registerRowRef, row.id],
     )
 
     const cellBandMinHeight = isRowExpanded ? (collapsedRowHeight ?? rowHeight) : rowHeight

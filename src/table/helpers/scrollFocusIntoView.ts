@@ -1,5 +1,12 @@
 const isSticky = (element: Element): boolean => getComputedStyle(element).position === 'sticky'
 
+/** Pinned to the bottom of the scroll box. An inline footer is sticky sideways only (`bottom: auto`) and never covers a row. */
+const isStickyBottom = (element: Element): boolean => {
+    const { position, bottom } = getComputedStyle(element)
+
+    return position === 'sticky' && bottom !== 'auto'
+}
+
 const isScrollContainer = (element: Element): boolean => {
     const { overflowX, overflowY } = getComputedStyle(element)
 
@@ -16,7 +23,7 @@ export const stickyBottomHeight = (table: HTMLTableElement): number => {
 
     for (let wrapper: Element | null = table; wrapper && wrapper !== document.body; wrapper = wrapper.parentElement) {
         for (let sibling = wrapper.nextElementSibling; sibling; sibling = sibling.nextElementSibling) {
-            if (isSticky(sibling)) height += sibling.getBoundingClientRect().height
+            if (isStickyBottom(sibling)) height += sibling.getBoundingClientRect().height
         }
         if (wrapper.parentElement && isScrollContainer(wrapper.parentElement)) break
     }

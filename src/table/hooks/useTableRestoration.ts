@@ -29,20 +29,30 @@ export const useTableRestoration = <TData,>({
         previousOwner.current = owner
     }, [areaId, owner, scrollRef])
 
+    // Own effect: an inline `onPositionChange` must not detach and re-attach the consumer's scroller ref every render.
     useLayoutEffect(() => {
         const element = scrollRef.current
         if (!element || !areaId?.trim()) return
         notifyScrollRef?.(element, owner)
-        const save = (): void => onPositionChange?.({ areaId, owner, top: element.scrollTop, left: element.scrollLeft })
-        element.addEventListener('scroll', save)
-        return () => {
-            element.removeEventListener('scroll', save)
-            notifyScrollRef?.(null, owner)
-        }
-    }, [areaId, notifyScrollRef, onPositionChange, owner, scrollRef])
+        return () => notifyScrollRef?.(null, owner)
+    }, [areaId, notifyScrollRef, owner, scrollRef])
 
     useLayoutEffect(() => {
         const element = scrollRef.current
+        if (!element || !areaId?.trim()) return
+        const save = (): void => onPositionChange?.({ areaId, owner, top: element.scrollTop, left: element.scrollLeft })
+        element.addEventListener('scroll', save)
+        return () => element.removeEventListener('scroll', save)
+    }, [areaId, onPositionChange, owner, scrollRef])
+
+    // Declared before the apply effect: coming back to an earlier area must apply its position again.
+    useLayoutEffect(() => {
+        appliedPosition.current = undefined
+    }, [areaId])
+
+    useLayoutEffect(() => {
+        const element = scrollRef.current
+        if (!position) appliedPosition.current = undefined
         if (!element || loading || !areaId?.trim() || !position) return
         const applied = appliedPosition.current
         // Compare by value: callers may pass a fresh object on every render.
