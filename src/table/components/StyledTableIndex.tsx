@@ -293,13 +293,12 @@ export const StyledTable = <TData extends RowWithId, TCustomData = Record<string
                                         {TableMarkup}
                                     </div>
 
-                                    <div ref={hScrollRef} className={style['table-hscroll']} data-table-scroll-obstruction=''>
+                                    <div ref={hScrollRef} className={style['table-hscroll']}>
                                         <div ref={hScrollContentRef} className={style['table-hscroll__content']} />
                                     </div>
 
                                     <div
                                         ref={inlineFooterRef}
-                                        data-table-scroll-obstruction=''
                                         className={cn(
                                             style['table-bottom'],
                                             isShortTable && style['table-bottom--sticky'],

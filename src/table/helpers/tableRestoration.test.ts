@@ -16,26 +16,28 @@ describe('table restoration', () => {
     it.each([
         [150, 200, false],
         [110, 160, true],
-        [300, 350, true],
+        [300, 350, false],
+        [384, 398, true],
     ])('row at %s–%s scrolls only when obscured: %s', (top, bottom, shouldScroll) => {
-        const scroller = document.createElement('div')
-        const row = document.createElement('tr')
-        scroller.style.scrollPaddingTop = '32px'
-        scroller.style.scrollPaddingBottom = '60px'
-        row.style.scrollMarginTop = '4px'
-        row.style.scrollMarginBottom = '4px'
-        document.body.append(scroller)
-        scroller.append(row)
+        // Scroller 100–400; sticky head 32px, so the visible span is 132–400.
+        document.head.insertAdjacentHTML('beforeend', '<style id="restoration-test">tr { scroll-margin-top: 4px; scroll-margin-bottom: 4px }</style>')
+        document.body.innerHTML = '<div><table><thead style="position: sticky"></thead><tbody><tr></tr></tbody></table></div>'
+        const scroller = document.querySelector('div')!
+        const row = document.querySelector('tr')!
         Object.defineProperty(scroller, 'clientHeight', { value: 300 })
         vi.spyOn(scroller, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 100, 500, 300))
+        vi.spyOn(document.querySelector('thead')!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 100, 500, 32))
         vi.spyOn(row, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, top, 500, bottom - top))
         const focus = vi.spyOn(row, 'focus')
-        const scroll = vi.fn()
-        row.scrollIntoView = scroll
+        const margins: string[] = []
+        row.scrollIntoView = vi.fn(() => margins.push(row.style.scrollMarginTop, row.style.scrollMarginBottom))
+        row.style.scrollMarginTop = '7px'
         restoreRowFocus(row, scroller)
         expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
-        if (shouldScroll) expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
-        else expect(scroll).not.toHaveBeenCalled()
-        scroller.remove()
+        expect(row.scrollIntoView).toHaveBeenCalledTimes(shouldScroll ? 1 : 0)
+        if (shouldScroll) expect(margins).toEqual(['36px', '4px'])
+        expect(row.style.scrollMarginTop).toBe('7px')
+        expect(row.style.scrollMarginBottom).toBe('')
+        document.getElementById('restoration-test')!.remove()
     })
 })

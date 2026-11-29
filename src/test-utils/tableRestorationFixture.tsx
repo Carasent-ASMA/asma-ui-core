@@ -6,18 +6,20 @@ const data = Array.from({ length: 40 }, (_, index) => ({ id: `row-${index}`, nam
 const columns: ColumnDef<(typeof data)[number]>[] = [{ accessorKey: 'name', header: 'Participant', size: 400 }]
 
 export const RestorationTable = ({
-    restoration, openedRowId, stickyFooter = true, loading, missing,
+    restoration, openedRowId, stickyFooter = true, loading, missing, search = '',
 }: {
     restoration?: TableScrollRestoration
     openedRowId?: string | null
     stickyFooter?: boolean
     loading?: boolean
     missing?: (id: string) => void
+    /** Keeps only the rows whose name contains this text, as a page filter would. */
+    search?: string
 }): JSX.Element => (
     <div style={{ height: 340, display: 'flex', width: '100%', maxWidth: 640 }}>
         <StyledTable
             columns={columns}
-            data={loading ? [] : data}
+            data={loading ? [] : data.filter((row) => row.name.includes(search))}
             loading={loading}
             height='100%'
             tableClassName='flex-1 overflow-auto'
@@ -46,7 +48,9 @@ export const rowClearsStickyBars = (row: HTMLTableRowElement): boolean => {
     const box = scroller.getBoundingClientRect()
     const rowBox = row.getBoundingClientRect()
     const headBox = row.closest('table')!.tHead!.getBoundingClientRect()
-    const footer = scroller.querySelector<HTMLElement>('[data-table-scroll-obstruction]:last-child')
-    const bottom = Math.min(box.top + scroller.clientHeight, footer?.getBoundingClientRect().top ?? Infinity)
+    const bars = [...scroller.querySelectorAll<HTMLElement>('*')].filter(
+        (element) => !element.closest('table') && getComputedStyle(element).position === 'sticky',
+    )
+    const bottom = Math.min(box.top + scroller.clientHeight, ...bars.map((bar) => bar.getBoundingClientRect().top))
     return rowBox.top >= Math.max(box.top, headBox.bottom) && rowBox.bottom <= bottom
 }

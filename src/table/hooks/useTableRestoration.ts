@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, type RefObject } from 'react'
 import type { Table } from '@tanstack/react-table'
 import type { TableScrollPosition, TableScrollRestoration } from '../types'
 import { matchesScrollOwner, restoreRowFocus } from '../helpers/tableRestoration'
-import { stickyBottomHeight } from '../helpers/scrollFocusIntoView'
 
 export const useTableRestoration = <TData,>({
     table, scrollRef, owner, restoration, openedRowId, onOpenedRowMissing, loading, rowRefs,
@@ -18,7 +17,7 @@ export const useTableRestoration = <TData,>({
 }): void => {
     const { areaId, position, onPositionChange, scrollRef: notifyScrollRef } = restoration ?? {}
     const appliedPosition = useRef<TableScrollPosition>()
-    const focusedRequest = useRef<{ id: string; element: HTMLTableRowElement | undefined }>()
+    const handledOpenedRowId = useRef<string | null>(null)
     const previousOwner = useRef(owner)
 
     useLayoutEffect(() => {
@@ -29,24 +28,6 @@ export const useTableRestoration = <TData,>({
         }
         previousOwner.current = owner
     }, [areaId, owner, scrollRef])
-
-    useLayoutEffect(() => {
-        const element = scrollRef.current
-        const markup = element?.querySelector('table')
-        if (!element || !markup) return
-        const measure = (): void => {
-            const head = markup.tHead
-            const stickyHead = head && getComputedStyle(head).position === 'sticky'
-            element.style.setProperty('--table-scroll-top', `${stickyHead ? head.getBoundingClientRect().height : 0}px`)
-            element.style.setProperty('--table-scroll-bottom', `${stickyBottomHeight(markup)}px`)
-        }
-        measure()
-        const observer = new ResizeObserver(measure)
-        observer.observe(element)
-        if (markup.tHead) observer.observe(markup.tHead)
-        element.querySelectorAll('[data-table-scroll-obstruction]').forEach((node) => observer.observe(node))
-        return () => observer.disconnect()
-    })
 
     useLayoutEffect(() => {
         const element = scrollRef.current
@@ -62,26 +43,34 @@ export const useTableRestoration = <TData,>({
 
     useLayoutEffect(() => {
         const element = scrollRef.current
-        if (!element || loading || !areaId?.trim() || !position || appliedPosition.current === position) return
+        if (!element || loading || !areaId?.trim() || !position) return
+        const applied = appliedPosition.current
+        // Compare by value: callers may pass a fresh object on every render.
+        if (applied?.areaId === position.areaId && applied.owner === position.owner
+            && applied.top === position.top && applied.left === position.left) return
         // Consume even a mismatched snapshot: resizing back must not replay the old owner's position.
-        appliedPosition.current = position
+        appliedPosition.current = { areaId: position.areaId, owner: position.owner, top: position.top, left: position.left }
         if (!matchesScrollOwner(position, areaId, owner)) return
         element.scrollTo({ top: position.top, left: position.left, behavior: 'instant' })
     }, [areaId, loading, owner, position, scrollRef])
 
+    // A new table area is a new request: it must not inherit the previous area's handled row.
+    useLayoutEffect(() => {
+        handledOpenedRowId.current = null
+    }, [areaId])
+
     // Run after every commit so rows arriving after a loading state are registered before focus is restored.
+    // Each requested row is handled once: filtering it away and back, or reloading, must not steal focus again.
     useLayoutEffect(() => {
         if (!openedRowId) {
-            focusedRequest.current = undefined
+            handledOpenedRowId.current = null
             return
         }
         const scroller = scrollRef.current
-        if (loading || !scroller) return
+        if (loading || !scroller || handledOpenedRowId.current === openedRowId) return
         const element = rowRefs.current?.get(openedRowId)
-        const previous = focusedRequest.current
-        if (previous?.id === openedRowId && previous.element === element) return
         if (!element) {
-            focusedRequest.current = { id: openedRowId, element }
+            handledOpenedRowId.current = openedRowId
             onOpenedRowMissing?.(openedRowId)
             return
         }
@@ -90,7 +79,7 @@ export const useTableRestoration = <TData,>({
             table.setFocusedRow(openedRowId)
             return
         }
-        focusedRequest.current = { id: openedRowId, element }
+        handledOpenedRowId.current = openedRowId
         restoreRowFocus(element, scroller)
     })
 }

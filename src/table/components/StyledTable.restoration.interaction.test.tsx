@@ -1,5 +1,5 @@
 import { afterEach, describe, it, vi } from 'vitest'
-import { expect, page, waitFor } from 'src/test-utils/interaction-api'
+import { expect, page, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { RestorationTable, restoredRow, rowClearsStickyBars } from 'src/test-utils/tableRestorationFixture'
 import type { TableScrollPosition } from '../types'
@@ -98,5 +98,38 @@ describe('ASMA-9108 scoped scroll and focus restoration', () => {
         view.rerender(<RestorationTable loading openedRowId='row-20' missing={missing} />)
         view.rerender(<RestorationTable openedRowId='row-20' missing={missing} />)
         await expect(restoredRow(view.container, 'row-20')).toHaveFocus()
+    })
+
+    it('handles an opened row once: filtering it away and back neither reports it missing nor steals focus', async () => {
+        const missing = vi.fn()
+        const view = mount(<><input aria-label='Search' /><RestorationTable missing={missing} /></>)
+        const search = view.container.querySelector('input')!
+        view.rerender(<><input aria-label='Search' /><RestorationTable openedRowId='row-20' missing={missing} /></>)
+        await expect(restoredRow(view.container, 'row-20')).toHaveFocus()
+        view.rerender(<><input aria-label='Search' /><RestorationTable openedRowId='row-20' missing={missing} search='Participant 3' /></>)
+        await expect(missing).not.toHaveBeenCalled()
+        search.focus()
+        view.rerender(<><input aria-label='Search' /><RestorationTable openedRowId='row-20' missing={missing} /></>)
+        await expect(search).toHaveFocus()
+        await expect(missing).not.toHaveBeenCalled()
+    })
+
+    it.each([true, false])('does not move a scrolled table when the sticky header is clicked or tabbed into (stickyFooter=%s)', async (stickyFooter) => {
+        const scrollRef = vi.fn()
+        const owner = stickyFooter ? 'wrapper' : 'table'
+        const view = mount(<><input aria-label='Before' /><RestorationTable stickyFooter={stickyFooter} restoration={{
+            areaId: 'people', scrollRef, position: { areaId: 'people', owner, top: 500, left: 0 },
+        }} /></>)
+        const scroller = scrollRef.mock.lastCall![0] as HTMLDivElement
+        await expect(scroller.scrollTop).toBe(500)
+        await userEvent.click(view.container.querySelector<HTMLElement>('thead [role="button"]')!)
+        await expect(scroller.scrollTop).toBe(500)
+        view.container.querySelector('input')!.focus()
+        await userEvent.tab()
+        await expect(view.container.querySelector('thead')).toContainElement(document.activeElement as HTMLElement)
+        await userEvent.keyboard('{ArrowRight}{ArrowLeft}')
+        await expect(scroller.scrollTop).toBe(500)
+        await userEvent.tab({ shift: true })
+        await expect(scroller.scrollTop).toBe(500)
     })
 })
