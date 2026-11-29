@@ -42,6 +42,9 @@
  *   app's copy, so a renamed `rounded-xs` would have dropped the phone-field flag from the 4px it
  *   shows today to 2px. Class names stay as on master, and the old `rounded` uses are written
  *   `rounded-[4px]` because v4 reads `rounded-sm` as the 2px step.
+ * - `text-xs` … `text-4xl` keep v3's absolute line heights. v4 writes ratios (`calc(1.75 / 1.125)`),
+ *   which a child with its own font size inherits as a ratio: the editor's 16px rich-text question
+ *   titles inside `text-lg` got 24.9px lines instead of 28px (1–3px per title line, per field).
  */
 @theme inline {
     --color-red-700: #b91c1c;
@@ -49,6 +52,14 @@
     --color-gray-600: #4b5563;
     --radius-sm: 0.125rem;
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --text-xs--line-height: 1rem;
+    --text-sm--line-height: 1.25rem;
+    --text-base--line-height: 1.5rem;
+    --text-lg--line-height: 1.75rem;
+    --text-xl--line-height: 1.75rem;
+    --text-2xl--line-height: 2rem;
+    --text-3xl--line-height: 2.25rem;
+    --text-4xl--line-height: 2.5rem;
 }
 
 /*
