@@ -13,10 +13,12 @@ export const TimePickerInput: React.FC<
     StyledTimePickerProps & {
         popupState: PopupState
         handleChange: (e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => void
-        handleBlur?: () => void
+        handleBlur?: (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void
         isValidTime: boolean
         isValidEndTime: boolean
         isMissingTime?: boolean
+        /** Called when Enter / ArrowDown opened the list, so the panel takes focus (ASMA-9128). */
+        onKeyboardOpen?: () => void
         /** Set only while the current entry is one `isTimeDisabled` refuses; carries its reason. */
         disabledTimeError?: React.ReactNode
         localValue: string
@@ -46,6 +48,7 @@ export const TimePickerInput: React.FC<
         lockedReason,
         inputAriaProps,
         messages,
+        onKeyboardOpen,
     } = props
     const readOnly = Boolean(readOnlyProp) || Boolean(lockedReason)
 
@@ -99,6 +102,14 @@ export const TimePickerInput: React.FC<
                 }
                 onChange={handleChange}
                 onBlur={handleBlur}
+                // ASMA-9128: Enter / ArrowDown open the time list from the keyboard, as a click does.
+                onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                    if (disabled || readOnly || popupState.isOpen) return
+                    if (event.key !== 'Enter' && event.key !== 'ArrowDown') return
+                    event.preventDefault()
+                    onKeyboardOpen?.()
+                    popupState.open(inputRootRef.current)
+                }}
                 slotProps={{
                     htmlInput: {
                         'aria-required': required ? true : undefined,

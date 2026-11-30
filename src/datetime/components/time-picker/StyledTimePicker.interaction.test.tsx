@@ -14,8 +14,14 @@ import { StyledTimePicker } from './StyledTimePicker'
  * `useDismiss`. That difference is exactly what these tests measure.
  */
 
-const TimePickerFixture = ({ onSelect = () => undefined }: { onSelect?: (date?: Date) => void }): JSX.Element => {
-    const [value, setValue] = useState<Date>()
+const TimePickerFixture = ({
+    onSelect = () => undefined,
+    initial,
+}: {
+    onSelect?: (date?: Date) => void
+    initial?: Date
+}): JSX.Element => {
+    const [value, setValue] = useState<Date | undefined>(initial)
     return (
         <>
             <button type='button' data-testid='before'>
@@ -46,6 +52,13 @@ const field = (container: HTMLElement): HTMLInputElement =>
  * really mounted. */
 const panel = (): HTMLElement | null =>
     document.querySelector<HTMLElement>('[data-testid="time-picker-confirm-button"]')
+
+const cellIn = (type: 'hours' | 'minutes', text: string): HTMLElement =>
+    Array.from(document.querySelectorAll<HTMLElement>(`[data-time-column="${type}"] [role="option"]`)).find(
+        (cell) => cell.textContent === text,
+    )!
+const hourCell = (text: string): HTMLElement => cellIn('hours', text)
+const minuteCell = (text: string): HTMLElement => cellIn('minutes', text)
 
 /** Open with the pointer (the only way — see ASMA-8139-J) and let the Fade transition settle. */
 const openPanel = async (container: HTMLElement): Promise<void> => {
@@ -173,6 +186,11 @@ describe('StyledTimePicker keyboard contract', () => {
         await userEvent.keyboard('09{Enter}')
 
         await expect(input).not.toHaveAttribute('aria-invalid')
+        // Enter opens the list and focus moves into it (ASMA-9128) — still not a finished entry.
+        await waitFor(() => expect(panel()).not.toBeNull())
+        await expect(input).not.toHaveAttribute('aria-invalid')
+        await userEvent.keyboard('{Escape}')
+        await expect(document.activeElement).toBe(input)
         await userEvent.tab()
         await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'))
     })
@@ -188,26 +206,41 @@ describe('StyledTimePicker keyboard contract', () => {
         await expect(document.activeElement).not.toBe(input)
     })
 
-    /* FINDING ASMA-8139-J — WCAG 2.1.1 (keyboard). src/datetime/components/time-picker/
-     * TimePickerInput.tsx. The picker panel can only be opened with a pointer. Both openers are
-     * mouse-only: the field wrapper uses `slotProps.input.onMouseDown`, and the trailing clock is a
-     * bare `<ClockOutlineIcon>` (an `<svg>` with an `onClick`) — not a button, no `tabindex`, no key
-     * handler, so it is not focusable and never receives Enter/Space. There is no ArrowDown-to-open
-     * on the input either, unlike StyledSelect and StyledSelectAutocomplete.
-     * Severity is reduced but not removed by the typed path: a keyboard user CAN set a time by
-     * typing `HHMM` (asserted above and passing), so the FUNCTION is operable and this is not a
-     * complete 2.1.1 block. What is unreachable is the panel — including its eraser and confirm
-     * buttons, and the "now" affordance — so keyboard and pointer users get materially different
-     * capabilities.
-     * Not fixed here: wave-3 builders add tests, not component fixes. Escalated to the coordinator.
-     * @see docs/a11y-keyboard-contract.md */
-    it.skip('opens the time panel from the keyboard (2.1.1)', async () => {
+    /* ASMA-8139-J (fixed in ASMA-9128): the panel used to open only with a pointer. Enter and
+     * ArrowDown on the focused input now open it too (TimePickerInput `onKeyDown`); focus stays in
+     * the input so typing keeps working. */
+    it('opens the time panel from the keyboard with ArrowDown (2.1.1)', async () => {
         const { container } = mount(<TimePickerFixture />)
         field(container).focus()
 
         await userEvent.keyboard('{ArrowDown}')
 
         await waitFor(() => expect(panel()).not.toBeNull())
+        // No value yet: focus lands on the current hour (ASMA-9128).
+        await waitFor(() => expect(document.activeElement).toBe(hourCell(String(new Date().getHours()).padStart(2, '0'))))
+    })
+
+    // ASMA-9128 item 6: Enter in the focused time field opens the list (Figma "To fix" 13286:240513).
+    it('opens the time panel from the keyboard with Enter (2.1.1)', async () => {
+        const { container } = mount(<TimePickerFixture />)
+        field(container).focus()
+
+        await userEvent.keyboard('{Enter}')
+
+        await waitFor(() => expect(panel()).not.toBeNull())
+        await waitFor(() => expect(document.activeElement?.closest('[data-time-column="hours"]')).not.toBeNull())
+    })
+
+    it('does not open the panel of a read-only field from the keyboard', async () => {
+        const { container } = mount(
+            <StyledTimePicker dataTest='ro-time' label='Start' readOnly onSelect={() => undefined} />,
+        )
+        container.querySelector<HTMLInputElement>('input[data-testid="ro-time"]')!.focus()
+
+        await userEvent.keyboard('{Enter}')
+        await userEvent.keyboard('{ArrowDown}')
+
+        await expect(panel()).toBeNull()
     })
 
     /* FINDING ASMA-8139-K — WCAG 1.4.13 / 2.1.2 (dismissable). Same component. Once the panel HAS
@@ -272,6 +305,128 @@ describe('StyledTimePicker keyboard contract', () => {
         await openPanel(container)
 
         await expect(panel()).not.toBeNull()
+    })
+})
+
+/** ASMA-9128 item 2 (operator review): the open panel is fully keyboard-operable. APG listbox per column,
+ * roving tabindex, ←/→ between columns, Tab cycles inside the panel, Escape/✓ return focus to the field. */
+describe('StyledTimePicker keyboard inside the panel (ASMA-9128)', () => {
+    afterEach(cleanup)
+
+    const at0930 = (): Date => new Date(2026, 10, 30, 9, 30)
+
+    /** Open from the keyboard with a 09:30 value; focus lands on the selected hour. */
+    const openWithKeyboard = async (onSelect?: (date?: Date) => void): Promise<HTMLElement> => {
+        const { container } = mount(<TimePickerFixture initial={at0930()} onSelect={onSelect} />)
+        field(container).focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(document.activeElement).toBe(hourCell('09')))
+        return container
+    }
+
+    it('exposes each column as a named listbox with one Tab stop and the selected option', async () => {
+        await openWithKeyboard()
+
+        const hours = document.querySelector('[data-time-column="hours"]')!
+        const minutes = document.querySelector('[data-time-column="minutes"]')!
+        await expect(hours).toHaveAttribute('role', 'listbox')
+        await expect(hours).toHaveAttribute('aria-label', 'Hours')
+        await expect(minutes).toHaveAttribute('aria-label', 'Minutes')
+        await expect(hours.querySelectorAll('[tabindex="0"]')).toHaveLength(1)
+        await expect(minutes.querySelectorAll('[tabindex="0"]')).toHaveLength(1)
+        await expect(hourCell('09')).toHaveAttribute('aria-selected', 'true')
+        await expect(minuteCell('30')).toHaveAttribute('aria-selected', 'true')
+        await expect(hourCell('10')).toHaveAttribute('aria-selected', 'false')
+    })
+
+    it('names the hour and minute lists in Norwegian for locale "no"', async () => {
+        const { container } = mount(
+            <StyledTimePicker dataTest='no-time' label='Start' locale='no' onSelect={() => undefined} />,
+        )
+        container.querySelector<HTMLInputElement>('input[data-testid="no-time"]')!.focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(panel()).not.toBeNull())
+
+        await expect(document.querySelector('[data-time-column="hours"]')).toHaveAttribute('aria-label', 'Timer')
+        await expect(document.querySelector('[data-time-column="minutes"]')).toHaveAttribute('aria-label', 'Minutter')
+    })
+
+    it('moves within a column with ArrowUp/ArrowDown/Home/End', async () => {
+        await openWithKeyboard()
+
+        await userEvent.keyboard('{ArrowDown}')
+        await expect(document.activeElement).toBe(hourCell('10'))
+        await userEvent.keyboard('{ArrowUp}{ArrowUp}')
+        await expect(document.activeElement).toBe(hourCell('08'))
+        await userEvent.keyboard('{End}')
+        await expect(document.activeElement).toBe(hourCell('23'))
+        await userEvent.keyboard('{Home}')
+        await expect(document.activeElement).toBe(hourCell('00'))
+    })
+
+    it('switches between the hours and minutes columns with ArrowRight/ArrowLeft', async () => {
+        await openWithKeyboard()
+
+        await userEvent.keyboard('{ArrowRight}')
+        await expect(document.activeElement).toBe(minuteCell('30'))
+        await userEvent.keyboard('{ArrowDown}')
+        await expect(document.activeElement).toBe(minuteCell('35'))
+        await userEvent.keyboard('{ArrowLeft}')
+        await expect(document.activeElement).toBe(hourCell('09'))
+    })
+
+    it('selects with Enter and Space and keeps the panel open', async () => {
+        const onSelect = fn()
+        await openWithKeyboard(onSelect)
+
+        await userEvent.keyboard('{ArrowDown}{Enter}')
+        await waitFor(() => expect(onSelect).toHaveBeenLastCalledWith(new Date(2026, 10, 30, 10, 30)))
+        await userEvent.keyboard('{ArrowRight}{ArrowDown}[Space]')
+        await waitFor(() => expect(onSelect).toHaveBeenLastCalledWith(new Date(2026, 10, 30, 10, 35)))
+        await expect(panel()).not.toBeNull()
+    })
+
+    it('cycles Tab through hours, minutes, eraser and confirm without leaving the panel', async () => {
+        await openWithKeyboard()
+        const eraser = document.querySelector('[data-testid="time-picker-erase-button"]')
+
+        await userEvent.tab()
+        await expect(document.activeElement).toBe(minuteCell('30'))
+        await userEvent.tab()
+        await expect(document.activeElement).toBe(eraser)
+        await userEvent.tab()
+        await expect(document.activeElement).toBe(panel())
+        await userEvent.tab()
+        await expect(document.activeElement).toBe(hourCell('09'))
+        await userEvent.tab({ shift: true })
+        await expect(document.activeElement).toBe(panel())
+    })
+
+    it('closes on Escape from inside the panel and returns focus to the field', async () => {
+        const container = await openWithKeyboard()
+
+        await userEvent.keyboard('{ArrowRight}{Escape}')
+
+        await waitFor(() => expect(panel()).toBeNull())
+        await expect(document.activeElement).toBe(field(container))
+    })
+
+    it('confirms with the keyboard and returns focus to the field', async () => {
+        const container = await openWithKeyboard()
+        await userEvent.tab({ shift: true })
+        await expect(document.activeElement).toBe(panel())
+
+        await userEvent.keyboard('{Enter}')
+
+        await waitFor(() => expect(panel()).toBeNull())
+        await expect(document.activeElement).toBe(field(container))
+    })
+
+    it('keeps focus in the field when the pointer opens the panel (mouse behaviour unchanged)', async () => {
+        const { container } = mount(<TimePickerFixture initial={at0930()} />)
+        await openPanel(container)
+
+        await expect(document.activeElement).toBe(field(container))
     })
 })
 

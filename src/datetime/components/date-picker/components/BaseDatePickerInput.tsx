@@ -22,6 +22,8 @@ export interface IBaseDatePickerInput {
     lockedReason?: React.ReactNode
     readOnlyReason?: React.ReactNode
     onClick: (e: React.MouseEvent<HTMLDivElement | HTMLButtonElement>) => void
+    /** The calendar button that opened the calendar, null while it is closed (its `aria-expanded`, ASMA-9128). */
+    calendarAnchorEl?: HTMLElement | null
     selected: Date | undefined
     dateFormat?: string
     hideCalendar?: boolean
@@ -50,6 +52,7 @@ export interface IBaseDatePickerInput {
 export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
     const {
         onClick,
+        calendarAnchorEl,
         inputClassName,
         dateFormat,
         selected,
@@ -270,7 +273,12 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
                 </div>
 
                 {!hideCalendar && !readOnly && (
-                    <DatePickerButton onClick={onClick} disabled={!!rest.disabled} localeCode={locale?.code} />
+                    <DatePickerButton
+                        onClick={onClick}
+                        calendarAnchorEl={calendarAnchorEl}
+                        disabled={!!rest.disabled}
+                        localeCode={locale?.code}
+                    />
                 )}
             </div>
         </div>

@@ -60,7 +60,7 @@ export const StyledDatePicker = (props: DatePickerProps): JSX.Element => {
     }
     return (
         <>
-            <DatePickerInputIndex datePickerProps={sharedProps} onClick={openDatePicker} />
+            <DatePickerInputIndex datePickerProps={sharedProps} onClick={openDatePicker} calendarAnchorEl={anchorEl} />
             {!isMobile && (
                 <StyledCalendarPicker
                     datePickerProps={{ ...sharedProps }}

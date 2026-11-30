@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { afterEach, describe, it } from 'vitest'
 import { expect, fn, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, mount, tabbableWithin } from 'src/test-utils/renderInteraction'
@@ -199,6 +199,51 @@ describe('StyledDatePicker keyboard contract', () => {
         await userEvent.keyboard('{Enter}')
 
         await waitFor(() => expect(calendar()).not.toBeNull())
+    })
+
+    // ASMA-9128: a host re-render (the calendar app's event dialog re-renders on mousedown) must not remount the
+    // month/year dropdowns — a remount replaced the trigger mid-click, so a mouse click never opened the list.
+    it('keeps the month and year dropdowns mounted across a parent re-render', async () => {
+        const Ticking = (): JSX.Element => {
+            const [tick, setTick] = useState(0)
+            useEffect(() => {
+                const id = setInterval(() => setTick((t) => t + 1), 30)
+                return () => clearInterval(id)
+            }, [])
+            return (
+                <div data-tick={tick}>
+                    <DatePickerFixture />
+                </div>
+            )
+        }
+        const { container } = mount(<Ticking />)
+        calendarButton(container).focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(calendar()).not.toBeNull())
+        const month = document.querySelector('[data-testid="StyledCalendarPickerSelectMonth"]')
+
+        await new Promise((resolve) => setTimeout(resolve, 200))
+
+        await expect(month?.isConnected).toBe(true)
+        await expect(document.querySelector('[data-testid="StyledCalendarPickerSelectMonth"]')).toBe(month)
+    })
+
+    // ASMA-9128 item 3: the opening button reads as expanded (and so keeps the open-trigger focus ring).
+    it('marks the calendar button as an expanded dialog trigger while the calendar is open (4.1.2)', async () => {
+        const { container } = mount(<DatePickerFixture />)
+        const button = calendarButton(container)
+        await expect(button).toHaveAttribute('aria-haspopup', 'dialog')
+        await expect(button).toHaveAttribute('aria-expanded', 'false')
+        button.focus()
+
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(calendar()).not.toBeNull())
+        await expect(button).toHaveAttribute('aria-expanded', 'true')
+        await expect(document.querySelector('[role="dialog"][aria-label="Choose date"]')).not.toBeNull()
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(calendar()).toBeNull())
+        await expect(button).toHaveAttribute('aria-expanded', 'false')
     })
 
     it('closes the calendar on Escape — no keyboard trap (2.1.2, 1.4.13)', async () => {

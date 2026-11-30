@@ -378,13 +378,14 @@ export const StyledSelect = ({
         }
     }
 
-    // `standard` reads as a button (calendar month/year), so its focused/open state mirrors
-    // StyledButton's: gama-50 fill + gama-500 label on top of the gama-400 ring. Each colour is an
-    // exclusive branch rather than a stacked override — Tailwind runs with `important: true`, so two
-    // colour utilities on one element are resolved by stylesheet order, not by JSX order.
-    const isButtonFocus = isStandard && (open || focused)
-    const triggerTextClass = isDisabled ? 'text-delta-300' : isButtonFocus ? 'text-gama-500' : 'text-delta-800'
+    // `standard` reads as a text button (calendar month/year, DS "Date picker month" 23437:73532), so its
+    // focused/open state mirrors StyledButton's: only the 3px focus ring (outline overlay below); fill,
+    // label and chevron stay at rest (ASMA-9128, like the ASMA-8875 open-trigger rule).
+    const triggerTextClass = isDisabled ? 'text-delta-300' : 'text-delta-800'
     const chevronRestingClass = isDisabled ? 'text-delta-300' : 'text-delta-700'
+    // Its hover is StyledButton `textGray`'s (gama-50 fill, gama-500 text, 300ms ease-in-out); an open trigger
+    // keeps the rest look, as an open StyledButton does (ASMA-9128).
+    const hasTextButtonHover = isStandard && !isDisabled && !readOnly && !open
 
     return (
         <div
@@ -447,8 +448,9 @@ export const StyledSelect = ({
                     // touch-ready. No `asma-touch-target`: growing 40→44px on a phone would desync
                     // the trigger from StyledInputField's h-10 in a mixed form.
                     'asma-touch-ready',
-                    isButtonFocus ? 'bg-gama-50' : 'bg-transparent',
+                    'bg-transparent',
                     triggerTextClass,
+                    hasTextButtonHover && 'group/trigger duration-300 ease-in-out hover:bg-gama-50 hover:text-gama-500',
                     isStandard && 'min-w-0',
                     isDisabled && 'cursor-not-allowed',
                     readOnly && 'pointer-events-none',
@@ -481,7 +483,8 @@ export const StyledSelect = ({
                         height={24}
                         className={cn(
                             'shrink-0 transition-transform',
-                            isButtonFocus ? 'text-gama-500' : chevronRestingClass,
+                            chevronRestingClass,
+                            hasTextButtonHover && 'group-hover/trigger:text-gama-500',
                             open && 'flip-180',
                         )}
                     />
