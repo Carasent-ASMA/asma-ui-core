@@ -14,10 +14,12 @@ export function TableBody<
 >({
     table,
     styledTableProps,
+    registerRowRef,
     columnWindow,
 }: {
     table: Table<TData>
     styledTableProps: StyledTableProps<TData, TCustomData>
+    registerRowRef?: (id: string, element: HTMLTableRowElement | null) => void
     columnWindow: ColumnWindow
 }): JSX.Element | null {
     const { columns, data, loading, enableDnd, rowHeight } = styledTableProps
@@ -39,10 +41,10 @@ export function TableBody<
         <tbody className={style['tbody']}>
             {enableDnd ? (
                 <SortableContext items={data} strategy={verticalListSortingStrategy}>
-                    <TableRows table={table} styledTableProps={styledTableProps} columnWindow={columnWindow} />
+                    <TableRows registerRowRef={registerRowRef} table={table} styledTableProps={styledTableProps} columnWindow={columnWindow} />
                 </SortableContext>
             ) : (
-                <TableRows table={table} styledTableProps={styledTableProps} columnWindow={columnWindow} />
+                <TableRows registerRowRef={registerRowRef} table={table} styledTableProps={styledTableProps} columnWindow={columnWindow} />
             )}
         </tbody>
     )

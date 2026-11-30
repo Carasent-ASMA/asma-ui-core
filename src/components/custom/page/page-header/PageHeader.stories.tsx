@@ -508,7 +508,7 @@ export const AcceptanceRouteFocus: Story = {
     tags: ['!autodocs'],
     render: function RouteFocusStory() {
         const [route, setRoute] = useState('/inbox')
-        const headingRef = useRouteHeadingFocus(route)
+        const headingRef = useRouteHeadingFocus(route, 'PUSH')
 
         return (
             <Frame width={744}>
@@ -549,7 +549,7 @@ export const AcceptanceRouteFocusLateTitle: Story = {
     render: function LateTitleStory() {
         const [route, setRoute] = useState('/a')
         const [title, setTitle] = useState('First page')
-        const headingRef = useRouteHeadingFocus(route)
+        const headingRef = useRouteHeadingFocus(route, 'PUSH')
 
         return (
             <Frame width={744}>
@@ -598,7 +598,7 @@ export const AcceptanceRouteFocusSurvivesLoading: Story = {
     render: function LoadingHandoffStory() {
         const [route, setRoute] = useState('/a')
         const [loading, setLoading] = useState(false)
-        const headingRef = useRouteHeadingFocus(route)
+        const headingRef = useRouteHeadingFocus(route, 'PUSH')
 
         useEffect(() => {
             if (!loading) {
@@ -648,8 +648,8 @@ export const AcceptanceIndependentHeadings: Story = {
     tags: ['!autodocs'],
     render: function IndependentHeadingsStory() {
         const [route, setRoute] = useState('/a')
-        const topbarRef = useRouteHeadingFocus(route)
-        const widgetRef = useRouteHeadingFocus(route)
+        const topbarRef = useRouteHeadingFocus(route, 'PUSH')
+        const widgetRef = useRouteHeadingFocus(route, 'PUSH')
 
         return (
             <Frame width={744}>
