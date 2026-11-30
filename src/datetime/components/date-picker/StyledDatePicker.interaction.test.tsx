@@ -5,6 +5,7 @@ import { cleanup, mount, tabbableWithin } from 'src/test-utils/renderInteraction
 import { getOverlayBackStackSize, requestCloseTopOverlayBack } from 'src/hooks/useBackCloses.hook'
 import { nb } from 'date-fns/locale'
 import { StyledDatePicker } from './StyledDatePicker'
+import { useDatePickerValidation } from './hooks/useDatePickerValidation'
 import type { IDatePickerSingle } from './types'
 
 /**
@@ -77,6 +78,52 @@ describe('StyledDatePicker keyboard contract', () => {
         await expect(document.activeElement).toBe(calendarButton(container))
     })
 
+    it('shows the slash mask and the slash format hint on an empty editable field (ASMA-9129)', async () => {
+        const { container } = mount(<DatePickerFixture />)
+        const input = field(container)
+
+        await expect(input).toHaveAttribute('placeholder', '  /  /    ')
+        await expect(container).toHaveTextContent('DD/MM/YYYY')
+    })
+
+    it('shows the Norwegian slash format hint', async () => {
+        const { container } = mount(
+            <StyledDatePicker dataTest='nb-date' mode='single' label='Dato' locale={nb} onSelect={() => undefined} />,
+        )
+
+        await expect(container).toHaveTextContent('DD/MM/ÅÅÅÅ')
+    })
+
+    it('normalises a typed dot date to the slash mask and commits it (ASMA-9129)', async () => {
+        const onPick = fn()
+        const { container } = mount(<DatePickerFixture onPick={onPick} />)
+        const input = field(container)
+
+        input.focus()
+        await userEvent.keyboard('26.02.2026')
+        await waitFor(() => expect(input).toHaveValue('26/02/2026'))
+        await userEvent.tab()
+
+        await waitFor(() => expect(onPick).toHaveBeenCalled())
+        const parsed = onPick.mock.calls.at(-1)?.[0] as Date
+        await expect(parsed.getFullYear()).toBe(2026)
+        await expect(parsed.getMonth()).toBe(1)
+        await expect(parsed.getDate()).toBe(26)
+    })
+
+    it('writes a day picked in the calendar in the slash format (ASMA-9129)', async () => {
+        const { container } = mount(<DatePickerFixture initial={new Date(2024, 5, 15)} />)
+        const input = field(container)
+
+        await expect(input).toHaveValue('15/06/2024')
+        calendarButton(container).focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(picker()?.contains(document.activeElement)).toBe(true))
+        await userEvent.keyboard('{ArrowRight}{Enter}')
+
+        await waitFor(() => expect(input).toHaveValue('16/06/2024'))
+    })
+
     it('parses a fully typed date and commits it on blur (2.1.1)', async () => {
         const onPick = fn()
         const { container } = mount(<DatePickerFixture onPick={onPick} />)
@@ -84,13 +131,13 @@ describe('StyledDatePicker keyboard contract', () => {
 
         input.focus()
         await userEvent.keyboard('15062024')
-        await waitFor(() => expect(input).toHaveValue('15.06.2024'))
+        await waitFor(() => expect(input).toHaveValue('15/06/2024'))
 
         await userEvent.tab()
 
         // The typed value must survive blur + re-render (the mask writes imperatively, so a
         // desynced React value tracker silently clears it — the ASMA-7773 class of bug).
-        await waitFor(() => expect(input).toHaveValue('15.06.2024'))
+        await waitFor(() => expect(input).toHaveValue('15/06/2024'))
         await waitFor(() => expect(onPick).toHaveBeenCalled())
         const parsed = onPick.mock.calls.at(-1)?.[0] as Date
         await expect(parsed.getFullYear()).toBe(2024)
@@ -116,7 +163,7 @@ describe('StyledDatePicker keyboard contract', () => {
 
         input.focus()
         await userEvent.keyboard('15062024')
-        await waitFor(() => expect(input).toHaveValue('15.06.2024'))
+        await waitFor(() => expect(input).toHaveValue('15/06/2024'))
         await userEvent.tab()
         await waitFor(() => expect(onPick).toHaveBeenCalled())
 
@@ -281,6 +328,39 @@ describe('StyledDatePicker keyboard contract', () => {
         await expect(container.querySelector('button[aria-label="Open calendar"]')).toBeNull()
     })
 
+    it('keeps the editable date in slashes and every read-only date in dots (ASMA-9129)', async () => {
+        const date = new Date(2026, 1, 26)
+        const { container } = mount(
+            <>
+                <StyledDatePicker dataTest='editable' mode='single' selected={date} onSelect={() => undefined} />
+                <StyledDatePicker dataTest='read-only' mode='single' selected={date} onSelect={() => undefined} readOnly />
+                <StyledDatePicker
+                    dataTest='read-only-value'
+                    mode='single'
+                    title='Start date'
+                    selected={date}
+                    onSelect={() => undefined}
+                    readOnlyReason='Set from the plan'
+                />
+                <StyledDatePicker
+                    dataTest='range-read-only'
+                    mode='range'
+                    selected={{ from: date, to: new Date(2026, 1, 27) }}
+                    onSelect={() => undefined}
+                    readOnly
+                />
+            </>,
+        )
+        const value = (testId: string): string =>
+            container.querySelector<HTMLInputElement>(`input[data-testid="${testId}"]`)!.value
+
+        await expect(value('editable')).toBe('26/02/2026')
+        await expect(value('read-only')).toBe('26.02.2026')
+        await expect(value('read-only-value')).toBe('26.02.2026')
+        await expect(value('styled-date-picker-input-range-from')).toBe('26.02.2026')
+        await expect(value('styled-date-picker-input-range-to')).toBe('27.02.2026')
+    })
+
     it('names the field by its title, or by inputAriaProps when given (1.3.1, 4.1.2)', async () => {
         const { container } = mount(
             <>
@@ -359,6 +439,14 @@ describe('StyledDatePicker messages', () => {
         await expect(container).toHaveTextContent('Enter a valid day.')
     })
 
+    it('asks for the slash format when the typed value is incomplete (ASMA-9129)', async () => {
+        const { container } = mount(<MessagesFixture />)
+
+        await typeAndLeave(container, '2602')
+
+        await expect(container).toHaveTextContent('Enter a valid date in DD/MM/YYYY format.')
+    })
+
     it('asks for another date in Norwegian when the date is unavailable', async () => {
         const { container } = mount(<MessagesFixture locale={nb} disabledDays={new Date(2024, 5, 15)} />)
 
@@ -428,6 +516,28 @@ describe('StyledDatePicker messages', () => {
         await userEvent.click(container.querySelector<HTMLButtonElement>('[data-testid="rerender"]')!)
 
         await expect(input).toHaveAttribute('aria-invalid', 'true')
-        await expect(container).toHaveTextContent('Enter a valid date in DD.MM.YYYY format.')
+        await expect(container).toHaveTextContent('Enter a valid date in DD/MM/YYYY format.')
+    })
+})
+
+describe('date picker format validation', () => {
+    afterEach(cleanup)
+
+    const ValidationProbe = ({ value, onResult }: { value: string; onResult: (invalid: boolean) => void }): JSX.Element => {
+        const { handleValidation } = useDatePickerValidation()
+        return (
+            <button type='button' onClick={() => onResult(handleValidation({ value }))}>
+                Validate
+            </button>
+        )
+    }
+
+    it('keeps accepting a dot-separated date when validated directly (ASMA-9129)', async () => {
+        let invalid: boolean | undefined
+        const { container } = mount(<ValidationProbe value='26.02.2026' onResult={(result) => (invalid = result)} />)
+
+        await userEvent.click(container.querySelector('button')!)
+
+        await expect(invalid).toBe(false)
     })
 })

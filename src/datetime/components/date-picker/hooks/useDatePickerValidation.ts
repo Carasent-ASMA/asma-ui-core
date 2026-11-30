@@ -29,7 +29,7 @@ export const defaultDatePickerValidationMessages: DatePickerValidationMessageCat
         invalidMonth: 'Enter a valid month.',
         invalidYear: 'Enter a year between 1900 and 2100.',
         invalidDate: 'Enter a valid date.',
-        invalidFormat: 'Enter a valid date in DD.MM.YYYY format.',
+        invalidFormat: 'Enter a valid date in DD/MM/YYYY format.',
         dateDisabled: 'Select another date.',
         pastNotAllowed: 'Select today or a future date.',
         futureNotAllowed: 'Select today or an earlier date.',
@@ -41,7 +41,7 @@ export const defaultDatePickerValidationMessages: DatePickerValidationMessageCat
         invalidMonth: 'Skriv inn en gyldig måned.',
         invalidYear: 'Skriv inn et år mellom 1900 og 2100.',
         invalidDate: 'Skriv inn en gyldig dato.',
-        invalidFormat: 'Skriv inn en gyldig dato i formatet DD.MM.ÅÅÅÅ.',
+        invalidFormat: 'Skriv inn en gyldig dato i formatet DD/MM/ÅÅÅÅ.',
         dateDisabled: 'Velg en annen dato.',
         pastNotAllowed: 'Velg dagens dato eller en senere dato.',
         futureNotAllowed: 'Velg dagens dato eller en tidligere dato.',
@@ -125,7 +125,7 @@ export const useDatePickerValidation = (
                 return false
             }
 
-            //1. check for format DD.MM.YYYY
+            //1. check for format DD/MM/YYYY (a typed or pasted dot date still validates)
             const m = formatRegex.exec(value)
             if (!m) {
                 return fail('invalidFormat')
@@ -157,8 +157,8 @@ export const useDatePickerValidation = (
                 return fail('invalidDate')
             }
 
-            const canonical = `${m[1]}.${m[2]}.${m[3]}`
-            const parsed = parse(canonical, 'dd.MM.yyyy', new Date())
+            const canonical = `${m[1]}/${m[2]}/${m[3]}`
+            const parsed = parse(canonical, 'dd/MM/yyyy', new Date())
             if (!isValidDateFns(parsed)) {
                 return fail('invalidDate')
             }
