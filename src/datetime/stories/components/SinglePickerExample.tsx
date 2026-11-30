@@ -27,7 +27,7 @@ export const SinglePickerExample: React.FC = () => {
                 //     after: setMidnightTime(addDays(new Date(Date.now()), 4)),
                 // }}
                 disabledDays={[new Date(2025, 11, 4), new Date(2025, 11, 6), new Date(2025, 11, 24)]}
-                dateFormat='dd.MM.yyyy'
+                dateFormat='dd/MM/yyyy'
                 hideDefaultHelperText
             //   disallowPast
             // disallowFuture
@@ -47,7 +47,7 @@ export const SinglePickerExample: React.FC = () => {
                 disabledDays={{
                     before: setZeroTime(addDays(today, 2)),
                 }}
-                dateFormat='dd.MM.yyyy'
+                dateFormat='dd/MM/yyyy'
             />
             <StyledDatePicker
                 dataTest='StyledDatePicker'
@@ -64,7 +64,7 @@ export const SinglePickerExample: React.FC = () => {
                     before: setZeroTime(addDays(today, 2)),
                     after: setMidnightTime(addDays(today, 4)),
                 }}
-                dateFormat='dd.MM.yyyy'
+                dateFormat='dd/MM/yyyy'
             />
         </div>
     )
