@@ -7,7 +7,9 @@ import { addDays } from 'date-fns'
 export const DatePickerInputRangeCompact: React.FC<{
     datePickerProps: IDatePickerRange
     onClick: (e: React.MouseEvent<HTMLDivElement | HTMLButtonElement>) => void
-}> = ({ datePickerProps, onClick }) => {
+    /** The calendar button that opened the calendar, null while it is closed (its `aria-expanded`, ASMA-9128). */
+    calendarAnchorEl?: HTMLElement | null
+}> = ({ datePickerProps, onClick, calendarAnchorEl }) => {
     const {
         dataTest,
         className,
@@ -47,6 +49,7 @@ export const DatePickerInputRangeCompact: React.FC<{
                 lockedReason={lockedReason}
                 disabled={!!disabled}
                 onClick={onClick}
+                calendarAnchorEl={calendarAnchorEl}
                 onInputChange={(date?: Date) => {
                     if (date && selected?.to && date.getTime() > selected?.to.getTime()) {
                         onInputChange?.({ from: date, to: addDays(date, 1) })
@@ -78,6 +81,7 @@ export const DatePickerInputRangeCompact: React.FC<{
                 lockedReason={lockedReason}
                 disabled={!!disabled}
                 onClick={onClick}
+                calendarAnchorEl={calendarAnchorEl}
                 onInputChange={(date?: Date) => {
                     if (date && selected?.from && date.getTime() < selected?.from.getTime()) {
                         onInputChange?.({ from: addDays(date, -1), to: date })

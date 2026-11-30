@@ -1,9 +1,10 @@
-import { TimePickerBody } from './TimePickerBody'
+import { TimePickerBody, focusTimeColumn } from './TimePickerBody'
 import { EraserIcon } from 'src/datetime/shared-components/EraserIcon'
 import { CheckIcon } from 'src/datetime/shared-components/CheckIcon'
 import { StyledButton } from 'src/components/inputs/button/StyledButton'
 import type { TimePredicate } from '../helpers/disabledTime'
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
+import type { StyledTimePickerProps } from '../types'
 
 export interface TimePickerPanelProps {
     dataTest: string
@@ -13,7 +14,12 @@ export interface TimePickerPanelProps {
     disabledTimeReason?: ReactNode
     onSelect: (date: Date | undefined) => void
     handleClear: () => void
-    onConfirm: () => void
+    /** `event.detail === 0` when ✓ was pressed from the keyboard (Enter/Space). */
+    onConfirm: (event?: MouseEvent<HTMLButtonElement>) => void
+    /** Move focus into the hours column when the panel opens (opened from the keyboard). */
+    autoFocusList?: boolean
+    /** The time picker's own `locale`: names the hour/minute lists. */
+    locale?: StyledTimePickerProps['locale']
 }
 
 /**
@@ -29,9 +35,13 @@ export const TimePickerPanel: React.FC<TimePickerPanelProps> = ({
     onSelect,
     handleClear,
     onConfirm,
+    autoFocusList,
+    locale,
 }) => (
-    <>
+    <div data-time-panel=''>
         <TimePickerBody
+            autoFocusList={autoFocusList}
+            locale={locale}
             dataTest={`${dataTest}-time-picker-body`}
             value={value}
             minTime={minTime}
@@ -53,7 +63,13 @@ export const TimePickerPanel: React.FC<TimePickerPanelProps> = ({
                 dataTest='time-picker-erase-button'
                 aria-label='Clear time'
                 variant='text'
-                onClick={handleClear}
+                onClick={(event: MouseEvent<HTMLButtonElement>) => {
+                    handleClear()
+                    // The eraser disables itself once the value is gone; from the keyboard, focus the hours
+                    // column rather than let focus fall to <body> (ASMA-9128).
+                    const panel = event.currentTarget.closest('[data-time-panel]')
+                    if (event.detail === 0) requestAnimationFrame(() => focusTimeColumn(panel, 'hours'))
+                }}
                 size='small'
                 disabled={!value}
                 style={{ minWidth: '40px', marginLeft: '10px' }}
@@ -71,5 +87,5 @@ export const TimePickerPanel: React.FC<TimePickerPanelProps> = ({
                 <CheckIcon width={20} height={20} />
             </StyledButton>
         </div>
-    </>
+    </div>
 )

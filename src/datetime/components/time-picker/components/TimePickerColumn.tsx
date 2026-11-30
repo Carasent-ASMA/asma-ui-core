@@ -1,3 +1,4 @@
+import { useState, type KeyboardEvent } from 'react'
 import { getHours, getMinutes, set } from 'date-fns'
 import clsx from 'clsx'
 import type { StyledTimePickerProps } from '../types'
@@ -20,6 +21,7 @@ export const TimePickerColumn: React.FC<TimePickerColumnProps> = ({
     minTime,
     isTimeDisabled,
     disabledTimeReason,
+    locale,
 }) => {
     const now = new Date()
     const isHours = type === 'hours'
@@ -31,20 +33,58 @@ export const TimePickerColumn: React.FC<TimePickerColumnProps> = ({
     // 12 to show minutes as 05,10,15,20
     const size = isHours ? 24 : 12
     const currentTime = isHours ? now.getHours() : now.getMinutes()
+    const selectedTime = value ? (isHours ? getHours(value) : getMinutes(value)) : undefined
+
+    const cells = new Array(size).fill(null).map((_, _index) => {
+        //  _index * 5 for minutes column
+        const idx = isHours ? _index : _index * 5
+        const isBeforeMin = isHours ? isHourDisabled(idx, minTime) : isMinuteDisabled(hourForMinutes, idx, minTime)
+        const isRejected = isHours
+            ? isHourRejected(idx, reference, isTimeDisabled)
+            : isMinuteRejected(hourForMinutes, idx, reference, isTimeDisabled)
+        return { idx, isBeforeMin, isRejected }
+    })
+
+    // ASMA-9128: roving tabindex — the column is one Tab stop. It lands on the cell last focused, else the
+    // selected time, else "now", else the first available cell; the arrow keys move between the cells.
+    const [focusedIdx, setFocusedIdx] = useState<number>()
+    // Natively disabled cells (see `isDisabled` below) cannot take focus; inert ones with a reason can.
+    const canFocus = (cell: (typeof cells)[number]): boolean =>
+        !cell.isBeforeMin && (!cell.isRejected || !!disabledTimeReason)
+    const isFocusable = (idx?: number): boolean => cells.some((cell) => cell.idx === idx && canFocus(cell))
+    const tabStopIdx = [focusedIdx, selectedTime, currentTime, cells.find(canFocus)?.idx].find(isFocusable)
+
+    const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
+        const enabled = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'))
+        const current = enabled.indexOf(document.activeElement as HTMLButtonElement)
+        const next =
+            event.key === 'ArrowDown'
+                ? enabled[Math.min(current + 1, enabled.length - 1)]
+                : event.key === 'ArrowUp'
+                  ? enabled[Math.max(current - 1, 0)]
+                  : event.key === 'Home'
+                    ? enabled[0]
+                    : event.key === 'End'
+                      ? enabled[enabled.length - 1]
+                      : undefined
+        if (!next) return
+        event.preventDefault()
+        next.focus()
+    }
 
     return (
-        <div className={styles['styled-time-picker-root_column']}>
-            {new Array(size).fill(null).map((_, _index) => {
-                //  _index * 5 for minutes column
-                const idx = isHours ? _index : _index * 5
-                const isSelected = value && idx === (isHours ? getHours(value) : getMinutes(value))
+        // Roving-tabindex container (skill recipe J): the listbox itself is never a Tab stop, its active option is.
+        // eslint-disable-next-line jsx-a11y/interactive-supports-focus
+        <div
+            role='listbox'
+            aria-label={locale === 'no' ? (isHours ? 'Timer' : 'Minutter') : isHours ? 'Hours' : 'Minutes'}
+            data-time-column={type}
+            onKeyDown={handleKeyDown}
+            className={styles['styled-time-picker-root_column']}
+        >
+            {cells.map(({ idx, isBeforeMin, isRejected }) => {
+                const isSelected = idx === selectedTime
                 const isNow = currentTime == idx
-                const isBeforeMin = isHours
-                    ? isHourDisabled(idx, minTime)
-                    : isMinuteDisabled(hourForMinutes, idx, minTime)
-                const isRejected = isHours
-                    ? isHourRejected(idx, reference, isTimeDisabled)
-                    : isMinuteRejected(hourForMinutes, idx, reference, isTimeDisabled)
 
                 // Two kinds of unavailable, deliberately rendered differently.
                 //
@@ -71,6 +111,11 @@ export const TimePickerColumn: React.FC<TimePickerColumnProps> = ({
                         // Native `disabled`: skipped by Tab, announced as unavailable, and never fires onClick.
                         disabled={isDisabled}
                         aria-disabled={isInert || undefined}
+                        role='option'
+                        aria-selected={isSelected}
+                        // Roving tabindex (see `tabStopIdx`): one Tab stop per column, arrows move inside it.
+                        tabIndex={idx === tabStopIdx ? 0 : -1}
+                        onFocus={() => setFocusedIdx(idx)}
                         // Stable hook for the scroll-into-view effect in TimePickerBody — CSS-module
                         // class names are hashed at build time, so they can't be queried literally.
                         data-cell={isSelected ? 'selected' : isNow ? 'now' : undefined}

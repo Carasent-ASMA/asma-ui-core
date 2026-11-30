@@ -7,7 +7,7 @@ import {
 } from 'react-day-picker'
 import type { DatePickerProps } from '../types'
 import { type StyledPopoverProps as PopoverProps } from 'src/components/utils/popover'
-import { useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { StyledCalendarPickerFooter } from './StyledCalendarPickerFooter'
 import { CustomCaption } from './StyledCalendarPickerCaption'
 import { StyledCalendarPickerSelectMonth } from './StyledCalendarPickerSelectMonth'
@@ -33,6 +33,27 @@ export const StyledDayPicker: React.FC<{
     void _title
 
     const { onClose } = popoverProps
+
+    // ASMA-9128: the caption (which holds the month/year dropdowns) must be one stable component type. An inline
+    // arrow was a new type on every render, so any re-render remounted the dropdowns — in the calendar app's
+    // event dialog a mousedown re-renders this picker, the trigger was replaced mid-click, and a mouse click
+    // never opened the month/year list. The latest `onClose` is read through a ref instead.
+    const onCloseRef = useRef(onClose)
+    useEffect(() => {
+        onCloseRef.current = onClose
+    })
+    const MonthCaption = useMemo(
+        () =>
+            function MonthCaption(props: MonthCaptionProps): JSX.Element {
+                return (
+                    <CustomCaption
+                        {...props}
+                        onClose={(event, reason) => onCloseRef.current?.(event, reason)}
+                    />
+                )
+            },
+        [],
+    )
 
     const startDate = datePickerProps.mode === 'range' ? datePickerProps.selected?.from : datePickerProps.selected
 
@@ -155,7 +176,7 @@ export const StyledDayPicker: React.FC<{
                 caption_end: isOneMonthView ? '' : styles['caption_end'],
             }}
             components={{
-                MonthCaption: (props: MonthCaptionProps) => <CustomCaption {...props} onClose={onClose} />,
+                MonthCaption,
                 MonthsDropdown: StyledCalendarPickerSelectMonth,
                 YearsDropdown: StyledCalendarPickerSelectYear,
             }}
