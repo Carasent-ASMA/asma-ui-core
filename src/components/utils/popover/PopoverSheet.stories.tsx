@@ -472,7 +472,7 @@ const ClassicScrollbarExample = (): JSX.Element => {
                         selected={from}
                         onSelect={setFrom}
                         onInputChange={setFrom}
-                        dateFormat='dd.MM.yyyy'
+                        dateFormat='dd/MM/yyyy'
                     />
                     <StyledDatePicker
                         dataTest='classic-scrollbar-to'
@@ -481,7 +481,7 @@ const ClassicScrollbarExample = (): JSX.Element => {
                         selected={to}
                         onSelect={setTo}
                         onInputChange={setTo}
-                        dateFormat='dd.MM.yyyy'
+                        dateFormat='dd/MM/yyyy'
                     />
                 </div>
                 {Array.from({ length: 8 }, (_unused, index) => (
