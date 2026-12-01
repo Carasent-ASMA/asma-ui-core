@@ -33,7 +33,7 @@ describe('table restoration', () => {
         row.scrollIntoView = vi.fn(() => margins.push(row.style.scrollMarginTop, row.style.scrollMarginBottom))
         row.style.scrollMarginTop = '7px'
         restoreRowFocus(row, scroller)
-        expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
+        expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true, focusVisible: true })
         expect(row.scrollIntoView).toHaveBeenCalledTimes(shouldScroll ? 1 : 0)
         if (shouldScroll) expect(margins).toEqual(['36px', '4px'])
         expect(row.style.scrollMarginTop).toBe('7px')

@@ -66,7 +66,7 @@ describe('ASMA-9108 scoped scroll and focus restoration', () => {
         await expect(document.activeElement).toBe(rows[1])
         await expect(rows[1]!.tabIndex).toBe(0)
         await expect(rows[0]).not.toHaveFocus()
-        await expect(focus).toHaveBeenCalledWith({ preventScroll: true })
+        await expect(focus).toHaveBeenCalledWith({ preventScroll: true, focusVisible: true })
         await expect(scroll).not.toHaveBeenCalled()
         await expect((firstRef.mock.lastCall![0] as HTMLDivElement).scrollTop).toBe(100)
         await expect((secondRef.mock.lastCall![0] as HTMLDivElement).scrollTop).toBe(200)
@@ -160,6 +160,29 @@ describe('ASMA-9108 scoped scroll and focus restoration', () => {
         view.rerender(<RestorationTable loading openedRowId='row-20' missing={missing} />)
         view.rerender(<RestorationTable openedRowId='row-20' missing={missing} />)
         await expect(restoredRow(view.container, 'row-20')).toHaveFocus()
+    })
+
+    it.each([
+        ['clicks', 'row-20', async () => userEvent.click(document.querySelector('input')!)],
+        ['presses a key', 'row-20', async () => { document.querySelector('input')!.focus(); await userEvent.keyboard('a') }],
+        ['clicks', 'deleted', async () => userEvent.click(document.querySelector('input')!)],
+        ['presses a key', 'deleted', async () => { document.querySelector('input')!.focus(); await userEvent.keyboard('a') }],
+    ])('keeps the user\'s focus and reports nothing when the user %s while %s is pending on a loading table', async (_action, id, interact) => {
+        const missing = vi.fn()
+        const view = mount(<><input aria-label='Search' /><RestorationTable loading openedRowId={id} missing={missing} /></>)
+        await interact()
+        view.rerender(<><input aria-label='Search' /><RestorationTable openedRowId={id} missing={missing} /></>)
+        await expect(view.container.querySelector('input')).toHaveFocus()
+        await expect(missing).not.toHaveBeenCalled()
+    })
+
+    it('shows the focus ring on a restored row even after a mouse click', async () => {
+        const view = mount(<><button type='button'>Open</button><RestorationTable /></>)
+        await userEvent.click(view.container.querySelector('button')!)
+        view.rerender(<><button type='button'>Open</button><RestorationTable openedRowId='row-20' /></>)
+        const row = restoredRow(view.container, 'row-20')
+        await expect(row).toHaveFocus()
+        await expect(row.matches(':focus-visible')).toBe(true)
     })
 
     it('handles an opened row once: filtering it away and back neither reports it missing nor steals focus', async () => {
