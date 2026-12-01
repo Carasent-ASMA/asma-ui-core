@@ -15,7 +15,8 @@ export const matchesScrollOwner = (
  * scroller, which would also move the table when the user clicks or tabs into the header or footer.
  */
 export const restoreRowFocus = (row: HTMLTableRowElement, scroller: HTMLElement): void => {
-    row.focus({ preventScroll: true })
+    // `focusVisible`: after a mouse click Chrome treats programmatic focus as pointer focus and would draw no ring (WCAG 2.4.7).
+    row.focus({ preventScroll: true, focusVisible: true })
     const table = row.closest('table')
     const head = table?.tHead
     const headHeight = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().height : 0

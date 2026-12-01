@@ -69,6 +69,19 @@ export const useTableRestoration = <TData,>({
         handledOpenedRowId.current = null
     }, [areaId])
 
+    // Focus restoration must never take focus the user already moved: input while the request is pending cancels it.
+    useLayoutEffect(() => {
+        if (!openedRowId) return
+        const interaction = new AbortController()
+        const markHandled = (): void => {
+            handledOpenedRowId.current = openedRowId
+            interaction.abort()
+        }
+        window.addEventListener('keydown', markHandled, { capture: true, signal: interaction.signal })
+        window.addEventListener('pointerdown', markHandled, { capture: true, signal: interaction.signal })
+        return () => interaction.abort()
+    }, [areaId, openedRowId])
+
     // Run after every commit so rows arriving after a loading state are registered before focus is restored.
     // Each requested row is handled once: filtering it away and back, or reloading, must not steal focus again.
     useLayoutEffect(() => {
