@@ -168,10 +168,18 @@ export const useStyledTable = <
         [defaultColumn],
     )
 
+    // TanStack caches each row's accessor values and rebuilds the rows only when the identity of `data` changes. Label columns
+    // read the current language in their accessors, so a language switch (a new `locale`, the same data) would keep sorting
+    // by the old language's cached values. A new array for a new locale makes TanStack rebuild the rows (ASMA-8698). Row ids,
+    // selection, expanded rows, focus and sorting are keyed by row id, so they survive the rebuild.
+    // `locale` is not read in the callback: it is the reason for the new array.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const rows = useMemo(() => data.slice(), [data, locale])
+
     const table = useReactTable({
         _features: [ExpandedRowsFeature, FocusedRowsFeature, OrderColumnsFeature, RowSelectionTooltipFeature],
         columns: sizedColumns,
-        data,
+        data: rows,
         meta: { locale: locale ?? 'en' },
         initialState: {
             pagination: { pageIndex: 0, pageSize: resolvedPageSize },
