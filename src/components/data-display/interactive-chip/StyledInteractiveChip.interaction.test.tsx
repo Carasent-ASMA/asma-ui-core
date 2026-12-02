@@ -140,6 +140,8 @@ describe('StyledInteractiveChip first-line alignment (ASMA-9001)', () => {
         const label = chip.children[1] as HTMLElement
         const [line] = linesOf(label)
 
+        // A one-line label is not wrapping: it keeps the original centred row (ASMA-9001).
+        await expect(getComputedStyle(chip).alignItems, 'a one-line chip keeps the centred row').toBe('center')
         await expect(Math.abs(boxCentre(slot) - centre(line!)) <= 0.5).toBe(true)
     })
 

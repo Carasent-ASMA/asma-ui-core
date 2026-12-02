@@ -48,6 +48,10 @@ const RADIO_CIRCLE = { size: 16, stroke: 1.5, dot: 4 } as const
  * Native `<input type="radio">` (replaces `@base-ui/react`). Uses the surrounding
  * `StyledRadioGroup` context for name/selection when present, else the standalone `checked` prop.
  * SCSS module (hover/pressed circle — GUD-003) is driven via `data-*` from React. TASK-201.
+ *
+ * It does not own a label layout: the wrapper is only the 40px target. A custom radio row that
+ * puts text beside it must use `StyledFormControlLabel` (or reproduce its first-line offset
+ * itself), otherwise the control centres on the whole wrapped label instead of its first line.
  */
 export const StyledRadio = forwardRef<HTMLInputElement, StyledRadioProps>(
     (
