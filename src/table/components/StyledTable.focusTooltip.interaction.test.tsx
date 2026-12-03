@@ -1,7 +1,7 @@
 import type { ColumnDef } from '@tanstack/react-table'
-import { afterEach, describe, it } from 'vitest'
+import { afterEach, beforeEach, describe, it } from 'vitest'
 import { expect, userEvent, waitFor } from 'src/test-utils/interaction-api'
-import { cleanup, mount } from 'src/test-utils/renderInteraction'
+import { cleanup, mount, parkPointer } from 'src/test-utils/renderInteraction'
 import { row, rowActionsTrigger } from 'src/test-utils/tableFixture'
 import { StyledTable } from './StyledTableIndex'
 import type { StyledTableProps } from '../types'
@@ -13,6 +13,11 @@ import type { StyledTableProps } from '../types'
  * `right: -1px`, so `scrollIntoView` saw it a pixel out of view), and the reason closes on a scroll. A control in a fixed
  * cell no longer scrolls the table sideways. Every key is a real press.
  */
+
+// Every tooltip here opens and closes on the focus alone. The pointer is browser state that outlives the previous test
+// file: on CI it rested where row 2's select checkbox mounts, hovered it, and that checkbox's tooltip (the same hint as
+// row 1's) was still open after row 1's closed — caught by the nightly flaky-test detector, about one night in three.
+beforeEach(parkPointer)
 
 interface Row {
     id: string
@@ -65,6 +70,35 @@ const scroller = (): HTMLElement => {
 const tooltip = (): string | null => document.querySelector('[role="tooltip"]')?.textContent ?? null
 const checkbox = (id: string): HTMLElement => row(id).querySelector<HTMLElement>('[role="checkbox"]')!
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
+
+/** A short name for an element in a failure message: its label (else its role or tag) and its row. */
+const describeElement = (element: Element | null): string => {
+    if (!element) return 'none'
+    const name = element.getAttribute('aria-label') ?? element.getAttribute('role') ?? element.tagName.toLowerCase()
+    const rowId = element.closest('tr')?.id
+
+    return `${name} (row ${rowId === undefined || rowId === '' ? '-' : rowId})`
+}
+
+/**
+ * What the page looked like when a tooltip would not close: each open tooltip and the element it describes, where the
+ * focus is, whether the frame has it, and what is under the pointer. "Expected the hint to be null" alone cannot tell a
+ * focus that did not move from a tooltip that did not close, or from another row's tooltip (ASMA-8875).
+ */
+const pageState = (): string => {
+    const tooltips = Array.from(document.querySelectorAll('[role="tooltip"]')).map((node) => {
+        const owner = node.id ? document.querySelector(`[aria-describedby~="${node.id}"]`) : null
+
+        return `"${node.textContent ?? ''}" describing ${describeElement(owner)}`
+    })
+
+    return [
+        `tooltips: ${tooltips.join('; ') || 'none'}`,
+        `focus: ${describeElement(document.activeElement)}`,
+        `frame has focus: ${String(document.hasFocus())}`,
+        `hovered: ${describeElement(Array.from(document.querySelectorAll(':hover')).at(-1) ?? null)}`,
+    ].join(' | ')
+}
 
 /** The tooltip shows `text` now, and still after two seconds of the focus resting on its control. */
 const expectStays = async (text: string, control: HTMLElement): Promise<void> => {
@@ -161,6 +195,8 @@ describe("ASMA-8875 R7-3: a select checkbox's tooltip opens on keyboard focus", 
         await expect(checkbox('r-1')).toHaveAccessibleDescription(HINT)
 
         await userEvent.keyboard('{ArrowRight}')
-        await waitFor(() => expect(tooltip()).toBeNull())
+        // Two steps, so a failure says which one broke: the focus did not move, or the tooltip did not close.
+        await waitFor(() => expect(document.activeElement, pageState()).toBe(rowActionsTrigger('r-1')))
+        await waitFor(() => expect(tooltip(), pageState()).toBeNull())
     })
 })
