@@ -66,6 +66,36 @@ const tooltip = (): string | null => document.querySelector('[role="tooltip"]')?
 const checkbox = (id: string): HTMLElement => row(id).querySelector<HTMLElement>('[role="checkbox"]')!
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
+/** A short name for an element in a failure message: its label (else its role or tag) and its row. */
+const describeElement = (element: Element | null): string => {
+    if (!element) return 'none'
+    const name = element.getAttribute('aria-label') ?? element.getAttribute('role') ?? element.tagName.toLowerCase()
+    const rowId = element.closest('tr')?.id
+
+    return `${name} (row ${rowId === undefined || rowId === '' ? '-' : rowId})`
+}
+
+/**
+ * What the page looked like when a tooltip would not close: each open tooltip and the element it describes, where the
+ * focus is, whether the frame has it, and what is under the pointer. The nightly flaky-test detector fails the
+ * checkbox test below about one night in three on CI and never locally, and its message alone cannot tell a focus that
+ * did not move from a tooltip that did not close (ASMA-8875).
+ */
+const pageState = (): string => {
+    const tooltips = Array.from(document.querySelectorAll('[role="tooltip"]')).map((node) => {
+        const owner = node.id ? document.querySelector(`[aria-describedby~="${node.id}"]`) : null
+
+        return `"${node.textContent ?? ''}" describing ${describeElement(owner)}`
+    })
+
+    return [
+        `tooltips: ${tooltips.join('; ') || 'none'}`,
+        `focus: ${describeElement(document.activeElement)}`,
+        `frame has focus: ${String(document.hasFocus())}`,
+        `hovered: ${describeElement(Array.from(document.querySelectorAll(':hover')).at(-1) ?? null)}`,
+    ].join(' | ')
+}
+
 /** The tooltip shows `text` now, and still after two seconds of the focus resting on its control. */
 const expectStays = async (text: string, control: HTMLElement): Promise<void> => {
     await waitFor(() => expect(tooltip()).toBe(text))
@@ -161,6 +191,8 @@ describe("ASMA-8875 R7-3: a select checkbox's tooltip opens on keyboard focus", 
         await expect(checkbox('r-1')).toHaveAccessibleDescription(HINT)
 
         await userEvent.keyboard('{ArrowRight}')
-        await waitFor(() => expect(tooltip()).toBeNull())
+        // Two steps, so a failure says which one broke: the focus did not move, or the tooltip did not close.
+        await waitFor(() => expect(document.activeElement, pageState()).toBe(rowActionsTrigger('r-1')))
+        await waitFor(() => expect(tooltip(), pageState()).toBeNull())
     })
 })
