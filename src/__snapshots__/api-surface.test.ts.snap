@@ -316,6 +316,7 @@ exports[`asma-ui-core public API surface > keeps every runtime export of the pac
   "fieldLabelAboveClass",
   "fieldWidthForMaxLength",
   "fieldWidthStyle",
+  "focusPageHeading",
   "formatResultsLabel",
   "getOverdueDays",
   "isCustomAction",

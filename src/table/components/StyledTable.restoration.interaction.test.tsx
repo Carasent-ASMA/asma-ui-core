@@ -217,4 +217,57 @@ describe('ASMA-9108 scoped scroll and focus restoration', () => {
         await userEvent.tab({ shift: true })
         await expect(scroller.scrollTop).toBe(500)
     })
+
+    it('recovers focus to h1 when refetch removes the restored row and returns it when a later refetch brings it back without user input', async () => {
+        const view = mount(<><h1>Participants</h1><input aria-label='Filter' /><RestorationTable openedRowId='row-20' /></>)
+        const heading = view.container.querySelector('h1')!
+        await expect(restoredRow(view.container, 'row-20')).toHaveFocus()
+
+        // Background refetch drops row-20 without user input: focus lands on h1 rather than document.body.
+        view.rerender(<><h1>Participants</h1><input aria-label='Filter' /><RestorationTable openedRowId='row-20' search='Participant 3' /></>)
+        await expect(heading).toHaveFocus()
+
+        // Later refetch brings row-20 back while h1 still holds focus: focus returns to row-20.
+        view.rerender(<><h1>Participants</h1><input aria-label='Filter' /><RestorationTable openedRowId='row-20' /></>)
+        await expect(restoredRow(view.container, 'row-20')).toHaveFocus()
+    })
+
+    it('keeps user-moved focus when refetch brings back a previously missing row', async () => {
+        const view = mount(<><h1>Participants</h1><input aria-label='Filter' /><RestorationTable openedRowId='row-20' /></>)
+        const heading = view.container.querySelector('h1')!
+        const filter = view.container.querySelector('input')!
+        await expect(restoredRow(view.container, 'row-20')).toHaveFocus()
+
+        view.rerender(<><h1>Participants</h1><input aria-label='Filter' /><RestorationTable openedRowId='row-20' search='Participant 3' /></>)
+        await expect(heading).toHaveFocus()
+
+        await userEvent.click(filter)
+        await expect(filter).toHaveFocus()
+
+        view.rerender(<><h1>Participants</h1><input aria-label='Filter' /><RestorationTable openedRowId='row-20' /></>)
+        await expect(filter).toHaveFocus()
+    })
+
+    it('restores row focus when a loading skeleton refetch unmounts and returns the previously focused row', async () => {
+        const view = mount(<><h1>Participants</h1><RestorationTable openedRowId='row-20' /></>)
+        await expect(restoredRow(view.container, 'row-20')).toHaveFocus()
+
+        // Refetch shows a loading skeleton that unmounts the row and drops focus to body.
+        view.rerender(<><h1>Participants</h1><RestorationTable loading openedRowId='row-20' /></>)
+        view.rerender(<><h1>Participants</h1><RestorationTable openedRowId='row-20' /></>)
+        await expect(restoredRow(view.container, 'row-20')).toHaveFocus()
+    })
+
+    it('does not steal focus when the user wheel-scrolls while h1 holds focus for a dropped row', async () => {
+        const view = mount(<><h1>Participants</h1><RestorationTable openedRowId='row-20' /></>)
+        const heading = view.container.querySelector('h1')!
+        await expect(restoredRow(view.container, 'row-20')).toHaveFocus()
+
+        view.rerender(<><h1>Participants</h1><RestorationTable openedRowId='row-20' search='Participant 3' /></>)
+        await expect(heading).toHaveFocus()
+
+        window.dispatchEvent(new WheelEvent('wheel', { bubbles: true }))
+        view.rerender(<><h1>Participants</h1><RestorationTable openedRowId='row-20' /></>)
+        await expect(heading).toHaveFocus()
+    })
 })
