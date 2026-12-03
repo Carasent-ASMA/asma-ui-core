@@ -1,7 +1,7 @@
 import type { ColumnDef } from '@tanstack/react-table'
-import { afterEach, describe, it } from 'vitest'
+import { afterEach, beforeEach, describe, it } from 'vitest'
 import { expect, userEvent, waitFor } from 'src/test-utils/interaction-api'
-import { cleanup, mount } from 'src/test-utils/renderInteraction'
+import { cleanup, mount, parkPointer } from 'src/test-utils/renderInteraction'
 import { row, rowActionsTrigger } from 'src/test-utils/tableFixture'
 import { StyledTable } from './StyledTableIndex'
 import type { StyledTableProps } from '../types'
@@ -13,6 +13,11 @@ import type { StyledTableProps } from '../types'
  * `right: -1px`, so `scrollIntoView` saw it a pixel out of view), and the reason closes on a scroll. A control in a fixed
  * cell no longer scrolls the table sideways. Every key is a real press.
  */
+
+// Every tooltip here opens and closes on the focus alone. The pointer is browser state that outlives the previous test
+// file: on CI it rested where row 2's select checkbox mounts, hovered it, and that checkbox's tooltip (the same hint as
+// row 1's) was still open after row 1's closed — caught by the nightly flaky-test detector, about one night in three.
+beforeEach(parkPointer)
 
 interface Row {
     id: string
@@ -77,9 +82,8 @@ const describeElement = (element: Element | null): string => {
 
 /**
  * What the page looked like when a tooltip would not close: each open tooltip and the element it describes, where the
- * focus is, whether the frame has it, and what is under the pointer. The nightly flaky-test detector fails the
- * checkbox test below about one night in three on CI and never locally, and its message alone cannot tell a focus that
- * did not move from a tooltip that did not close (ASMA-8875).
+ * focus is, whether the frame has it, and what is under the pointer. "Expected the hint to be null" alone cannot tell a
+ * focus that did not move from a tooltip that did not close, or from another row's tooltip (ASMA-8875).
  */
 const pageState = (): string => {
     const tooltips = Array.from(document.querySelectorAll('[role="tooltip"]')).map((node) => {
