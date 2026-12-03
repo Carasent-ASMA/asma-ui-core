@@ -1,6 +1,7 @@
 import {
     useReactTable,
     type ColumnOrderState,
+    type ColumnResizeMode,
     type ColumnSizingState,
     type Row,
     type SortingState,
@@ -50,6 +51,13 @@ import { tableStorage } from '../helpers/tableStorage'
 const NO_SORTING: SortingState = []
 const NO_COLUMN_SIZING: ColumnSizingState = {}
 const NO_COLUMN_ORDER: ColumnOrderState = []
+/**
+ * How a column follows the pointer while it is resized (ASMA-8597): live, as the user drags, unlike TanStack's own default
+ * `'onEnd'`, which keeps the width until the button is released and then jumps. The one place the default is set; a table's
+ * own `columnResizeMode` (`'onEnd'` included) wins because it is spread after it. Saved widths are written when a drag ends
+ * whichever mode is used (`settled` below).
+ */
+const DEFAULT_COLUMN_RESIZE_MODE: ColumnResizeMode = 'onChange'
 /** What a table opens with when the app declares no visibility: the select column is hidden until the app shows it. */
 const DEFAULT_COLUMN_VISIBILITY: VisibilityState = { [SELECT_COLUMN_ID]: false }
 
@@ -210,6 +218,7 @@ export const useStyledTable = <
             ((row: TData, _index: number, parent?: Row<TData>) =>
                 parent ? [parent.id, row.id].join('.') : row.id.toString()),
         defaultColumn: tableDefaultColumn,
+        columnResizeMode: DEFAULT_COLUMN_RESIZE_MODE,
         ...rest,
         // After `...rest`, so the resolved default is what TanStack gets whether or not the app passed the prop (D15).
         enableColumnResizing: canResize,

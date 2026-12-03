@@ -286,6 +286,10 @@ export type StyledTableProps<TData, TCustomData> = {
      * A column without a `minSize` gets the smaller of 100 px and its default width as its minimum. Every sortable data column
      * is 20 px wider by default (so its sort triangle fits), and so are its `minSize` and `maxSize` when set; widths a user
      * saved and the app's `initialState.columnSizing` are applied as given.
+     *
+     * The column follows the pointer while it is dragged: `columnResizeMode` defaults to `'onChange'` here, not TanStack's
+     * `'onEnd'` (the column jumps on release). A table that passes `columnResizeMode='onEnd'` keeps that. Widths are saved when
+     * the drag ends, in either mode.
      */
     enableColumnResizing?: boolean
 } & Omit<
