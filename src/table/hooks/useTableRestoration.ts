@@ -1,7 +1,10 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react'
 import type { Table } from '@tanstack/react-table'
+import { focusPageHeading } from 'src/hooks/focusPageHeading'
 import type { TableScrollPosition, TableScrollRestoration } from '../types'
 import { matchesScrollOwner, restoreRowFocus } from '../helpers/tableRestoration'
+
+const REFETCH_FOCUS_WINDOW_MS = 5000
 
 export const useTableRestoration = <TData,>({
     table, scrollRef, owner, restoration, openedRowId, onOpenedRowMissing, loading, rowRefs,
@@ -18,6 +21,11 @@ export const useTableRestoration = <TData,>({
     const { areaId, position, onPositionChange, scrollRef: notifyScrollRef } = restoration ?? {}
     const appliedPosition = useRef<TableScrollPosition>()
     const handledOpenedRowId = useRef<string | null>(null)
+    const wasOpenedRowShown = useRef(false)
+    const wasLoading = useRef(false)
+    const lostFocusWhileLoading = useRef(false)
+    const headingHoldingRowFocus = useRef<{ element: HTMLElement; since: number } | null>(null)
+    const userInteracted = useRef(false)
     const previousOwner = useRef(owner)
 
     useLayoutEffect(() => {
@@ -64,45 +72,112 @@ export const useTableRestoration = <TData,>({
         element.scrollTo({ top: position.top, left: position.left, behavior: 'instant' })
     }, [areaId, loading, owner, position, scrollRef])
 
-    // A new table area is a new request: it must not inherit the previous area's handled row.
+    // A new table area or opened row starts fresh: never inherit handled/refetch state from an earlier request.
     useLayoutEffect(() => {
         handledOpenedRowId.current = null
-    }, [areaId])
+        wasOpenedRowShown.current = false
+        wasLoading.current = false
+        lostFocusWhileLoading.current = false
+        headingHoldingRowFocus.current = null
+        userInteracted.current = false
+    }, [areaId, openedRowId])
 
-    // Focus restoration must never take focus the user already moved: input while the request is pending cancels it.
+    // Focus restoration must never take focus the user already moved: key, pointer, wheel or touch ends recovery.
     useLayoutEffect(() => {
         if (!openedRowId) return
         const interaction = new AbortController()
         const markHandled = (): void => {
+            userInteracted.current = true
             handledOpenedRowId.current = openedRowId
+            headingHoldingRowFocus.current = null
+            lostFocusWhileLoading.current = false
             interaction.abort()
         }
-        window.addEventListener('keydown', markHandled, { capture: true, signal: interaction.signal })
-        window.addEventListener('pointerdown', markHandled, { capture: true, signal: interaction.signal })
+        const events = ['keydown', 'pointerdown', 'wheel', 'touchstart'] as const
+        events.forEach((type) =>
+            window.addEventListener(type, markHandled, { capture: true, passive: true, signal: interaction.signal }),
+        )
         return () => interaction.abort()
     }, [areaId, openedRowId])
 
-    // Run after every commit so rows arriving after a loading state are registered before focus is restored.
-    // Each requested row is handled once: filtering it away and back, or reloading, must not steal focus again.
+    // Run after every commit so rows arriving after a loading state (or disappearing/reappearing on refetch) are handled.
     useLayoutEffect(() => {
         if (!openedRowId) {
             handledOpenedRowId.current = null
+            wasOpenedRowShown.current = false
+            wasLoading.current = false
+            lostFocusWhileLoading.current = false
+            headingHoldingRowFocus.current = null
             return
         }
         const scroller = scrollRef.current
-        if (loading || !scroller || handledOpenedRowId.current === openedRowId) return
+        const isLostToBody = !document.activeElement || document.activeElement === document.body
+        if (loading || !scroller) {
+            if (loading && handledOpenedRowId.current === openedRowId && wasOpenedRowShown.current) {
+                lostFocusWhileLoading.current = true
+            }
+            wasLoading.current = Boolean(loading)
+            return
+        }
+
+        const finishedLoading = wasLoading.current
+        wasLoading.current = false
         const element = rowRefs.current?.get(openedRowId)
+
+        // Refetch brought back a missing previously-shown row while the heading still held temporary focus within window.
+        const hold = headingHoldingRowFocus.current
+        if (hold && element) {
+            const withinWindow = Date.now() - hold.since <= REFETCH_FOCUS_WINDOW_MS
+            if (!withinWindow || userInteracted.current || document.activeElement !== hold.element) {
+                headingHoldingRowFocus.current = null
+                wasOpenedRowShown.current = true
+                return
+            }
+            if (table.getState().focusedRow !== openedRowId) {
+                table.setFocusedRow(openedRowId)
+                return
+            }
+            headingHoldingRowFocus.current = null
+            wasOpenedRowShown.current = true
+            restoreRowFocus(element, scroller)
+            return
+        }
+
+        if (handledOpenedRowId.current === openedRowId) {
+            // Skeleton refetch temporarily unmounted a previously focused row, dropping focus to body, then brought it back.
+            if (element && (finishedLoading || lostFocusWhileLoading.current) && !userInteracted.current
+                && table.getState().focusedRow === openedRowId && isLostToBody) {
+                lostFocusWhileLoading.current = false
+                wasOpenedRowShown.current = true
+                restoreRowFocus(element, scroller)
+                return
+            }
+            lostFocusWhileLoading.current = false
+            const isShown = Boolean(element)
+            const hasLeft = wasOpenedRowShown.current && !isShown
+            wasOpenedRowShown.current = isShown
+            if (hasLeft && !userInteracted.current && table.getState().focusedRow === openedRowId && isLostToBody) {
+                table.setFocusedRow(null)
+                const heading = focusPageHeading()
+                if (heading) headingHoldingRowFocus.current = { element: heading, since: Date.now() }
+            }
+            return
+        }
+
         if (!element) {
             handledOpenedRowId.current = openedRowId
+            wasOpenedRowShown.current = false
             onOpenedRowMissing?.(openedRowId)
             return
         }
+
         // Commit the roving tab stop before focusing, so the row's onFocus does not invoke keyboard scrolling.
         if (table.getState().focusedRow !== openedRowId) {
             table.setFocusedRow(openedRowId)
             return
         }
         handledOpenedRowId.current = openedRowId
+        wasOpenedRowShown.current = true
         restoreRowFocus(element, scroller)
     })
 }
