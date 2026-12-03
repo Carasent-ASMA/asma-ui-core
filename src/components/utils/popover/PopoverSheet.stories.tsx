@@ -50,7 +50,7 @@ const meta = {
                     'Deliberately **no arrow/anchor pointer** either: the surface is edge-aligned at an 8px',
                     'offset and proximity carries the relationship.',
                     '',
-                    '**Sizing** — min-width 240px, max-width 472px (info & action), max-height 60vh',
+                    '**Sizing** — min-width 240px, max-width 448px (info & action), max-height 60vh',
                     'with the body scrolling while the title and footers stay put. Below 744px the surface',
                     'takes `100vw - 32px` and an info popover is pinned below its trigger.',
                     '',
@@ -500,38 +500,25 @@ const ClassicScrollbarExample = (): JSX.Element => {
 }
 
 /**
- * Edge case: a scrolling Filter body with a **classic** scrollbar must still give its content the full
- * 416px, so a From / To date-picker pair (200 + 16 + 200) stays on one row. The bar takes its width out
- * of the 40px right gutter, as Figma draws it, not out of the content — before this was fixed the
- * second picker dropped under the first as soon as the body scrolled (Windows, macOS "Always show").
+ * A scrolling Filter body with a **classic** scrollbar (Windows, macOS "Always show"). As Figma draws it
+ * ("Windows scroll"), the bar sits at the right edge of the body, below the title row, and takes its width
+ * from the content: the body keeps 16px padding on both sides and the title and Close stay put.
  */
-export const ClassicScrollbarKeepsDatePickerPairOnOneRow: Story = {
+export const ClassicScrollbarSitsAtBodyEdge: Story = {
     render: () => <ClassicScrollbarExample />,
     play: async (context) => {
         await openFrom('Dated filter')(context)
         const surface = document.querySelector<HTMLElement>("[data-test='classic-scrollbar-popover']")
         const body = surface?.querySelector<HTMLElement>('.overflow-y-auto')
-        const from = document.querySelector<HTMLElement>("[data-testid='classic-scrollbar-from']")
-        const to = document.querySelector<HTMLElement>("[data-testid='classic-scrollbar-to']")
-        if (!body || !from || !to) throw new Error('popover body or date pickers not rendered')
+        const close = document.querySelector<HTMLElement>("[data-testid='classic-scrollbar-popover-close']")
+        if (!surface || !body || !close) throw new Error('popover body or close not rendered')
 
-        // The case is real only with a scrolling body and a bar that takes layout width. Headless
-        // Chromium (the test runner) launches with `--hide-scrollbars`, so a bar never takes width on
-        // its own there — only the `scrollbar-gutter: stable` reservation does. That makes this check
-        // the guard for the gutter itself: drop it and this reads 0, not 17.
         await waitFor(async () => {
             await expect(body.scrollHeight).toBeGreaterThan(body.clientHeight)
-            await expect(body.offsetWidth - body.clientWidth).toBe(CLASSIC_SCROLLBAR_WIDTH)
         })
-        // The bar sits inside Figma's 40px "Close + scroll" column: padding + bar = 40…
-        const style = getComputedStyle(body)
-        const paddingRight = parseFloat(style.paddingRight)
-        await expect(paddingRight + CLASSIC_SCROLLBAR_WIDTH).toBe(40)
-        // …so the content keeps exactly Figma's width at the 472px max-width…
-        const contentWidth = body.clientWidth - parseFloat(style.paddingLeft) - paddingRight
-        await expect(contentWidth).toBe(416)
-        // …and the pair stays side by side.
-        await expect(to.getBoundingClientRect().top).toBe(from.getBoundingClientRect().top)
+        await expect(getComputedStyle(body).paddingRight).toBe('16px')
+        await expect(body.getBoundingClientRect().right).toBe(surface.getBoundingClientRect().right)
+        await expect(body.getBoundingClientRect().top).toBeGreaterThanOrEqual(close.getBoundingClientRect().bottom)
     },
 }
 
@@ -578,13 +565,11 @@ const UntitledScrollingExample = (): JSX.Element => (
 )
 
 /**
- * Edge case: an untitled popover whose body scrolls. A native scrollbar runs the full height of its
- * container, so starting the body at the top would put the bar under the Close button — its up arrow
- * hidden, presses landing on Close. Figma draws the bar below the Close (`Windows scroll` at y 40 of
- * the "Close + scroll" column), so a scrolling untitled body starts 40px down. An untitled body that
- * does not scroll keeps its text beside the Close (`InfoWithoutTitle`).
+ * An untitled popover whose body scrolls. The Close takes its own 48px column beside the body (Figma's
+ * "Info close"), so the body's scrollbar runs at the body's right edge, left of that column, and never
+ * sits under the Close.
  */
-export const UntitledScrollingBodyStartsBelowClose: Story = {
+export const UntitledScrollingBodyStaysBesideClose: Story = {
     render: () => <UntitledScrollingExample />,
     play: async (context) => {
         await openFrom('Untitled tall filter')(context)
@@ -593,13 +578,12 @@ export const UntitledScrollingBodyStartsBelowClose: Story = {
         const close = document.querySelector<HTMLElement>("[data-testid='untitled-scrolling-popover-close']")
         if (!surface || !body || !close) throw new Error('popover body or close not rendered')
 
-        // Overflow is detected by an observer, and the body moves down on the next render.
         await waitFor(async () => {
             await expect(body.scrollHeight).toBeGreaterThan(body.clientHeight)
-            await expect(body.getBoundingClientRect().top).toBeGreaterThanOrEqual(
-                close.getBoundingClientRect().bottom,
-            )
         })
+        await expect(body.getBoundingClientRect().top).toBe(surface.getBoundingClientRect().top)
+        await expect(surface.getBoundingClientRect().right - body.getBoundingClientRect().right).toBe(48)
+        await expect(close.getBoundingClientRect().left).toBeGreaterThanOrEqual(body.getBoundingClientRect().right)
     },
 }
 
@@ -614,9 +598,8 @@ export const UntitledShortBodyStaysBesideClose: Story = {
 
         await expect(body.scrollHeight).toBeLessThanOrEqual(body.clientHeight)
         await expect(body.getBoundingClientRect().top).toBe(surface.getBoundingClientRect().top)
-        // Padding + the reserved (here empty) bar gutter = Figma's 40px column, whatever the platform's bar.
-        const gutter = body.offsetWidth - body.clientWidth
-        await expect(parseFloat(getComputedStyle(body).paddingRight) + gutter).toBe(40)
+        await expect(getComputedStyle(body).paddingRight).toBe('16px')
+        await expect(surface.getBoundingClientRect().right - body.getBoundingClientRect().right).toBe(48)
     },
 }
 

@@ -1,13 +1,8 @@
-import { type ReactNode, useRef } from 'react'
+import type { ReactNode } from 'react'
 
 import { CloseIcon } from 'src/components/icons/close-icon/CloseIcon'
 import { StyledButton } from 'src/components/inputs/button/StyledButton'
 import { cn } from 'src/helpers/cn'
-
-import { useScrollGutter } from './useScrollGutter'
-
-/** Figma's "Close + scroll" column: the Close button above, the scrollbar below, 40px wide. */
-const CLOSE_COLUMN_WIDTH = 40
 
 /**
  * The Figma "_Popover" surface chrome (node `44531:233781`): white, 1px `border/outline` (delta-300),
@@ -15,12 +10,12 @@ const CLOSE_COLUMN_WIDTH = 40
  *
  * The 1px edge is an **inset box-shadow ring**, the package's own idiom for non-layout lines
  * (`StyledTab`/`StyledMenuItem` draw their DS focus rings the same way): a border consumes layout
- * width, and at the 472px Action max-width a date-picker pair (200 + 16 + 200 = 416px, with 16px +
- * 40px body padding) needs the full 472px of the frame — with a border only 470px remain and the
+ * width, and at the 448px max-width a date-picker pair (200 + 16 + 200 = 416px, with 16px body
+ * padding on each side) needs the full 448px of the frame — with a border only 446px remain and the
  * pair wraps. Figma's stroke takes no width from autolayout, and the inset shadow matches that.
  *
  * The ring is not on this surface itself: an element's own inset shadow paints beneath its
- * children, so the Close button's hover fill in the top-right corner covered it. `PopoverAnatomy`
+ * children, so a child's fill along the edge would cover it. `PopoverAnatomy`
  * draws it as its last, absolutely positioned layer (`SURFACE_EDGE_CLASSNAME`), above the content.
  * The surface carries no `position` class: utilities here ship `!important`, so `relative` beat
  * Floating UI's inline `position: fixed`. Inside a modal `<dialog>` (no top layer to rescue it) the
@@ -28,7 +23,7 @@ const CLOSE_COLUMN_WIDTH = 40
  * position (the sheet's inline `fixed`, the Gallery's `relative`) is that layer's containing block.
  *
  * `box-border` is load-bearing, not noise: this package builds Tailwind with `preflight: false`, so
- * without it `box-sizing` falls back to `content-box` and a 472px max-width renders 474.
+ * without it `box-sizing` falls back to `content-box` and a 448px max-width renders 450.
  *
  * Positioning (`z-index`, the floating transform, the top-layer props) deliberately stays with the
  * caller, so the Gallery story can render the same surface statically in a grid.
@@ -73,51 +68,31 @@ export const PopoverAnatomy = ({
     closeLabel,
     onClose,
 }: PopoverAnatomyProps): JSX.Element => {
-    const bodyRef = useRef<HTMLDivElement>(null)
-    const gutter = useScrollGutter(bodyRef)
-
     return (
         <>
-            {/* Figma (node 44495:205923) splits the surface into a content column and a 40px "Close +
-            scroll" column: the Close button at its top, the scrollbar (15px, "Windows scroll") flush
-            with the surface edge below it. The content width never depends on the scrollbar — it is
-            always surface - 16 - 40, i.e. 416px at the 472px max-width, enough for a From / To
-            date-picker pair (200 + 16 + 200).
+            {/* Figma (node 44495:205923): the title row holds the Close at its right end, 4px from the
+            top and right edges like the footer buttons; without a title the Close takes a 48px column
+            beside the body. The body keeps 16px on both sides, so at the 448px max-width a From / To
+            date-picker pair (200 + 16 + 200) fits. The scrollbar sits at the body's right edge, below
+            the title and left of an untitled Close, never under it.
 
-            A native scrollbar cannot sit inside padding: a classic one (Windows, macOS "Always show")
-            takes layout width *beside* it. So the body reserves the bar's width with
-            `scrollbar-gutter: stable` (constant whether or not it scrolls), `useScrollGutter` measures
-            it, and the right padding is 40px minus that width: padding + bar = Figma's 40px column on
-            every platform — 40 + 0 with overlay bars, 23 + 17 with a classic one — and the content
-            keeps exactly Figma's width. See `ClassicScrollbarKeepsDatePickerPairOnOneRow`.
-
-            The close control floats over the top of that column instead of occupying a row, but stays
+            The Close is drawn over the space the title row and the body row leave for it, but stays
             LAST in the DOM — after the footer rows too — so `action` still opens on the first body
-            control, not on it, and Tab walks body, footer, then Close. With a title
-            the 40px title row puts the scroll area — and so the bar — below the Close, as Figma draws.
-            Without one, a body that scrolls starts 40px down for the same reason: a native bar runs
-            the full height of its container, and at the top it would sit under the Close (its up
-            arrow hidden, presses landing on Close). A body that does not scroll keeps its text beside
-            the Close, exactly as Figma's untitled Info popover. `min-h-0` lets the body shrink and
-            actually scroll. */}
-            <div className='relative flex min-h-0 flex-1 flex-col'>
+            control, and Tab walks body, footer, then Close. `min-h-0` lets the body shrink and scroll. */}
+            <div className='flex min-h-0 flex-1 flex-col'>
                 {title && (
                     <div
                         id={titleId}
-                        className='shrink-0 truncate pb-1 pl-4 pr-10 pt-2 text-lg font-semibold leading-7 text-delta-800'
+                        className='shrink-0 truncate py-1 pl-4 pr-[52px] text-lg font-semibold leading-10 text-delta-800'
                     >
                         {title}
                     </div>
                 )}
-                <div
-                    ref={bodyRef}
-                    className={cn(
-                        'flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto py-2 pl-4 [scrollbar-gutter:stable]',
-                        !title && gutter.overflows && 'mt-10',
-                    )}
-                    style={{ paddingRight: Math.max(0, CLOSE_COLUMN_WIDTH - gutter.width) }}
-                >
-                    {children}
+                <div className='flex min-h-0 flex-1'>
+                    <div className='flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-2'>
+                        {children}
+                    </div>
+                    {!title && <div aria-hidden className='w-12 shrink-0' />}
                 </div>
             </div>
             {(viewResultsAction ?? resetAction) && (
@@ -148,16 +123,12 @@ export const PopoverAnatomy = ({
                 </div>
             )}
             {/* After the footer rows, so Tab reaches it last: body, footer, then Close. Positioned on the
-                surface (its caller's position), whose top-right corner is the content column's.
-                The surface clips that corner to its 8px radius, so the button takes the same radius there,
-                and while focused it rises above the edge layer: otherwise the corner cuts the focus ring
-                and the 1px edge paints over its top and right sides. */}
-            <div className='absolute right-0 top-0 [&:has(:focus-visible)]:z-[1]'>
+                surface (its caller's position). */}
+            <div className='absolute right-1 top-1'>
                 <StyledButton
                     dataTest={`${dataTest}-close`}
                     variant='textGray'
                     type='button'
-                    className='rounded-tr-lg'
                     aria-label={closeLabel}
                     onClick={onClose}
                     startIcon={<CloseIcon width={24} height={24} />}
