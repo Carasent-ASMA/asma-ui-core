@@ -1,5 +1,5 @@
 import { afterEach, describe, it } from 'vitest'
-import { expect, waitFor } from 'src/test-utils/interaction-api'
+import { expect, page, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { PathfinderCard, type PathfinderCardItem } from './PathfinderCard'
 
@@ -91,22 +91,53 @@ describe('PathfinderCard — collapsed packing', () => {
         render: () => <span data-test='packed-item' style={{ display: 'inline-block', width: 100 }} />,
     }))
 
+    const countVisiblePackedItems = async (): Promise<number> => {
+        let shown = 0
+        await waitFor(() => {
+            shown = [...document.querySelectorAll('[data-test="packed-item"]')].filter(
+                (item) => !item.closest('[aria-hidden]'),
+            ).length
+            if (shown === 0) throw new Error('card content not rendered yet')
+        })
+        return shown
+    }
+
     it('reserves the chevron once, so items that fit stay visible', async () => {
-        // 404 - 24 (left) - 48 (right, chevron included) = 332 ≥ 3 × 100 + 2 × 12. Reserving the
-        // chevron a second time left 316, and the third item was dropped although it fits.
+        // 404 − 24 (left) − 48 (right) = 332. At the mobile gap (16px), 3 × 100 + 2 × 16 fits exactly.
+        await page.viewport(390, 700)
+        try {
+            mount(
+                <div style={{ width: 404 }}>
+                    <PathfinderCard items={fixedItems} expanded={false} onToggleExpanded={() => undefined} />
+                </div>,
+            )
+
+            await expect(await countVisiblePackedItems()).toBe(3)
+        } finally {
+            await page.viewport(1280, 720)
+        }
+    })
+
+    it('packs using the measured column gap on desktop', async () => {
+        // 389 − 72 reserved = 317. Three 100px items need 316 with an 8px gap but 332 with 16px.
         mount(
-            <div style={{ width: 404 }}>
+            <div style={{ width: 389 }}>
                 <PathfinderCard items={fixedItems} expanded={false} onToggleExpanded={() => undefined} />
             </div>,
         )
 
-        await waitFor(() => {
-            // The off-screen measurement copy renders every item too; count only the visible row.
-            const shown = [...document.querySelectorAll('[data-test="packed-item"]')].filter(
-                (item) => !item.closest('[aria-hidden]'),
-            ).length
-            if (shown !== 3) throw new Error(`expected 3 collapsed items, got ${shown}`)
-        })
+        await expect(await countVisiblePackedItems()).toBe(3)
+    })
+
+    it('reads column gap from the measure row, not row gap', async () => {
+        // 387 − 72 = 315. Three items need 308 with a 4px gap but 316 with 8px, so only two fit.
+        mount(
+            <div style={{ width: 387 }}>
+                <PathfinderCard items={fixedItems} expanded={false} onToggleExpanded={() => undefined} />
+            </div>,
+        )
+
+        await expect(await countVisiblePackedItems()).toBe(2)
     })
 })
 
