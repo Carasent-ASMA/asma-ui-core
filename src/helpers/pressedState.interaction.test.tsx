@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { afterEach, describe, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, it } from 'vitest'
 import { expect, fn } from 'src/test-utils/interaction-api'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { centreOf, holdPressed, key, mouse, space } from 'src/test-utils/pressedInteraction'
@@ -28,6 +28,22 @@ const Probe = ({
 )
 
 const probe = (): HTMLElement => document.querySelector<HTMLElement>('[data-testid="probe"]')!
+
+/*
+ * Keep the page from scrolling. The tests press at points measured once, up front, so a scroll moves the
+ * control out from under the pointer. The fixtures' first `margin: 40` collapsed through the container and
+ * the full-height <body>, leaving 40px of scroll room, and while a button was held Chromium sometimes
+ * scrolled into it: a move back to the measured point then landed beside the control (the nightly flake).
+ * `flow-root` keeps the margins inside <body>, so the page never overflows.
+ */
+let bodyDisplay = ''
+beforeAll(() => {
+    bodyDisplay = document.body.style.display
+    document.body.style.display = 'flow-root'
+})
+afterAll(() => {
+    document.body.style.display = bodyDisplay
+})
 
 describe('pressedStateHandlers — pointer', () => {
     afterEach(cleanup)
