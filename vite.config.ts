@@ -279,6 +279,38 @@ const restoreV3BareOutlineUtility = {
     },
 }
 
+/**
+ * The same for `outline-none`: v3 drew a 2px transparent outline 2px out, v4 sets `outline-style: none`.
+ * The source writes `outline-hidden`, but the name still ships (a test comment uses the word, and the
+ * v3 class list keeps `focus:outline-none`), and apps write `outline-none` next to their own focus
+ * outline colour: with v4's `none` an unlayered `!important` copy hides that focus ring.
+ *
+ * Remove together with the transform shim.
+ */
+const OUTLINE_NONE_UTILITY = /\.(?:[\w-]+\\:)*outline-none(?![\w\\-])/
+
+const restoreV3OutlineNoneUtility = {
+    postcssPlugin: 'asma-restore-v3-outline-none-utility',
+    Once(root: PostcssRoot) {
+        root.walkRules((rule) => {
+            if (!OUTLINE_NONE_UTILITY.test(rule.selector)) return
+            let outlineStyle: PostcssDeclaration | undefined
+            const generated: PostcssDeclaration[] = []
+            rule.walkDecls((declaration) => {
+                if (declaration.value.trim() !== 'none') return
+                if (declaration.prop === 'outline-style') outlineStyle = declaration
+                if (declaration.prop === 'outline-style' || declaration.prop === '--tw-outline-style') {
+                    generated.push(declaration)
+                }
+            })
+            if (!outlineStyle) return
+            rule.append(outlineStyle.clone({ prop: 'outline', value: '2px solid transparent' }))
+            rule.append(outlineStyle.clone({ prop: 'outline-offset', value: '2px' }))
+            generated.forEach((declaration) => declaration.remove())
+        })
+    },
+}
+
 const currentDirectory =
     typeof import.meta.dirname !== 'undefined' ? import.meta.dirname : path.dirname(fileURLToPath(import.meta.url))
 
@@ -329,6 +361,7 @@ export default defineConfig({
                 restoreV3TransformUtilities,
                 restoreV3LineHeightUtilities,
                 restoreV3BareOutlineUtility,
+                restoreV3OutlineNoneUtility,
             ],
         },
     },
