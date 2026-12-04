@@ -1,6 +1,6 @@
 import { format, isBefore, isValid } from 'date-fns'
 import { usePopupState } from 'src/hooks/usePopupState'
-import { useEffect, useState, type ChangeEvent } from 'react'
+import { useEffect, useState, type ChangeEvent, type FocusEvent } from 'react'
 import { ClickAwayListener } from 'src/components/mui-compat'
 import { TimePickerPopper } from './TimePickerPopper'
 import { getTimeFromValue } from './helpers/getTimeFromValue'
@@ -39,6 +39,9 @@ export const StyledTimePicker: React.FC<StyledTimePickerProps> = (props) => {
     // whole popup-state object — otherwise the handler reads `popupState.*` at call time and the deps
     // array cannot describe it honestly.
     const { isOpen: isPopupOpen, anchorEl: popupAnchorEl, close: closePopup } = popupState
+    // ASMA-9128: a list opened from the keyboard takes focus; one opened with the pointer leaves it in the field.
+    const [focusListOnOpen, setFocusListOnOpen] = useState(false)
+    if (!isPopupOpen && focusListOnOpen) setFocusListOnOpen(false)
 
     useEffect(() => {
         if (!isPopupOpen || isMobile) return
@@ -152,7 +155,7 @@ export const StyledTimePicker: React.FC<StyledTimePickerProps> = (props) => {
         setIsDirty(true)
     }
 
-    const handleBlur = () => {
+    const handleBlur = (event?: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         // The consumer only hears about a blur that actually leaves the field — not one caused by
         // focus landing on the picker's own popup/panel, which `popupState.isOpen` still reports as
         // open at this point (it is closed by the pick/Tab handling, not by this blur).
@@ -163,6 +166,9 @@ export const StyledTimePicker: React.FC<StyledTimePickerProps> = (props) => {
             setShowError(true)
             return
         }
+        // Focus moving into the picker's own panel (Enter/ArrowDown open it, ASMA-9128) is not a finished entry
+        // either: a pick, the eraser, or leaving the field later settles it.
+        if (event?.relatedTarget instanceof Element && event.relatedTarget.closest('[data-time-panel]')) return
         if (!isDirty) return
         // A typed time before `minTime` is never committed: show the last valid value again.
         if (parsedLocalTime && isBeforeMinTime(parsedLocalTime, minTime)) setIsDirty(false)
@@ -189,6 +195,7 @@ export const StyledTimePicker: React.FC<StyledTimePickerProps> = (props) => {
             disabledTimeError={disabledTimeError}
             handleChange={handleChange}
             handleBlur={handleBlur}
+            onKeyboardOpen={() => setFocusListOnOpen(true)}
         />
     )
 
@@ -220,6 +227,7 @@ export const StyledTimePicker: React.FC<StyledTimePickerProps> = (props) => {
                             onSelect={handleSelect}
                             handleClear={handleClear}
                             onConfirm={popupState.close}
+                            locale={props.locale}
                         />
                     </div>
                 </StyledDrawer>
@@ -239,6 +247,7 @@ export const StyledTimePicker: React.FC<StyledTimePickerProps> = (props) => {
                         popupState={popupState}
                         handleClear={handleClear}
                         onSelect={handleSelect}
+                        autoFocusList={focusListOnOpen}
                     />
                 )}
             </div>

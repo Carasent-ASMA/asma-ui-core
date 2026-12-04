@@ -93,17 +93,17 @@ const FOOTER_ROWS: { label: string; caption: string; reset?: boolean; actions?: 
 export const PopoverGallery = (): JSX.Element => (
     <div className='bg-delta-50 flex flex-col gap-10 p-6'>
         <section className='flex flex-col gap-4'>
-            <GalleryLabel>Info popover — 360px, read-only, no footer rows</GalleryLabel>
+            <GalleryLabel>Info popover — 320px, read-only, no footer rows</GalleryLabel>
             <div className='flex flex-wrap items-start gap-6'>
                 <div className='flex flex-col gap-2'>
                     <GalleryCaption>with title</GalleryCaption>
-                    <GallerySurface id='gallery-info-title' width={360} withTitle>
+                    <GallerySurface id='gallery-info-title' width={320} withTitle>
                         Løpenummeret tildeles automatisk når søknaden registreres, og kan ikke endres i ettertid.
                     </GallerySurface>
                 </div>
                 <div className='flex flex-col gap-2'>
                     <GalleryCaption>without title</GalleryCaption>
-                    <GallerySurface id='gallery-info-plain' width={360} withTitle={false}>
+                    <GallerySurface id='gallery-info-plain' width={320} withTitle={false}>
                         Show supplementary content or a small set of controls anchored to a trigger, without taking
                         the user out of their current task.
                     </GallerySurface>

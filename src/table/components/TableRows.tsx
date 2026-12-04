@@ -10,10 +10,12 @@ export function TableRows<
     TCustomData = Record<string, unknown>,
 >({
     styledTableProps,
+    registerRowRef,
     table,
     columnWindow,
 }: {
     styledTableProps: StyledTableProps<TData, TCustomData>
+    registerRowRef?: (id: string, element: HTMLTableRowElement | null) => void
     table: Table<TData>
     columnWindow: ColumnWindow
 }): JSX.Element {
@@ -26,6 +28,7 @@ export function TableRows<
                 return (
                     <TableRow
                         key={row.id}
+                        registerRowRef={registerRowRef}
                         styledTableProps={styledTableProps}
                         row={row}
                         index={index}

@@ -66,6 +66,34 @@ type TextareaTypes = 'active' | 'error'
 type textTypes = 'active' | 'error' | 'disabled'
 
 /**
+ * Sizes an auto-growing textarea to a whole number of rows between `minRows` and `maxRows`.
+ * Returns the border-box width it measured at, or 0 when the field is not laid out (display:none
+ * ancestor): then `scrollHeight` is 0, so the last good height is kept until it is shown again.
+ */
+const sizeToContent = (textArea: HTMLTextAreaElement, minRows: number, maxRows: number): number => {
+    const width = textArea.offsetWidth
+    if (width === 0) return 0
+    const computedStyle = window.getComputedStyle(textArea)
+    const rowHeight = parseFloat(computedStyle.lineHeight) || 24
+    const paddingTop = parseFloat(computedStyle.paddingTop)
+    const paddingBottom = parseFloat(computedStyle.paddingBottom)
+
+    // Measure the natural content height, then size to a whole number of rows clamped to
+    // [minRows, maxRows]. `scrollHeight` already includes BOTH paddings — the box is `border-box`,
+    // so `rows*rowHeight + paddingTop + paddingBottom` is the exact height (no extra bottom gap,
+    // and short text keeps the minRows height instead of collapsing/resizing on the first line).
+    // The container keeps its height during the collapse, so the page does not scroll (ASMA-9033).
+    resizeWithoutScrollJump(textArea, () => {
+        textArea.style.height = 'auto'
+        const contentHeight = textArea.scrollHeight - paddingTop - paddingBottom
+        const contentRows = Math.max(1, Math.ceil(contentHeight / rowHeight))
+        const rows = Math.min(Math.max(contentRows, minRows), maxRows)
+        textArea.style.height = `${rows * rowHeight + paddingTop + paddingBottom}px`
+    })
+    return width
+}
+
+/**
  * @figmaNode wXrXt5uKNNzV2DnQCgyYZH#15561-37391
  * Figma has no standalone "Text area" component — a multiline text control inherits the **Input
  * field** outlined styling (shared with `StyledInputField`/`field-styles`): radius 4, field text
@@ -131,31 +159,44 @@ export const StyledTextarea: React.FC<StyledTextAreaProps> = ({
     const helperMessage = error ? errorMessage : description
     const { show: showHelperSlot, role: helperAlertRole } = useHelperSlot('StyledTextarea', error, helperMessage, reserveHelperText)
 
+    // `maxRows` below `minRows` wins.
+    const floorRows = Math.min(minRows, maxRows)
+    // Border-box width at the last measurement; 0 while not laid out (display:none ancestor).
+    const lastMeasuredWidth = useRef(0)
+
     useEffect(() => {
         const textArea = textAreaRef.current
         if (!textArea) return
-        const computedStyle = window.getComputedStyle(textArea)
-        const rowHeight = parseFloat(computedStyle.lineHeight) || 24
-        const paddingTop = parseFloat(computedStyle.paddingTop)
-        const paddingBottom = parseFloat(computedStyle.paddingBottom)
+        lastMeasuredWidth.current = sizeToContent(textArea, floorRows, maxRows)
+    }, [textAreaRef, value, floorRows, maxRows, counterEnabled])
 
-        // Measure the natural content height, then size to a whole number of rows clamped to
-        // [minRows, maxRows]. `scrollHeight` already includes BOTH paddings — the box is `border-box`,
-        // so `rows*rowHeight + paddingTop + paddingBottom` is the exact height (no extra bottom gap,
-        // and short text keeps the minRows height instead of collapsing/resizing on the first line).
-        // The container keeps its height during the collapse, so the page does not scroll (ASMA-9033).
-        resizeWithoutScrollJump(textArea, () => {
-            textArea.style.height = 'auto'
-            const contentHeight = textArea.scrollHeight - paddingTop - paddingBottom
-            const contentRows = Math.max(1, Math.ceil(contentHeight / rowHeight))
-            const rows = Math.min(Math.max(contentRows, minRows), maxRows)
-            textArea.style.height = `${rows * rowHeight + paddingTop + paddingBottom}px`
+    // Zoom, rotating a phone or resizing the window changes the width, not the text: the text re-wraps onto
+    // more lines, so measure again or the field scrolls inside itself (MLF-1). A late font swap does the same.
+    useEffect(() => {
+        const textArea = textAreaRef.current
+        if (!textArea || typeof ResizeObserver === 'undefined') return
+
+        const resize = (): void => {
+            lastMeasuredWidth.current = sizeToContent(textArea, floorRows, maxRows)
+        }
+        let frame = 0
+        const observer = new ResizeObserver(() => {
+            // Our own height changes also fire this; only a border-box width change can re-wrap the text.
+            if (textArea.offsetWidth === lastMeasuredWidth.current) return
+            // Deferred a frame: resizing the observed node inside its own callback triggers the browser's
+            // "ResizeObserver loop" error.
+            cancelAnimationFrame(frame)
+            frame = requestAnimationFrame(resize)
         })
-    }, [textAreaRef, value, minRows, maxRows, counterEnabled])
-
-    if (maxRows < minRows) {
-        minRows = maxRows
-    }
+        observer.observe(textArea)
+        document.fonts?.addEventListener('loadingdone', resize)
+        return () => {
+            cancelAnimationFrame(frame)
+            observer.disconnect()
+            document.fonts?.removeEventListener('loadingdone', resize)
+        }
+        // `variant` mounts or unmounts the textarea, so the observer must follow it.
+    }, [textAreaRef, floorRows, maxRows, variant])
 
     const textareaType: TextareaTypes = error ? 'error' : 'active'
 

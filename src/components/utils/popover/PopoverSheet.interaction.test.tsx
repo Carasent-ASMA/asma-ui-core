@@ -264,7 +264,7 @@ describe('PopoverSheet — action variant', () => {
             order.push(focused.getAttribute('aria-label') ?? focused.textContent?.trim() ?? '')
         }
 
-        // Close sits in the top corner, but follows the footer in the sequence — it is the last stop.
+        // Close sits in the title row, but follows the footer in the sequence — it is the last stop.
         await expect(order).toEqual(['Second', 'Nullstill', 'Handling', 'Close', 'First'])
     })
 
@@ -407,6 +407,23 @@ describe('PopoverSheet — focus visibility', () => {
 
         await expect(panelOf()).not.toBeNull()
         await expect(isEntirelyObscured(trigger)).toBe(false)
+    })
+
+    it('keeps the trigger at rest while open, and rings it again when keyboard focus returns (ASMA-9189)', async () => {
+        const { container } = mount(<ActionFixture />)
+        const trigger = triggerOf(container)
+        const rest = getComputedStyle(trigger).boxShadow
+        trigger.focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(document.activeElement).toHaveTextContent('First'))
+
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+        // The ring it had while focused eases out with the button's own 300ms transition.
+        await waitFor(() => expect(getComputedStyle(trigger).boxShadow).toBe(rest))
+
+        await userEvent.keyboard('{Escape}')
+        await expectFocusReturnedTo(trigger)
+        await expect(getComputedStyle(trigger).boxShadow).toMatch(/inset/)
     })
 })
 
@@ -1082,7 +1099,7 @@ describe('PopoverSheet — info variant with portalled children', () => {
 describe('PopoverSheet — surface edge', () => {
     afterEach(cleanup)
 
-    it('paints the 1px edge above the Close button, so its hover fill cannot cover it', async () => {
+    it('paints the 1px edge as its last layer, above the content and the Close', async () => {
         const { container } = mount(<Fixture />)
         await userEvent.click(triggerOf(container))
         const panel = panelOf()
@@ -1108,23 +1125,72 @@ describe('PopoverSheet — surface edge', () => {
             panelRect.height,
         ])
     })
+})
 
-    it('lifts the focused Close above the edge and rounds it with the surface corner', async () => {
+describe('PopoverSheet — layout', () => {
+    afterEach(cleanup)
+
+    const closeOf = (panel: HTMLElement): HTMLElement => panel.querySelector<HTMLElement>('[data-testid="pop-close"]')!
+    const bodyOf = (panel: HTMLElement): HTMLElement => panel.querySelector<HTMLElement>('.overflow-y-auto')!
+
+    it('puts the Close in the 48px title row, 4px from the top and right edges', async () => {
         const { container } = mount(<Fixture />)
         await userEvent.click(triggerOf(container))
-        const panel = panelOf()
-        await expect(panel).not.toBeNull()
+        const panel = panelOf()!
+        const surface = panel.getBoundingClientRect()
+        const close = closeOf(panel).getBoundingClientRect()
+        const body = bodyOf(panel).getBoundingClientRect()
 
-        const close = panel!.querySelector<HTMLButtonElement>('[data-testid="pop-close"]')!
-        const closeSlot = close.parentElement!
-        await expect(getComputedStyle(close).borderTopRightRadius).toBe(getComputedStyle(panel!).borderTopRightRadius)
+        await expect([close.top - surface.top, surface.right - close.right]).toEqual([4, 4])
+        await expect(body.top - surface.top).toBe(48)
+        await expect(body.right).toBe(surface.right)
+        await expect(getComputedStyle(bodyOf(panel)).paddingRight).toBe('16px')
+    })
 
-        await userEvent.hover(close)
-        await expect(getComputedStyle(closeSlot).zIndex).toBe('auto')
+    it('keeps the title and Close in place while the body scrolls', async () => {
+        const { container } = mount(
+            <Fixture variant='action'>
+                {Array.from({ length: 40 }, (_unused, index) => (
+                    <button key={index} type='button'>
+                        Option {index + 1}
+                    </button>
+                ))}
+            </Fixture>,
+        )
+        await userEvent.click(triggerOf(container))
+        const panel = panelOf()!
+        const body = bodyOf(panel)
+        await waitFor(() => expect(body.scrollHeight).toBeGreaterThan(body.clientHeight))
+        const before = closeOf(panel).getBoundingClientRect().top
 
-        await userEvent.keyboard('{Tab}')
-        await expect(document.activeElement).toBe(close)
-        await expect(close.matches(':focus-visible')).toBe(true)
-        await expect(getComputedStyle(closeSlot).zIndex).toBe('1')
+        body.scrollTop = body.scrollHeight
+
+        await waitFor(() => expect(body.scrollTop).toBeGreaterThan(0))
+        await expect(closeOf(panel).getBoundingClientRect().top).toBe(before)
+        await expect(body.getBoundingClientRect().top).toBeGreaterThanOrEqual(closeOf(panel).getBoundingClientRect().bottom)
+    })
+
+    it('gives an untitled Close its own 48px column beside the body', async () => {
+        const { container } = mount(<Fixture title={undefined} />)
+        await userEvent.click(triggerOf(container))
+        const panel = panelOf()!
+        const surface = panel.getBoundingClientRect()
+        const close = closeOf(panel).getBoundingClientRect()
+        const body = bodyOf(panel).getBoundingClientRect()
+
+        await expect(body.top).toBe(surface.top)
+        await expect(surface.right - body.right).toBe(48)
+        await expect([close.top - surface.top, surface.right - close.right]).toEqual([4, 4])
+    })
+
+    it('caps the surface at 448px', async () => {
+        const { container } = mount(
+            <Fixture>
+                <div style={{ width: 600 }}>Wide content</div>
+            </Fixture>,
+        )
+        await userEvent.click(triggerOf(container))
+
+        await expect(panelOf()!.getBoundingClientRect().width).toBe(448)
     })
 })

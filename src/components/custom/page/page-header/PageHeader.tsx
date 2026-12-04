@@ -39,8 +39,9 @@ export interface PageHeaderProps {
     titleAs?: 'h1' | 'h2' | 'div'
     /** Heading test id, emitted as both `data-test` and `data-testid`. */
     titleDataTest?: string
-    /** Heading ref. For route-change focus pass `useRouteHeadingFocus(pathname)`
-     * from a component that survives the host's route changes. */
+    /** Heading ref. For route-change focus pass `useRouteHeadingFocus(pathname, navigationType)`
+     * from a component that survives the host's route changes. Pass the router's action too:
+     * without it the hook treats every change as POP and never focuses the heading. */
     titleRef?: Ref<HTMLHeadingElement>
     /** Context line under the title (subtitle, progress bar, …). */
     subtitle?: ReactNode

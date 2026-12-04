@@ -306,6 +306,8 @@ export default defineConfig({
                 // and are deliberately left alone rather than fixed in a test-only PR.
                 'src/**/*.interaction.test.tsx',
                 'src/test-utils/**',
+                'src/hooks/useRouteHeadingFocus.test.tsx',
+                'src/table/helpers/tableRestoration.test.ts',
                 // ASMA-7729: the forms adapter ships under its own entry; its tests must not leak
                 // `.d.ts` files into the tarball (same tarball-reduction reason as ASMA-8139 above).
                 'src/forms/**/*.test.ts',

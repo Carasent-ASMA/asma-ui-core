@@ -4,7 +4,9 @@ import { BaseDatePickerInput } from './BaseDatePickerInput'
 export const DatePickerInputSingle: React.FC<{
     datePickerProps: IDatePickerSingle
     onClick: (e: React.MouseEvent<HTMLButtonElement | HTMLDivElement>) => void
-}> = ({ datePickerProps, onClick }) => {
+    /** The calendar button that opened the calendar, null while it is closed (its `aria-expanded`, ASMA-9128). */
+    calendarAnchorEl?: HTMLElement | null
+}> = ({ datePickerProps, onClick, calendarAnchorEl }) => {
     const {
         inputClassName,
         disabled,
@@ -46,6 +48,7 @@ export const DatePickerInputSingle: React.FC<{
             disabled={!!disabled}
             helperText={helperText}
             onClick={onClick}
+            calendarAnchorEl={calendarAnchorEl}
             onInputChange={(date?: Date) => onInputChange?.(date)}
             selected={selected}
             error={!!error}

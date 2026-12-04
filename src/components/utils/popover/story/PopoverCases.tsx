@@ -176,7 +176,7 @@ const ROLE_OPTIONS = [
 ]
 
 /**
- * Chip multi-select inside an action filter. The field is pinned to 416px (472 − body padding)
+ * Chip multi-select inside an action filter. The field is pinned to 416px (448 − body padding)
  * so the surface opens at the max width and chips wrap instead of stretching the popover.
  */
 const ChipSelectFilterCase = (): JSX.Element => {
@@ -391,7 +391,7 @@ export const PopoverCases = (): JSX.Element => (
 
         <Case
             label='Action · filter with chip select'
-            hint='Pinned field width; chips wrap instead of stretching the popover past 472px.'
+            hint='Pinned field width; chips wrap instead of stretching the popover past 448px.'
         >
             <ChipSelectFilterCase />
         </Case>

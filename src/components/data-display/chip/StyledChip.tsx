@@ -190,6 +190,10 @@ export const StyledChip = forwardRef<HTMLDivElement, StyledChipProps>(
 
             const measure = (): void => {
                 const range = document.createRange()
+                // jsdom implements Range but not layout, so `getClientRects` is absent there (a
+                // consumer's unit test). Keep the one-line layout instead of throwing; real
+                // browsers still measure and switch when the label wraps.
+                if (typeof range.getClientRects !== 'function') return
                 range.selectNodeContents(labelElement)
                 const rects = Array.from(range.getClientRects()).filter(
                     (rect) => rect.width > 0 || rect.height > 0,

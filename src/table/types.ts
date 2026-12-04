@@ -117,7 +117,30 @@ export type RowActionsState =
     | { state: 'disabled'; tooltipTitle?: string; tooltipPlacement?: TooltipProps['placement'] }
     | { state: 'enabled' }
 
+export interface TableScrollPosition {
+    areaId: string
+    owner: 'wrapper' | 'table'
+    top: number
+    left: number
+}
+
+export interface TableScrollRestoration {
+    /** Stable, caller-owned ID, unique among the page's tables. Never use a generated mount ID. */
+    areaId: string
+    /** Supply only for a restored visit, after applying filters, sorting and pagination. */
+    position?: TableScrollPosition
+    /** Save to the caller's current history entry. No writes occur on unmount. */
+    onPositionChange?: (position: TableScrollPosition) => void
+    /** The actual scroll owner; null detaches it on unmount or a breakpoint change. */
+    scrollRef?: (element: HTMLDivElement | null, owner: TableScrollPosition['owner']) => void
+}
+
 export type StyledTableProps<TData, TCustomData> = {
+    scrollRestoration?: TableScrollRestoration
+    /** Restore focus once per ID, after loading. Clear to null before requesting the same row again. */
+    openedRowId?: string | null
+    /** The requested row is absent from the rendered page after loading. */
+    onOpenedRowMissing?: (rowId: string) => void
     /**
      * The table's language. It sets the labels, and also the text order of the default sort: names compare in this locale,
      * ignoring case and accents, with digit runs as numbers (`'no'` puts æ, ø and å after z).
@@ -263,6 +286,10 @@ export type StyledTableProps<TData, TCustomData> = {
      * A column without a `minSize` gets the smaller of 100 px and its default width as its minimum. Every sortable data column
      * is 20 px wider by default (so its sort triangle fits), and so are its `minSize` and `maxSize` when set; widths a user
      * saved and the app's `initialState.columnSizing` are applied as given.
+     *
+     * The column follows the pointer while it is dragged: `columnResizeMode` defaults to `'onChange'` here, not TanStack's
+     * `'onEnd'` (the column jumps on release). A table that passes `columnResizeMode='onEnd'` keeps that. Widths are saved when
+     * the drag ends, in either mode.
      */
     enableColumnResizing?: boolean
 } & Omit<

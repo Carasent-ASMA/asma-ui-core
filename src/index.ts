@@ -81,6 +81,7 @@ export * from './components/feedback/minimizable-dialog'
 export * from './components/custom/pathfinder-card/PathfinderCard'
 
 // hooks
+export * from './hooks/focusPageHeading'
 export * from './hooks/usePopupState'
 export * from './hooks/useRouteHeadingFocus'
 

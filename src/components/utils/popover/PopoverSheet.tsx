@@ -41,6 +41,8 @@ export interface PopoverTriggerProps {
     'aria-controls': string | undefined
     'aria-haspopup': 'dialog' | undefined
     'aria-describedby': string | undefined
+    /** Keeps a `StyledButton` trigger at rest while the surface is open: no focus ring, no expanded fill. */
+    'data-popover-trigger': true
 }
 
 export interface PopoverTrigger {
@@ -59,7 +61,7 @@ export interface PopoverContentApi {
 export type PopoverSlot = ReactNode | ((api: PopoverContentApi) => ReactNode)
 
 const MIN_WIDTH_PX = 240
-const MAX_WIDTH_PX = { info: 472, action: 472 } as const
+const MAX_WIDTH_PX = { info: 448, action: 448 } as const
 const MAX_HEIGHT_RATIO = 0.6
 const MOBILE_WIDTH = 'calc(100vw - 32px)'
 
@@ -468,6 +470,7 @@ export const PopoverSheet = ({
             'aria-controls': isOpen ? panelId : undefined,
             'aria-haspopup': isDialog ? 'dialog' : undefined,
             'aria-describedby': !isDialog && isOpen ? panelId : undefined,
+            'data-popover-trigger': true,
         },
     }
 
@@ -482,7 +485,7 @@ export const PopoverSheet = ({
             </StyledButton>
         ))
 
-    // Spec: content-driven width between min 240 and max 472. Only mobile pins
+    // Spec: content-driven width between min 240 and max 448. Only mobile pins
     // an explicit width (`100vw - 32px`); on desktop the surface hugs its body.
     const maxWidth = isMobile ? MOBILE_WIDTH : MAX_WIDTH_PX[variant]
     const width = isMobile ? MOBILE_WIDTH : undefined

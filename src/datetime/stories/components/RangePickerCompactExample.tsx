@@ -30,7 +30,7 @@ export const RangePickerExample: React.FC = () => {
                     }
                     setRangeCompact(selected)
                 }}
-                dateFormat={'dd.MM.yyyy'}
+                dateFormat={'dd/MM/yyyy'}
                 helperTextFrom='* Påkrevd'
                 // hideCalendar
             />
@@ -56,7 +56,7 @@ export const RangePickerExample: React.FC = () => {
                     }
                     setRangeCompact(selected)
                 }}
-                dateFormat={'dd.MM.yyyy'}
+                dateFormat={'dd/MM/yyyy'}
                 helperTextFrom='* Påkrevd'
                 // hideCalendar
             />
@@ -82,7 +82,7 @@ export const RangePickerExample: React.FC = () => {
                     }
                     setRangeCompact(selected)
                 }}
-                dateFormat={'dd.MM.yyyy'}
+                dateFormat={'dd/MM/yyyy'}
                 helperTextFrom='* Påkrevd'
                 // hideCalendar
             />
