@@ -189,6 +189,8 @@ export function PathfinderCard({
     actionReservePx = 44,
 }: PathfinderCardProps): React.JSX.Element {
     const { ref, width } = useElementWidth<HTMLDivElement>()
+    const measureRowRef = useRef<HTMLDivElement | null>(null)
+    const [columnGapPx, setColumnGapPx] = useState(16)
     const compact = !expanded
 
     const sortedItems = useMemo(() => sortItems(items), [items])
@@ -198,6 +200,19 @@ export function PathfinderCard({
         leadSlot,
         actionSlot,
     })
+
+    useIsomorphicLayoutEffect(() => {
+        const readGap = () => {
+            const el = measureRowRef.current
+            if (!el) return
+            const parsed = parseFloat(getComputedStyle(el).columnGap)
+            if (Number.isFinite(parsed)) setColumnGapPx(parsed)
+        }
+
+        readGap()
+        window.addEventListener('resize', readGap)
+        return () => window.removeEventListener('resize', readGap)
+    }, [sortedItems, leadSlot, actionSlot])
 
     const collapsedVisibleItems = useMemo(() => {
         if (expanded) return sortedItems
@@ -213,10 +228,20 @@ export function PathfinderCard({
         return packCollapsedItems({
             items: sortedItems,
             availableWidth,
-            gapPx: 12,
+            gapPx: columnGapPx,
             itemWidths: measurements.itemWidths,
         })
-    }, [expanded, sortedItems, width, leadSlot, actionSlot, leadReservePx, actionReservePx, measurements])
+    }, [
+        expanded,
+        sortedItems,
+        width,
+        leadSlot,
+        actionSlot,
+        leadReservePx,
+        actionReservePx,
+        measurements,
+        columnGapPx,
+    ])
     const shouldStackCompactItems = compact && collapsedVisibleItems.length < Math.min(2, sortedItems.length)
     const compactItems = shouldStackCompactItems ? sortedItems.slice(0, 2) : collapsedVisibleItems
 
@@ -298,7 +323,7 @@ export function PathfinderCard({
                 know, React 19 warns on an empty string for one it does. A non-empty string is the
                 one value neither complains about, and any value at all activates `inert`. */}
             <div aria-hidden {...({ inert: 'true' } as Record<string, string>)} className={styles['measureLayer']}>
-                <div className={styles['measureRow']}>
+                <div ref={measureRowRef} className={styles['measureRow']}>
                     {leadSlot ? (
                         <div className='shrink-0'>
                             <div ref={leadRef}>{leadSlot}</div>
