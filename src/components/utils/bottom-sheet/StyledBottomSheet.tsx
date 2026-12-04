@@ -415,7 +415,7 @@ export const StyledBottomSheet = ({
             onCancel={handleCancel}
             className={cn(
                 style['StyledBottomSheet'],
-                'fixed inset-0 m-0 size-full max-h-none max-w-none flex-col items-center justify-end overflow-visible border-0 bg-transparent p-0 outline-hidden open:flex',
+                'fixed inset-0 m-0 size-full max-h-none max-w-none flex-col items-center justify-end overflow-visible border-0 bg-transparent p-0 outline-none open:flex',
                 // Sliding out: taps reach the page underneath. Out of the top layer it needs a z-index to stay on top.
                 !open && 'pointer-events-none z-9999',
             )}
@@ -451,7 +451,7 @@ export const StyledBottomSheet = ({
                 className={cn(
                     // `box-border` is load-bearing: Tailwind runs with preflight off, so widths would fall
                     // back to content-box. The 1px edge is the last child, so it takes no width (Figma).
-                    'text-delta-700 relative box-border flex w-full max-w-[640px] flex-col bg-white outline-hidden',
+                    'text-delta-700 relative box-border flex w-full max-w-[640px] flex-col bg-white outline-none',
                     isShortViewport
                         ? 'h-full max-h-none rounded-none'
                         : cn('rounded-t-[28px]', !isLifting && (expanded ? 'max-h-[90dvh]' : 'max-h-[50dvh]')),
@@ -494,7 +494,7 @@ export const StyledBottomSheet = ({
                                     if (expanded) collapse()
                                     else setExpanded(true)
                                 }}
-                                className='absolute top-1/2 left-1/2 flex h-6 w-12 -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center rounded-[4px] border-0 bg-transparent p-0 outline-hidden focus-visible:[box-shadow:inset_0_0_0_2px_var(--colors-focus-ring)]'
+                                className='absolute top-1/2 left-1/2 flex h-6 w-12 -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center rounded-[4px] border-0 bg-transparent p-0 outline-none focus-visible:[box-shadow:inset_0_0_0_2px_var(--colors-focus-ring)]'
                             >
                                 <span aria-hidden='true' className='bg-delta-700 h-1 w-8 rounded-full' />
                             </button>

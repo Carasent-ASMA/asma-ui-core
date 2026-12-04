@@ -93,7 +93,7 @@ export const StyledTab: FC<StyledTabProps> = ({
             className={cn(
                 // Figma Tab set 15981:32783: Medium h48 (28px line centred: py10) px16 18px, Small h40 py8 px12
                 // 16px, gap 8; the label is SemiBold in every state and size.
-                'inline-flex min-w-[90px] shrink-0 items-center justify-center gap-2 rounded-t-lg border-0 bg-transparent tracking-normal whitespace-nowrap outline-hidden transition-colors',
+                'inline-flex min-w-[90px] shrink-0 items-center justify-center gap-2 rounded-t-lg border-0 bg-transparent tracking-normal whitespace-nowrap transition-colors outline-none',
                 ctx?.size === 'small' ? 'min-h-10 px-3 py-2' : 'min-h-12 px-4 py-2.5',
                 !hasTextSize && (ctx?.size === 'small' ? 'text-base' : 'text-lg'),
                 !hasFontWeight && 'font-semibold',

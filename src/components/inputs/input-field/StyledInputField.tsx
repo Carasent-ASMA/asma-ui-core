@@ -536,7 +536,7 @@ export const StyledInputField = ({
 
     const inputClasses = cn(
         styles['Input'],
-        'peer placeholder:text-delta-500 border-0 bg-transparent text-base tracking-[0.00938em] outline-hidden',
+        'peer placeholder:text-delta-500 border-0 bg-transparent text-base tracking-[0.00938em] outline-none',
         // Figma field text delta/800 #363e4a; a read-only value is Title + data `text-icon/body` delta/700 #49525f.
         readOnlyValue ? 'text-delta-700' : 'text-delta-800',
         isAdornmentList

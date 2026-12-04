@@ -298,7 +298,7 @@ export const StyledChip = forwardRef<HTMLDivElement, StyledChipProps>(
                     disabled && (focusableDisabled ? 'asma-touch-ready cursor-not-allowed' : 'pointer-events-none'),
                     interactive &&
                         cn(
-                            'cursor-pointer outline-hidden',
+                            'cursor-pointer outline-none',
                             // ASMA-8220 touch fixes; no `asma-touch-target`: the h-6/h-8 heights are the Figma chip.
                             'asma-touch-ready',
                             // ASMA-9003 pressed look; the booster beats the hover and selected-radio fills.

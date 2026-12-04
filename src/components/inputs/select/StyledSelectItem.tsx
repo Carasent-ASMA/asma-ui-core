@@ -46,7 +46,7 @@ export const StyledSelectItem = ({
             // ASMA-8220 (TB-14) touch fixes; also covers CountryCodeOptions, which renders this component.
             'asma-touch-ready',
             // h40 = py8 + Body Base lh24.
-            'relative box-border flex min-h-10 items-center gap-1 py-2 pr-4 pl-2 text-base outline-hidden not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]',
+            'relative box-border flex min-h-10 items-center gap-1 py-2 pr-4 pl-2 text-base outline-none not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]',
             disabled
                 ? 'text-delta-300 cursor-not-allowed'
                 : cn(

@@ -36,7 +36,7 @@ export const StyledMenuItem = ({ children, selected, disabled, className, onClic
             {...pressedStateHandlers({ enabled: !disabled })}
             className={cn(
                 // Figma Menus item, Type=Check mark (16048:31636): 40px row, 8px padding, 4px gap, 20px check.
-                'text-delta-700 flex items-center gap-x-1 p-2 text-base outline-hidden',
+                'text-delta-700 flex items-center gap-x-1 p-2 text-base outline-none',
                 'asma-touch-ready',
                 // Figma Disabled: text-icon/disabled. Pressed state (47847-229830): at once in, 150ms ease-out back only after a
                 // press; hover and selection keep master's timing (none). @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md

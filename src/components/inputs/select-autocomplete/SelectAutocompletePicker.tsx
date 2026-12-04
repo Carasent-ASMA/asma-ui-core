@@ -360,7 +360,7 @@ export function SelectAutocompletePicker<T>({
                     'm-0 list-none p-0 [&>li:not(:last-child)]:shadow-[inset_0_-1px_0_var(--colors-delta-200)]',
                     // Empty: the list fills the picker body's column so its empty state can centre in it.
                     showsEmptyState && 'flex grow flex-col',
-                    activeIndexes.length > 0 && 'outline-hidden',
+                    activeIndexes.length > 0 && 'outline-none',
                     // Figma picker rows (set on the list, so custom `renderOption` rows follow too; the
                     // *No matches* / loading row keeps its own look): label `text-icon/body` (delta-700),
                     // 16 px after the label (row `pr-8` + label `pr-8`). A pressed row keeps its own

@@ -439,7 +439,7 @@ export const StyledSelect = ({
                     onBlur?.(event)
                 }}
                 className={cn(
-                    'relative flex w-full items-center justify-between text-left outline-hidden',
+                    'relative flex w-full items-center justify-between text-left outline-none',
                     // Figma field text = Body Base 16/lh24 (`text-base`), h40 (matches StyledInputField/field-styles).
                     // `standard` shares the outlined geometry (h40, px-3, radius) — only its border is
                     // deferred to focus, via `borderless` on the outline overlay below.

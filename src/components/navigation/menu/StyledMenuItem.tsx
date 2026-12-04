@@ -145,7 +145,7 @@ export const StyledMenuItem = ({
             {...pressedStateHandlers({ enabled: !disabled && !ariaBusy })}
             className={cn(
                 // Figma Menus item (node 16073-21583): h40, py8, label Body Base 16px.
-                'box-border flex items-center px-4 text-base outline-hidden focus-visible:shadow-[inset_3px_0_var(--colors-focus-ring)]',
+                'box-border flex items-center px-4 text-base outline-none focus-visible:shadow-[inset_3px_0_var(--colors-focus-ring)]',
                 dense ? 'min-h-8 py-1' : 'min-h-10 py-2',
                 // ASMA-8210: rows under the 44px touch height grow on phones (min-height only); flush rows
                 // cannot take an overlaid hit area, which would steal the neighbour's presses.

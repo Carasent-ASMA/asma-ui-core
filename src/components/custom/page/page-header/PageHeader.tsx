@@ -239,7 +239,7 @@ export function PageHeader({
             title={titleClamped ? title : undefined}
             className={cn(
                 /* 2-line clamp is visual only — the accessible name stays the full title. */
-                'text-delta-800 m-0 line-clamp-2 min-w-0 font-semibold wrap-break-word outline-hidden',
+                'text-delta-800 m-0 line-clamp-2 min-w-0 font-semibold wrap-break-word outline-none',
                 smallType ? 'text-xl leading-7' : 'text-2xl leading-8',
             )}
         >
