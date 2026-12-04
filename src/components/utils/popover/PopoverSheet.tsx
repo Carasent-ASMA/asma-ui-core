@@ -41,7 +41,7 @@ export interface PopoverTriggerProps {
     'aria-controls': string | undefined
     'aria-haspopup': 'dialog' | undefined
     'aria-describedby': string | undefined
-    /** Keeps a `StyledButton` trigger at rest while the surface is open: no focus ring, no expanded fill. */
+    /** Gives a `StyledButton` trigger the pressed look while the surface is open, with no focus ring (ASMA-9182). */
     'data-popover-trigger': true
 }
 

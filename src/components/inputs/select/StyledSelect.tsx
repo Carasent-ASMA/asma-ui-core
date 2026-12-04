@@ -379,12 +379,12 @@ export const StyledSelect = ({
     }
 
     // `standard` reads as a text button (calendar month/year, DS "Date picker month" 23437:73532), so its
-    // focused/open state mirrors StyledButton's: only the 3px focus ring (outline overlay below); fill,
-    // label and chevron stay at rest (ASMA-9128, like the ASMA-8875 open-trigger rule).
-    const triggerTextClass = isDisabled ? 'text-delta-300' : 'text-delta-800'
-    const chevronRestingClass = isDisabled ? 'text-delta-300' : 'text-delta-700'
-    // Its hover is StyledButton `textGray`'s (gama-50 fill, gama-500 text, 300ms ease-in-out); an open trigger
-    // keeps the rest look, as an open StyledButton does (ASMA-9128).
+    // states mirror StyledButton `textGray`'s: focused is only the 3px focus ring (outline overlay below, ASMA-9128);
+    // open is the pressed look with no ring, the active option showing the focus (ASMA-9182).
+    const isPressedOpen = isStandard && open && !isDisabled && !readOnly
+    const triggerTextClass = isDisabled ? 'text-delta-300' : isPressedOpen ? 'text-gama-700' : 'text-delta-800'
+    const chevronRestingClass = isDisabled ? 'text-delta-300' : isPressedOpen ? 'text-gama-700' : 'text-delta-700'
+    // Its hover is StyledButton `textGray`'s (gama-50 fill, gama-500 text, 300ms ease-in-out).
     const hasTextButtonHover = isStandard && !isDisabled && !readOnly && !open
 
     return (
@@ -448,7 +448,7 @@ export const StyledSelect = ({
                     // touch-ready. No `asma-touch-target`: growing 40→44px on a phone would desync
                     // the trigger from StyledInputField's h-10 in a mixed form.
                     'asma-touch-ready',
-                    'bg-transparent',
+                    isPressedOpen ? 'bg-gama-200' : 'bg-transparent',
                     triggerTextClass,
                     hasTextButtonHover && 'group/trigger duration-300 ease-in-out hover:bg-gama-50 hover:text-gama-500',
                     isStandard && 'min-w-0',
@@ -491,7 +491,7 @@ export const StyledSelect = ({
                 </span>
                 <div
                     className={outlineClass({
-                        focused: open || focused,
+                        focused: isStandard ? focused && !open : open || focused,
                         error: isError,
                         disabled: isDisabled,
                         readOnly,
