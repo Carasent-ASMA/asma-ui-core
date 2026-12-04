@@ -6,6 +6,10 @@ import { StyledButton } from 'src/components/inputs/button/StyledButton'
 import { MinimizableDialogV2 } from '../v2'
 import { StyledDialogActions, StyledDialogContent } from '../../dialog'
 
+/** Lets a clicked button's 150 ms release ease finish, so axe reads its resting colours, not the pressed look (ASMA-9003). */
+const settleAfterPress = (button: HTMLElement): Promise<unknown> =>
+    Promise.all(button.getAnimations().map((animation) => animation.finished))
+
 type StoryArgs = {
     open?: boolean
     title?: ReactNode
@@ -167,8 +171,10 @@ export const Default: Story = {
         await userEvent.click(closeButton)
         await expect(canvas.queryByTestId('minimizable-dialog-content')).not.toBeInTheDocument()
 
-        await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }))
+        const openButton = canvas.getByRole('button', { name: 'Open dialog' })
+        await userEvent.click(openButton)
         await expect(canvas.getByTestId('minimizable-dialog-content')).toBeVisible()
+        await settleAfterPress(openButton)
     },
 }
 
@@ -180,8 +186,10 @@ export const ClosedByDefault: Story = {
     play: async ({ canvas }) => {
         await expect(canvas.queryByTestId('minimizable-dialog-content')).not.toBeInTheDocument()
 
-        await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }))
+        const openButton = canvas.getByRole('button', { name: 'Open dialog' })
+        await userEvent.click(openButton)
         await expect(canvas.getByTestId('minimizable-dialog-content')).toBeVisible()
+        await settleAfterPress(openButton)
     },
 }
 
@@ -197,6 +205,7 @@ export const MinimizeAndRestore: Story = {
         const expandButton = getVisibleByTestId(canvas, 'toggle-minimize-btn')
         await userEvent.click(expandButton)
         await expect(body).toBeVisible()
+        await settleAfterPress(expandButton)
     },
 }
 
@@ -211,6 +220,7 @@ export const FullscreenToggle: Story = {
 
         await userEvent.click(fullscreenButton)
         await expect(document.querySelector(overlaySelector)).toBeNull()
+        await settleAfterPress(fullscreenButton)
     },
 }
 
