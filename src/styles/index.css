@@ -69,7 +69,8 @@
  * the page draws the same thing.
  *
  * - Colours: v4 redrew the default palette in oklch (`bg-red-700` on the error snackbar,
- *   `text-gray-300` on disabled helper text).
+ *   `text-gray-300` on disabled helper text). Every default-palette colour ui-core ships is pinned
+ *   here; pin a new one when a class with another default colour is added.
  * - `rounded-sm` and `shadow-sm` keep their v3 sizes (2px, the small shadow). v4 shifted both
  *   scales one step and the upgrade codemod renamed classes to follow, but production matches by
  *   name: the chat app ships layered `!important` `.rounded-sm` / `.shadow-sm` that win over every
@@ -81,8 +82,13 @@
  *   titles inside `text-lg` got 24.9px lines instead of 28px (1–3px per title line, per field).
  */
 @theme inline {
+    --color-red-500: #ef4444;
     --color-red-700: #b91c1c;
+    --color-amber-700: #b45309;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
     --color-gray-300: #d1d5db;
+    --color-gray-500: #6b7280;
     --color-gray-600: #4b5563;
     --radius-sm: 0.125rem;
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
