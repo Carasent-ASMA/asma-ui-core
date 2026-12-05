@@ -10,13 +10,14 @@ const boxShadow = twConfigs.boxShadow,
     maxWidth = twConfigs.maxWidth
 
 export default {
-    mode: 'jit',
+    // mode: 'jit',
     important: true,
     future: {
-        // `hover:` / `group-hover:` only where a real pointer hovers (`(hover: hover) and (pointer:
-        // fine)`), as Tailwind 4 does by default. On a touch screen the browser keeps an emulated
-        // pointer at the last tap: when a picker or menu closed on a tap, the element underneath
-        // took the hover style and kept it (ASMA-8468).
+        // `hover:` / `group-hover:` / `peer-hover:` only where a real pointer hovers (`(hover: hover)
+        // and (pointer: fine)`). On a touch screen the browser keeps an emulated pointer at the last
+        // tap: when a picker or menu closed on a tap, the element underneath took the hover style and
+        // kept it (ASMA-8468). v4 IGNORES `future`, so the behaviour is redefined with
+        // `@custom-variant hover` in `src/styles/index.css`; both stay until the team decides.
         hoverOnlyWhenSupported: true,
     },
     blocklist: ['rotate-180'],
@@ -33,11 +34,9 @@ export default {
         },
     },
     darkMode: 'media',
-    corePlugins: {
-        preflight: false,
-    },
+    // Preflight and the scrollbar plugin live in `src/styles/index.css` (`@plugin
+    // 'tailwind-scrollbar'`); v4 does not read them from here.
     plugins: [
-        require('tailwind-scrollbar'),
         /* `max-xs:` — below xs (320px), narrower than any phone, e.g. a 320px window at 200% zoom
          * (WCAG 1.4.10, ASMA-8630).
          * - Strictly below 320px: `max-[320px]:` would also match 320px.

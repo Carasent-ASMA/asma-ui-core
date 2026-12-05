@@ -392,7 +392,7 @@ export function SelectAutocompletePicker<T>({
                         {activeIndex === -1 && (
                             <span
                                 aria-hidden='true'
-                                className='border-l-solid pointer-events-none absolute inset-y-0 left-0 border-l-[3px] border-focus-ring'
+                                className='border-l-solid border-focus-ring pointer-events-none absolute inset-y-0 left-0 border-l-[3px]'
                             />
                         )}
                         <StyledCheckbox
@@ -404,7 +404,7 @@ export function SelectAutocompletePicker<T>({
                             hideWrapper
                             decorative
                         />
-                        <span className='min-w-0 flex-1 break-words'>{selectAllLabel}</span>
+                        <span className='min-w-0 flex-1 wrap-break-word'>{selectAllLabel}</span>
                     </li>
                 )}
                 {listContent}
@@ -441,7 +441,7 @@ const SelectionRow = ({ dataTest, count, clearAllLabel, clearAllShown, doneLabel
         {/* Basis 0 and a min-content floor: the row breaks before *Done* only when the group cannot
             shrink any further; otherwise the group takes the room left and wraps inside it. */}
         <div className='flex min-w-min flex-[1_1_0%] flex-wrap items-center gap-x-1'>
-            <span className='text-base text-delta-600' data-testid={`${dataTest}-picker-count`}>
+            <span className='text-delta-600 text-base' data-testid={`${dataTest}-picker-count`}>
                 {count}
             </span>
             {clearAllLabel !== undefined && (

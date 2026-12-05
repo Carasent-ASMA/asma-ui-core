@@ -52,10 +52,10 @@ export const StyledTitleChevron: React.FC<StyledTitleChevronProps> = ({
         data-testid={dataTest}
         onClick={onClick}
         className={cn(
-            'group flex min-h-11 w-full cursor-pointer items-center rounded border-0 bg-transparent p-0 text-left',
-            'font-semibold text-delta-800 transition-colors duration-300',
+            'group flex min-h-11 w-full cursor-pointer items-center rounded-[4px] border-0 bg-transparent p-0 text-left',
+            'text-delta-800 font-semibold transition-colors duration-300',
             SIZE_TEXT[size],
-            'outline-none hover:text-gama-500 active:text-gama-600',
+            'hover:text-gama-500 active:text-gama-600 outline-none',
             // ASMA-8220 (TB-14): designed `active:` colour above → touch-ready. Already `min-h-11`
             // (44px), so no `asma-touch-target` — that rule is an override, not a floor.
             'asma-touch-ready',
@@ -67,15 +67,15 @@ export const StyledTitleChevron: React.FC<StyledTitleChevronProps> = ({
             negative margin, so the rest geometry is unchanged. */}
         <span
             className={cn(
-                'flex min-w-0 max-w-[calc(100%+14px)] items-center rounded border-[3px] border-solid border-transparent',
-                '-mx-[7px] -my-[5px] px-1 py-0.5',
+                'flex max-w-[calc(100%+14px)] min-w-0 items-center rounded-[4px] border-[3px] border-solid border-transparent',
+                'mx-[-7px] my-[-5px] px-1 py-0.5',
                 'group-focus-visible:border-focus-ring',
             )}
         >
             <span
                 className={cn(
                     'min-w-0 truncate',
-                    'max-xs:hyphens-auto max-xs:whitespace-normal max-xs:![overflow-wrap:anywhere]',
+                    'max-xs:hyphens-auto max-xs:whitespace-normal max-xs:[overflow-wrap:anywhere]!',
                 )}
             >
                 {children}

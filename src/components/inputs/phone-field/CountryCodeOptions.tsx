@@ -108,7 +108,7 @@ export const CountryCodeOptions = ({
                             {renderFlag?.(country.iso2, 'eager')}
                             <span className='truncate'>{country.name}</span>
                         </span>
-                        <span className='shrink-0 font-medium text-delta-800'>{`+${country.dialCode}`}</span>
+                        <span className='text-delta-800 shrink-0 font-medium'>{`+${country.dialCode}`}</span>
                     </span>
                 </StyledSelectItem>
             ))}

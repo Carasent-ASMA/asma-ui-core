@@ -83,7 +83,7 @@ export const PopoverAnatomy = ({
                 {title && (
                     <div
                         id={titleId}
-                        className='shrink-0 truncate py-1 pl-4 pr-[52px] text-lg font-semibold leading-10 text-delta-800'
+                        className='text-delta-800 shrink-0 truncate py-1 pr-[52px] pl-4 text-lg leading-10 font-semibold'
                     >
                         {title}
                     </div>
@@ -124,7 +124,7 @@ export const PopoverAnatomy = ({
             )}
             {/* After the footer rows, so Tab reaches it last: body, footer, then Close. Positioned on the
                 surface (its caller's position). */}
-            <div className='absolute right-1 top-1'>
+            <div className='absolute top-1 right-1'>
                 <StyledButton
                     dataTest={`${dataTest}-close`}
                     variant='textGray'

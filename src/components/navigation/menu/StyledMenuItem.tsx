@@ -157,13 +157,13 @@ export const StyledMenuItem = ({
                 // Figma Menus item: hover bg/hover-default (delta-50); selected bg/selected (gama-25),
                 // hovered bg/hover-selected (gama-50).
                 disabled
-                    ? 'cursor-not-allowed text-delta-300 aria-disabled:text-delta-300'
+                    ? 'text-delta-300 aria-disabled:text-delta-300 cursor-not-allowed'
                     : cn(
-                          'cursor-pointer text-delta-700',
+                          'text-delta-700 cursor-pointer',
                           selected ? 'hover:bg-gama-50' : 'hover:bg-delta-50',
                           // ASMA-9003 pressed look; `[role]` lifts the fill over the hover fills.
                           // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
-                          'data-[pressed]:text-gama-700 data-[pressed]:[--control-pressed-accent:var(--colors-gama-700)] data-[press-released]:transition-colors data-[press-released]:duration-150 data-[press-released]:ease-[ease-out] forced-colors:data-[pressed]:![outline-offset:-2px] forced-colors:data-[pressed]:![outline:2px_solid_Highlight] [&[data-pressed][role]]:bg-gama-200',
+                          'data-[pressed]:text-gama-700 [&[data-pressed][role]]:bg-gama-200 data-press-released:transition-colors data-press-released:duration-150 data-press-released:ease-[ease-out] data-pressed:[--control-pressed-accent:var(--colors-gama-700)] forced-colors:data-pressed:[outline:2px_solid_Highlight]! forced-colors:data-pressed:-outline-offset-2!',
                       ),
                 selected && cn('bg-gama-25', classes?.selected),
                 classes?.root,
