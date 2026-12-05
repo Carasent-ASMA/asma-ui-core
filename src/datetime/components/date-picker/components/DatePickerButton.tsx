@@ -18,8 +18,8 @@ export const DatePickerButton: React.FC<DatePickerButtonProps> = ({ onClick, cal
     return (
         <StyledButton
             refLink={setButton}
-            // ASMA-9128: while its calendar is open the button keeps the focus ring — StyledButton's open-trigger
-            // rule (`[aria-expanded='true'][aria-haspopup]`, ASMA-8875).
+            // ASMA-9128: while its calendar is open the button is pressed — StyledButton's open-trigger
+            // rule (`[aria-expanded='true'][aria-haspopup]`, ASMA-9182).
             aria-haspopup='dialog'
             aria-expanded={!!button && calendarAnchorEl === button}
             type='button'

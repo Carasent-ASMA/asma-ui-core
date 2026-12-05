@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { afterEach, describe, it } from 'vitest'
 import { cdp } from 'vitest/browser'
 import { StyledDatePicker } from 'src/datetime/components/date-picker/StyledDatePicker'
-import { expect, userEvent } from 'src/test-utils/interaction-api'
+import { expect, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { centreOf, holdPressed, mouse, settle, systemColor, transitionOf } from 'src/test-utils/pressedInteraction'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { StyledButton } from './StyledButton'
@@ -425,6 +425,144 @@ describe('StyledButton pressed state (ASMA-9003)', () => {
                 await expect(getComputedStyle(button).forcedColorAdjust).toBe('auto')
                 await expect(getComputedStyle(button).backgroundColor).toBe(rest)
             })
+        })
+    })
+})
+
+/** A trigger and the layer it opens: the layer takes the focus, Escape closes it and returns the focus. */
+const LayerFixture = ({
+    variant = 'outlined',
+    error = false,
+    trigger = 'menu',
+}: {
+    variant?: 'contained' | 'outlined' | 'text' | 'textGray'
+    error?: boolean
+    trigger?: 'menu' | 'popover' | 'disclosure'
+}): JSX.Element => {
+    const [open, setOpen] = useState(false)
+    const button = useRef<HTMLButtonElement | null>(null)
+    const triggerProps =
+        trigger === 'menu'
+            ? { 'aria-haspopup': 'menu' as const }
+            : trigger === 'popover'
+              ? { 'data-popover-trigger': true }
+              : {}
+    return (
+        <>
+            <StyledButton
+                dataTest='trigger'
+                refLink={button}
+                variant={variant}
+                {...(error ? { error: true } : {})}
+                {...triggerProps}
+                aria-expanded={open}
+                onClick={() => setOpen((value) => !value)}
+            >
+                Filter
+            </StyledButton>
+            {open && (
+                <div
+                    role='menu'
+                    tabIndex={-1}
+                    onKeyDown={(event) => {
+                        if (event.key !== 'Escape') return
+                        setOpen(false)
+                        button.current?.focus()
+                    }}
+                >
+                    <button type='button' role='menuitem' ref={(item) => item?.focus()}>
+                        First
+                    </button>
+                </div>
+            )}
+        </>
+    )
+}
+
+/** A trusted click through the same CDP session as `mouse`; the pointer stays over the element. */
+const click = async (element: Element): Promise<void> => {
+    await mouse('mouseMoved', element)
+    await mouse('mousePressed', element)
+    await mouse('mouseReleased', element)
+}
+
+describe('StyledButton open layer trigger (ASMA-9182)', () => {
+    afterEach(cleanup)
+
+    it.each(ROWS)(
+        'shows the $variant (error: $error) pressed look, a hover included, and no focus ring while its menu is open',
+        async ({ variant, error }) => {
+            mount(<LayerFixture variant={variant} error={error} />)
+            const trigger = byTest('trigger')
+
+            await click(trigger)
+            await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+            await expect(document.activeElement).toHaveTextContent('First')
+            await expect(trigger.matches(':hover')).toBe(true)
+            await expect(look(trigger)).toEqual(tokenLook(variant, error ? 'error' : 'common', 'active'))
+            await expect(getComputedStyle(trigger).boxShadow).toBe('none')
+        },
+    )
+
+    it('drops the ring when the keyboard opens the menu and rings again at rest when the focus returns', async () => {
+        mount(<LayerFixture />)
+        const trigger = byTest('trigger')
+        await mouse('mouseMoved', { x: 0, y: 0 })
+
+        await userEvent.tab()
+        await expect(getComputedStyle(trigger).boxShadow).toMatch(/inset/)
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(document.activeElement).toHaveTextContent('First'))
+        await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'active'))
+        await expect(getComputedStyle(trigger).boxShadow).toBe('none')
+
+        await userEvent.keyboard('{Escape}')
+        await expect(document.activeElement).toBe(trigger)
+        await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+        await expect(getComputedStyle(trigger).boxShadow).toMatch(/inset/)
+        await settle(400)
+        await expect(look(trigger).background).toBe(tokenLook('outlined', 'common', 'base').background)
+    })
+
+    it('returns to rest when a click closes the layer', async () => {
+        mount(<LayerFixture />)
+        const trigger = byTest('trigger')
+
+        await click(trigger)
+        await click(trigger)
+        await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+        await settle(400)
+        await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'hover'))
+        await expect(getComputedStyle(trigger).boxShadow).toBe('none')
+    })
+
+    it('presses a PopoverSheet trigger (`data-popover-trigger`) while its sheet is open', async () => {
+        mount(<LayerFixture trigger='popover' />)
+        const trigger = byTest('trigger')
+
+        await click(trigger)
+        await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'active'))
+        await expect(getComputedStyle(trigger).boxShadow).toBe('none')
+    })
+
+    it('keeps the expanded fill, not the pressed look, on an expanded disclosure', async () => {
+        mount(<LayerFixture trigger='disclosure' />)
+        const trigger = byTest('trigger')
+
+        await click(trigger)
+        await mouse('mouseMoved', { x: 0, y: 0 })
+        await settle(400)
+        await expect(look(trigger).background).toBe(tokenLook('outlined', 'common', 'focused').background)
+    })
+
+    it('fills an open trigger with Highlight in forced colours', async () => {
+        mount(<LayerFixture />)
+        const trigger = byTest('trigger')
+
+        await inForcedColours(async () => {
+            await click(trigger)
+            await expect(getComputedStyle(trigger).backgroundColor).toBe(systemColor('Highlight'))
+            await expect(getComputedStyle(trigger).outlineStyle).toBe('none')
         })
     })
 })

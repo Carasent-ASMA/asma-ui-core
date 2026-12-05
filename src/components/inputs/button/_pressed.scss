@@ -1,6 +1,9 @@
 // Figma pressed look of both buttons, from `data-pressed` only; never disabled, aria-disabled or busy.
 // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
 $pressed: '[data-pressed]:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])';
+// A trigger whose popover, menu, listbox or calendar is open stays pressed until it closes, with no focus ring of its
+// own: the focus belongs to the element inside the layer. It rings again only with real keyboard focus (ASMA-9182).
+$open: '[aria-expanded="true"]:is([aria-haspopup]:not([aria-haspopup="false"]), [data-popover-trigger]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])';
 
 @mixin pressed($type, $color) {
     // Released: the pressed colours ease back over 150 ms (beats `:focus-visible`'s `none` by order); hover and
@@ -9,7 +12,8 @@ $pressed: '[data-pressed]:not(:disabled):not([aria-disabled="true"]):not([aria-b
         transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out #{!important};
     }
 
-    &#{$pressed} {
+    &#{$pressed},
+    &#{$open} {
         transition: none #{!important};
         color: var(--colors-button-#{$type}-#{$color}-active-text-color) #{!important};
         background-color: var(--colors-button-#{$type}-#{$color}-active-bg-color) #{!important};
@@ -17,14 +21,17 @@ $pressed: '[data-pressed]:not(:disabled):not([aria-disabled="true"]):not([aria-b
     }
 
     // Space held: the focus ring's edge stays over the pressed border.
-    &#{$pressed}:focus-visible {
+    &#{$pressed}:focus-visible,
+    &#{$open}:focus-visible {
         border-color: var(--colors-focus-ring) #{!important};
     }
 
     // Forced colours drop the fill: the press fills Highlight with a HighlightText label (`none`: no backplate).
     @media (forced-colors: active) {
         &#{$pressed},
-        &#{$pressed}:focus-visible {
+        &#{$pressed}:focus-visible,
+        &#{$open},
+        &#{$open}:focus-visible {
             forced-color-adjust: none;
             color: HighlightText #{!important};
             background-color: Highlight #{!important};

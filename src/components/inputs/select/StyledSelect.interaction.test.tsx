@@ -414,3 +414,51 @@ describe('StyledSelect floating label with a helper row', () => {
         await expect(Math.abs(label.top + label.height / 2 - (field.top + field.height / 2))).toBeLessThan(1)
     })
 })
+
+describe('StyledSelect standard trigger while open (ASMA-9182)', () => {
+    afterEach(cleanup)
+
+    const StandardFixture = (): JSX.Element => {
+        const [value, setValue] = useState<unknown>('b')
+        return (
+            <StyledSelect dataTest='status' name='Month' variant='standard' value={value} onChange={(event) => setValue(event.target.value)}>
+                <StyledSelectItem value='a'>January</StyledSelectItem>
+                <StyledSelectItem value='b'>February</StyledSelectItem>
+            </StyledSelect>
+        )
+    }
+
+    const outlineOf = (button: HTMLElement): CSSStyleDeclaration => getComputedStyle(button.lastElementChild!)
+
+    const pressedFill = (): string => {
+        const probe = document.createElement('span')
+        probe.style.backgroundColor = 'var(--colors-gama-200)'
+        document.body.append(probe)
+        const color = getComputedStyle(probe).backgroundColor
+        probe.remove()
+        return color
+    }
+
+    it('shows the pressed fill and no ring while open, and the ring again once closed with the focus on it', async () => {
+        const { container } = mount(<StandardFixture />)
+        const button = trigger(container)
+        const rest = { fill: getComputedStyle(button).backgroundColor, frame: outlineOf(button).borderTopColor }
+        const ring = (): string => outlineOf(button).borderTopColor
+
+        button.focus()
+        await waitFor(() => expect(ring()).not.toBe(rest.frame))
+
+        await userEvent.keyboard('{ArrowDown}')
+        await waitFor(() => expect(listbox()).not.toBeNull())
+        await new Promise((resolve) => setTimeout(resolve, 400))
+        await expect(ring()).toBe(rest.frame)
+        await expect(getComputedStyle(button).backgroundColor).toBe(pressedFill())
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(listbox()).toBeNull())
+        await expect(document.activeElement).toBe(button)
+        await new Promise((resolve) => setTimeout(resolve, 400))
+        await expect(ring()).not.toBe(rest.frame)
+        await expect(getComputedStyle(button).backgroundColor).toBe(rest.fill)
+    })
+})
