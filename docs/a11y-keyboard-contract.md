@@ -387,6 +387,10 @@ StyledDialog.tsx`, `table/components/columns/action-column/actionColumn.tsx`, `R
   the Focused look (the Figma focus ring) with its rest fill and text, a hover included, while the popup is open. An
   expanded disclosure (no `aria-haspopup`, e.g. `StyledEmojiChoice`'s "Hide options") keeps its expanded fill: a lasting
   ring there would read as focus.
+  *Superseded by ASMA-9182:* the ring competed with the focus inside the open layer. An open popup's trigger now takes
+  the pressed look (`active-*` tokens, `_pressed.scss`) with no ring, while the popup is open; a `PopoverSheet` trigger
+  (`data-popover-trigger`) does the same. It rings again only on `:focus-visible`, when the focus returns to it. The
+  `standard` `StyledSelect` (calendar month and year) follows: pressed while open, its ring only when closed.
 - **`StyledDialog` returns the focus when it is unmounted to close.** A consumer that closes it by removing it (`open`
   always set, e.g. crm's organization details) got the open effect's clean-up before React removed the `<dialog>`: still
   modal, it left the page inert, the opener refused the focus, and it fell to `<body>`. The clean-up closes the native
