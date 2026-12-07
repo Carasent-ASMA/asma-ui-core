@@ -27,6 +27,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const CSS_PATH = resolve(ROOT, 'dist/asma-ui-core.css')
 const CLASSES_PATH = resolve(ROOT, 'scripts/package-css-classes.txt')
 const RULES_PATH = resolve(ROOT, 'scripts/package-css-compat-rules.txt')
+const DOCS_PATH = resolve(ROOT, 'docs/app-compat-utilities.md')
 
 const COMPAT = [
     'shadow-md',
@@ -52,6 +53,7 @@ const DROPPED_SAMPLE = [
     'w-[1240px]',
     'grid-cols-1',
     'grid-cols-3',
+    'gap-8',
     'pt-16',
     'w-48',
     'w-56',
@@ -124,6 +126,16 @@ function loadRules() {
     return rules
 }
 
+function compatDocsRows() {
+    if (!existsSync(DOCS_PATH)) die(`missing ${DOCS_PATH}`)
+    // The documented contract is the first-column class in the compat table. Header and
+    // separator rows have no backticked first cell, so they are ignored.
+    return readFileSync(DOCS_PATH, 'utf8')
+        .split('\n')
+        .map((line) => /^\|\s*`([^`]+)`\s*\|/.exec(line)?.[1])
+        .filter(Boolean)
+}
+
 function writeSnapshots(css) {
     const rules = []
     for (const className of COMPAT) {
@@ -150,6 +162,20 @@ function main() {
     }
 
     const errors = []
+
+    const docsRows = compatDocsRows()
+    const docsSet = new Set(docsRows)
+    const missingFromDocs = COMPAT.filter((name) => !docsSet.has(name))
+    const extraInDocs = [...docsSet].filter((name) => !COMPAT.includes(name))
+    if (docsRows.length !== COMPAT.length || missingFromDocs.length || extraInDocs.length) {
+        const parts = [
+            `compat docs table has ${docsRows.length} rows, code list has ${COMPAT.length}; ` +
+                'docs/app-compat-utilities.md and COMPAT in scripts/check-package-css.mjs must match',
+        ]
+        if (missingFromDocs.length) parts.push(`missing from docs: ${missingFromDocs.join(', ')}`)
+        if (extraInDocs.length) parts.push(`extra in docs: ${extraInDocs.join(', ')}`)
+        errors.push(parts.join('; '))
+    }
 
     for (const className of COMPAT) {
         const actual = ruleText(css, className)
@@ -204,8 +230,8 @@ function main() {
 
     console.log(
         `package CSS OK: ${actualClasses.length} utility classes, ${COMPAT.length} compat rules match the ` +
-            `3.155.1 snapshot, 0/${DROPPED_SAMPLE.length} dropped samples present, order m-0 < margins and ` +
-            `border < border-2`,
+            `3.155.1 snapshot, docs ${docsRows.length}/${COMPAT.length} rows, ` +
+            `0/${DROPPED_SAMPLE.length} dropped samples present, order m-0 < margins and border < border-2`,
     )
 }
 

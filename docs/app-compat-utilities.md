@@ -79,9 +79,11 @@ real output; `dist/style.css` is only an `@import` pointer) and fails when:
    `scripts/package-css-compat-rules.txt` (the 3.155.1 snapshot);
 2. `.mb-4`, `.mt-4`, `.ml-1` or `.mt-2` is emitted before `.m-0`, or `.border-2` before `.border`;
 3. a sample of story/test-only classes is present (`m-50`, `row-39`, `size-21`, `w-[1240px]`,
-   `grid-cols-1`, `grid-cols-3`, `pt-16`, `w-48`, `w-56`, `h-14`);
+   `grid-cols-1`, `grid-cols-3`, `gap-8`, `pt-16`, `w-48`, `w-56`, `h-14`);
 4. the full non-module utility class list differs from `scripts/package-css-classes.txt` — any
-   regrowth or accidental removal shows up in review.
+   regrowth or accidental removal shows up in review;
+5. the 14 rows in this file's table differ from `COMPAT` in either direction, or the row count
+   differs — the docs and the code list must match.
 
 The expected gated+compat build is A minus 221 classes: **1,328 → 1,107 class names** (1,022 → 801
 non-module utility names; the 306 CSS-module names are unchanged and excluded from the snapshot).

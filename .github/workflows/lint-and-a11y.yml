@@ -1,6 +1,8 @@
 name: 'Lint & Accessibility'
 
-on: push
+on:
+    push:
+    pull_request:
 
 jobs:
     lint:
@@ -41,6 +43,27 @@ jobs:
             # project is `environment: 'node'`, so it skips the Playwright install entirely.
             - name: Run unit tests
               run: npx vitest --project=unit --run
+
+    package-css:
+        name: Package CSS guard (ASMA-9228)
+        runs-on: ubuntu-24.04-arm
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v5
+            - uses: pnpm/action-setup@v4
+              with:
+                  version: latest
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: 24.14.0
+                  cache: pnpm
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+            # `pnpm build` now ends in scripts/check-package-css.mjs: the library-only CSS must
+            # contain the 14 frozen app-compat rules, the expected order, no sampled story/test
+            # classes and exactly the checked-in class list. Run it on PRs, not only on publish.
+            - name: Build package and guard CSS output
+              run: pnpm build
 
     a11y:
         name: Storybook accessibility (axe, via addon-a11y)
