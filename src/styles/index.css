@@ -19,8 +19,10 @@
  * silently break consumer overrides such as Ad Voca's safe-area `dialog:modal` padding over `.p-0`.
  *
  * `source(none)` turns off automatic detection: the config's `content` is the only source, the same
- * scope as v3, so README/docs examples are not compiled in. Story- and test-only classes still ship,
- * as they did in v3; apps currently rely on some of them (ASMA-9228).
+ * scope as v3, so README/docs examples are not compiled in. The package build
+ * (`ASMA_UI_CORE_LIBRARY_BUILD=1`) also excludes story and test sources; Storybook, VRT and vitest
+ * still scan everything. The 14 explicit app-compat classes below stay despite being story-only in
+ * origin (ASMA-9228).
  */
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' source(none);
