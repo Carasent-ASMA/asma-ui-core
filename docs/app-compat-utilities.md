@@ -111,7 +111,7 @@ byte-for-byte for Storybook, VRT and vitest.
 | Owner ticket | Retires | Exit condition |
 | --- | --- | --- |
 | **ASMA-9272** — richeditor v4 | `shadow-md` (59 sites, 8 apps) | richeditor no longer ships the unlayered v3 `--tw-shadow` reset |
-| **ASMA-9275** — app-side compat retirement | `mb-4`, `mt-4`, `ml-1`, `border-2` (11 sites) | every listed app site uses the important variant or a component prop; ASMA-9239 (chat utilities) is a prerequisite so Ad Opus is deterministic, not the retirement |
+| **ASMA-9275** — app-side compat retirement | `mb-4`, `mt-4`, `ml-1`, `border-2` (10 sites) | every listed app site uses the important variant or a component prop; ASMA-9239 (chat utilities) is a prerequisite so Ad Opus is deterministic, not the retirement |
 | **ASMA-9275** | `mt-2` (1 site, editor FormatNumber) | the input stops competing with `._Input--singleLine` via `mt-2!` or a component prop |
 | **ASMA-9275** | `text-red-500` (21 sites) | shared v3 palette plus `text-red-500!` at the six race sites |
 | **ASMA-9275** | `text-gray-500`, `text-amber-700`, `bg-gray-100`, `bg-gray-200`, `border-gray-200` (63 sites) | shared v3 palette in `tw-configs/twConfigs.json` |
