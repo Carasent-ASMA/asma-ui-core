@@ -1,7 +1,7 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import type { ReactElement } from 'react'
-import { userEvent } from 'vitest/browser'
+import { cdp } from 'vitest/browser'
 
 /**
  * Minimal mount/unmount harness for the `interaction` project (ASMA-8139).
@@ -113,21 +113,17 @@ export const cleanup = (): void => {
  * That is the shape of the nightly detector's one finding on 2026-10-22 — `StyledMenu … shows the
  * caller-supplied tooltip only on the row that sets it`, failed 1 run in 5, the hover burning 14.9s
  * of a 15s budget, in a file whose preceding test hovers row 1 of an identically-placed two-row
- * list. Call this first in any test that hovers and cares what was hovered before it.
+ * list.
  *
- * Not folded into {@link cleanup}: it costs a real round-trip to the browser per call, and the
- * suite has 665 tests of which a handful hover at all.
+ * `interaction.setup.ts` runs this before **every** test (ASMA-9003). As an opt-in helper it was
+ * forgotten: the same leak came back in `StyledTable.focusTooltip` (ASMA-8875) and then in the
+ * radio pixel test, which measured the hover circle as an off-centre dot. The pointer moves to
+ * (-1, -1), just outside the runner page, so nothing is under it; (0, 0) is still inside the test
+ * frame. It is one DevTools call with no actionability wait, cheap enough for every test. Calling it
+ * again inside a test, after that test has moved the pointer, is still fine.
  */
 export const parkPointer = async (): Promise<void> => {
-    const parking = document.createElement('div')
-    // Bottom-right, on top of everything, and 8px so the pointer lands squarely inside it.
-    parking.style.cssText = 'position:fixed;right:0;bottom:0;width:8px;height:8px;z-index:2147483647'
-    document.body.appendChild(parking)
-    try {
-        await userEvent.hover(parking)
-    } finally {
-        parking.remove()
-    }
+    await cdp().send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: -1, y: -1, button: 'none', buttons: 0 })
 }
 
 /**

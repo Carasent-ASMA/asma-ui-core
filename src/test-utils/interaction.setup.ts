@@ -16,5 +16,15 @@
  * would make these measurements disagree with Storybook and VRT for no good reason. */
 import '../../.storybook/normalize.css'
 import '../styles/index.css'
+import { beforeEach } from 'vitest'
+import { parkPointer } from './renderInteraction'
 
 document.documentElement.setAttribute('data-theme', 'default')
+
+/*
+ * ASMA-9003 — park the real pointer outside the page before every test. Trusted input (the CDP
+ * helpers in `pressedInteraction.ts`, and vitest's own `userEvent.hover`/`click`) moves the
+ * browser's one pointer, and it stays where the last test left it, over whatever the next test
+ * mounts. See `parkPointer` for the failures this caused while parking was opt-in.
+ */
+beforeEach(parkPointer)
