@@ -16,5 +16,21 @@
  * would make these measurements disagree with Storybook and VRT for no good reason. */
 import '../../.storybook/normalize.css'
 import '../styles/index.css'
+import { beforeEach } from 'vitest'
+import { cdp } from 'vitest/browser'
 
 document.documentElement.setAttribute('data-theme', 'default')
+
+/*
+ * ASMA-9003 — park the real pointer outside the page before every test. Trusted input (the CDP
+ * helpers in `pressedInteraction.ts`, and vitest's own `userEvent.hover`/`click`, which drive
+ * Playwright's mouse) moves the browser's one pointer, and it stays where the last test left it.
+ * When the next test happens to mount a control under that spot, the control renders hovered:
+ * `StyledRadio.shape.interaction.test.tsx` then measured the 40px hover circle and the darker ring
+ * as a dot 0.27–0.38 device px off centre, in 2 of 5 shuffled nightly runs. (-1, -1) is outside
+ * the runner page, so nothing is under it; (0, 0) is still inside the test frame and keeps
+ * content there hovered.
+ */
+beforeEach(async () => {
+    await cdp().send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: -1, y: -1, button: 'none', buttons: 0 })
+})
