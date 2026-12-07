@@ -6,10 +6,13 @@
  * The package build scans source without stories/tests and then adds the 14 frozen app-compat
  * utilities. This script checks:
  *
- * 1. each compat rule exists and is byte-identical to the checked-in 3.155.1 rule text;
- * 2. the four margin utilities come after `.m-0`, and `.border-2` comes after `.border`;
+ * 1. each compat rule exists, is byte-identical to the checked-in 3.155.1 rule text, and has
+ *    exactly one base rule (no duplicate later in the file or inside @media);
+ * 2. the four margin utilities come after `.m-0`, `.border-2` after `.border`, and
+ *    `.text-red-500` after `.text-delta-700`/`.text-delta-800`;
  * 3. a sample of story/test-only classes is absent;
- * 4. the complete emitted utility class list equals `scripts/package-css-classes.txt`.
+ * 4. the complete emitted utility class list equals `scripts/package-css-classes.txt`;
+ * 5. the 14 rows in the `## The frozen set` table of `docs/app-compat-utilities.md` match COMPAT.
  *
  * CSS-module class names (`_name_hash_line`) are excluded from the class list: their hashes change
  * with every build and are not part of the public utility contract.
@@ -98,15 +101,20 @@ function ruleText(css, className) {
     return undefined
 }
 
-function ruleIndex(css, className) {
+function ruleIndices(css, className) {
     const selector = `.${className}{`
+    const indices = []
     let index = css.indexOf(selector)
     while (index !== -1) {
         const previous = index === 0 ? '' : css[index - 1]
-        if (!/[\w\\-]/.test(previous)) return index
+        if (!/[\w\\-]/.test(previous)) indices.push(index)
         index = css.indexOf(selector, index + 1)
     }
-    return -1
+    return indices
+}
+
+function ruleIndex(css, className) {
+    return ruleIndices(css, className)[0] ?? -1
 }
 
 function readCss() {
@@ -128,10 +136,15 @@ function loadRules() {
 
 function compatDocsRows() {
     if (!existsSync(DOCS_PATH)) die(`missing ${DOCS_PATH}`)
-    // The documented contract is the first-column class in the compat table. Header and
-    // separator rows have no backticked first cell, so they are ignored.
-    return readFileSync(DOCS_PATH, 'utf8')
-        .split('\n')
+    const lines = readFileSync(DOCS_PATH, 'utf8').split('\n')
+    const start = lines.findIndex((line) => /^## The frozen set\s*$/.test(line))
+    if (start === -1) die(`${DOCS_PATH} has no "## The frozen set" section`)
+    let end = lines.findIndex((line, index) => index > start && /^##\s/.test(line))
+    if (end === -1) end = lines.length
+    // Only the frozen-set table is the contract. A backticked first cell in another table or a
+    // code fence must not be able to satisfy the docs check.
+    return lines
+        .slice(start + 1, end)
         .map((line) => /^\|\s*`([^`]+)`\s*\|/.exec(line)?.[1])
         .filter(Boolean)
 }
@@ -175,6 +188,18 @@ function main() {
         if (missingFromDocs.length) parts.push(`missing from docs: ${missingFromDocs.join(', ')}`)
         if (extraInDocs.length) parts.push(`extra in docs: ${extraInDocs.join(', ')}`)
         errors.push(parts.join('; '))
+    }
+
+    // Exactly one base rule per contract class. A duplicate — even a later one with a different
+    // declaration or one nested in @media — would make "the" rule ambiguous.
+    for (const className of [...COMPAT, 'm-0', 'border']) {
+        const indices = ruleIndices(css, className)
+        if (indices.length > 1) {
+            errors.push(
+                `.${className} has ${indices.length} base rules; exactly one is required (offsets: ` +
+                    `${indices.join(', ')})`,
+            )
+        }
     }
 
     for (const className of COMPAT) {
@@ -223,6 +248,18 @@ function main() {
     if (border2 === -1) errors.push('.border-2 is missing from dist/asma-ui-core.css')
     if (border !== -1 && border2 !== -1 && border2 < border) errors.push('.border-2 is emitted before .border')
 
+    const red = ruleIndex(css, 'text-red-500')
+    for (const className of ['text-delta-700', 'text-delta-800']) {
+        const competitor = ruleIndex(css, className)
+        if (red === -1) {
+            errors.push('.text-red-500 is missing from dist/asma-ui-core.css')
+        } else if (competitor === -1) {
+            errors.push(`.${className} is missing from dist/asma-ui-core.css`)
+        } else if (red < competitor) {
+            errors.push(`.text-red-500 is emitted before .${className}`)
+        }
+    }
+
     if (errors.length) {
         for (const error of errors) console.error(`check-package-css: ${error}`)
         process.exit(1)
@@ -231,7 +268,8 @@ function main() {
     console.log(
         `package CSS OK: ${actualClasses.length} utility classes, ${COMPAT.length} compat rules match the ` +
             `3.155.1 snapshot, docs ${docsRows.length}/${COMPAT.length} rows, ` +
-            `0/${DROPPED_SAMPLE.length} dropped samples present, order m-0 < margins and border < border-2`,
+            `0/${DROPPED_SAMPLE.length} dropped samples present, order m-0 < margins, border < border-2, ` +
+            `text-red-500 after text-delta-700/800`,
     )
 }
 

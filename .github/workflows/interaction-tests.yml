@@ -17,8 +17,8 @@ name: 'Interaction tests'
 # is 10% of the organisation's Actions bill.
 #
 # What this gives up: a push to a branch with no pull request open yet no longer runs this suite.
-# That is roughly 23 runs a month, and `lint-and-a11y.yml` still runs on every push, so a bare
-# branch is not left without signal.
+# That is roughly 23 runs a month. `lint-and-a11y.yml` follows the same trigger now — `pull_request`
+# plus a master-only push — so a bare branch has no CI signal until a pull request opens.
 on:
     push:
         branches:
