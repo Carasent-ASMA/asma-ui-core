@@ -95,7 +95,7 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
 
     return (
         <>
-            <div className='relative size-fit'>
+            <div className='ui:relative ui:size-fit'>
                 {anchorNode &&
                 React.isValidElement<{ onClick?: (e: React.MouseEvent<HTMLElement>) => void }>(customAnchor) ? (
                     React.cloneElement(customAnchor, { onClick: onAnchorClick })
@@ -123,7 +123,7 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
                         dataTest={`${dataTest}-active-dot`}
                         variant='dot'
                         purpose='filter'
-                        className={clsx('absolute', size === 'large' ? 'top-2 right-2' : 'top-1 right-1')}
+                        className={clsx('ui:absolute', size === 'large' ? 'ui:top-2 ui:right-2' : 'ui:top-1 ui:right-1')}
                     />
                 )}
             </div>
@@ -145,7 +145,7 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
                         horizontal: 'right',
                     }
                 }
-                className={popoverProps?.className ?? 'my-1'}
+                className={popoverProps?.className ?? 'ui:my-1'}
             >
                 {isReactNode(popoverContent) ? popoverContent : popoverContent({ isOpen: !!anchorEl, onClose })}
             </StyledPopover>

@@ -30,7 +30,7 @@ export const Container = ({
     return createElement(
         component as string,
         {
-            className: clsx('mx-auto box-border block w-full', !disableGutters && 'px-4', className),
+            className: clsx('ui:mx-auto ui:box-border ui:block ui:w-full', !disableGutters && 'ui:px-4', className),
             style: mergedStyle,
             ...rest,
         },

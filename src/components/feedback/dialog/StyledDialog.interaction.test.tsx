@@ -49,7 +49,7 @@ const DialogFixture = ({
                     if (!disableEscapeKeyDown) setOpen(false)
                 }}
             >
-                <div className='p-4'>
+                <div className='ui:p-4'>
                     <StyledButton dataTest='first'>First</StyledButton>
                     <StyledButton dataTest='last'>Last</StyledButton>
                 </div>

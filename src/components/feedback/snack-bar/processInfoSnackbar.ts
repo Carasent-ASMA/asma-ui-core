@@ -6,7 +6,7 @@ export function processInfoSnackbar(message: string): void {
         message,
         severity: 'success',
         alertClassName:
-            'min-w-[350px] bg-theta-700 flex w-full text-center justify-center items-center text-(--colors-link-text-standart)!',
+            'ui:min-w-[350px] ui:bg-theta-700 ui:flex ui:w-full ui:text-center ui:justify-center ui:items-center ui:text-(--colors-link-text-standart)!',
         alertVariant: 'filled',
         autoHideDuration: 6000,
         closeButton: true,

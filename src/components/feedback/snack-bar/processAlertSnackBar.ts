@@ -5,7 +5,7 @@ export function processAlertSnackBar(message: string): void {
         message,
         variant: 'alert',
         severity: 'error',
-        alertClassName: 'min-w-[350px] max-w-[350px]',
+        alertClassName: 'ui:min-w-[350px] ui:max-w-[350px]',
         alertVariant: 'filled',
         closeButton: true,
         autoHideDuration: 6000,

@@ -114,9 +114,9 @@ export const toToolbarAction = (action: PageHeaderAction): DynamicToolbarAction 
 
 function LoadingSkeleton({ compact }: { compact: boolean }): JSX.Element {
     return (
-        <div className='flex w-full min-w-0 items-center justify-between gap-2' aria-hidden>
-            <div className={cn('bg-delta-100 animate-pulse rounded-[4px]', compact ? 'h-6 w-3/5' : 'h-8 w-2/5 max-w-[500px]')} />
-            <div className='bg-delta-100 h-10 w-14 shrink-0 animate-pulse rounded-[4px]' />
+        <div className='ui:flex ui:w-full ui:min-w-0 ui:items-center ui:justify-between ui:gap-2' aria-hidden>
+            <div className={cn('ui:bg-delta-100 ui:animate-pulse ui:rounded-[4px]', compact ? 'ui:h-6 ui:w-3/5' : 'ui:h-8 ui:w-2/5 ui:max-w-[500px]')} />
+            <div className='ui:bg-delta-100 ui:h-10 ui:w-14 ui:shrink-0 ui:animate-pulse ui:rounded-[4px]' />
         </div>
     )
 }
@@ -239,8 +239,8 @@ export function PageHeader({
             title={titleClamped ? title : undefined}
             className={cn(
                 /* 2-line clamp is visual only — the accessible name stays the full title. */
-                'text-delta-800 m-0 line-clamp-2 min-w-0 font-semibold wrap-break-word outline-none',
-                smallType ? 'text-xl leading-7' : 'text-2xl leading-8',
+                'ui:text-delta-800 ui:m-0 ui:line-clamp-2 ui:min-w-0 ui:font-semibold ui:wrap-break-word ui:outline-none',
+                smallType ? 'ui:text-xl ui:leading-7' : 'ui:text-2xl ui:leading-8',
             )}
         >
             {title}
@@ -250,7 +250,7 @@ export function PageHeader({
     return (
         <>
             {/* Zero-height sibling above the sticky row — scrolled out means the header is stuck. */}
-            {sticky && <div ref={sentinelRef} aria-hidden className='h-px w-full' style={{ marginBottom: -1 }} />}
+            {sticky && <div ref={sentinelRef} aria-hidden className='ui:h-px ui:w-full' style={{ marginBottom: -1 }} />}
             <div
                 ref={containerRef}
                 data-testid={dataTest}
@@ -259,9 +259,9 @@ export function PageHeader({
                 aria-busy={loading || undefined}
                 className={cn(
                     /* Same base height across breakpoints; content may expand it. */
-                    'flex w-full items-center gap-2 px-4',
-                    stuck ? 'min-h-[56px] py-2 shadow-sm' : 'min-h-[64px] py-3',
-                    sticky && 'bg-delta-50 sticky top-0 z-30',
+                    'ui:flex ui:w-full ui:items-center ui:gap-2 ui:px-4',
+                    stuck ? 'ui:min-h-[56px] ui:py-2 ui:shadow-sm' : 'ui:min-h-[64px] ui:py-3',
+                    sticky && 'ui:bg-delta-50 ui:sticky ui:top-0 ui:z-30',
                     className,
                 )}
             >
@@ -270,38 +270,38 @@ export function PageHeader({
                     register={register}
                     overflowMenuLabel={t.more}
                     title={title}
-                    titleClassName={cn('font-semibold', smallType ? 'text-xl leading-7' : 'text-2xl leading-8')}
+                    titleClassName={cn('ui:font-semibold', smallType ? 'ui:text-xl ui:leading-7' : 'ui:text-2xl ui:leading-8')}
                 />
 
                 {/* Leading navigation stays through every state (never overflows/hides). */}
                 {leadingButton != null && (
-                    <span ref={register(KEY_LEADING)} className='inline-flex shrink-0'>
+                    <span ref={register(KEY_LEADING)} className='ui:inline-flex ui:shrink-0'>
                         {leadingButton}
                     </span>
                 )}
 
                 {/* `sr-only` removes the hidden title from flex flow while keeping heading semantics. */}
-                <div className={cn(headingHidden ? 'sr-only' : 'flex min-w-0 flex-1 flex-col justify-center')}>
-                    <div className='flex min-w-0 items-center gap-2'>
+                <div className={cn(headingHidden ? 'ui:sr-only' : 'ui:flex ui:min-w-0 ui:flex-1 ui:flex-col ui:justify-center')}>
+                    <div className='ui:flex ui:min-w-0 ui:items-center ui:gap-2'>
                         {/* An empty title renders no heading — an empty h1 is an a11y defect. */}
                         {heading}
                         {hasStatus && !headingHidden && (
-                            <span ref={register(KEY_STATUS)} className='inline-flex shrink-0 items-center'>
+                            <span ref={register(KEY_STATUS)} className='ui:inline-flex ui:shrink-0 ui:items-center'>
                                 {status}
                             </span>
                         )}
                     </div>
                     {/* Compact-on-scroll drops the context line so the stuck header takes minimal space. */}
                     {!headingHidden && subtitle != null && !stuck && (
-                        <div className='text-delta-700 mt-0.5 min-w-0 text-sm'>{subtitle}</div>
+                        <div className='ui:text-delta-700 ui:mt-0.5 ui:min-w-0 ui:text-sm'>{subtitle}</div>
                     )}
                 </div>
 
                 {loading && <LoadingSkeleton compact={compact} />}
 
                 {searchMode && (
-                    <div ref={searchAreaRef} className='flex w-full min-w-0 items-center gap-2'>
-                        <div className='min-w-0 flex-1'>{search}</div>
+                    <div ref={searchAreaRef} className='ui:flex ui:w-full ui:min-w-0 ui:items-center ui:gap-2'>
+                        <div className='ui:min-w-0 ui:flex-1'>{search}</div>
                         <StyledButton
                             dataTest={`${dataTest}-search-close`}
                             variant='text'

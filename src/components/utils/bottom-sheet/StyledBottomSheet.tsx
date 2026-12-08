@@ -37,8 +37,8 @@ import { useDragToDismiss } from './useDragToDismiss.hook'
 /** Spec: the label and its announcement settle ~500ms after the count stops changing. */
 const RESULT_COUNT_DEBOUNCE_MS = 500
 /** Material 3 motion: in on emphasized-decelerate, out on emphasized-accelerate. Kept to the spec's 250ms. */
-const ENTER_MOTION = 'duration-[250ms] ease-[cubic-bezier(0.05,0.7,0.1,1)]'
-const EXIT_MOTION = 'duration-[200ms] ease-[cubic-bezier(0.3,0,0.8,0.15)]'
+const ENTER_MOTION = 'ui:duration-[250ms] ui:ease-[cubic-bezier(0.05,0.7,0.1,1)]'
+const EXIT_MOTION = 'ui:duration-[200ms] ui:ease-[cubic-bezier(0.3,0,0.8,0.15)]'
 const EXIT_MS = 200
 /** Grace over the 250ms `max-height` transition, if a collapse sends no `transitionend` (reduced motion). */
 const COLLAPSE_SETTLE_FALLBACK_MS = 300
@@ -415,9 +415,9 @@ export const StyledBottomSheet = ({
             onCancel={handleCancel}
             className={cn(
                 style['StyledBottomSheet'],
-                'fixed inset-0 m-0 size-full max-h-none max-w-none flex-col items-center justify-end overflow-visible border-0 bg-transparent p-0 outline-none open:flex',
+                'ui:fixed ui:inset-0 ui:m-0 ui:size-full ui:max-h-none ui:max-w-none ui:flex-col ui:items-center ui:justify-end ui:overflow-visible ui:border-0 ui:bg-transparent ui:p-0 ui:outline-none ui:open:flex',
                 // Sliding out: taps reach the page underneath. Out of the top layer it needs a z-index to stay on top.
-                !open && 'pointer-events-none z-9999',
+                !open && 'ui:pointer-events-none ui:z-9999',
             )}
         >
             <OverlayBackOwnerContext.Provider value={overlayOwnerRef}>
@@ -430,11 +430,11 @@ export const StyledBottomSheet = ({
                 }}
                 style={dragRatio > 0 ? { opacity: 1 - dragRatio } : undefined}
                 className={cn(
-                    'absolute inset-0 bg-[#626e7eb2]',
+                    'ui:absolute ui:inset-0 ui:bg-[#626e7eb2]',
                     // While dragged down it fades with the sheet (inline opacity), with no transition to lag.
                     dragRatio === 0 && [
-                        'transition-opacity motion-reduce:duration-150',
-                        isShown ? ['opacity-100', ENTER_MOTION] : ['opacity-0', EXIT_MOTION],
+                        'ui:transition-opacity ui:motion-reduce:duration-150',
+                        isShown ? ['ui:opacity-100', ENTER_MOTION] : ['ui:opacity-0', EXIT_MOTION],
                     ],
                 )}
             />
@@ -451,27 +451,27 @@ export const StyledBottomSheet = ({
                 className={cn(
                     // `box-border` is load-bearing: Tailwind runs with preflight off, so widths would fall
                     // back to content-box. The 1px edge is the last child, so it takes no width (Figma).
-                    'text-delta-700 relative box-border flex w-full max-w-[640px] flex-col bg-white outline-none',
+                    'ui:text-delta-700 ui:relative ui:box-border ui:flex ui:w-full ui:max-w-[640px] ui:flex-col ui:bg-white ui:outline-none',
                     isShortViewport
-                        ? 'h-full max-h-none rounded-none'
-                        : cn('rounded-t-[28px]', !isLifting && (expanded ? 'max-h-[90dvh]' : 'max-h-[50dvh]')),
+                        ? 'ui:h-full ui:max-h-none ui:rounded-none'
+                        : cn('ui:rounded-t-[28px]', !isLifting && (expanded ? 'ui:max-h-[90dvh]' : 'ui:max-h-[50dvh]')),
                     // Utilities ship `!important`, so while dragging the transform, height and transition
                     // classes are dropped rather than out-ranked by the inline offset or height.
                     !isDragging && [
-                        'motion-safe:transition-[transform,max-height] motion-reduce:transition-opacity motion-reduce:duration-150',
+                        'ui:motion-safe:transition-[transform,max-height] ui:motion-reduce:transition-opacity ui:motion-reduce:duration-150',
                         isShown ? ENTER_MOTION : EXIT_MOTION,
-                        isShown ? 'translate-y-0 opacity-100' : 'motion-safe:translate-y-full motion-reduce:opacity-0',
+                        isShown ? 'ui:translate-y-0 ui:opacity-100' : 'ui:motion-safe:translate-y-full ui:motion-reduce:opacity-0',
                     ],
                     className,
                 )}
             >
                 {/* `border-b-solid`, not `border-solid`: with preflight off the other three sides would default
                     to a 3px `medium` width and paint a solid border — a visible line under the corners. */}
-                <div className='border-b-solid border-delta-200 shrink-0 border-b pb-2'>
+                <div className='ui:border-b-solid ui:border-delta-200 ui:shrink-0 ui:border-b ui:pb-2'>
                     {/* The top 48px is the drag zone (Figma "touch target area"). The drag handle comes before
                         the close control in the DOM, so Tab lands on it first (Figma keyboard notes). */}
-                    <div {...dragHandleProps} className='relative flex h-12 touch-none items-center gap-2 px-2'>
-                        <div className='flex min-w-0 flex-1 items-center'>
+                    <div {...dragHandleProps} className='ui:relative ui:flex ui:h-12 ui:touch-none ui:items-center ui:gap-2 ui:px-2'>
+                        <div className='ui:flex ui:min-w-0 ui:flex-1 ui:items-center'>
                             {onBack && (
                                 <StyledButton
                                     dataTest={`${dataTest}-back`}
@@ -494,15 +494,15 @@ export const StyledBottomSheet = ({
                                     if (expanded) collapse()
                                     else setExpanded(true)
                                 }}
-                                className='absolute top-1/2 left-1/2 flex h-6 w-12 -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center rounded-[4px] border-0 bg-transparent p-0 outline-none focus-visible:[box-shadow:inset_0_0_0_2px_var(--colors-focus-ring)]'
+                                className='ui:absolute ui:top-1/2 ui:left-1/2 ui:flex ui:h-6 ui:w-12 ui:-translate-x-1/2 ui:-translate-y-1/2 ui:cursor-grab ui:items-center ui:justify-center ui:rounded-[4px] ui:border-0 ui:bg-transparent ui:p-0 ui:outline-none ui:focus-visible:[box-shadow:inset_0_0_0_2px_var(--colors-focus-ring)]'
                             >
-                                <span aria-hidden='true' className='bg-delta-700 h-1 w-8 rounded-full' />
+                                <span aria-hidden='true' className='ui:bg-delta-700 ui:h-1 ui:w-8 ui:rounded-full' />
                             </button>
                         ) : (
                             <span
                                 aria-hidden='true'
                                 data-testid={`${dataTest}-drag-handle`}
-                                className='bg-delta-700 pointer-events-none absolute top-1/2 left-1/2 h-1 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full'
+                                className='ui:bg-delta-700 ui:pointer-events-none ui:absolute ui:top-1/2 ui:left-1/2 ui:h-1 ui:w-8 ui:-translate-x-1/2 ui:-translate-y-1/2 ui:rounded-full'
                             />
                         )}
                         <StyledButton
@@ -517,13 +517,13 @@ export const StyledBottomSheet = ({
                         />
                     </div>
                     {title && (
-                        <div className='flex items-center gap-1 px-4'>
+                        <div className='ui:flex ui:items-center ui:gap-1 ui:px-4'>
                             {titleIcon && (
-                                <span aria-hidden='true' className='text-delta-700 flex size-5 shrink-0 items-center justify-center'>
+                                <span aria-hidden='true' className='ui:text-delta-700 ui:flex ui:size-5 ui:shrink-0 ui:items-center ui:justify-center'>
                                     {titleIcon}
                                 </span>
                             )}
-                            <div id={titleId} className='text-delta-800 min-w-0 flex-1 truncate text-lg leading-7 font-semibold'>
+                            <div id={titleId} className='ui:text-delta-800 ui:min-w-0 ui:flex-1 ui:truncate ui:text-lg ui:leading-7 ui:font-semibold'>
                                 {title}
                             </div>
                         </div>
@@ -532,8 +532,8 @@ export const StyledBottomSheet = ({
                 <div
                     ref={setBodyRef}
                     className={cn(
-                        'flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain pt-2 pr-2 pl-4',
-                        hasFooter || extraActions ? 'pb-2' : 'pb-[max(0.5rem,env(safe-area-inset-bottom))]',
+                        'ui:flex ui:min-h-0 ui:flex-1 ui:flex-col ui:gap-4 ui:overflow-y-auto ui:overscroll-contain ui:pt-2 ui:pr-2 ui:pl-4',
+                        hasFooter || extraActions ? 'ui:pb-2' : 'ui:pb-[max(0.5rem,env(safe-area-inset-bottom))]',
                     )}
                 >
                     {resolve(children)}
@@ -541,19 +541,19 @@ export const StyledBottomSheet = ({
                 {hasFooter && (
                     <div
                         className={cn(
-                            'border-t-solid border-delta-200 flex shrink-0 items-start border-t bg-white p-1',
-                            viewResults ? 'justify-between' : 'justify-end',
+                            'ui:border-t-solid ui:border-delta-200 ui:flex ui:shrink-0 ui:items-start ui:border-t ui:bg-white ui:p-1',
+                            viewResults ? 'ui:justify-between' : 'ui:justify-end',
                             // Narrower than a phone: the reset button (second, after view results) wraps
                             // onto its own line, still on the right, instead of being pushed off screen.
-                            'max-xs:flex-wrap max-xs:gap-y-2 max-xs:[&>:nth-child(2)]:ml-auto',
-                            !extraActions && 'pb-[max(0.25rem,env(safe-area-inset-bottom))]',
+                            'ui:max-xs:flex-wrap ui:max-xs:gap-y-2 ui:max-xs:[&>:nth-child(2)]:ml-auto',
+                            !extraActions && 'ui:pb-[max(0.25rem,env(safe-area-inset-bottom))]',
                         )}
                     >
                         {viewResults}
                         {reset}
                         {/* The list behind is inert, so the count has to be announced from here. */}
                         {hasResultCount && (
-                            <span className='sr-only' role='status' aria-live='polite' aria-atomic='true'>
+                            <span className='ui:sr-only' role='status' aria-live='polite' aria-atomic='true'>
                                 {resultsLabel}
                             </span>
                         )}
@@ -562,8 +562,8 @@ export const StyledBottomSheet = ({
                 {extraActions && (
                     <div
                         className={cn(
-                            'flex shrink-0 flex-col items-end bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]',
-                            hasFooter && 'max-xs:pt-1',
+                            'ui:flex ui:shrink-0 ui:flex-col ui:items-end ui:bg-white ui:p-3 ui:pb-[max(0.75rem,env(safe-area-inset-bottom))]',
+                            hasFooter && 'ui:max-xs:pt-1',
                         )}
                     >
                         {extraActions}
@@ -575,13 +575,13 @@ export const StyledBottomSheet = ({
                     <span
                         aria-hidden='true'
                         data-testid={`${dataTest}-skirt`}
-                        className='pointer-events-none absolute inset-x-0 top-full h-lvh bg-white'
+                        className='ui:pointer-events-none ui:absolute ui:inset-x-0 ui:top-full ui:h-lvh ui:bg-white'
                     />
                 )}
                 <span
                     aria-hidden='true'
                     data-testid={`${dataTest}-edge`}
-                    className='pointer-events-none absolute inset-0 rounded-[inherit] [box-shadow:inset_0_0_0_1px_var(--colors-delta-300)]'
+                    className='ui:pointer-events-none ui:absolute ui:inset-0 ui:rounded-[inherit] ui:[box-shadow:inset_0_0_0_1px_var(--colors-delta-300)]'
                 />
                 </div>
             </OverlayBackOwnerContext.Provider>

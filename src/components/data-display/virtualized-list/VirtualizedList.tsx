@@ -60,7 +60,7 @@ export function VirtualizedList<TItem>({
     return (
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable content must be keyboard-focusable (WCAG 2.1.1).
         <div className={className} data-testid={dataTest} ref={scrollRef} tabIndex={0}>
-            <div className='relative w-full' style={{ height: virtualizer.getTotalSize() }}>
+            <div className='ui:relative ui:w-full' style={{ height: virtualizer.getTotalSize() }}>
                 {virtualizer.getVirtualItems().map((virtualItem) => {
                     const item = items[virtualItem.index]
 
@@ -70,7 +70,7 @@ export function VirtualizedList<TItem>({
 
                     return (
                         <div
-                            className='absolute top-0 left-0 w-full'
+                            className='ui:absolute ui:top-0 ui:left-0 ui:w-full'
                             // `data-index` is not decoration: `measureElement` reads it to know which
                             // row it just measured.
                             data-index={virtualItem.index}

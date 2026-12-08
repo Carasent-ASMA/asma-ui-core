@@ -77,7 +77,7 @@ const ToolbarDemo = ({
         : afterSearchActions
 
     return (
-        <div className='rounded-lg border border-delta-200 bg-white p-4' style={{ width }}>
+        <div className='ui:rounded-lg ui:border ui:border-delta-200 ui:bg-white ui:p-4' style={{ width }}>
             <DynamicToolbar
                 title='Workspaces'
                 helperText='Dynamic toolbar improves efficiency'
@@ -104,7 +104,7 @@ const ToolbarDemo = ({
                     />
                 }
             />
-            <div className='mt-4 rounded-md bg-delta-50 p-4 text-sm text-delta-700'>Content preview area</div>
+            <div className='ui:mt-4 ui:rounded-md ui:bg-delta-50 ui:p-4 ui:text-sm ui:text-delta-700'>Content preview area</div>
         </div>
     )
 }
@@ -139,7 +139,7 @@ const WorkspacesToolbarDemo = ({ width, selectedCount = 0 }: { width: number; se
     const [searchValue, setSearchValue] = useState('')
 
     return (
-        <div className='rounded-lg border border-delta-200 bg-white p-4' style={{ width }}>
+        <div className='ui:rounded-lg ui:border ui:border-delta-200 ui:bg-white ui:p-4' style={{ width }}>
             <DynamicToolbar
                 title='Kartlegging'
                 selectedCount={selectedCount}
@@ -225,7 +225,7 @@ export const FullViewSelectionMode: Story = {
  */
 export const ReservedSpaceComparison: Story = {
     render: () => (
-        <div className='flex flex-col gap-6'>
+        <div className='ui:flex ui:flex-col ui:gap-6'>
             <ToolbarDemo width={1180} />
             <ToolbarDemo width={1180} selectedCount={3} />
         </div>
@@ -316,13 +316,13 @@ export const IconOnlyMode: Story = {
  */
 export const NormalActionsHiddenInSelection: Story = {
     render: () => (
-        <div className='flex flex-col gap-6'>
+        <div className='ui:flex ui:flex-col ui:gap-6'>
             <div>
-                <p className='mb-2 text-sm text-delta-600'>Normal mode (normal actions visible):</p>
+                <p className='ui:mb-2 ui:text-sm ui:text-delta-600'>Normal mode (normal actions visible):</p>
                 <ToolbarDemo width={1180} withBeforeFilterAction withExtraAfterSearchAction />
             </div>
             <div>
-                <p className='mb-2 text-sm text-delta-600'>Selection mode (normal actions hidden):</p>
+                <p className='ui:mb-2 ui:text-sm ui:text-delta-600'>Selection mode (normal actions hidden):</p>
                 <ToolbarDemo width={1180} selectedCount={3} withBeforeFilterAction withExtraAfterSearchAction />
             </div>
         </div>
@@ -349,7 +349,7 @@ export const LongSelectionLabel: Story = {
     render: () => {
         const [searchValue, setSearchValue] = useState('')
         return (
-            <div className='rounded-lg border border-delta-200 bg-white p-4' style={{ width: 900 }}>
+            <div className='ui:rounded-lg ui:border ui:border-delta-200 ui:bg-white ui:p-4' style={{ width: 900 }}>
                 <DynamicToolbar
                     title='Very Long Workspace Title That Might Truncate'
                     selectedCount={45}

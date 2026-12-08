@@ -69,7 +69,7 @@ export const StyledDefaultSnackbar = forwardRef<HTMLDivElement, StyledDefaultSna
                     <button
                         type='button'
                         aria-label='close'
-                        className='flex items-center justify-center rounded-[4px] border-0 bg-transparent p-[2px] hover:bg-black/10'
+                        className='ui:flex ui:items-center ui:justify-center ui:rounded-[4px] ui:border-0 ui:bg-transparent ui:p-[2px] ui:hover:bg-black/10'
                         onClick={() => closeSnackbar(id)}
                     >
                         <CloseIcon width={20} height={20} color='#49525F' />

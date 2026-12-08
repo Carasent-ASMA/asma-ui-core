@@ -285,10 +285,10 @@ describe('Listbox keyboard contract', () => {
         const { container } = mount(
             <Listbox value='opt-0' onChange={() => undefined}>
                 <Listbox.Button data-testid='trigger'>opt-0</Listbox.Button>
-                <Listbox.Options className='block h-[60px] overflow-y-auto'>
+                <Listbox.Options className='ui:block ui:h-[60px] ui:overflow-y-auto'>
                     {Array.from({ length: 30 }, (_, index) => (
                         <Listbox.Option key={index} value={`opt-${index}`}>
-                            <span className='block h-5'>{`Option ${index}`}</span>
+                            <span className='ui:block ui:h-5'>{`Option ${index}`}</span>
                         </Listbox.Option>
                     ))}
                 </Listbox.Options>

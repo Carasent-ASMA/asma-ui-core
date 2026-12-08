@@ -24,7 +24,7 @@ const CalendarIcon = (): JSX.Element => (
 )
 
 export const ReadOnlyText = (): JSX.Element => (
-    <div className='m-2.5 flex w-[427px] flex-col gap-10'>
+    <div className='ui:m-2.5 ui:flex ui:w-[427px] ui:flex-col ui:gap-10'>
         <StyledReadOnlyText horizontal title='ID' value='546646' />
         <StyledReadOnlyText title='Start date' value='11.05.2026' startIcon={<CalendarIcon />} />
         <StyledReadOnlyText

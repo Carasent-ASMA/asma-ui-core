@@ -19,7 +19,7 @@ export const StyledIcons: FC<{ height?: number; width?: number }> = ({ height = 
                 label='Filter icons'
                 onChange={(e) => setFilterText(e.target.value)}
             />
-            <div className='mt-2 flex size-full flex-wrap items-center gap-5 bg-gray-100 p-5'>
+            <div className='ui:mt-2 ui:flex ui:size-full ui:flex-wrap ui:items-center ui:gap-5 ui:bg-gray-100 ui:p-5'>
                 <Toaster />
 
                 {icons.map((icon) => (
@@ -27,7 +27,7 @@ export const StyledIcons: FC<{ height?: number; width?: number }> = ({ height = 
                         <button
                             type='button'
                             aria-label={icon?.name}
-                            className='cursor-pointer border-0 bg-transparent'
+                            className='ui:cursor-pointer ui:border-0 ui:bg-transparent'
                             onClick={() => {
                                 toast.success('Copied to clipboard')
                             }}

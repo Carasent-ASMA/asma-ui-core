@@ -68,7 +68,7 @@ const LINK_SIZES = [
     { rowLabel: 'Body base size', size: 'large' as const, text: 'Base link' },
 ]
 
-const cell = 'border border-solid border-delta-200 box-border'
+const cell = 'ui:border ui:border-solid ui:border-delta-200 ui:box-border'
 
 // axe: color-contrast (text/background contrast below the 4.5:1 threshold). ASMA-8136 allowlist - see docs/a11y-allowlist.md
 Link.parameters = { a11y: { test: 'todo' } }
@@ -77,12 +77,12 @@ export const Gallery: StoryObj<typeof meta> = {
     // axe: color-contrast (text/background contrast below the 4.5:1 threshold). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <table className='w-full table-fixed border-collapse text-delta-600'>
-            <thead className='bg-delta-10'>
+        <table className='ui:w-full ui:table-fixed ui:border-collapse ui:text-delta-600'>
+            <thead className='ui:bg-delta-10'>
                 <tr>
-                    <th className={`${cell} w-[160px] p-6 text-left text-delta-800`}>Standalone Links</th>
+                    <th className={`${cell} ui:w-[160px] ui:p-6 ui:text-left ui:text-delta-800`}>Standalone Links</th>
                     {LINK_STATES.map((state) => (
-                        <th key={state} className={`${cell} p-6`}>
+                        <th key={state} className={`${cell} ui:p-6`}>
                             {state}
                         </th>
                     ))}
@@ -90,13 +90,13 @@ export const Gallery: StoryObj<typeof meta> = {
             </thead>
             <tbody>
                 {LINK_SIZES.map(({ rowLabel, size, text }) => (
-                    <tr key={size} className='h-20'>
-                        <th scope='row' className={`${cell} p-6 text-left`}>
+                    <tr key={size} className='ui:h-20'>
+                        <th scope='row' className={`${cell} ui:p-6 ui:text-left`}>
                             {rowLabel}
                         </th>
                         {LINK_STATES.map((state) => (
                             <td key={state} className={cell}>
-                                <div className='flex items-center justify-center'>
+                                <div className='ui:flex ui:items-center ui:justify-center'>
                                     <StyledLink href='#' size={size} content={text} {...STATE_PROPS[state]} />
                                 </div>
                             </td>

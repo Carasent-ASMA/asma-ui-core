@@ -34,8 +34,8 @@ const COLUMNS = [
     { label: 'Pressed', pseudo: 'pseudo-hover', pressed: true },
 ] as const
 
-const th = 'border border-solid border-delta-200 p-3 text-left'
-const td = 'border border-solid border-delta-200 px-3 py-2 align-top'
+const th = 'ui:border ui:border-solid ui:border-delta-200 ui:p-3 ui:text-left'
+const td = 'ui:border ui:border-solid ui:border-delta-200 ui:px-3 ui:py-2 ui:align-top'
 
 const MENU_TYPES = [
     { label: 'Plain', selected: false, disabled: false },
@@ -53,7 +53,7 @@ export const CheckMenuItemStates: Story = {
     // momentary 3.83:1 (accepted risk), asserted per theme in src/a11y/contrast, not to axe's 4.5:1.
     parameters: { a11y: { context: { exclude: ['[data-pressed]'] } } },
     render: () => (
-        <table className='border-collapse text-sm text-delta-600'>
+        <table className='ui:border-collapse ui:text-sm ui:text-delta-600'>
             <thead>
                 <tr>
                     <th className={th}>Type</th>
@@ -76,7 +76,7 @@ export const CheckMenuItemStates: Story = {
                                     <ul
                                         role='menu'
                                         aria-label={`${type.label} ${column.label}`}
-                                        className='m-0 w-48 list-none rounded border border-solid border-delta-200 bg-white p-0 py-1'
+                                        className='ui:m-0 ui:w-48 ui:list-none ui:rounded ui:border ui:border-solid ui:border-delta-200 ui:bg-white ui:p-0 ui:py-1'
                                     >
                                         <CheckMenuItem>Compact</CheckMenuItem>
                                         <CheckMenuItem
@@ -114,15 +114,15 @@ export const ColumnVisibilityRow: Story = {
     // (accepted risk), asserted per theme in src/a11y/contrast, not to axe's 4.5:1.
     parameters: { a11y: { context: { exclude: ['[data-state="Pressed"]'] } } },
     render: () => (
-        <div className='grid grid-cols-3 gap-4 text-sm text-delta-600'>
+        <div className='ui:grid ui:grid-cols-3 ui:gap-4 ui:text-sm ui:text-delta-600'>
             {COLUMNS.map((column) => (
-                <div key={column.label} data-state={column.label} className='flex flex-col gap-1'>
-                    <span className='font-semibold'>{column.label}</span>
+                <div key={column.label} data-state={column.label} className='ui:flex ui:flex-col ui:gap-1'>
+                    <span className='ui:font-semibold'>{column.label}</span>
                     <MarkPressed selector={column.pressed ? '[role="menuitemcheckbox"]' : ':not(*)'}>
                         <ul
                             role='menu'
                             aria-label={`Column settings, ${column.label}`}
-                            className='m-0 w-56 list-none rounded border border-solid border-delta-200 bg-white px-0 py-2'
+                            className='ui:m-0 ui:w-56 ui:list-none ui:rounded ui:border ui:border-solid ui:border-delta-200 ui:bg-white ui:px-0 ui:py-2'
                         >
                             {VISIBILITY_ROWS.map((row) => {
                                 const labelId = `visibility-${column.label}-${row.checked ? 'shown' : 'hidden'}`
@@ -133,9 +133,9 @@ export const ColumnVisibilityRow: Story = {
                                             aria-checked={row.checked}
                                             aria-labelledby={labelId}
                                             tabIndex={-1}
-                                            className={cn(headerStyles['table-action-item'], 'cursor-pointer')}
+                                            className={cn(headerStyles['table-action-item'], 'ui:cursor-pointer')}
                                         >
-                                            <span className='px-1'>
+                                            <span className='ui:px-1'>
                                                 <StyledCheckbox
                                                     decorative
                                                     dataTest={labelId}
@@ -146,7 +146,7 @@ export const ColumnVisibilityRow: Story = {
                                                     className={headerStyles['column-checkbox']}
                                                 />
                                             </span>
-                                            <span id={labelId} className='font-roboto text-base text-delta-700'>
+                                            <span id={labelId} className='ui:font-roboto ui:text-base ui:text-delta-700'>
                                                 {row.label}
                                             </span>
                                         </div>

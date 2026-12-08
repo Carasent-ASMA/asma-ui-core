@@ -281,34 +281,34 @@ export const StyledChip = forwardRef<HTMLDivElement, StyledChipProps>(
                     // pixel, including ReactNode labels whose first line is not 24px. A wrapped
                     // label switches to `items-start`, drops the vertical padding (which only
                     // centered the one-line row) and puts the slots on the first line below.
-                    'border-delta-300 text-delta-700 box-border inline-flex gap-1 rounded-[25px] border border-solid bg-white text-base',
-                    labelWraps ? 'items-start py-0' : 'items-center',
-                    !consumerSetsWidth && 'w-fit',
-                    !consumerSetsMaxWidth && 'max-w-full',
-                    size === 'small' ? 'h-6' : 'h-8',
+                    'ui:border-delta-300 ui:text-delta-700 ui:box-border ui:inline-flex ui:gap-1 ui:rounded-[25px] ui:border ui:border-solid ui:bg-white ui:text-base',
+                    labelWraps ? 'ui:items-start ui:py-0' : 'ui:items-center',
+                    !consumerSetsWidth && 'ui:w-fit',
+                    !consumerSetsMaxWidth && 'ui:max-w-full',
+                    size === 'small' ? 'ui:h-6' : 'ui:h-8',
                     // A label that does not fit below 320px lets the chip grow. `max-xs:py-0`
                     // keeps a one-line narrow chip at its old 24/32px height.
-                    'max-xs:h-auto max-xs:py-0',
-                    size === 'small' ? 'max-xs:min-h-6' : 'max-xs:min-h-8',
-                    readOnly && 'pointer-events-none',
+                    'ui:max-xs:h-auto ui:max-xs:py-0',
+                    size === 'small' ? 'ui:max-xs:min-h-6' : 'ui:max-xs:min-h-8',
+                    readOnly && 'ui:pointer-events-none',
                     // A focusable disabled chip keeps its pointer events so the not-allowed cursor shows;
                     // activation is already blocked because the handlers are removed while disabled.
-                    disabled && 'opacity-[0.38]',
+                    disabled && 'ui:opacity-[0.38]',
                     // A focusable disabled chip takes taps (its reason opens), so it gets the touch fixes: no grey flash.
-                    disabled && (focusableDisabled ? 'asma-touch-ready cursor-not-allowed' : 'pointer-events-none'),
+                    disabled && (focusableDisabled ? 'asma-touch-ready ui:cursor-not-allowed' : 'ui:pointer-events-none'),
                     interactive &&
                         cn(
-                            'cursor-pointer outline-none',
+                            'ui:cursor-pointer ui:outline-none',
                             // ASMA-8220 touch fixes; no `asma-touch-target`: the h-6/h-8 heights are the Figma chip.
                             'asma-touch-ready',
                             // ASMA-9003 pressed look; the booster beats the hover and selected-radio fills.
                             // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
-                            'data-[pressed]:text-gama-700 [&[data-chip][role][data-pressed]]:bg-gama-200 data-press-released:transition-colors data-press-released:duration-150 data-press-released:ease-[ease-out] data-pressed:[--control-pressed-accent:var(--colors-gama-700)] forced-colors:data-pressed:[outline:2px_solid_Highlight]! forced-colors:data-pressed:-outline-offset-2!',
+                            'ui:data-[pressed]:text-gama-700 ui:[&[data-chip][role][data-pressed]]:bg-gama-200 ui:data-press-released:transition-colors ui:data-press-released:duration-150 ui:data-press-released:ease-[ease-out] ui:data-pressed:[--control-pressed-accent:var(--colors-gama-700)] ui:forced-colors:data-pressed:[outline:2px_solid_Highlight]! ui:forced-colors:data-pressed:-outline-offset-2!',
                         ),
                     // Figma Hovered (every Type, e.g. 18832-25540): fill bg/hover-default #f0f2f4
                     // (delta-50); the border stays border/outline (delta-300). A deletable chip is
                     // hoverable too — Figma draws Standard/User/Group tags with Clear in this state.
-                    (interactive || (hasDelete && !disabled)) && 'data-[hovered]:bg-delta-50 hover:bg-delta-50',
+                    (interactive || (hasDelete && !disabled)) && 'ui:data-[hovered]:bg-delta-50 ui:hover:bg-delta-50',
                     styles['focus-ring'],
                     classes?.root,
                     className,
@@ -318,11 +318,11 @@ export const StyledChip = forwardRef<HTMLDivElement, StyledChipProps>(
                 {startSlot && (
                     <span
                         className={cn(
-                            'flex shrink-0 items-center justify-center',
-                            size === 'small' ? 'h-[18px] w-[18px]' : 'h-6 w-6',
+                            'ui:flex ui:shrink-0 ui:items-center ui:justify-center',
+                            size === 'small' ? 'ui:h-[18px] ui:w-[18px]' : 'ui:h-6 ui:w-6',
                             // Wrapped label: centre the 18px slot (small) / 24px slot (medium) on
                             // the first 24px label line (1px border + 2px / 3px).
-                            labelWraps && (size === 'small' ? 'mt-0.5' : 'mt-[3px]'),
+                            labelWraps && (size === 'small' ? 'ui:mt-0.5' : 'ui:mt-[3px]'),
                             avatar ? classes?.avatar : classes?.icon,
                         )}
                     >
@@ -332,12 +332,12 @@ export const StyledChip = forwardRef<HTMLDivElement, StyledChipProps>(
                 <span
                     ref={labelRef}
                     className={cn(
-                        'min-w-0 truncate',
-                        'max-xs:hyphens-auto max-xs:whitespace-normal max-xs:[overflow-wrap:anywhere]!',
+                        'ui:min-w-0 ui:truncate',
+                        'ui:max-xs:hyphens-auto ui:max-xs:whitespace-normal ui:max-xs:[overflow-wrap:anywhere]!',
                         // Wrapped label: small centres its 24px line with a -1px pair of margins;
                         // medium reserves 3px above and below. A consumer can force a wrap at any
                         // width; a one-line chip keeps the original centered row and padding.
-                        labelWraps && (size === 'small' ? '-my-px' : 'py-[3px]'),
+                        labelWraps && (size === 'small' ? 'ui:-my-px' : 'ui:py-[3px]'),
                         classes?.label,
                     )}
                 >
@@ -357,11 +357,11 @@ export const StyledChip = forwardRef<HTMLDivElement, StyledChipProps>(
                         className={cn(
                             // Its focus indication is intentionally painted by the parent (via
                             // `:has(button:focus-visible)`), matching the Figma state without a second button ring.
-                            'border-delta-100 bg-delta-50 text-delta-700 flex shrink-0 items-center justify-center rounded-full border border-solid p-0 [outline:none]',
-                            size === 'small' ? 'h-[18px] w-[18px]' : 'h-5 w-5',
+                            'ui:border-delta-100 ui:bg-delta-50 ui:text-delta-700 ui:flex ui:shrink-0 ui:items-center ui:justify-center ui:rounded-full ui:border ui:border-solid ui:p-0 ui:[outline:none]',
+                            size === 'small' ? 'ui:h-[18px] ui:w-[18px]' : 'ui:h-5 ui:w-5',
                             // Wrapped label: first-line alignment, same rule as the start slot
                             // (18px centre = 1px border + 2px; 20px centre = 1px border + 5px).
-                            labelWraps && (size === 'small' ? 'mt-0.5' : 'mt-[5px]'),
+                            labelWraps && (size === 'small' ? 'ui:mt-0.5' : 'ui:mt-[5px]'),
                             classes?.deleteIcon,
                         )}
                     >
@@ -369,7 +369,7 @@ export const StyledChip = forwardRef<HTMLDivElement, StyledChipProps>(
                             <CloseIcon
                                 height={size === 'small' ? 14 : 16}
                                 width={size === 'small' ? 14 : 16}
-                                className='min-w-0 shrink-0'
+                                className='ui:min-w-0 ui:shrink-0'
                             />
                         )}
                     </button>

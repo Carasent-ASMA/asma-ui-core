@@ -58,9 +58,9 @@ export const Paper = ({
         component as string,
         {
             className: clsx(
-                'bg-white text-[rgba(0,0,0,0.87)]',
-                !square && 'rounded-[4px]',
-                variant === 'outlined' && 'border border-solid border-[rgba(0,0,0,0.12)]',
+                'ui:bg-white ui:text-[rgba(0,0,0,0.87)]',
+                !square && 'ui:rounded-[4px]',
+                variant === 'outlined' && 'ui:border ui:border-solid ui:border-[rgba(0,0,0,0.12)]',
                 className,
             ),
             style: mergedStyle,

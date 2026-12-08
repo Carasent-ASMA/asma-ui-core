@@ -46,17 +46,17 @@ export const StyledSelectItem = ({
             // ASMA-8220 (TB-14) touch fixes; also covers CountryCodeOptions, which renders this component.
             'asma-touch-ready',
             // h40 = py8 + Body Base lh24.
-            'relative box-border flex min-h-10 items-center gap-1 py-2 pr-4 pl-2 text-base outline-none not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]',
+            'ui:relative ui:box-border ui:flex ui:min-h-10 ui:items-center ui:gap-1 ui:py-2 ui:pr-4 ui:pl-2 ui:text-base ui:outline-none ui:not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]',
             disabled
-                ? 'text-delta-300 cursor-not-allowed'
+                ? 'ui:text-delta-300 ui:cursor-not-allowed'
                 : cn(
                       // Figma Menus item: hover bg/hover-default; selected bg/selected, hovered bg/hover-selected.
-                      'group/option text-delta-700 cursor-pointer',
-                      selected ? 'hover:bg-gama-50' : 'hover:bg-delta-50',
+                      'ui:group/option ui:text-delta-700 ui:cursor-pointer',
+                      selected ? 'ui:hover:bg-gama-50' : 'ui:hover:bg-delta-50',
                       // ASMA-9003: the menu item's pressed look. @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
-                      'data-[pressed]:text-gama-700 [&[data-pressed][role]]:bg-gama-200 data-press-released:transition-colors data-press-released:duration-150 data-press-released:ease-[ease-out] data-pressed:[--control-pressed-accent:var(--colors-gama-700)] forced-colors:data-pressed:[outline:2px_solid_Highlight]! forced-colors:data-pressed:-outline-offset-2!',
+                      'ui:data-[pressed]:text-gama-700 ui:[&[data-pressed][role]]:bg-gama-200 ui:data-press-released:transition-colors ui:data-press-released:duration-150 ui:data-press-released:ease-[ease-out] ui:data-pressed:[--control-pressed-accent:var(--colors-gama-700)] ui:forced-colors:data-pressed:[outline:2px_solid_Highlight]! ui:forced-colors:data-pressed:-outline-offset-2!',
                   ),
-            selected && 'bg-gama-25',
+            selected && 'ui:bg-gama-25',
             className,
         )}
     >
@@ -65,19 +65,19 @@ export const StyledSelectItem = ({
             <span
                 aria-hidden='true'
                 data-select-active-indicator
-                className='border-l-solid border-focus-ring pointer-events-none absolute inset-y-0 left-0 border-l-[3px]'
+                className='ui:border-l-solid ui:border-focus-ring ui:pointer-events-none ui:absolute ui:inset-y-0 ui:left-0 ui:border-l-[3px]'
             />
         )}
-        <span className='flex w-5 justify-center'>
+        <span className='ui:flex ui:w-5 ui:justify-center'>
             {selected && (
                 <CheckIcon
                     width={20}
                     height={20}
-                    className='text-gama-500 group-data-[pressed]/option:text-gama-700 group-data-press-released/option:transition-colors group-data-press-released/option:duration-150 group-data-press-released/option:ease-[ease-out]'
+                    className='ui:text-gama-500 ui:group-data-[pressed]/option:text-gama-700 ui:group-data-press-released/option:transition-colors ui:group-data-press-released/option:duration-150 ui:group-data-press-released/option:ease-[ease-out]'
                 />
             )}
         </span>
         {/* Two lines, then ellipsis (ASMA-7847) — see StyledSelectAutocomplete's option label. */}
-        <span className='line-clamp-2 min-w-0 flex-1 wrap-break-word'>{children}</span>
+        <span className='ui:line-clamp-2 ui:min-w-0 ui:flex-1 ui:wrap-break-word'>{children}</span>
     </li>
 )

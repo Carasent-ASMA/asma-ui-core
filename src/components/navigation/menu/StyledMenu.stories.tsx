@@ -49,9 +49,9 @@ export const Gallery: Story = {
     // The pressed row is held to the momentary 3.83:1 (theme contrast gate), not axe's 4.5:1.
     parameters: { a11y: { context: { include: ['body'], exclude: ['[data-pressed]'] } } },
     render: () => (
-        <div className='flex items-start gap-8' style={{ width: 520 }}>
+        <div className='ui:flex ui:items-start ui:gap-8' style={{ width: 520 }}>
             <MarkPressed selector='[role="menuitem"]:nth-child(3)'>
-                <StyledMenuList className='w-60'>
+                <StyledMenuList className='ui:w-60'>
                     <StyledMenuItem>Enabled</StyledMenuItem>
                     <StyledMenuItem className='pseudo-hover'>Hovered</StyledMenuItem>
                     <StyledMenuItem className='pseudo-hover'>Pressed</StyledMenuItem>
@@ -59,7 +59,7 @@ export const Gallery: Story = {
                     <StyledMenuItem disabled>Disabled</StyledMenuItem>
                 </StyledMenuList>
             </MarkPressed>
-            <StyledMenuList className='w-60'>
+            <StyledMenuList className='ui:w-60'>
                 <StyledMenuItem>Free option</StyledMenuItem>
                 <StyledMenuItem selected tooltip='Already in use'>
                     Taken option
@@ -82,9 +82,9 @@ export const DisabledItemReachable: Story = {
             <StyledMenuList autoFocus>
                 <StyledMenuItem>Rename</StyledMenuItem>
                 <StyledMenuItem disabled onClick={onArchive}>
-                    <span className='flex flex-col'>
+                    <span className='ui:flex ui:flex-col'>
                         <span>Archive</span>
-                        <span className='text-sm'>A shared template cannot be changed here</span>
+                        <span className='ui:text-sm'>A shared template cannot be changed here</span>
                     </span>
                 </StyledMenuItem>
                 <StyledMenuItem>Delete</StyledMenuItem>
@@ -122,12 +122,12 @@ const StyledMenuExample: FC<{ args: Partial<MenuProps> }> = ({ args }) => {
 
     return (
         <>
-            <div className='mb-8 mt-4 flex flex-col'>
+            <div className='ui:mb-8 ui:mt-4 ui:flex ui:flex-col'>
                 <StyledTypography variant='h6'>Standard Menu</StyledTypography>
                 <StyledButton
                     dataTest='test'
                     id='basic-button'
-                    className='self-start'
+                    className='ui:self-start'
                     aria-controls={open ? 'basic-menu' : undefined}
                     aria-haspopup='true'
                     aria-expanded={open ? 'true' : undefined}
@@ -151,36 +151,36 @@ const StyledMenuExample: FC<{ args: Partial<MenuProps> }> = ({ args }) => {
                 </StyledMenu>
             </div>
 
-            <div className='mt-4 flex flex-col'>
+            <div className='ui:mt-4 ui:flex ui:flex-col'>
                 <StyledTypography variant='h6'>Standard Icon Menu</StyledTypography>
-                <StyledMenuList className='bg-gama-50'>
+                <StyledMenuList className='ui:bg-gama-50'>
                     <StyledMenuItem>
-                        <span className='flex min-w-14'>
+                        <span className='ui:flex ui:min-w-14'>
                             <ContentCutIcon width={20} height={20} />
                         </span>
-                        <span className='flex-1'>Cut</span>
-                        <span className='text-sm text-delta-500'>⌘X</span>
+                        <span className='ui:flex-1'>Cut</span>
+                        <span className='ui:text-sm ui:text-delta-500'>⌘X</span>
                     </StyledMenuItem>
                     <StyledMenuItem>
-                        <span className='flex min-w-14'>
+                        <span className='ui:flex ui:min-w-14'>
                             <ContentCopyIcon width={20} height={20} />
                         </span>
-                        <span className='flex-1'>Copy</span>
-                        <span className='text-sm text-delta-500'>⌘C</span>
+                        <span className='ui:flex-1'>Copy</span>
+                        <span className='ui:text-sm ui:text-delta-500'>⌘C</span>
                     </StyledMenuItem>
                     <StyledMenuItem>
-                        <span className='flex min-w-14'>
+                        <span className='ui:flex ui:min-w-14'>
                             <ContentPasteIcon width={20} height={20} />
                         </span>
-                        <span className='flex-1'>Paste</span>
-                        <span className='text-sm text-delta-500'>⌘V</span>
+                        <span className='ui:flex-1'>Paste</span>
+                        <span className='ui:text-sm ui:text-delta-500'>⌘V</span>
                     </StyledMenuItem>
-                    <hr className='m-0 border-0 border-t border-solid border-delta-200' />
+                    <hr className='ui:m-0 ui:border-0 ui:border-t ui:border-solid ui:border-delta-200' />
                     <StyledMenuItem>
-                        <span className='flex min-w-14'>
+                        <span className='ui:flex ui:min-w-14'>
                             <CloudIcon width={20} height={20} />
                         </span>
-                        <span className='flex-1'>Web Clipboard</span>
+                        <span className='ui:flex-1'>Web Clipboard</span>
                     </StyledMenuItem>
                 </StyledMenuList>
             </div>

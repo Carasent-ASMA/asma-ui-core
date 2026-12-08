@@ -57,7 +57,7 @@ const meta = {
     // Single cards sit in a list-width column; `wide` stories lay out several cards themselves.
     decorators: [
         (Story, { parameters }) => (
-            <div className={parameters['wide'] ? undefined : 'max-w-[37.5rem]'} onClickCapture={logLinkClick}>
+            <div className={parameters['wide'] ? undefined : 'ui:max-w-[37.5rem]'} onClickCapture={logLinkClick}>
                 {Story()}
             </div>
         ),
@@ -78,7 +78,7 @@ export const FullyClickable: Story = {
  */
 export const PartiallyClickable: Story = {
     render: () => (
-        <div className='flex flex-col gap-2'>
+        <div className='ui:flex ui:flex-col ui:gap-2'>
             <WorkspaceCard />
             <WorkspaceCard canShare={false} />
         </div>
@@ -114,7 +114,7 @@ const OpensDialogExample = (): JSX.Element => {
                 label='Consent'
                 locale='en'
             >
-                <p className='m-0 p-4 text-base leading-6 text-delta-800'>The consent opens here, on the same page.</p>
+                <p className='ui:m-0 ui:p-4 ui:text-base ui:leading-6 ui:text-delta-800'>The consent opens here, on the same page.</p>
             </MinimizableDialogV2>
         </>
     )
@@ -146,7 +146,7 @@ export const Unread: Story = {
 /** Ad Opus title chevron, with and without the `titleChevron` prop. */
 export const TitleChevronToggle: Story = {
     render: () => (
-        <div className='flex flex-col gap-2'>
+        <div className='ui:flex ui:flex-col ui:gap-2'>
             {[true, false].map((titleChevron) => (
                 <Card
                     key={String(titleChevron)}
@@ -216,8 +216,8 @@ export const CustomMenuPopover: Story = {
         menu: {
             render: ({ anchorEl, open, close }) => (
                 <StyledPopover open={open} anchorEl={anchorEl} onClose={close}>
-                    <div className='flex max-w-72 flex-col gap-2 p-4'>
-                        <p className='m-0 text-base leading-6 text-delta-800'>The document is shared with your therapist.</p>
+                    <div className='ui:flex ui:max-w-72 ui:flex-col ui:gap-2 ui:p-4'>
+                        <p className='ui:m-0 ui:text-base ui:leading-6 ui:text-delta-800'>The document is shared with your therapist.</p>
                         <StyledButton dataTest='card-custom-menu-close' variant='outlined' onClick={close}>
                             Close
                         </StyledButton>
@@ -235,10 +235,10 @@ const SelectModeExample = (): JSX.Element => {
 
     // The count and the bulk-actions bar are the app's own, in its own design; the list only reports the checked ids.
     return (
-        <div className='flex flex-col gap-2'>
-            <p className='m-0 text-sm leading-5 text-delta-600'>{ITEMS.length} items</p>
+        <div className='ui:flex ui:flex-col ui:gap-2'>
+            <p className='ui:m-0 ui:text-sm ui:leading-5 ui:text-delta-600'>{ITEMS.length} items</p>
             {checkedIds.length > 0 && (
-                <div className='flex items-center gap-4 rounded-lg bg-delta-50 px-4 py-2 text-base text-delta-800'>
+                <div className='ui:flex ui:items-center ui:gap-4 ui:rounded-lg ui:bg-delta-50 ui:px-4 ui:py-2 ui:text-base ui:text-delta-800'>
                     {checkedIds.length} selected
                     <StyledButton dataTest='bulk-archive' variant='outlined' size='small'>
                         Archive
@@ -281,7 +281,7 @@ const ListStatesExample = (): JSX.Element => {
             getId={(item) => item}
             cardHeadingLevel={3}
             statusMessage={message}
-            empty={<p className='m-0 text-base text-delta-700'>No modules yet. They show up here when your therapist sends them.</p>}
+            empty={<p className='ui:m-0 ui:text-base ui:text-delta-700'>No modules yet. They show up here when your therapist sends them.</p>}
             renderCard={(item) => (
                 <Card
                     dataTest={`card-${item}`}
@@ -320,9 +320,9 @@ const OWN_LIST_KEYS: AdVocaTypeKey[] = ['module', 'document', 'questionnaire']
  */
 export const OwnList: Story = {
     render: () => (
-        <div className='flex flex-col gap-2'>
-            <p className='m-0 text-sm leading-5 text-delta-600'>{OWN_LIST_KEYS.length} items</p>
-            <ul className='m-0 flex list-none flex-col gap-2 p-0'>
+        <div className='ui:flex ui:flex-col ui:gap-2'>
+            <p className='ui:m-0 ui:text-sm ui:leading-5 ui:text-delta-600'>{OWN_LIST_KEYS.length} items</p>
+            <ul className='ui:m-0 ui:flex ui:list-none ui:flex-col ui:gap-2 ui:p-0'>
                 {OWN_LIST_KEYS.map((key) => (
                     <li key={key}>
                         <Card {...adVocaCardProps(key, `own-list-${key}`)} headingLevel={3} />
@@ -341,8 +341,8 @@ export const Loading: Story = {
 /** A pinned bar reserves its height as scroll padding, so a focused card is never hidden under it (PIN-8, 2.4.11). */
 export const PinnedHeader: Story = {
     render: () => (
-        <div className='h-[20rem] overflow-auto p-1 [scroll-padding-top:3.5rem]'>
-            <div className='sticky top-0 z-10 flex h-14 items-center bg-white px-4 text-base font-semibold shadow'>My modules</div>
+        <div className='ui:h-[20rem] ui:overflow-auto ui:p-1 ui:[scroll-padding-top:3.5rem]'>
+            <div className='ui:sticky ui:top-0 ui:z-10 ui:flex ui:h-14 ui:items-center ui:bg-white ui:px-4 ui:text-base ui:font-semibold ui:shadow'>My modules</div>
             <CardList
                 dataTest='card-list-pinned'
                 items={ITEMS}
@@ -384,7 +384,7 @@ const CardInsideWorkspace = ({ selectable }: { selectable: boolean }): JSX.Eleme
 export const AllTypes: Story = {
     parameters: { wide: true },
     render: () => (
-        <ul className='m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(18rem,100%),37.5rem))] gap-2 p-0'>
+        <ul className='ui:m-0 ui:grid ui:list-none ui:grid-cols-[repeat(auto-fill,minmax(min(18rem,100%),37.5rem))] ui:gap-2 ui:p-0'>
             {AD_VOCA_KEYS.map((key) => (
                 <li key={key}>
                     <Card {...adVocaCardProps(key, `card-type-${key}`)} />
@@ -412,7 +412,7 @@ export const AllTypes: Story = {
 export const Narrow320: Story = {
     parameters: { wide: true },
     render: () => (
-        <ul className='m-0 flex w-[320px] list-none flex-col gap-2 p-0'>
+        <ul className='ui:m-0 ui:flex ui:w-[320px] ui:list-none ui:flex-col ui:gap-2 ui:p-0'>
             {AD_VOCA_KEYS.map((key) => (
                 <li key={key}>
                     <Card {...adVocaCardProps(key, `card-narrow-${key}`)} title={`${LONG_TITLE} ${LONG_TITLE}`} />
@@ -467,12 +467,12 @@ export const Gallery: Story = {
         },
     },
     render: () => (
-        <table className='w-max border-collapse'>
+        <table className='ui:w-max ui:border-collapse'>
             <thead>
                 <tr>
-                    <th className='p-2 text-left text-sm text-delta-600'>Type</th>
+                    <th className='ui:p-2 ui:text-left ui:text-sm ui:text-delta-600'>Type</th>
                     {GALLERY_COLUMNS.map((column) => (
-                        <th key={column.key} className='p-2 text-left text-sm text-delta-600'>
+                        <th key={column.key} className='ui:p-2 ui:text-left ui:text-sm ui:text-delta-600'>
                             {column.label}
                         </th>
                     ))}
@@ -481,9 +481,9 @@ export const Gallery: Story = {
             <tbody>
                 {AD_VOCA_KEYS.map((row) => (
                     <tr key={row}>
-                        <th className='p-2 text-left align-top text-sm text-delta-600'>{row}</th>
+                        <th className='ui:p-2 ui:text-left ui:align-top ui:text-sm ui:text-delta-600'>{row}</th>
                         {GALLERY_COLUMNS.map((column) => (
-                            <td key={column.key} className='min-w-[22rem] p-2 align-top' data-state={column.key}>
+                            <td key={column.key} className='ui:min-w-[22rem] ui:p-2 ui:align-top' data-state={column.key}>
                                 <Card {...adVocaCardProps(row, `gallery-${row}-${column.key}`)} {...column.props} {...disabledBody(row, column.key)} headingLevel={4} />
                             </td>
                         ))}

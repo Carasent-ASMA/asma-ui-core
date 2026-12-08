@@ -64,7 +64,7 @@ const nameRows: Entry[] = ['Åse', 'ole', 'Ole', 'Zara', 'Ærlig', 'Øyvind', 'a
 export const SmallTableTextSort: Story = {
     loaders: [clearStorage],
     render: () => (
-        <div className='w-[320px]'>
+        <div className='ui:w-[320px]'>
             <StyledTable columns={nameColumns} data={nameRows} hideFooter locale='no' />
         </div>
     ),
@@ -103,7 +103,7 @@ const emptyRows: Entry[] = [
 export const EmptiesLast: Story = {
     loaders: [clearStorage],
     render: () => (
-        <div className='w-[420px]'>
+        <div className='ui:w-[420px]'>
             <StyledTable columns={emptyColumns} data={emptyRows} hideFooter locale='en' />
         </div>
     ),
@@ -168,7 +168,7 @@ const tieRows: Entry[] = [
 export const StableTies: Story = {
     loaders: [clearStorage],
     render: () => (
-        <div className='w-[560px]'>
+        <div className='ui:w-[560px]'>
             <StyledTable columns={tieColumns} data={tieRows} hideFooter locale='en' />
         </div>
     ),
@@ -221,7 +221,7 @@ const directionRows: Entry[] = [
 export const FirstSortDirection: Story = {
     loaders: [clearStorage],
     render: () => (
-        <div className='w-[460px]'>
+        <div className='ui:w-[460px]'>
             <StyledTable columns={directionColumns} data={directionRows} hideFooter locale='en' />
         </div>
     ),
@@ -258,7 +258,7 @@ const PersistedTable = (): JSX.Element => {
     })
 
     return (
-        <div className='w-[460px]'>
+        <div className='ui:w-[460px]'>
             <StyledTable
                 columns={directionColumns}
                 data={directionRows}

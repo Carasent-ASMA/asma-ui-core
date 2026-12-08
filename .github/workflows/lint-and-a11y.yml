@@ -61,8 +61,9 @@ jobs:
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
             # `pnpm build` now ends in scripts/check-package-css.mjs: the library-only CSS must
-            # contain the 14 frozen app-compat rules, the expected order, no sampled story/test
-            # classes and exactly the checked-in class list. Run it on PRs, not only on publish.
+            # carry only `ui:` utilities, the listed global classes and stable module classes, no
+            # sampled story/test classes and exactly the checked-in class list. Run it on PRs, not
+            # only on publish.
             - name: Build package and guard CSS output
               run: pnpm build
 

@@ -11,13 +11,13 @@ export const RenderSubRows: React.FC<{ subRows: Participant[]; rowHeight: number
 
     return (
         <tr
-            className='relative top-0'
+            className='ui:relative ui:top-0'
             style={{
                 height: `${subRows.length * (rowHeight + 0.8)}px`,
             }}
         >
-            <td className='border-b-delta-300 absolute inset-x-0 top-0 flex h-full overflow-hidden border-b border-solid p-0'>
-                <div className='m-0 w-full p-0'>
+            <td className='ui:border-b-delta-300 ui:absolute ui:inset-x-0 ui:top-0 ui:flex ui:h-full ui:overflow-hidden ui:border-b ui:border-solid ui:p-0'>
+                <div className='ui:m-0 ui:w-full ui:p-0'>
                     <StyledTable<Participant>
                         data={subRows}
                         columns={columns}
@@ -28,7 +28,7 @@ export const RenderSubRows: React.FC<{ subRows: Participant[]; rowHeight: number
                                 fullName: true,
                             },
                         }}
-                        className='w-fit'
+                        className='ui:w-fit'
                         // enableResizing
                         state={{
                             rowSelection,

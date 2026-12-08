@@ -2,7 +2,14 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { MODULE_CLASS, classNames, moduleClassErrors } from './check-package-css.mjs'
+import {
+    GLOBAL_CLASSES,
+    MODULE_CLASS,
+    classNames,
+    moduleClassErrors,
+    prefixErrors,
+    structuralErrors,
+} from './check-package-css.mjs'
 import { createScopedNameGenerator } from './css-module-name.mjs'
 
 const STABLE = '.asma-ui-core_StyledCheckbox_Checkbox_38661c94{display:flex}'
@@ -43,5 +50,52 @@ describe('moduleClassErrors (ASMA-9277)', () => {
     it('fails when no stable module name is emitted at all', () => {
         const errors = moduleClassErrors(classNames('.mt-4{margin-top:1rem}'))
         assert.deepEqual(errors, ['no asma-ui-core_* CSS-module class names found'])
+    })
+})
+
+// A package stylesheet that passes: every global, a stable module class and a prefixed utility.
+const BASE =
+    [...GLOBAL_CLASSES].map((name) => `.${name}{color:inherit}`).join('') +
+    STABLE +
+    '.ui\\:flex{display:flex!important}.ui\\:hover\\:bg-delta-100:hover{background:red!important}'
+
+describe('structuralErrors (ASMA-9277)', () => {
+    it('accepts prefixed utilities, the listed globals and stable module names', () => {
+        assert.deepEqual(structuralErrors(classNames(BASE), ['mt-4', 'asma-touch-ready']), [])
+    })
+
+    it('reads no class out of an at-rule prelude', () => {
+        const names = classNames(`@media (width<=743.98px){.ui\\:py-0{padding:0}}${BASE}`)
+        assert.ok(!names.has('98px'))
+        assert.ok(names.has('ui:py-0'))
+    })
+
+    it('fails on an unprefixed utility rule (seeded defect)', () => {
+        const errors = structuralErrors(classNames(`${BASE}.flex{display:flex!important}`))
+        assert.equal(errors.length, 1)
+        assert.match(errors[0], /1 classes without the ui: prefix.*: flex$/)
+    })
+
+    it('fails on a variant utility that lost its ui: prefix (seeded defect)', () => {
+        const errors = structuralErrors(classNames(`${BASE}.hover\\:bg-delta-100:hover{background:red!important}`))
+        assert.equal(errors.length, 1)
+        assert.match(errors[0], /without the ui: prefix.*hover:bg-delta-100/)
+    })
+
+    it('fails on a 3.156.0 utility that is back without the prefix (seeded defect)', () => {
+        const errors = prefixErrors(classNames(`${BASE}.mt-4{margin-top:1rem!important}`), ['mt-4', 'asma-touch-ready'])
+        assert.equal(errors.length, 2)
+        assert.match(errors[1], /1 utilities from 3\.156\.0 are back without the prefix: mt-4$/)
+    })
+
+    it('fails on a content-hashed module class (seeded defect)', () => {
+        const errors = structuralErrors(classNames(`${BASE}._Name_abcde_1{color:red}`))
+        assert.equal(errors.length, 1)
+        assert.match(errors[0], /content-hashed CSS-module class names.*_Name_abcde_1/)
+    })
+
+    it('fails when a listed global is no longer emitted', () => {
+        const errors = structuralErrors(classNames(BASE.replace('.rdp-custom-caption{color:inherit}', '')))
+        assert.deepEqual(errors, ['GLOBAL_CLASSES lists classes the package no longer emits: rdp-custom-caption'])
     })
 })

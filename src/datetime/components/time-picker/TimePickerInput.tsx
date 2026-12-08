@@ -126,7 +126,7 @@ export const TimePickerInput: React.FC<
                                 height={24}
                                 // DS field trailing icon = delta-700 (matches select/autocomplete chevrons
                                 // + search-field icons); delta-800 read as near-black. Muted when disabled.
-                                className={disabled ? 'text-delta-300' : 'text-delta-700'}
+                                className={disabled ? 'ui:text-delta-300' : 'ui:text-delta-700'}
                                 onClick={(event: ReactMouseEvent<SVGSVGElement>) => {
                                     event.stopPropagation()
                                     if (!disabled && !readOnly) popupState.open(event)
@@ -136,8 +136,8 @@ export const TimePickerInput: React.FC<
                     },
                     formHelperText: {
                         className: hasError
-                            ? 'ml-0 mr-[14px] mt-1 leading-[23.24px]'
-                            : 'mx-[14px] mt-1 leading-[23.24px]',
+                            ? 'ui:ml-0 ui:mr-[14px] ui:mt-1 ui:leading-[23.24px]'
+                            : 'ui:mx-[14px] ui:mt-1 ui:leading-[23.24px]',
                         hideErrorIcon: true,
                     },
                 }}

@@ -50,7 +50,7 @@ const consumerColumns: ColumnDef<TableRow>[] = [
         fixedLeft: true,
         size: 280,
         // consumer-style 12px gutters: 12 + 24 + 12 = 48 collapsed, grows on wrap
-        cell: ({ row }) => <div className='py-[12px]'>{row.original.name}</div>,
+        cell: ({ row }) => <div className='ui:py-[12px]'>{row.original.name}</div>,
     },
     {
         accessorKey: 'description',
@@ -75,8 +75,8 @@ const TableFixture = (): JSX.Element => {
     })
 
     return (
-        <div className='w-[600px]'>
-            <div className='mb-2 flex gap-2'>
+        <div className='ui:w-[600px]'>
+            <div className='ui:mb-2 ui:flex ui:gap-2'>
                 <button type='button' onClick={() => tableRef.current?.setColumnSizing({ name: 50 })}>
                     Set below minimum
                 </button>
@@ -95,7 +95,7 @@ const TableFixture = (): JSX.Element => {
                 hideFooter
                 initialState={{ columnVisibility: { select: true } }}
                 rowHeight={48}
-                tableClassName='flex-1 overflow-auto'
+                tableClassName='ui:flex-1 ui:overflow-auto'
                 tableInstanceRef={tableRef}
                 textExpandArrow
                 uniqueKey={TABLE_KEY}
@@ -427,7 +427,7 @@ export const FooterRowCountBoundary: Story = {
     // axe: duplicate-id-active (active elements share the same id). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <div className='flex w-[500px] flex-col gap-6'>
+        <div className='ui:flex ui:w-[500px] ui:flex-col ui:gap-6'>
             {[4, 5, 6].map((rowCount) => (
                 <div key={rowCount} data-test={`footer-boundary-${rowCount}`}>
                     <StyledTable
@@ -498,7 +498,7 @@ export const ActiveRow: Story = {
     // axe: empty-table-header (table header cell has no text). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <div className='flex w-[720px] flex-col gap-6'>
+        <div className='ui:flex ui:w-[720px] ui:flex-col ui:gap-6'>
             <div data-test='active-row-focused'>
                 <StyledTable
                     columns={consumerColumns.slice(0, 3)}
@@ -591,7 +591,7 @@ export const LockedRows: Story = {
     // axe: empty-table-header (table header cell has no text). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <div className='w-[640px]' data-test='locked-rows'>
+        <div className='ui:w-[640px]' data-test='locked-rows'>
             <StyledTable
                 columns={pickerColumns}
                 data={pickerRows}
@@ -686,10 +686,10 @@ export const RowStates: Story = {
     },
     render: () => (
         // Two columns, so all seven states fit one 1280x720 VRT frame.
-        <div className='grid w-[1240px] grid-cols-2 gap-x-8 gap-y-5'>
+        <div className='ui:grid ui:w-[1240px] ui:grid-cols-2 ui:gap-x-8 ui:gap-y-5'>
             {ROW_STATES.map(({ label, key, props }) => (
-                <div key={key} data-test={`row-state-${key}`} className='flex flex-col gap-1'>
-                    <span className='text-sm font-semibold text-delta-800'>{label}</span>
+                <div key={key} data-test={`row-state-${key}`} className='ui:flex ui:flex-col ui:gap-1'>
+                    <span className='ui:text-sm ui:font-semibold ui:text-delta-800'>{label}</span>
                     <MarkPressed selector={key === 'pressed' ? 'tbody [role="checkbox"]' : ':not(*)'}>
                         <StyledTable
                             columns={consumerColumns.slice(0, 3)}
@@ -740,7 +740,7 @@ const indicatorColumns: ColumnDef<TableRow>[] = [
  */
 export const SortIndicatorStates: Story = {
     render: () => (
-        <div className='w-[860px]'>
+        <div className='ui:w-[860px]'>
             <StyledTable
                 columns={indicatorColumns}
                 data={indicatorRows}
@@ -802,7 +802,7 @@ const resizeColumns: ColumnDef<TableRow>[] = [
  */
 export const ResizeHandle: Story = {
     render: () => (
-        <div className='w-[640px]'>
+        <div className='ui:w-[640px]'>
             <StyledTable
                 columns={resizeColumns}
                 data={indicatorRows}
@@ -868,7 +868,7 @@ export const ResizableByDefault: Story = {
         },
     ],
     render: () => (
-        <div className='w-[920px]'>
+        <div className='ui:w-[920px]'>
             <StyledTable
                 columns={defaultsColumns}
                 data={indicatorRows}
@@ -927,7 +927,7 @@ export const SortableWidthPlus20: Story = {
         },
     ],
     render: () => (
-        <div className='w-[900px]'>
+        <div className='ui:w-[900px]'>
             <StyledTable
                 columns={widthColumns}
                 data={indicatorRows}
@@ -967,7 +967,7 @@ export const TriangleFitsSlot: Story = {
         },
     ],
     render: () => (
-        <div className='w-[860px]'>
+        <div className='ui:w-[860px]'>
             <StyledTable
                 columns={triangleColumns}
                 data={indicatorRows}
@@ -1027,7 +1027,7 @@ export const TruncatedHeaderTooltip: Story = {
         },
     ],
     render: () => (
-        <div className='w-[680px] pt-16'>
+        <div className='ui:w-[680px] ui:pt-16'>
             <StyledTable columns={tooltipColumns} data={indicatorRows} hideFooter locale='en' />
         </div>
     ),
@@ -1072,7 +1072,7 @@ export const ColumnSettingsMenu: Story = {
         },
     ],
     render: () => (
-        <div className='w-[760px] pb-[320px]'>
+        <div className='ui:w-[760px] ui:pb-[320px]'>
             <StyledTable columns={columnSettingsColumns} data={indicatorRows} hideFooter locale='en' />
         </div>
     ),
@@ -1121,7 +1121,7 @@ export const ColumnSettingsKeyboardReorder: Story = {
         },
     ],
     render: () => (
-        <div className='w-[760px] pb-[420px]'>
+        <div className='ui:w-[760px] ui:pb-[420px]'>
             <StyledTable columns={keyboardReorderColumns} data={indicatorRows} hideFooter locale='en' />
         </div>
     ),

@@ -88,9 +88,9 @@ export const StyledRadioGroup = forwardRef<HTMLDivElement, StyledRadioGroupProps
                 // readOnly: the radios take Figma's read-only look and block interaction — selection can't
                 // change (onSelect early-returns) and clicks/focus are inert.
                 className={cn(
-                    'flex items-start',
-                    !hasDirection && 'flex-col',
-                    readOnly && 'pointer-events-none',
+                    'ui:flex ui:items-start',
+                    !hasDirection && 'ui:flex-col',
+                    readOnly && 'ui:pointer-events-none',
                     rest.className,
                 )}
             >
@@ -102,7 +102,7 @@ export const StyledRadioGroup = forwardRef<HTMLDivElement, StyledRadioGroupProps
                         role={helperAlertRole}
                         error={error}
                         message={message}
-                        className={cn('m-0 items-center', error && 'font-medium')}
+                        className={cn('ui:m-0 ui:items-center', error && 'ui:font-medium')}
                     />
                 )}
             </div>

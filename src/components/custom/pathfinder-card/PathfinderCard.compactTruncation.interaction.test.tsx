@@ -20,8 +20,8 @@ const nameItems: PathfinderCardItem[] = [
         id: 'name',
         order: 1,
         render: () => (
-            <span className='relative inline-flex max-w-full min-w-0 items-center gap-1'>
-                <span data-test='pathfinder-name' className='min-w-0 truncate text-lg font-semibold'>
+            <span className='ui:relative ui:inline-flex ui:max-w-full ui:min-w-0 ui:items-center ui:gap-1'>
+                <span data-test='pathfinder-name' className='ui:min-w-0 ui:truncate ui:text-lg ui:font-semibold'>
                     {LONG_NAME}
                 </span>
             </span>
@@ -119,7 +119,7 @@ describe('PathfinderCard — expanded width', () => {
                 id: 'name',
                 order: 1,
                 render: () => (
-                    <span data-test='pathfinder-name' className='text-lg font-semibold whitespace-normal'>
+                    <span data-test='pathfinder-name' className='ui:text-lg ui:font-semibold ui:whitespace-normal'>
                         {LONG_NAME}
                     </span>
                 ),
@@ -153,7 +153,7 @@ describe('PathfinderCard — collapsed stacked items', () => {
                 order: 2,
                 // The directory's process ID centres its content inside its own box.
                 render: () => (
-                    <div className='flex justify-center'>
+                    <div className='ui:flex ui:justify-center'>
                         <span data-test='process-id'>Løpenummer: 12637</span>
                     </div>
                 ),

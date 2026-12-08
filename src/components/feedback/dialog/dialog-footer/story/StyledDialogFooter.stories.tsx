@@ -38,8 +38,8 @@ const longExtraActions: DynamicToolbarAction[] = [
 
 /** Figma frames the footer inside a dialog paper, so the stories do too. Without `width` it fills the preview. */
 const Paper = ({ width, children }: { width?: number; children: React.ReactNode }) => (
-    <div className='overflow-hidden rounded-lg border border-solid border-delta-200 bg-white' style={{ width }}>
-        <div className='px-4 py-6 text-delta-700'>Dialogue body</div>
+    <div className='ui:overflow-hidden ui:rounded-lg ui:border ui:border-solid ui:border-delta-200 ui:bg-white' style={{ width }}>
+        <div className='ui:px-4 ui:py-6 ui:text-delta-700'>Dialogue body</div>
         {children}
     </div>
 )
@@ -59,7 +59,7 @@ type Story = StoryObj<typeof meta>
  */
 export const Gallery: Story = {
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             {[
                 {
                     caption: '1 action — primary only',
@@ -146,9 +146,9 @@ export const Gallery: Story = {
                     },
                 },
             ].map(({ caption, width, props }) => (
-                <div key={caption} className='flex flex-col gap-1'>
-                    <span className='text-sm text-delta-700'>{caption}</span>
-                    <div className='w-fit border border-dashed border-delta-300'>
+                <div key={caption} className='ui:flex ui:flex-col ui:gap-1'>
+                    <span className='ui:text-sm ui:text-delta-700'>{caption}</span>
+                    <div className='ui:w-fit ui:border ui:border-dashed ui:border-delta-300'>
                         <div style={{ width }}>
                             <StyledDialogFooter {...props} />
                         </div>
@@ -165,7 +165,7 @@ export const Gallery: Story = {
  */
 export const FluidWidth: Story = {
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             <Paper>
                 <StyledDialogFooter
                     secondaryAction={{ label: 'Avbryt', onClick: noop }}
@@ -210,10 +210,10 @@ export const FluidWidth: Story = {
  */
 export const Reflow: Story = {
     render: () => (
-        <div className='flex flex-col gap-6'>
+        <div className='ui:flex ui:flex-col ui:gap-6'>
             {[600, 470, 420, 360, 320].map((width) => (
-                <div key={width} className='flex flex-col gap-1'>
-                    <span className='text-sm text-delta-700'>{width}px container</span>
+                <div key={width} className='ui:flex ui:flex-col ui:gap-1'>
+                    <span className='ui:text-sm ui:text-delta-700'>{width}px container</span>
                     <Paper width={width}>
                         <StyledDialogFooter
                             leftActions={[{ ...deleteAction, label: 'Delete this event series' }]}
@@ -230,10 +230,10 @@ export const Reflow: Story = {
 export const Fixed: Story = {
     render: () => (
         <div
-            className='flex flex-col overflow-y-auto rounded-lg border border-solid border-delta-200'
+            className='ui:flex ui:flex-col ui:overflow-y-auto ui:rounded-lg ui:border ui:border-solid ui:border-delta-200'
             style={{ width: 600, height: 260 }}
         >
-            <div className='shrink-0 px-4 py-6 text-delta-700' style={{ height: 600 }}>
+            <div className='ui:shrink-0 ui:px-4 ui:py-6 ui:text-delta-700' style={{ height: 600 }}>
                 Scroll — the footer stays pinned, separated by its top border only.
             </div>
             <StyledDialogFooter
@@ -369,10 +369,10 @@ export const PrimaryLoading: Story = {
 export const SpansCentringParent: Story = {
     render: () => (
         <div
-            className='flex flex-col items-center justify-center rounded-lg border border-solid border-delta-200 bg-white'
+            className='ui:flex ui:flex-col ui:items-center ui:justify-center ui:rounded-lg ui:border ui:border-solid ui:border-delta-200 ui:bg-white'
             style={{ width: 600, height: 220 }}
         >
-            <div className='flex w-full flex-auto flex-col p-4 text-delta-700'>Dialogue body</div>
+            <div className='ui:flex ui:w-full ui:flex-auto ui:flex-col ui:p-4 ui:text-delta-700'>Dialogue body</div>
             <StyledDialogFooter
                 secondaryAction={{ label: 'Cancel', onClick: noop }}
                 primaryAction={{ label: 'Save changes', onClick: noop }}

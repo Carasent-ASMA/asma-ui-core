@@ -31,7 +31,7 @@ export const CopyWrapper: FC<
     }>
 > = ({ className, contentToCopy, locale, messageInfo, children }) => {
     return (
-        <div className={cn('hover:text-gama-500 flex items-center', style['copy-wrapper'], className)}>
+        <div className={cn('ui:hover:text-gama-500 ui:flex ui:items-center', style['copy-wrapper'], className)}>
             {children}
             <StyledTooltip title={locale === 'no' ? 'Kopier' : 'Copy'}>
                 {/* `hidden-copy` (invisible until `.copy-wrapper:hover`) must sit on the button's own
@@ -44,7 +44,7 @@ export const CopyWrapper: FC<
                         aria-label={locale === 'no' ? 'Kopier' : 'Copy'}
                         size='small'
                         variant='text'
-                        className='cursor-pointer'
+                        className='ui:cursor-pointer'
                         onClick={(e) => {
                             e.preventDefault()
                             e.stopPropagation()

@@ -27,7 +27,7 @@ export const StyledCalendarPicker: React.FC<{
         >
             {/* ASMA-9128: the panel the calendar button announces with `aria-haspopup='dialog'`. */}
             <div
-                className='p-4'
+                className='ui:p-4'
                 role='dialog'
                 aria-label={datePickerProps.locale?.code?.startsWith('nb') ? 'Velg dato' : 'Choose date'}
             >

@@ -32,8 +32,8 @@ export const TGrini = () => {
     }, [columns.length])
 
     return (
-        <div className='mx-auto w-full flex flex-col gap-10'>
-            <div className='flex items-center gap-x-2 justify-end'>
+        <div className='ui:mx-auto ui:w-full ui:flex ui:flex-col ui:gap-10'>
+            <div className='ui:flex ui:items-center ui:gap-x-2 ui:justify-end'>
                 <StyledButton
                     dataTest='test-2'
                     variant='text'
@@ -60,7 +60,7 @@ export const TGrini = () => {
                 stickyHeader
                 stickyFooter={false}
                 enableResizing
-                className='h-[calc(100vh-130px)]'
+                className='ui:h-[calc(100vh-130px)]'
                 locale='en'
                 data={data}
                 columns={columns}
@@ -75,8 +75,8 @@ export const TGrini = () => {
                 onRowClick={(_, row) => row.toggleFocused()}
                 onGlobalFilterChange={setGlobalFilter}
                 noRowsOverlay={
-                    <div className='flex h-full w-full items-center justify-center'>
-                        <div className='flex flex-col items-center'>No recipients found</div>
+                    <div className='ui:flex ui:h-full ui:w-full ui:items-center ui:justify-center'>
+                        <div className='ui:flex ui:flex-col ui:items-center'>No recipients found</div>
                     </div>
                 }
                 rowHeight={40}

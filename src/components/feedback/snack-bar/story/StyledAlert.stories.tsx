@@ -66,12 +66,12 @@ export const Gallery: Story = {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 560 }}>
             {SEVERITIES.map((severity) => (
                 <StyledAlert key={severity} severity={severity} variant='standard'>
-                    <span className='font-semibold'>{LABEL[severity]}.</span> {MESSAGE[severity]}
+                    <span className='ui:font-semibold'>{LABEL[severity]}.</span> {MESSAGE[severity]}
                 </StyledAlert>
             ))}
 
             <StyledAlert severity='info' variant='standard' onClose={fn()}>
-                <span className='font-semibold'>Dismissible.</span> This notification has a close button.
+                <span className='ui:font-semibold'>Dismissible.</span> This notification has a close button.
             </StyledAlert>
 
             <StyledAlert
@@ -88,7 +88,7 @@ export const Gallery: Story = {
                     </StyledButton>
                 }
             >
-                <span className='font-semibold'>With action.</span> This notification has a trailing action.
+                <span className='ui:font-semibold'>With action.</span> This notification has a trailing action.
             </StyledAlert>
         </div>
     ),

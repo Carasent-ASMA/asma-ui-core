@@ -1131,7 +1131,7 @@ describe('PopoverSheet — layout', () => {
     afterEach(cleanup)
 
     const closeOf = (panel: HTMLElement): HTMLElement => panel.querySelector<HTMLElement>('[data-testid="pop-close"]')!
-    const bodyOf = (panel: HTMLElement): HTMLElement => panel.querySelector<HTMLElement>('.overflow-y-auto')!
+    const bodyOf = (panel: HTMLElement): HTMLElement => panel.querySelector<HTMLElement>('.ui\\:overflow-y-auto')!
 
     it('puts the Close in the 48px title row, 4px from the top and right edges', async () => {
         const { container } = mount(<Fixture />)

@@ -138,7 +138,8 @@ const restoreV3SpaceBetween = {
     postcssPlugin: 'asma-restore-v3-space-between',
     Once(root: PostcssRoot) {
         root.walkRules((rule) => {
-            const axis = /\.-?space-([xy])-/.exec(rule.selector)?.[1]
+            // `.ui\:space-y-2`: every utility carries the `ui:` prefix (ASMA-9277).
+            const axis = /\.ui\\:-?space-([xy])-/.exec(rule.selector)?.[1]
             if (axis !== 'y' && axis !== 'x') return
             if (!rule.selector.includes(':not(:last-child)')) return
 
@@ -214,7 +215,7 @@ const restoreV3TransformUtilities = {
                     declaration.value = value.startsWith('translateZ(0)')
                         ? V3_TRANSFORM.replace(/^translate\((.+?)\) /, 'translate3d($1, 0) ')
                         : V3_TRANSFORM
-                } else if (declaration.prop === 'rotate' && /\.-?rotate-/.test(rule.selector)) {
+                } else if (declaration.prop === 'rotate' && /\.ui\\:-?rotate-/.test(rule.selector)) {
                     rule.append(declaration.clone({ prop: 'transform', value: V3_TRANSFORM }))
                     declaration.prop = '--tw-rotate'
                 }

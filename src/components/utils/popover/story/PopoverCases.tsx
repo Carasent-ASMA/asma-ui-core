@@ -25,10 +25,10 @@ import {
  */
 
 const Case = ({ label, hint, children }: { label: string; hint: string; children: ReactNode }): JSX.Element => (
-    <div className='flex flex-col items-start gap-2'>
-        <p className='text-delta-800 m-0 text-base/6 font-semibold'>{label}</p>
-        <p className='text-delta-600 m-0 text-sm/5'>{hint}</p>
-        <div className='flex items-start pt-1'>{children}</div>
+    <div className='ui:flex ui:flex-col ui:items-start ui:gap-2'>
+        <p className='ui:text-delta-800 ui:m-0 ui:text-base/6 ui:font-semibold'>{label}</p>
+        <p className='ui:text-delta-600 ui:m-0 ui:text-sm/5'>{hint}</p>
+        <div className='ui:flex ui:items-start ui:pt-1'>{children}</div>
     </div>
 )
 
@@ -127,7 +127,7 @@ const ActionsCase = (): JSX.Element => {
     const [lastAction, setLastAction] = useState<string>()
 
     return (
-        <div className='flex flex-col items-start gap-2'>
+        <div className='ui:flex ui:flex-col ui:items-start ui:gap-2'>
             <PopoverSheet
                 dataTest='case-actions'
                 variant='action'
@@ -161,7 +161,7 @@ const ActionsCase = (): JSX.Element => {
                     ))
                 }
             </PopoverSheet>
-            <p className='text-delta-600 m-0 text-sm/5'>{lastAction ?? 'Ingen handling valgt'}</p>
+            <p className='ui:text-delta-600 ui:m-0 ui:text-sm/5'>{lastAction ?? 'Ingen handling valgt'}</p>
         </div>
     )
 }
@@ -217,8 +217,8 @@ const ChipSelectFilterCase = (): JSX.Element => {
                 </StyledButton>
             }
         >
-            <div className='flex w-[416px] max-w-full flex-col'>
-                <p className='text-delta-800 m-0 mb-1 text-sm/5 font-semibold'>Role</p>
+            <div className='ui:flex ui:w-[416px] ui:max-w-full ui:flex-col'>
+                <p className='ui:text-delta-800 ui:m-0 ui:mb-1 ui:text-sm/5 ui:font-semibold'>Role</p>
                 <StyledSelectAutocomplete<string, true, false, false>
                     dataTest='case-chip-select-filter-select'
                     multiple
@@ -306,7 +306,7 @@ const shortGroup = (
 )
 
 export const PopoverCases = (): JSX.Element => (
-    <div className='grid grid-cols-1 gap-x-10 gap-y-12 p-6 md:grid-cols-2 xl:grid-cols-3'>
+    <div className='ui:grid ui:grid-cols-1 ui:gap-x-10 ui:gap-y-12 ui:p-6 ui:md:grid-cols-2 ui:xl:grid-cols-3'>
         <Case label='Info · with title' hint='Read-only. Focus lands on the container; Tab leaves and closes.'>
             <PopoverSheet
                 dataTest='case-info-title'

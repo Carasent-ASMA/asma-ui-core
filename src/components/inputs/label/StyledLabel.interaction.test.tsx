@@ -25,8 +25,8 @@ describe('StyledLabel vertical centring', () => {
     // White fill and border, black text: only the glyphs are dark. The DTP consumer adds a 1px
     // border, so the bordered case is the one that shipped the defect.
     const looks = [
-        { name: 'without a border', className: 'bg-white text-black' },
-        { name: 'with a 1px consumer border', className: 'bg-white text-black border border-white' },
+        { name: 'without a border', className: 'ui:bg-white ui:text-black' },
+        { name: 'with a 1px consumer border', className: 'ui:bg-white ui:text-black ui:border ui:border-white' },
     ]
     // 100% to 400%. 110% is left out: a 17.6px box cannot split evenly into whole pixels, so it
     // is off by under one screen pixel whatever the CSS does.
@@ -63,11 +63,11 @@ describe('StyledLabel text', () => {
     afterEach(cleanup)
 
     it('still ends a long label in an ellipsis when the consumer lets it shrink', async () => {
-        // The templates list (asma-app-activities) passes `min-w-0` and a `truncate` span.
+        // The templates list (asma-app-activities) passes `min-w-0` and a `truncate` span (`ui:` here, the test's stylesheet).
         const { container } = mount(
             <div style={{ width: 60, display: 'flex' }}>
-                <StyledLabel dataTest='long-label' className='min-w-0'>
-                    <span className='truncate'>A very long label that cannot fit</span>
+                <StyledLabel dataTest='long-label' className='ui:min-w-0'>
+                    <span className='ui:truncate'>A very long label that cannot fit</span>
                 </StyledLabel>
             </div>,
         )

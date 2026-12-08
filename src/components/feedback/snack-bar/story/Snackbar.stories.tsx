@@ -12,7 +12,7 @@ type PillProps = ComponentProps<typeof StyledInfoSnackbar>
  * (see `processMessageInfo`) — the Figma "Snackbar": brand `gama-700` fill, white text,
  * max text line 400px.
  */
-const PILL_CLASS = 'flex h-10 items-center gap-1 rounded-lg bg-gama-700 pl-2 pr-1 text-sm text-white min-w-[100px]! w-fit max-w-[400px]!'
+const PILL_CLASS = 'ui:flex ui:h-10 ui:items-center ui:gap-1 ui:rounded-lg ui:bg-gama-700 ui:pl-2 ui:pr-1 ui:text-sm ui:text-white ui:min-w-[100px]! ui:w-fit ui:max-w-[400px]!'
 
 // ponytail: StyledInfoSnackbar consumes notistack's `CustomContentProps` (delivered at runtime by
 // the provider). For a static gallery we only need the presentational fields, so the notistack-internal
@@ -84,8 +84,8 @@ export const WithAction: Story = {
         <StyledInfoSnackbar
             {...pill('snackbar-action', {
                 message: (
-                    <span className='flex items-center gap-1'>
-                        <span className='pl-1 pr-2'>Message archived</span>
+                    <span className='ui:flex ui:items-center ui:gap-1'>
+                        <span className='ui:pl-1 ui:pr-2'>Message archived</span>
                         {undoAction}
                     </span>
                 ),
@@ -115,10 +115,10 @@ const THEME_BY_NAME: Record<string, 'greenish' | 'default' | 'fretex'> = {
 /** The pill under each brand theme — `gama-700` resolves per `data-theme`: Green / Blue / Fretex. */
 export const ColorThemes: Story = {
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             {Object.entries(THEME_BY_NAME).map(([name, theme]) => (
-                <div key={name} className='flex items-center gap-4' data-theme={theme}>
-                    <span className='w-16 text-sm font-semibold text-delta-600'>{name}</span>
+                <div key={name} className='ui:flex ui:items-center ui:gap-4' data-theme={theme}>
+                    <span className='ui:w-16 ui:text-sm ui:font-semibold ui:text-delta-600'>{name}</span>
                     <StyledInfoSnackbar {...pill(`snackbar-${theme}`, { closeButton: true })} />
                 </div>
             ))}
@@ -129,7 +129,7 @@ export const ColorThemes: Story = {
 /** Real usage: bottom-centered pills via the `message` helpers (6s auto-dismiss, stacking). */
 export const Interactive: Story = {
     render: () => (
-        <div className='flex flex-wrap gap-3'>
+        <div className='ui:flex ui:flex-wrap ui:gap-3'>
             <StyledButton
                 dataTest='show-info'
                 variant='outlined'
@@ -142,8 +142,8 @@ export const Interactive: Story = {
                 variant='outlined'
                 onClick={() =>
                     message.info(
-                        <span className='flex items-center gap-1'>
-                            <span className='pl-1 pr-2'>Message archived</span>
+                        <span className='ui:flex ui:items-center ui:gap-1'>
+                            <span className='ui:pl-1 ui:pr-2'>Message archived</span>
                             {undoAction}
                         </span>,
                         { closeButton: true },

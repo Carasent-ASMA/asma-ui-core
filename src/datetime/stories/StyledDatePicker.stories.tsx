@@ -19,7 +19,7 @@ export default meta
 
 export const DatePicker = () => {
     return (
-        <div className='flex flex-col gap-5'>
+        <div className='ui:flex ui:flex-col ui:gap-5'>
             <DatePickerContainer title={'Default Picker'} node={<SinglePickerExample />} />
             <DatePickerContainer title={'Range Picker Compact'} node={<RangePickerExample />} />
             <DatePickerContainer title={'Nested Range Picker'} node={<NestedRangePickerExample />} />

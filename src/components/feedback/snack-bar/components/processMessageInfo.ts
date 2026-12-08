@@ -7,7 +7,7 @@ export function processMessageInfo(messageInfo: string | ReactNode, options?: Me
     enqueueSnackbar({
         variant: 'info',
         message: messageInfo,
-        className: 'flex h-10 items-center gap-1 rounded-lg bg-gama-700 pl-2 pr-1 text-sm text-white min-w-[100px]! max-w-[400px]!',
+        className: 'ui:flex ui:h-10 ui:items-center ui:gap-1 ui:rounded-lg ui:bg-gama-700 ui:pl-2 ui:pr-1 ui:text-sm ui:text-white ui:min-w-[100px]! ui:max-w-[400px]!',
         anchorOrigin: {
             vertical: 'bottom',
             horizontal: 'center',

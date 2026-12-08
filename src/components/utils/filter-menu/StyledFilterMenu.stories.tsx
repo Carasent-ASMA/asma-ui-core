@@ -75,16 +75,16 @@ const FilterMenuExample = () => {
     }, [mockData])
 
     return (
-        <div className='flex w-full flex-col items-center gap-8'>
+        <div className='ui:flex ui:w-full ui:flex-col ui:items-center ui:gap-8'>
             <StyledFilterMenu
                 hideLabel={true}
                 filterIsActive={filterIsActive}
                 dataTest='filter-menu-example'
                 popoverContent={
                     (/* { isOpen, onClose } */) => (
-                        <div className='flex flex-col gap-2 p-3'>
+                        <div className='ui:flex ui:flex-col ui:gap-2 ui:p-3'>
                             {mockData.map(({ key, label, checked }) => (
-                                <div key={key} className={checked ? 'bg-gama-50' : undefined}>
+                                <div key={key} className={checked ? 'ui:bg-gama-50' : undefined}>
                                     <StyledFormControlLabel
                                         label={label}
                                         control={<StyledCheckbox dataTest='menu-item-checkbox' disableRipple />}
@@ -103,7 +103,7 @@ const FilterMenuExample = () => {
                 dataTest='filter-menu-example-2'
                 size='small'
                 popoverContent={
-                    <div className='flex flex-col gap-2 p-3'>
+                    <div className='ui:flex ui:flex-col ui:gap-2 ui:p-3'>
                         {mockData.map(({ key, label, checked }) => (
                             <div key={key} className={checked ? 'bg-primary-50' : undefined}>
                                 <StyledFormControlLabel

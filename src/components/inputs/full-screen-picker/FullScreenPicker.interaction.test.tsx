@@ -23,7 +23,7 @@ const Fixture = ({ title = 'User role', rows = 40 }: { title?: string; rows?: nu
             closeLabel='Lukk'
             search={<StyledSearchField dataTest='fsp-search' label='Søk' value='' fullWidth onChange={() => undefined} />}
             headerRow={
-                <div className='px-4 py-2'>
+                <div className='ui:px-4 ui:py-2'>
                     <button type='button' data-testid='announce' onClick={() => announce('3 valgt')}>
                         announce
                     </button>
@@ -31,9 +31,9 @@ const Fixture = ({ title = 'User role', rows = 40 }: { title?: string; rows?: nu
             }
             announcement={announcement}
         >
-            <ul data-testid='fsp-list' className='m-0 list-none p-0'>
+            <ul data-testid='fsp-list' className='ui:m-0 ui:list-none ui:p-0'>
                 {Array.from({ length: rows }, (_value, index) => (
-                    <li key={index} className='h-10'>
+                    <li key={index} className='ui:h-10'>
                         Row {index}
                     </li>
                 ))}

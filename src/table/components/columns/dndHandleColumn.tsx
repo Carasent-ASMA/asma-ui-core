@@ -49,7 +49,7 @@ export const RowDragHandleCell: FC<
             <DotsHorizontalIcon
                 width={24}
                 height={24}
-                className={clsx(rest.disabled ? 'text-delta-300 cursor-not-allowed' : 'text-delta-800 cursor-grab')}
+                className={clsx(rest.disabled ? 'ui:text-delta-300 ui:cursor-not-allowed' : 'ui:text-delta-800 ui:cursor-grab')}
             />
         </div>
     )

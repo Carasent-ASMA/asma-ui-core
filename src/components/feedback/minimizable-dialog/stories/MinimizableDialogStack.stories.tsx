@@ -69,7 +69,7 @@ function dialogStyle(width: number | undefined, right: number | undefined): Reac
 
 function LongBody({ testId }: { testId: string }) {
     return (
-        <div className='flex grow flex-col gap-y-3 overflow-auto px-4' data-testid={testId}>
+        <div className='ui:flex ui:grow ui:flex-col ui:gap-y-3 ui:overflow-auto ui:px-4' data-testid={testId}>
             <div>
                 Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
                 industry's standard dummy text ever since the 1500s.
@@ -128,26 +128,26 @@ function DialogShell({
             }
             style={style}
             classNameOverrides={{
-                maximized: 'max-w-[600px]',
-                fullscreen: 'max-w-[1000px]',
+                maximized: 'ui:max-w-[600px]',
+                fullscreen: 'ui:max-w-[1000px]',
             }}
         >
             <LongBody testId={contentTestId} />
 
-            <div className='flex flex-none flex-wrap items-center justify-between gap-4 p-4'>
-                <div className='flex flex-col gap-0.5'>
-                    <span className='text-sm font-semibold text-delta-800'>Sist optdatert</span>
-                    <span className='text-sm'>03.04.2024 kl. 14.13</span>
-                    <span className='text-sm'>av KristianAO</span>
+            <div className='ui:flex ui:flex-none ui:flex-wrap ui:items-center ui:justify-between ui:gap-4 ui:p-4'>
+                <div className='ui:flex ui:flex-col ui:gap-0.5'>
+                    <span className='ui:text-sm ui:font-semibold ui:text-delta-800'>Sist optdatert</span>
+                    <span className='ui:text-sm'>03.04.2024 kl. 14.13</span>
+                    <span className='ui:text-sm'>av KristianAO</span>
                 </div>
 
-                <div className='flex flex-col gap-1'>
-                    <span className='text-sm font-semibold text-delta-800'>Lagt til i registeret</span>
-                    <span className='text-sm'>05.04.2024 kl. 14.13</span>
-                    <span className='text-sm'>av Kristian Thyholdt</span>
+                <div className='ui:flex ui:flex-col ui:gap-1'>
+                    <span className='ui:text-sm ui:font-semibold ui:text-delta-800'>Lagt til i registeret</span>
+                    <span className='ui:text-sm'>05.04.2024 kl. 14.13</span>
+                    <span className='ui:text-sm'>av Kristian Thyholdt</span>
                 </div>
 
-                <div className='flex items-center gap-x-2'>
+                <div className='ui:flex ui:items-center ui:gap-x-2'>
                     <StyledButton dataTest={`${id}-cancel-btn`} variant='outlined' onClick={() => closeDialog(id)}>
                         Cancel
                     </StyledButton>
@@ -167,8 +167,8 @@ function StackStoryFrame() {
     const dialog2 = getDialogState('dialog2')
 
     return (
-        <div className='min-h-screen p-6'>
-            <div className='flex flex-wrap items-center gap-2'>
+        <div className='ui:min-h-screen ui:p-6'>
+            <div className='ui:flex ui:flex-wrap ui:items-center ui:gap-2'>
                 <StyledButton dataTest='open-dialog-1' variant='outlined' onClick={() => openDialog('dialog1')}>
                     Open dialog 1
                 </StyledButton>
@@ -183,11 +183,11 @@ function StackStoryFrame() {
                 </StyledButton>
             </div>
 
-            <div className='mt-4 grid gap-6'>
-                <div className='text-sm text-delta-600'>
+            <div className='ui:mt-4 ui:grid ui:gap-6'>
+                <div className='ui:text-sm ui:text-delta-600'>
                     Dialog widths are calculated from the stack provider and update with the window width.
                 </div>
-                <div className='text-xs text-delta-500'>
+                <div className='ui:text-xs ui:text-delta-500'>
                     dialog1: {dialog1?.width ?? 0}px · dialog2: {dialog2?.width ?? 0}px
                 </div>
 

@@ -36,8 +36,8 @@ const LONG_WRAPPING_LABEL =
     'Show/hide transition: ~300–400 ms slide and fade, matching the recommended duration for a partially persistent header.'
 
 // Mirrors the ASMA-8787 chips-view consumer override: let the label block-wrap at desktop width.
-const DESKTOP_WRAP_LABEL_CLASSES = 'block whitespace-normal break-words overflow-visible'
-const DESKTOP_WRAP_CHIP_CLASSES = 'h-full min-h-[32px] w-[200px]'
+const DESKTOP_WRAP_LABEL_CLASSES = 'ui:block ui:whitespace-normal ui:break-words ui:overflow-visible'
+const DESKTOP_WRAP_CHIP_CLASSES = 'ui:h-full ui:min-h-[32px] ui:w-[200px]'
 
 const COLUMN_NAMES = ['Enabled', 'Hovered', 'Pressed', 'Focused', 'Read only']
 const ROW_NAMES = ['Standard', 'User tag', 'Group tag', 'Checkbox', 'Radio']
@@ -70,7 +70,7 @@ interface RowConfig extends ChipStateProps {
 
 const Avatar = () => {
     return (
-        <div className='min-w-6 min-h-6 w-6 h-6 text-white uppercase rounded-full flex items-center justify-center text-[10px] font-semibold bg-[#FF7B2E]'>
+        <div className='ui:min-w-6 ui:min-h-6 ui:w-6 ui:h-6 ui:text-white ui:uppercase ui:rounded-full ui:flex ui:items-center ui:justify-center ui:text-[10px] ui:font-semibold ui:bg-[#FF7B2E]'>
             NN
         </div>
     )
@@ -79,11 +79,11 @@ const Avatar = () => {
 const GroupTitle = () => {
     return (
         <>
-            <span className='flex h-[16px] items-center rounded bg-delta-700 px-[6px] text-[10px] font-semibold text-white uppercase'>
+            <span className='ui:flex ui:h-[16px] ui:items-center ui:rounded ui:bg-delta-700 ui:px-[6px] ui:text-[10px] ui:font-semibold ui:text-white ui:uppercase'>
                 Group
             </span>
-            <span className='flex w-full min-w-0 items-center justify-center gap-x-1 text-delta-800'>
-                <span className='min-w-0 truncate text-sm font-semibold'>Group name</span>
+            <span className='ui:flex ui:w-full ui:min-w-0 ui:items-center ui:justify-center ui:gap-x-1 ui:text-delta-800'>
+                <span className='ui:min-w-0 ui:truncate ui:text-sm ui:font-semibold'>Group name</span>
                 <span>(0/8)</span>
             </span>
         </>
@@ -92,9 +92,9 @@ const GroupTitle = () => {
 
 const GroupTagLabel = ({ withChevron = true }: { withChevron?: boolean }) => {
     return (
-        <div className='flex w-full items-center gap-1'>
+        <div className='ui:flex ui:w-full ui:items-center ui:gap-1'>
             {withChevron ? (
-                <span className='flex items-center text-delta-700'>
+                <span className='ui:flex ui:items-center ui:text-delta-700'>
                     <ChevronDownIcon width={24} height={24} />
                 </span>
             ) : null}
@@ -113,9 +113,9 @@ const CELL_CHIPS_CONFIG: Record<string, RowConfig> = {
                     {},
                     {
                         label: (
-                            <div className='flex items-center gap-1 text-sm text-delta-800'>
+                            <div className='ui:flex ui:items-center ui:gap-1 ui:text-sm ui:text-delta-800'>
                                 <span>Category</span>
-                                <DotsVerticalIcon width={20} height={20} className='text-delta-700' />
+                                <DotsVerticalIcon width={20} height={20} className='ui:text-delta-700' />
                             </div>
                         ),
                         onDelete: undefined,
@@ -137,9 +137,9 @@ const CELL_CHIPS_CONFIG: Record<string, RowConfig> = {
     'User tag': {
         avatar: <Avatar />,
         label: (
-            <span className='flex items-center gap-x-1 text-delta-800'>
-                <span className='truncate text-sm'>First Name Surname</span>
-                <span className='text-xs'>• 12612</span>
+            <span className='ui:flex ui:items-center ui:gap-x-1 ui:text-delta-800'>
+                <span className='ui:truncate ui:text-sm'>First Name Surname</span>
+                <span className='ui:text-xs'>• 12612</span>
             </span>
         ),
         onDelete: fn(),
@@ -206,16 +206,16 @@ const CELL_CHIPS_CONFIG: Record<string, RowConfig> = {
 
 const ChipStateTable = () => {
     return (
-        <table className='w-full table-fixed border-collapse text-delta-600'>
-            <thead className='bg-delta-10 h-[138px]'>
+        <table className='ui:w-full ui:table-fixed ui:border-collapse ui:text-delta-600'>
+            <thead className='ui:bg-delta-10 ui:h-[138px]'>
                 <tr>
-                    <th className='box-border text-delta-800 text-2xl w-[200px] p-6 border border-solid border-delta-200 text-left'>
+                    <th className='ui:box-border ui:text-delta-800 ui:text-2xl ui:w-[200px] ui:p-6 ui:border ui:border-solid ui:border-delta-200 ui:text-left'>
                         Tag / Chip
                     </th>
                     {COLUMN_NAMES.map((columnName) => (
                         <th
                             key={columnName}
-                            className='box-border w-[280px] font-semibold text-lg p-6 border border-solid border-delta-200'
+                            className='ui:box-border ui:w-[280px] ui:font-semibold ui:text-lg ui:p-6 ui:border ui:border-solid ui:border-delta-200'
                         >
                             {columnName}
                         </th>
@@ -224,10 +224,10 @@ const ChipStateTable = () => {
             </thead>
             <tbody>
                 {ROW_NAMES.map((rowName) => (
-                    <tr key={rowName} className='h-[138px]'>
+                    <tr key={rowName} className='ui:h-[138px]'>
                         <th
                             scope='row'
-                            className='box-border p-6 font-semibold text-lg border border-solid border-delta-200 text-left'
+                            className='ui:box-border ui:p-6 ui:font-semibold ui:text-lg ui:border ui:border-solid ui:border-delta-200 ui:text-left'
                         >
                             {rowName}
                         </th>
@@ -241,11 +241,11 @@ const ChipStateTable = () => {
                             return (
                                 <td
                                     key={`${rowName}-${columnName}`}
-                                    className='box-border border border-solid border-delta-200'
+                                    className='ui:box-border ui:border ui:border-solid ui:border-delta-200'
                                 >
                                     <MarkPressed selector={columnName === 'Pressed' ? '[data-chip][role]' : ':not(*)'}>
                                         <div
-                                            className={`flex items-center justify-center ${isInteractiveRow ? 'flex-col gap-6' : 'gap-2'}`}
+                                            className={`ui:flex ui:items-center ui:justify-center ${isInteractiveRow ? 'ui:flex-col ui:gap-6' : 'ui:gap-2'}`}
                                         >
                                             {chipsToRender.map((chipVariant, index) =>
                                                 isInteractiveRow ? (

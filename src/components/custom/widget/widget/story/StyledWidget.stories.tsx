@@ -26,8 +26,8 @@ export const Widget = (): JSX.Element => {
     const [viewMore, setViewMore] = useState(false)
 
     return (
-        <div className='flex flex-row gap-4 p-4'>
-            <div className='flex flex-1 flex-col gap-4'>
+        <div className='ui:flex ui:flex-row ui:gap-4 ui:p-4'>
+            <div className='ui:flex ui:flex-1 ui:flex-col ui:gap-4'>
                 <StyledWidget
                     title='Widget without footer'
                     icon={<InboxOutboxOutlineIcon width={24} height={24} />}
@@ -37,7 +37,7 @@ export const Widget = (): JSX.Element => {
                     emptyText='No data'
                     headerRight={<div>{'something here'}</div>}
                 >
-                    <div className='h-full rounded-lg bg-gray-200'></div>
+                    <div className='ui:h-full ui:rounded-lg ui:bg-gray-200'></div>
                 </StyledWidget>
                 <StyledWidget
                     title='Widget name'
@@ -57,7 +57,7 @@ export const Widget = (): JSX.Element => {
                     emptyText='No data'
                     headerRight={<div>{'something here'}</div>}
                 >
-                    <div className='h-full rounded-lg bg-gray-200'></div>
+                    <div className='ui:h-full ui:rounded-lg ui:bg-gray-200'></div>
                 </StyledWidget>
                 <StyledWidget
                     title='Widget name'
@@ -77,7 +77,7 @@ export const Widget = (): JSX.Element => {
                     emptyText='No data'
                     headerRight={<div>{'something here'}</div>}
                 >
-                    <div className='h-full rounded-lg bg-gray-200'></div>
+                    <div className='ui:h-full ui:rounded-lg ui:bg-gray-200'></div>
                 </StyledWidget>
 
                 <StyledWidget
@@ -98,7 +98,7 @@ export const Widget = (): JSX.Element => {
                     isLoading={false}
                     emptyText='No data'
                 >
-                    <div className='flex h-full flex-col gap-2 rounded-lg'>
+                    <div className='ui:flex ui:h-full ui:flex-col ui:gap-2 ui:rounded-lg'>
                         {[...Array(20).keys()].slice(0, viewMore ? 20 : 5).map((k) => (
                             <span key={k}>test</span>
                         ))}
@@ -106,7 +106,7 @@ export const Widget = (): JSX.Element => {
                 </StyledWidget>
             </div>
 
-            <div className='flex w-[400px] flex-col gap-4'>
+            <div className='ui:flex ui:w-[400px] ui:flex-col ui:gap-4'>
                 <StyledWidget
                     title='Widget name'
                     icon={<InboxOutboxOutlineIcon width={24} height={24} />}
@@ -121,7 +121,7 @@ export const Widget = (): JSX.Element => {
                     isLoading={true}
                     emptyText='No data'
                 >
-                    <div className='h-full rounded-lg bg-gray-200'></div>
+                    <div className='ui:h-full ui:rounded-lg ui:bg-gray-200'></div>
                 </StyledWidget>
 
                 <StyledWidget
@@ -138,7 +138,7 @@ export const Widget = (): JSX.Element => {
                     isLoading={false}
                     emptyText='No data'
                 >
-                    <div className='h-full rounded-lg bg-gray-200'>Content</div>
+                    <div className='ui:h-full ui:rounded-lg ui:bg-gray-200'>Content</div>
                 </StyledWidget>
             </div>
         </div>
@@ -167,7 +167,7 @@ export const FluidWidth = (): JSX.Element => (
         isLoading={false}
         emptyText='Ingen data'
     >
-        <p className='m-0 w-full'>
+        <p className='ui:m-0 ui:w-full'>
             Spørreskjemaet om arbeidsforberedende trening er sendt til deg. Personvernerklæringen må
             signeres før du kan fortsette.
         </p>
@@ -176,7 +176,7 @@ export const FluidWidth = (): JSX.Element => (
 
 /** All items shown (ASMA-8699): helper text in the View more slot. Not a button, not focusable, no tooltip. */
 export const ViewMoreDisabledWithReason = (): JSX.Element => (
-    <div className='w-[400px] p-4'>
+    <div className='ui:w-[400px] ui:p-4'>
         <StyledWidget
             title='Last chats'
             icon={<InboxOutboxOutlineIcon width={24} height={24} />}
@@ -190,7 +190,7 @@ export const ViewMoreDisabledWithReason = (): JSX.Element => (
             isLoading={false}
             emptyText='No data'
         >
-            <div className='h-24 rounded-lg bg-gray-200'></div>
+            <div className='ui:h-24 ui:rounded-lg ui:bg-gray-200'></div>
         </StyledWidget>
     </div>
 )

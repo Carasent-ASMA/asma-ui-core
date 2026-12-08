@@ -41,8 +41,8 @@ const LONG_WRAPPING_LABEL =
     'Show/hide transition: ~300–400 ms slide and fade, matching the recommended duration for a partially persistent header.'
 
 // Mirrors the ASMA-8787 chips-view consumer override: let the label block-wrap at desktop width.
-const DESKTOP_WRAP_LABEL_CLASSES = 'block whitespace-normal break-words overflow-visible'
-const DESKTOP_WRAP_CHIP_CLASSES = 'h-full min-h-[32px] w-[200px]'
+const DESKTOP_WRAP_LABEL_CLASSES = 'ui:block ui:whitespace-normal ui:break-words ui:overflow-visible'
+const DESKTOP_WRAP_CHIP_CLASSES = 'ui:h-full ui:min-h-[32px] ui:w-[200px]'
 
 function SingleChipDemo({
     label = 'Chip',
@@ -82,7 +82,7 @@ function CheckboxGroupDemo() {
     })
 
     return (
-        <div className='flex items-center gap-4'>
+        <div className='ui:flex ui:items-center ui:gap-4'>
             {items.map((item) => (
                 <StyledInteractiveChip
                     key={item.id}
@@ -113,7 +113,7 @@ function RadioGroupDemo() {
     const [selected, setSelected] = useState<string | null>(null)
 
     return (
-        <div className='flex items-center gap-4'>
+        <div className='ui:flex ui:items-center ui:gap-4'>
             {items.map((item) => (
                 <StyledInteractiveChip
                     key={item.id}
@@ -226,7 +226,7 @@ export const Checkbox_Readonly: Story = {
 export const Checkbox_WithReactNodeLabel: Story = {
     args: {
         label: (
-            <span className='flex items-center gap-2'>
+            <span className='ui:flex ui:items-center ui:gap-2'>
                 <span aria-hidden>⭐</span>
                 <span>Complex label</span>
             </span>
@@ -333,7 +333,7 @@ export const Radio_Multiple: Story = {
 export const Radio_WithReactNodeLabel: Story = {
     args: {
         label: (
-            <span className='flex items-center gap-2'>
+            <span className='ui:flex ui:items-center ui:gap-2'>
                 <span aria-hidden>●</span>
                 <span>Complex radio label</span>
             </span>
@@ -428,9 +428,9 @@ export const PressedStates: Story = {
     // (pattern-pressed-state.md, Accessibility; src/a11y/contrast) — axe holds them to the 4.5:1 rest level.
     parameters: { a11y: { context: { include: ['body'], exclude: ['[data-pressed]'] } } },
     render: () => (
-        <div className='grid grid-cols-[repeat(3,max-content)] items-center gap-x-10 gap-y-4 text-sm text-delta-700'>
+        <div className='ui:grid ui:grid-cols-[repeat(3,max-content)] ui:items-center ui:gap-x-10 ui:gap-y-4 ui:text-sm ui:text-delta-700'>
             {['Enabled', 'Hovered', 'Pressed'].map((heading) => (
-                <span key={heading} className='font-semibold'>
+                <span key={heading} className='ui:font-semibold'>
                     {heading}
                 </span>
             ))}

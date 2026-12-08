@@ -52,7 +52,7 @@ export const PerUserColumnLayout: Story = {
         },
     ],
     render: () => (
-        <div className='w-[760px]'>
+        <div className='ui:w-[760px]'>
             <StyledTable<Report>
                 columns={columns}
                 data={reports}

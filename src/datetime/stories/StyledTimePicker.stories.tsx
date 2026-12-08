@@ -32,8 +32,8 @@ export const TimePicker = () => {
     const [value2, setValue2] = useState<Date | undefined>()
 
     return (
-        <div className='flex-col' style={{ display: 'flex', width: '100%', gap: '20px' }}>
-            <div className='w-fit gap-7 flex'>
+        <div className='ui:flex-col' style={{ display: 'flex', width: '100%', gap: '20px' }}>
+            <div className='ui:w-fit ui:gap-7 ui:flex'>
                 <StyledTimePicker
                     dataTest='test'
                     value={value}
@@ -71,8 +71,8 @@ export const TimePicker = () => {
                 />
             </div>
             <div>
-                <div className='pb-2'>Range</div>
-                <div className='flex gap-5'>
+                <div className='ui:pb-2'>Range</div>
+                <div className='ui:flex ui:gap-5'>
                     <StyledTimePicker
                         dataTest='test'
                         error={!value}
@@ -191,10 +191,10 @@ const THEME_BY_NAME = {
 Gallery.parameters = { a11y: { test: 'todo' } }
 
 export const ColorThemes = () => (
-    <div className='flex flex-col gap-10'>
+    <div className='ui:flex ui:flex-col ui:gap-10'>
         {Object.entries(THEME_BY_NAME).map(([name, theme]) => (
-            <div key={name} data-theme={theme} className='flex items-start gap-8'>
-                <span className='w-16 pt-2 text-sm font-semibold text-delta-600'>{name}</span>
+            <div key={name} data-theme={theme} className='ui:flex ui:items-start ui:gap-8'>
+                <span className='ui:w-16 ui:pt-2 ui:text-sm ui:font-semibold ui:text-delta-600'>{name}</span>
                 <StyledTimePicker
                     dataTest={`themed-input-${theme}`}
                     label='Time'
@@ -203,7 +203,7 @@ export const ColorThemes = () => (
                     onSelect={noopSelect}
                 />
                 {/* Static open panel on the DS Menus surface (mirrors time-picker-surface). */}
-                <div className='w-44 rounded-lg border border-solid border-delta-300 bg-white pb-px shadow-[0px_2px_4px_0px_rgba(34,33,51,0.15)]'>
+                <div className='ui:w-44 ui:rounded-lg ui:border ui:border-solid ui:border-delta-300 ui:bg-white ui:pb-px ui:shadow-[0px_2px_4px_0px_rgba(34,33,51,0.15)]'>
                     <TimePickerPanel
                         dataTest={`themed-panel-${theme}`}
                         value={FILLED_TIME}
@@ -228,7 +228,7 @@ const MIN_TIME_VALUE = new Date(2024, 0, 1, 12, 40)
 export const MinTime = () => {
     const [value, setValue] = useState<Date | undefined>(MIN_TIME_VALUE)
     return (
-        <div className='flex items-start gap-8'>
+        <div className='ui:flex ui:items-start ui:gap-8'>
             <StyledTimePicker
                 dataTest='min-time'
                 label='Time'
@@ -237,7 +237,7 @@ export const MinTime = () => {
                 minTime={MIN_TIME}
                 onSelect={setValue}
             />
-            <div className='w-44 rounded-lg border border-solid border-delta-300 bg-white pb-px shadow-[0px_2px_4px_0px_rgba(34,33,51,0.15)]'>
+            <div className='ui:w-44 ui:rounded-lg ui:border ui:border-solid ui:border-delta-300 ui:bg-white ui:pb-px ui:shadow-[0px_2px_4px_0px_rgba(34,33,51,0.15)]'>
                 <TimePickerPanel
                     dataTest='min-time-panel'
                     value={MIN_TIME_VALUE}

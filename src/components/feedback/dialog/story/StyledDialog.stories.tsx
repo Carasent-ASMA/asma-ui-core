@@ -111,12 +111,12 @@ function DialogStoryFrame(props: StoryArgs) {
     const content = children ?? dialogBody
 
     return (
-        <div className='min-h-screen p-6'>
+        <div className='ui:min-h-screen ui:p-6'>
             <StyledButton dataTest='dialog-open-button' variant='contained' onClick={openDialog}>
                 Open dialog
             </StyledButton>
 
-            <div className='mt-4 flex items-center gap-3'>
+            <div className='ui:mt-4 ui:flex ui:items-center ui:gap-3'>
                 <StyledButton dataTest='dialog-reset-button' variant='outlined' onClick={() => setOpen(initialOpen)}>
                     Reset
                 </StyledButton>
@@ -234,7 +234,7 @@ export const NamedByContentHeading: Story = {
     render: () => (
         <StyledDialog open dataTest='named-by-heading' showCloseIcon={false}>
             <StyledDialogContent>
-                <h2 className='m-0 text-2xl font-semibold text-delta-800'>Share with pathfinder</h2>
+                <h2 className='ui:m-0 ui:text-2xl ui:font-semibold ui:text-delta-800'>Share with pathfinder</h2>
                 <p>Choose who this group is shared with.</p>
             </StyledDialogContent>
         </StyledDialog>
@@ -369,7 +369,7 @@ export const BodyScrollFullScreen: Story = {
             onCloseText='Close'
             dialogTitle='Body scroll, full screen'
         >
-            <div data-testid='body-scroll-content' className='h-40 bg-delta-100 p-4'>
+            <div data-testid='body-scroll-content' className='ui:h-40 ui:bg-delta-100 ui:p-4'>
                 This content must span the full paper width, below the header — not beside it.
             </div>
         </StyledDialog>

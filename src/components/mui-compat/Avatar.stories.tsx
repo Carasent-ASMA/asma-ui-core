@@ -57,11 +57,11 @@ export const Gallery: Story = {
     // axe: color-contrast (text/background contrast below the 4.5:1 threshold). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <div className='inline-grid grid-cols-[120px_repeat(5,140px)] items-center gap-y-2 font-roboto'>
+        <div className='ui:inline-grid ui:grid-cols-[120px_repeat(5,140px)] ui:items-center ui:gap-y-2 ui:font-roboto'>
             {/* Header row */}
-            <span className='text-base font-semibold text-delta-800'>Size</span>
+            <span className='ui:text-base ui:font-semibold ui:text-delta-800'>Size</span>
             {TYPES.map((t) => (
-                <span key={t.key} className='text-sm text-delta-600'>
+                <span key={t.key} className='ui:text-sm ui:text-delta-600'>
                     {t.label}
                 </span>
             ))}
@@ -69,7 +69,7 @@ export const Gallery: Story = {
             {/* One row per size */}
             {SIZES.map((s) => (
                 <Fragment key={s.key}>
-                    <span className='text-sm text-delta-700'>{s.label}</span>
+                    <span className='ui:text-sm ui:text-delta-700'>{s.label}</span>
                     {TYPES.map((t) => (
                         <Avatar key={`${s.key}-${t.key}`} style={avatarStyle(t.color, s.box, s.font)}>
                             NN
@@ -93,7 +93,7 @@ export const Shapes: Story = {
     // axe: color-contrast (text/background contrast below the 4.5:1 threshold). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <div className='flex items-center gap-4'>
+        <div className='ui:flex ui:items-center ui:gap-4'>
             <Avatar variant='circular'>NN</Avatar>
             <Avatar variant='rounded'>NN</Avatar>
             <Avatar variant='square'>NN</Avatar>

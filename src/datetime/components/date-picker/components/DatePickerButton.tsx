@@ -35,7 +35,7 @@ export const DatePickerButton: React.FC<DatePickerButtonProps> = ({ onClick, cal
             // Figma gives this button a flat 40x40. `large` only sets a height, so its 8px padding
             // plus the 1px border grew it to 42 — `box-border` is required because the package
             // disables Tailwind preflight, leaving box-sizing at content-box.
-            className={cn('box-border w-[40px] px-0', disabled && 'cursor-not-allowed')}
+            className={cn('ui:box-border ui:w-[40px] ui:px-0', disabled && 'ui:cursor-not-allowed')}
         />
     )
 }

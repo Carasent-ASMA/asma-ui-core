@@ -41,7 +41,7 @@ export const DialogMinimizable = (): JSX.Element => {
                 onClose={handleClose}
                 label='Adevinta ASA'
                 // className='w-[600px] max-h-[800px]'
-                className={cn('max-w-[850px]')}
+                className={cn('ui:max-w-[850px]')}
                 primaryButtonText={isSaving ? '' : 'Save'}
                 primaryButtonLoading={isSaving}
                 onPrimaryButtonClick={handleClose}
@@ -57,28 +57,28 @@ export const DialogMinimizable = (): JSX.Element => {
                 //     { label: 'Duplicate', onClick: () => console.log('duplicate') },
                 //     { label: 'Delete', className: 'text-red-500', onClick: () => console.log('delete') },
                 // ]}
-                btnContainerClassName='w-full'
-                footerClassName='gap-2 pl-8'
+                btnContainerClassName='ui:w-full'
+                footerClassName='ui:gap-2 ui:pl-8'
                 footerInfo={
-                    <div className='flex w-full items-center justify-between gap-4'>
-                        <div className='flex flex-col gap-0.5'>
-                            <span className='text-sm font-semibold text-delta-800'>Sist optdatert</span>
-                            <span className='text-sm'>03.04.2024 kl. 14.13</span>
-                            <span className='text-sm'>av KristianAO</span>
+                    <div className='ui:flex ui:w-full ui:items-center ui:justify-between ui:gap-4'>
+                        <div className='ui:flex ui:flex-col ui:gap-0.5'>
+                            <span className='ui:text-sm ui:font-semibold ui:text-delta-800'>Sist optdatert</span>
+                            <span className='ui:text-sm'>03.04.2024 kl. 14.13</span>
+                            <span className='ui:text-sm'>av KristianAO</span>
                         </div>
 
-                        <div className='flex flex-col gap-1'>
-                            <span className='text-sm font-semibold text-delta-800'>Lagt til i registeret</span>
-                            <span className='text-sm'>05.04.2024 kl. 14.13</span>
-                            <span className='text-sm'>av Kristian Thyholdt</span>
+                        <div className='ui:flex ui:flex-col ui:gap-1'>
+                            <span className='ui:text-sm ui:font-semibold ui:text-delta-800'>Lagt til i registeret</span>
+                            <span className='ui:text-sm'>05.04.2024 kl. 14.13</span>
+                            <span className='ui:text-sm'>av Kristian Thyholdt</span>
                         </div>
                     </div>
                 }
             >
                 {(props) => (
                     <>
-                        <div className='px-4 text-delta-800'>{JSON.stringify(props)}</div>
-                        <div className='flex flex-col gap-y-3 overflow-y-scroll p-4'>
+                        <div className='ui:px-4 ui:text-delta-800'>{JSON.stringify(props)}</div>
+                        <div className='ui:flex ui:flex-col ui:gap-y-3 ui:overflow-y-scroll ui:p-4'>
                             <div>
                                 Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
                                 has been the industry's standard dummy text ever since the 1500s, when an unknown
@@ -141,13 +141,13 @@ export const BusyFooter = (): JSX.Element => (
         open
         title='Ny stilling'
         onClose={() => undefined}
-        className='w-[520px]'
+        className='ui:w-[520px]'
         primaryButtonText='Save'
         primaryButtonLoading
         onPrimaryButtonClick={() => undefined}
         secondaryButtonText='Cancel'
         onSecondaryButtonClick={() => undefined}
     >
-        <p className='p-4'>Content</p>
+        <p className='ui:p-4'>Content</p>
     </MinimizableDialog>
 )

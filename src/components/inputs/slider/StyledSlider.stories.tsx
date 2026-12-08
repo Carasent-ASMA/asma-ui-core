@@ -17,7 +17,7 @@ const meta = {
     },
     argTypes: {},
     args: {
-        className: 'max-w-[600px]',
+        className: 'ui:max-w-[600px]',
         size: 'medium',
         max: 10,
         min: 1,
@@ -85,7 +85,7 @@ const tenOptions = autocompleteOptions.slice(0, 10)
 export const Default: Story = {
     args: {},
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
             Default Slider
             <StyledSlider {...args} />
         </label>
@@ -95,7 +95,7 @@ export const Default: Story = {
 export const Disabled: Story = {
     args: { disabled: true },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
             Disabled Slider
             <StyledSlider {...args} />
         </label>
@@ -105,7 +105,7 @@ export const Disabled: Story = {
 export const HelperText: Story = {
     args: { helperText: 'Custom helper text here' },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
             Slider With Helper Text
             <StyledSlider {...args} />
         </label>
@@ -115,7 +115,7 @@ export const HelperText: Story = {
 export const Error: Story = {
     args: { error: true, errorText: 'Custom Error text here' },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
             Slider With Error Text
             <StyledSlider {...args} />
         </label>
@@ -125,7 +125,7 @@ export const Error: Story = {
 export const Vertical: Story = {
     args: { orientation: 'vertical' },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800 h-[600px]'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800 ui:h-[600px]'>
             Vertical Slider
             <StyledSlider {...args} />
         </label>
@@ -137,7 +137,7 @@ export const Autocomplete: Story = {
         const [value, setValue] = useState<AutocompleteOption | null>(autocompleteOptions[5]!)
 
         return (
-            <label className='flex max-w-[600px] flex-col gap-4 font-semibold text-base text-delta-800'>
+            <label className='ui:flex ui:max-w-[600px] ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
                 Slider with more than 10 options
                 <StyledSlider<AutocompleteOption>
                     {...args}
@@ -189,9 +189,9 @@ export const Autocomplete: Story = {
 
 export const AutocompleteBoundary: Story = {
     render: () => (
-        <div className='flex max-w-[640px] flex-col gap-12'>
+        <div className='ui:flex ui:max-w-[640px] ui:flex-col ui:gap-12'>
             <div data-testid='ten-options'>
-                <div className='flex flex-col gap-4'>
+                <div className='ui:flex ui:flex-col ui:gap-4'>
                     <span id='slider-10-options-caption'>10 options - Slider</span>
                     <StyledSlider<number>
                         dataTest='slider-10-options'
@@ -208,7 +208,7 @@ export const AutocompleteBoundary: Story = {
             </div>
 
             <div data-testid='eleven-options'>
-                <label className='flex flex-col gap-4'>
+                <label className='ui:flex ui:flex-col ui:gap-4'>
                     11 options — Autocomplete
                     <StyledSlider<number>
                         dataTest='slider-11-options'
@@ -240,8 +240,8 @@ export const AutocompleteStates: Story = {
         const options = autocompleteOptions.map((option) => option.id)
 
         return (
-            <div className='flex max-w-[600px] flex-col gap-10'>
-                <label className='flex flex-col gap-4'>
+            <div className='ui:flex ui:max-w-[600px] ui:flex-col ui:gap-10'>
+                <label className='ui:flex ui:flex-col ui:gap-4'>
                     Helper text
                     <StyledSlider<number>
                         dataTest='autocomplete-helper'
@@ -252,7 +252,7 @@ export const AutocompleteStates: Story = {
                     />
                 </label>
 
-                <label className='flex flex-col gap-4'>
+                <label className='ui:flex ui:flex-col ui:gap-4'>
                     Error
                     <StyledSlider<number>
                         dataTest='autocomplete-error'
@@ -264,7 +264,7 @@ export const AutocompleteStates: Story = {
                     />
                 </label>
 
-                <label className='flex flex-col gap-4'>
+                <label className='ui:flex ui:flex-col ui:gap-4'>
                     Disabled
                     <StyledSlider<number>
                         dataTest='autocomplete-disabled'
@@ -297,7 +297,7 @@ export const WithLabelsOnly: Story = {
         toLabel: 'Excellent',
     },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
             Slider with From/To Labels
             <StyledSlider {...args} />
         </label>
@@ -313,7 +313,7 @@ export const WithButtonsOnly: Story = {
         showButtons: true,
     },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
             Slider with +/- Buttons
             <StyledSlider {...args} />
         </label>
@@ -331,7 +331,7 @@ export const WithLabelsAndButtons: Story = {
         showButtons: true,
     },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
             Slider with Labels and Buttons
             <StyledSlider {...args} />
         </label>
@@ -350,7 +350,7 @@ export const LongLabels: Story = {
         showButtons: true,
     },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
             Slider with Long Wrapping Labels
             <StyledSlider {...args} />
         </label>
@@ -369,7 +369,7 @@ export const DisabledWithLabelsAndButtons: Story = {
         showButtons: true,
     },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
             Disabled Slider with Labels and Buttons
             <StyledSlider {...args} />
         </label>
@@ -388,7 +388,7 @@ export const VerticalWithLabelsAndButtons: Story = {
         showButtons: true,
     },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800 h-[400px]'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800 ui:h-[400px]'>
             Vertical Slider with Labels and Buttons (Should ignore buttons/labels)
             <StyledSlider {...args} />
         </label>
@@ -401,7 +401,7 @@ export const VerticalWithLabelsAndButtons: Story = {
 // at max. These controlled positions lock that alignment in VRT.
 export const Positions: Story = {
     render: (args) => (
-        <div className='flex max-w-[600px] flex-col gap-8'>
+        <div className='ui:flex ui:max-w-[600px] ui:flex-col ui:gap-8'>
             {[1, 5, 10].map((v) => (
                 <StyledSlider key={v} {...args} ariaLabel={`Value ${v}`} value={v} />
             ))}
@@ -476,9 +476,9 @@ const PARAM_MATRIX: MatrixEntry[] = [
  */
 export const ParamsMatrix: Story = {
     render: () => (
-        <div className='flex max-w-[640px] flex-col gap-10'>
+        <div className='ui:flex ui:max-w-[640px] ui:flex-col ui:gap-10'>
             {PARAM_MATRIX.map((entry) => (
-                <label key={entry.title} className='flex flex-col gap-3 text-sm font-semibold text-delta-800'>
+                <label key={entry.title} className='ui:flex ui:flex-col ui:gap-3 ui:text-sm ui:font-semibold ui:text-delta-800'>
                     {entry.title}
                     <StyledSlider dataTest={`slider-${entry.title}`} {...entry.props} />
                 </label>
@@ -503,7 +503,7 @@ export const RangeWithLabelsAndButtons: Story = {
         marks: labelledMarks(0, 10),
     },
     render: (args) => (
-        <label className='flex flex-col gap-4 font-semibold text-base text-delta-800'>
+        <label className='ui:flex ui:flex-col ui:gap-4 ui:font-semibold ui:text-base ui:text-delta-800'>
             Range Slider with Labels and Buttons
             <StyledSlider {...args} />
         </label>

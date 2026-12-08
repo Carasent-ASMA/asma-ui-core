@@ -375,7 +375,7 @@ const TallPopoverFixture = ({ rows, paperPadding }: { rows: number; paperPadding
                 slotProps={{ paper: { style: { padding: paperPadding } } }}
             >
                 {Array.from({ length: rows }, (_, index) => (
-                    <label key={index} className='block h-10'>
+                    <label key={index} className='ui:block ui:h-10'>
                         <input type='checkbox' data-testid={`row-${index}`} /> Row {index}
                     </label>
                 ))}

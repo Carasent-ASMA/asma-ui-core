@@ -110,12 +110,12 @@ describe('Dialog header pinning (ASMA-8737)', () => {
         mount(
             <StyledDialog open dataTest='pin' dialogTitle='Form' onClose={() => undefined}>
                 <StyledDialogContent>
-                    <div className='flex flex-col gap-2'>
+                    <div className='ui:flex ui:flex-col ui:gap-2'>
                         {Array.from({ length: 30 }, (_, index) => (
                             <input
                                 key={index}
                                 aria-label={`Field ${index + 1}`}
-                                className='shrink-0'
+                                className='ui:shrink-0'
                                 style={{ height: 40 }}
                             />
                         ))}
@@ -161,7 +161,7 @@ describe('Dialog header pinning (ASMA-8737)', () => {
         await page.viewport(width, height)
         mount(
             <MinimizableDialogV2 dataTest='v2' open title={lines(titleLines)} onClose={() => undefined}>
-                <div data-testid='sticky-bar' className='sticky top-(--dialog-header-offset,0px) z-10 bg-white'>
+                <div data-testid='sticky-bar' className='ui:sticky ui:top-(--dialog-header-offset,0px) ui:z-10 ui:bg-white'>
                     Tabs
                 </div>
                 <div style={{ position: 'relative', zIndex: 50, height: 3000, flexShrink: 0 }}>Tall content</div>
@@ -680,16 +680,16 @@ describe('Minimizable dialog titles (ASMA-8737, REQ-003, 004)', () => {
         [
             'a self-scrolling view',
             () => (
-                <div data-testid='inner' className='flex flex-col gap-y-4 overflow-auto p-4'>
-                    <div className='shrink-0' style={{ height: 3000 }}>Tall content</div>
+                <div data-testid='inner' className='ui:flex ui:flex-col ui:gap-y-4 ui:overflow-auto ui:p-4'>
+                    <div className='ui:shrink-0' style={{ height: 3000 }}>Tall content</div>
                 </div>
             ),
         ],
         [
             'an h-full form with an inner scroller',
             () => (
-                <form className='flex h-full flex-col'>
-                    <div data-testid='inner' className='h-full min-w-0 grow overflow-x-hidden overflow-y-auto'>
+                <form className='ui:flex ui:h-full ui:flex-col'>
+                    <div data-testid='inner' className='ui:h-full ui:min-w-0 ui:grow ui:overflow-x-hidden ui:overflow-y-auto'>
                         <div style={{ height: 3000 }}>Tall content</div>
                     </div>
                     <StyledDialogActions>
@@ -853,7 +853,7 @@ describe('Minimizable dialog titles (ASMA-8737, REQ-003, 004)', () => {
             <StyledDialog open dataTest='pin' dialogTitle='Short' onClose={() => undefined}>
                 <div style={{ height: 240, flex: '0 0 240px' }}>
                     <StyledDialogContent data-test='inner-scroller' style={{ height: '100%' }}>
-                        <div data-testid='inner-sticky' className='sticky top-(--dialog-header-offset,0px)'>
+                        <div data-testid='inner-sticky' className='ui:sticky ui:top-(--dialog-header-offset,0px)'>
                             Inner sticky bar
                         </div>
                         <div style={{ height: 2000 }}>Tall content</div>

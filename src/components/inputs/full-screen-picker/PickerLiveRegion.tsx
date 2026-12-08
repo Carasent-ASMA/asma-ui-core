@@ -55,5 +55,5 @@ export const PickerLiveRegion = ({
     }, [announcement])
 
     // No children: React leaves the text to the effect above.
-    return <div ref={regionRef} role='status' aria-live='polite' aria-atomic='true' className='sr-only' data-testid={dataTest} />
+    return <div ref={regionRef} role='status' aria-live='polite' aria-atomic='true' className='ui:sr-only' data-testid={dataTest} />
 }

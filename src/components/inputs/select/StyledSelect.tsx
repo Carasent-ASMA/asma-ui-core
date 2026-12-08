@@ -382,15 +382,15 @@ export const StyledSelect = ({
     // states mirror StyledButton `textGray`'s: focused is only the 3px focus ring (outline overlay below, ASMA-9128);
     // open is the Open look (Figma 48656:231495) with no ring, the active option showing the focus (ASMA-9182).
     const isOpenLook = isStandard && open && !isDisabled && !readOnly
-    const triggerTextClass = isDisabled ? 'text-delta-300' : isOpenLook ? 'text-gama-500' : 'text-delta-800'
-    const chevronRestingClass = isDisabled ? 'text-delta-300' : isOpenLook ? 'text-gama-500' : 'text-delta-700'
+    const triggerTextClass = isDisabled ? 'ui:text-delta-300' : isOpenLook ? 'ui:text-gama-500' : 'ui:text-delta-800'
+    const chevronRestingClass = isDisabled ? 'ui:text-delta-300' : isOpenLook ? 'ui:text-gama-500' : 'ui:text-delta-700'
     // Its hover is StyledButton `textGray`'s (gama-50 fill, gama-500 text, 300ms ease-in-out).
     const hasTextButtonHover = isStandard && !isDisabled && !readOnly && !open
 
     return (
         <div
             ref={fieldRef}
-            className={cn('group relative flex-col', isStandard ? 'inline-flex' : 'flex', className)}
+            className={cn('ui:group ui:relative ui:flex-col', isStandard ? 'ui:inline-flex' : 'ui:flex', className)}
             data-field-width={isStandard ? undefined : width}
             style={{
                 ...(isStandard ? {} : fieldWidthStyle(width)),
@@ -439,27 +439,27 @@ export const StyledSelect = ({
                     onBlur?.(event)
                 }}
                 className={cn(
-                    'relative flex w-full items-center justify-between text-left outline-none',
+                    'ui:relative ui:flex ui:w-full ui:items-center ui:justify-between ui:text-left ui:outline-none',
                     // Figma field text = Body Base 16/lh24 (`text-base`), h40 (matches StyledInputField/field-styles).
                     // `standard` shares the outlined geometry (h40, px-3, radius) — only its border is
                     // deferred to focus, via `borderless` on the outline overlay below.
-                    'h-10 rounded-lg border-0 px-3 text-base transition-colors',
+                    'ui:h-10 ui:rounded-lg ui:border-0 ui:px-3 ui:text-base ui:transition-colors',
                     // ASMA-8220 (TB-14): the trigger repaints its background while pressed, so
                     // touch-ready. No `asma-touch-target`: growing 40→44px on a phone would desync
                     // the trigger from StyledInputField's h-10 in a mixed form.
                     'asma-touch-ready',
-                    isOpenLook ? 'bg-gama-50' : 'bg-transparent',
+                    isOpenLook ? 'ui:bg-gama-50' : 'ui:bg-transparent',
                     triggerTextClass,
-                    hasTextButtonHover && 'group/trigger hover:bg-gama-50 hover:text-gama-500 duration-300 ease-in-out',
-                    isStandard && 'min-w-0',
-                    isDisabled && 'cursor-not-allowed',
-                    readOnly && 'pointer-events-none',
+                    hasTextButtonHover && 'ui:group/trigger ui:hover:bg-gama-50 ui:hover:text-gama-500 ui:duration-300 ui:ease-in-out',
+                    isStandard && 'ui:min-w-0',
+                    isDisabled && 'ui:cursor-not-allowed',
+                    readOnly && 'ui:pointer-events-none',
                 )}
             >
-                <span className={cn('min-w-0 flex-1 truncate', !hasValue && 'text-delta-500')}>
+                <span className={cn('ui:min-w-0 ui:flex-1 ui:truncate', !hasValue && 'ui:text-delta-500')}>
                     {hasValue || displayEmpty ? shownValue : placeholder}
                 </span>
-                <span className='flex items-center gap-1'>
+                <span className='ui:flex ui:items-center ui:gap-1'>
                     {allowClear && hasValue && !isDisabled && (
                         // Mouse-only affordance, nested inside the trigger <button> — it can't be a
                         // second, independently focusable control without invalid nested-interactive
@@ -469,7 +469,7 @@ export const StyledSelect = ({
                         <span
                             aria-hidden='true'
                             data-testid='select-clear-button'
-                            className='hover:bg-gama-100 invisible flex items-center justify-center rounded-full p-[2px] group-focus-within:visible'
+                            className='ui:hover:bg-gama-100 ui:invisible ui:flex ui:items-center ui:justify-center ui:rounded-full ui:p-[2px] ui:group-focus-within:visible'
                             onClick={(event) => {
                                 event.stopPropagation()
                                 handleClear()
@@ -482,17 +482,17 @@ export const StyledSelect = ({
                         width={24}
                         height={24}
                         className={cn(
-                            'shrink-0 transition-transform',
+                            'ui:shrink-0 ui:transition-transform',
                             chevronRestingClass,
-                            hasTextButtonHover && 'group-hover/trigger:text-gama-500',
-                            open && 'flip-180',
+                            hasTextButtonHover && 'ui:group-hover/trigger:text-gama-500',
+                            open && 'ui:flip-180',
                         )}
                     />
                 </span>
                 <div
                     className={
                         isOpenLook
-                            ? 'border-gama-400 pointer-events-none absolute inset-0 rounded-[4px] border border-solid'
+                            ? 'ui:border-gama-400 ui:pointer-events-none ui:absolute ui:inset-0 ui:rounded-[4px] ui:border ui:border-solid'
                             : outlineClass({
                                   focused: isStandard ? focused && !open : open || focused,
                                   error: isError,
@@ -530,9 +530,9 @@ export const StyledSelect = ({
                             // Figma Menus (node 34522-151497): the list is padded `8px 0` (was 4px)
                             // and separates its rows from the container — see the equivalent rule on
                             // StyledSelectAutocomplete's listbox for why it does not live on the row.
-                            'border-delta-300 z-1300 m-0 max-h-72 list-none overflow-auto rounded-[4px] border border-solid bg-white px-0 py-2 shadow-[0px_2px_4px_0px_rgba(34,33,51,0.15)]',
+                            'ui:border-delta-300 ui:z-1300 ui:m-0 ui:max-h-72 ui:list-none ui:overflow-auto ui:rounded-[4px] ui:border ui:border-solid ui:bg-white ui:px-0 ui:py-2 ui:shadow-[0px_2px_4px_0px_rgba(34,33,51,0.15)]',
                             // Inset shadow, not a border, so the separator keeps rows at exactly 40px.
-                            '[&>li:not(:last-child)]:shadow-[inset_0_-1px_0_var(--colors-delta-200)]',
+                            'ui:[&>li:not(:last-child)]:shadow-[inset_0_-1px_0_var(--colors-delta-200)]',
                             MenuProps?.className,
                         )}
                     >
@@ -548,7 +548,7 @@ export const StyledSelect = ({
                     role={helperAlertRole}
                     error={isError}
                     message={message}
-                    className='m-0 mr-[14px] box-border items-center'
+                    className='ui:m-0 ui:mr-[14px] ui:box-border ui:items-center'
                     style={helperRowStyle}
                 />
             )}

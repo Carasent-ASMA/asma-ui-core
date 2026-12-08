@@ -61,7 +61,7 @@ export const StyledInteractiveChip = forwardRef<HTMLDivElement, StyledInteractiv
                 size={size}
                 readOnly={props.readOnly}
                 decorative
-                className={cn('pointer-events-none', styles['control'])}
+                className={cn('ui:pointer-events-none', styles['control'])}
             />
         ) : (
             <StyledRadio
@@ -70,7 +70,7 @@ export const StyledInteractiveChip = forwardRef<HTMLDivElement, StyledInteractiv
                 size={size}
                 readOnly={props.readOnly}
                 decorative
-                className={cn('pointer-events-none', styles['control'])}
+                className={cn('ui:pointer-events-none', styles['control'])}
             />
         )
 

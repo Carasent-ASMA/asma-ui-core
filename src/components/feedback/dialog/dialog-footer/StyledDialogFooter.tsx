@@ -247,7 +247,7 @@ export function StyledDialogFooter({
 
         return (
             <StyledTooltip arrow title={button.tooltip} open={disabled || !button.tooltip ? false : undefined}>
-                <span className='inline-flex'>{element}</span>
+                <span className='ui:inline-flex'>{element}</span>
             </StyledTooltip>
         )
     }
@@ -266,30 +266,30 @@ export function StyledDialogFooter({
                  * `self-stretch` overrides that for this item only. Deliberately not `w-full`: with
                  * the footer's own `p-4`, a 100% width overflows the parent wherever box-sizing is
                  * content-box — which also perturbs the width the action planner measures. */
-                'border-delta-200 flex items-center justify-end self-stretch border-0 border-t border-solid bg-white',
+                'ui:border-delta-200 ui:flex ui:items-center ui:justify-end ui:self-stretch ui:border-0 ui:border-t ui:border-solid ui:bg-white',
                 // Narrower than a phone: the left cluster and each right-hand button wrap one by one instead
                 // of pushing the secondary button off the left edge (`justify-end` + nowrap) — the right
                 // cluster dissolves into this row (`contents`), so e.g. Delete stays beside Cancel when they
                 // fit. The left cluster keeps to the left edge (`mr-auto`), the buttons to the right.
-                'max-xs:flex-wrap max-xs:gap-y-2',
-                compact ? 'gap-2 p-2' : 'gap-4 p-4',
-                rounded && 'rounded-b-lg',
+                'ui:max-xs:flex-wrap ui:max-xs:gap-y-2',
+                compact ? 'ui:gap-2 ui:p-2' : 'ui:gap-4 ui:p-4',
+                rounded && 'ui:rounded-b-lg',
                 /* Pinned to the bottom of the scroll container. The ASMA design system separates a
                  * fixed footer with the top border alone — no drop shadow. */
-                fixed && 'sticky bottom-0 z-1',
+                fixed && 'ui:sticky ui:bottom-0 ui:z-1',
                 className,
             )}
         >
             {/* Narrower than a phone: the left cluster may shrink to the line, so a leading checkbox label
              * wraps instead of being pushed off the left edge. */}
-            <div className='max-xs:mr-auto max-xs:min-w-0 max-xs:shrink flex shrink-0 flex-nowrap items-center gap-2'>
+            <div className='ui:max-xs:mr-auto ui:max-xs:min-w-0 ui:max-xs:shrink ui:flex ui:shrink-0 ui:flex-nowrap ui:items-center ui:gap-2'>
                 {leadingSlot ?? (
                     <>
                         {plan.inlineActions.map(({ action, showLabel }) => (
                             <span
                                 key={action.id}
                                 ref={register(actionKey(action.id, showLabel))}
-                                className='inline-flex shrink-0'
+                                className='ui:inline-flex ui:shrink-0'
                             >
                                 <ToolbarActionButton action={action} showLabel={showLabel} inProgressLabel={t.inProgress} />
                             </span>
@@ -298,7 +298,7 @@ export function StyledDialogFooter({
                         {plan.showMoreMenu && (
                             <>
                                 {/* Figma "More": outlined, icon-only, 40x40 — never labelled in a footer. */}
-                                <span ref={register(KEY_MORE_BUTTON)} className='inline-flex shrink-0'>
+                                <span ref={register(KEY_MORE_BUTTON)} className='ui:inline-flex ui:shrink-0'>
                                     <StyledButton
                                         locale={locale}
                                         dataTest={`${dataTest}-more`}
@@ -332,7 +332,7 @@ export function StyledDialogFooter({
                                         >
                                             {/* Figma "More" menu items are label-only: an action's icon
                                              * belongs to its inline button, not to its overflow row. */}
-                                            <span className={action.tone === 'danger' ? 'text-beta-500' : 'text-delta-700'}>
+                                            <span className={action.tone === 'danger' ? 'ui:text-beta-500' : 'ui:text-delta-700'}>
                                                 {action.label}
                                             </span>
                                         </StyledMenuItem>
@@ -351,16 +351,16 @@ export function StyledDialogFooter({
                  * grew to rather than the width the buttons need, leaving the left cluster no budget. */
                 <span
                     className={cn(
-                        'flex min-w-px flex-1 flex-nowrap items-center justify-end',
+                        'ui:flex ui:min-w-px ui:flex-1 ui:flex-nowrap ui:items-center ui:justify-end',
                         // Narrower than a phone the cluster dissolves into the footer row (see above).
-                        'max-xs:contents',
+                        'ui:max-xs:contents',
                     )}
                 >
                     <span
                         ref={register(KEY_RIGHT_CLUSTER)}
                         className={cn(
-                            'flex shrink-0 flex-nowrap items-center gap-2',
-                            'max-xs:contents',
+                            'ui:flex ui:shrink-0 ui:flex-nowrap ui:items-center ui:gap-2',
+                            'ui:max-xs:contents',
                         )}
                     >
                         {secondaryAction && renderButton(secondaryAction, 'outlined', 'secondary')}

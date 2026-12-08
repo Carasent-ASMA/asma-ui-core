@@ -10,7 +10,7 @@ export const SinglePickerExample: React.FC = () => {
     const today = useMemo(() => new Date(), [])
 
     return (
-        <div className='flex items-center gap-4 pt-4'>
+        <div className='ui:flex ui:items-center ui:gap-4 ui:pt-4'>
             <StyledDatePicker
                 dataTest='StyledDatePicker'
                 // locale={enGB}

@@ -84,12 +84,12 @@ export const CountryCodeOptions = ({
             onKeyDown={onKeyDown}
             onFocus={onFocus}
             className={cn(
-                'm-0 min-h-0 flex-1 list-none overflow-y-auto p-0',
-                isKeyboardTarget && visible.length > 0 && 'outline-none',
+                'ui:m-0 ui:min-h-0 ui:flex-1 ui:list-none ui:overflow-y-auto ui:p-0',
+                isKeyboardTarget && visible.length > 0 && 'ui:outline-none',
                 // Figma Menus separator (border/separator, delta-200) between rows, as in StyledSelect:
                 // an inset shadow, not a border, so every row stays exactly 40px, and set on the list so
                 // the last row never gets one (no row-level `last:` rule that another bundle can drop).
-                '[&>li:not(:last-child)]:shadow-[inset_0_-1px_0_var(--colors-delta-200)]',
+                'ui:[&>li:not(:last-child)]:shadow-[inset_0_-1px_0_var(--colors-delta-200)]',
                 className,
             )}
         >
@@ -103,12 +103,12 @@ export const CountryCodeOptions = ({
                 >
                     {/* One wrapper: StyledSelectItem puts children inside a single flex-1 span,
                         so the name/code split has to happen in here. */}
-                    <span className='flex w-full items-center justify-between gap-2'>
-                        <span className='flex min-w-0 items-center gap-2'>
+                    <span className='ui:flex ui:w-full ui:items-center ui:justify-between ui:gap-2'>
+                        <span className='ui:flex ui:min-w-0 ui:items-center ui:gap-2'>
                             {renderFlag?.(country.iso2, 'eager')}
-                            <span className='truncate'>{country.name}</span>
+                            <span className='ui:truncate'>{country.name}</span>
                         </span>
-                        <span className='text-delta-800 shrink-0 font-medium'>{`+${country.dialCode}`}</span>
+                        <span className='ui:text-delta-800 ui:shrink-0 ui:font-medium'>{`+${country.dialCode}`}</span>
                     </span>
                 </StyledSelectItem>
             ))}

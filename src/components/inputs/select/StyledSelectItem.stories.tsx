@@ -30,15 +30,15 @@ export const PressedStates: Story = {
     // (pattern-pressed-state.md, Accessibility; src/a11y/contrast) — axe holds them to the 4.5:1 rest level.
     parameters: { a11y: { context: { include: ['body'], exclude: ['[data-pressed]'] } } },
     render: () => (
-        <div className='grid grid-cols-[repeat(3,192px)] items-start gap-x-10 gap-y-2 text-sm text-delta-700'>
+        <div className='ui:grid ui:grid-cols-[repeat(3,192px)] ui:items-start ui:gap-x-10 ui:gap-y-2 ui:text-sm ui:text-delta-700'>
             {['Enabled', 'Hovered', 'Pressed'].map((heading) => (
-                <span key={heading} className='font-semibold'>
+                <span key={heading} className='ui:font-semibold'>
                     {heading}
                 </span>
             ))}
             {(['enabled', 'hovered', 'pressed'] as const).map((state) => {
                 const list = (
-                    <ul key={state} role='listbox' aria-label={`Options, ${state}`} className='m-0 list-none bg-white p-0 shadow-md'>
+                    <ul key={state} role='listbox' aria-label={`Options, ${state}`} className='ui:m-0 ui:list-none ui:bg-white ui:p-0 ui:shadow-md'>
                         <StyledSelectItem className={state === 'enabled' ? undefined : 'pseudo-hover'}>
                             Option name
                         </StyledSelectItem>

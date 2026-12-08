@@ -28,8 +28,8 @@ export default meta
 
 export const Accordion = (): JSX.Element => (
     <>
-        <StyledAccordion className='mb-4 max-w-[600px]'>
-            <div className='relative flex items-center justify-between pr-4'>
+        <StyledAccordion className='ui:mb-4 ui:max-w-[600px]'>
+            <div className='ui:relative ui:flex ui:items-center ui:justify-between ui:pr-4'>
                 <StyledAccordionSummary size='large' sx={{ gap: '10px' }}>
                     <StyledWidgetTitle>Header lorem ipsum</StyledWidgetTitle>
                 </StyledAccordionSummary>
@@ -46,8 +46,8 @@ export const Accordion = (): JSX.Element => (
             </StyledAccordionDetails>
         </StyledAccordion>
 
-        <StyledAccordion className='max-w-[600px]'>
-            <div className='relative flex items-center justify-between pr-4'>
+        <StyledAccordion className='ui:max-w-[600px]'>
+            <div className='ui:relative ui:flex ui:items-center ui:justify-between ui:pr-4'>
                 <StyledAccordionSummary size='small' sx={{ gap: '10px' }}>
                     <StyledWidgetTitle>Header lorem ipsum</StyledWidgetTitle>
                 </StyledAccordionSummary>

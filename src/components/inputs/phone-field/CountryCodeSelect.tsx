@@ -156,8 +156,8 @@ export const CountryCodeSelect = ({
                     // Figma pins the trigger at 128 px (node 8523:109471 — trigger w=128, gap 10,
                     // number input w=205). Fixed rather than hugging its text so the pair does not
                     // resize when the calling code changes width (+1 vs +994).
-                    'group relative flex w-32 shrink-0 items-center gap-1.5 rounded-[4px] px-3 text-base',
-                    disabled ? 'text-delta-300 cursor-not-allowed' : 'text-delta-800',
+                    'ui:group ui:relative ui:flex ui:w-32 ui:shrink-0 ui:items-center ui:gap-1.5 ui:rounded-[4px] ui:px-3 ui:text-base',
+                    disabled ? 'ui:text-delta-300 ui:cursor-not-allowed' : 'ui:text-delta-800',
                 )}
             >
                 {/* The country trigger never paints the error state — Figma keeps its border
@@ -175,13 +175,13 @@ export const CountryCodeSelect = ({
                     click anywhere on it opens the picker. Making only the code slot clickable left
                     the flag and the chevron dead, which is the obvious place to aim for. */}
                 {openDesktopCombobox ? (
-                    <span className='relative z-1 flex w-full items-center gap-1.5'>
+                    <span className='ui:relative ui:z-1 ui:flex ui:w-full ui:items-center ui:gap-1.5'>
                         {renderFlag?.(value, 'eager')}
                         <input
                             ref={desktopInputRef}
                             role='combobox'
                             data-testid={`${dataTest}-search`}
-                            className='w-12 min-w-0 border-0 bg-transparent p-0 text-base outline-none'
+                            className='ui:w-12 ui:min-w-0 ui:border-0 ui:bg-transparent ui:p-0 ui:text-base ui:outline-none'
                             value={query}
                             placeholder={dialCode}
                             onChange={(event) => setQuery(event.target.value)}
@@ -205,9 +205,9 @@ export const CountryCodeSelect = ({
                             aria-hidden='true'
                             aria-expanded
                             onClick={picker.dismiss}
-                            className='ml-auto flex shrink-0 cursor-pointer border-0 bg-transparent p-0 outline-none focus:shadow-none focus:ring-0 focus:outline-none'
+                            className='ui:ml-auto ui:flex ui:shrink-0 ui:cursor-pointer ui:border-0 ui:bg-transparent ui:p-0 ui:outline-none ui:focus:shadow-none ui:focus:ring-0 ui:focus:outline-none'
                         >
-                            <ChevronDownIcon width={20} height={20} className='flip-180' />
+                            <ChevronDownIcon width={20} height={20} className='ui:flip-180' />
                         </button>
                     </span>
                 ) : (
@@ -232,16 +232,16 @@ export const CountryCodeSelect = ({
                         onFocus={() => setFocused(true)}
                         onBlur={() => setFocused(false)}
                         className={cn(
-                            'relative z-1 flex w-full items-center gap-1.5 border-0 bg-transparent p-0 text-base outline-none focus:shadow-none focus:ring-0 focus:outline-none',
-                            disabled ? 'text-delta-300 cursor-not-allowed' : 'text-delta-800 cursor-pointer',
+                            'ui:relative ui:z-1 ui:flex ui:w-full ui:items-center ui:gap-1.5 ui:border-0 ui:bg-transparent ui:p-0 ui:text-base ui:outline-none ui:focus:shadow-none ui:focus:ring-0 ui:focus:outline-none',
+                            disabled ? 'ui:text-delta-300 ui:cursor-not-allowed' : 'ui:text-delta-800 ui:cursor-pointer',
                         )}
                     >
                         {renderFlag?.(value, 'eager')}
-                        <span className='w-12 text-left'>{dialCode}</span>
+                        <span className='ui:w-12 ui:text-left'>{dialCode}</span>
                         <ChevronDownIcon
                             width={20}
                             height={20}
-                            className={cn('ml-auto shrink-0 transition-transform', open && 'flip-180')}
+                            className={cn('ui:ml-auto ui:shrink-0 ui:transition-transform', open && 'ui:flip-180')}
                         />
                     </button>
                 )}
@@ -283,7 +283,7 @@ export const CountryCodeSelect = ({
                     onClose={picker.dismiss}
                     tabIntoContent={false}
                     // Figma Menus surface: 8px above the first row and below the last.
-                    slotProps={{ paper: { className: 'flex max-h-80 w-80 flex-col overflow-hidden py-2' } }}
+                    slotProps={{ paper: { className: 'ui:flex ui:max-h-80 ui:w-80 ui:flex-col ui:overflow-hidden ui:py-2' } }}
                 >
                     {renderOptions(false)}
                 </StyledPopover>

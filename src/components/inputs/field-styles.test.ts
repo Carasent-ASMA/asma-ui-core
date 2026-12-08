@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 
 import { notchedOutlineClass, outlineClass } from './field-styles'
 
-const ERROR_FOCUS_SHADOW = 'shadow-[inset_0_0_0_2px_var(--colors-error-500)]'
-const FOCUS_RING = 'border-focus-ring shadow-[inset_0_0_0_2px_var(--colors-focus-ring)]'
+const ERROR_FOCUS_SHADOW = 'ui:shadow-[inset_0_0_0_2px_var(--colors-error-500)]'
+const FOCUS_RING = 'ui:border-focus-ring ui:shadow-[inset_0_0_0_2px_var(--colors-focus-ring)]'
 
 // ASMA-8561: precedence disabled → read-only → error(+focused) → focused → resting.
 describe.each([

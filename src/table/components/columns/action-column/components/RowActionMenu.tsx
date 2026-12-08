@@ -66,7 +66,7 @@ export function RowActionMenu<TData>({
     const shouldShowButton =
         state.state !== 'hidden' && (hasVisibleActions || showNoActions || state.state === 'disabled')
 
-    if (!shouldShowButton) return <div className='flex w-[40px] items-center justify-center' />
+    if (!shouldShowButton) return <div className='ui:flex ui:w-[40px] ui:items-center ui:justify-center' />
 
     const disabled = state.state === 'disabled'
 
@@ -85,7 +85,7 @@ export function RowActionMenu<TData>({
             // Open: no class, the icon takes the button's Open colour (ASMA-9182).
             startIcon={
                 <DotsVerticalIcon
-                    className={disabled ? 'text-delta-300' : open ? undefined : 'text-delta-700'}
+                    className={disabled ? 'ui:text-delta-300' : open ? undefined : 'ui:text-delta-700'}
                     width={20}
                     height={20}
                 />
@@ -136,8 +136,8 @@ export function RowActionMenu<TData>({
     return (
         // Not a control: it only keeps the keyboard's `contextmenu` from this ⋮'s portalled menu from opening the
         // browser's menu over it.
-        <div className='flex w-[40px] items-center justify-center' onContextMenu={keepKeyboardContextMenuInMenu}>
-            <div className='flex items-center justify-center'>
+        <div className='ui:flex ui:w-[40px] ui:items-center ui:justify-center' onContextMenu={keepKeyboardContextMenuInMenu}>
+            <div className='ui:flex ui:items-center ui:justify-center'>
                 {state.state === 'disabled' ? (
                     <StyledTooltip
                         title={state.tooltipTitle}
@@ -151,7 +151,7 @@ export function RowActionMenu<TData>({
                             whose reason is reachable by keyboard. This span only keeps the click/touch
                             from reaching the row. */}
                         <span
-                            className='cursor-not-allowed'
+                            className='ui:cursor-not-allowed'
                             onTouchStart={(e) => {
                                 e.stopPropagation()
                                 e.preventDefault()
@@ -193,7 +193,7 @@ export function RowActionMenu<TData>({
                         }}
                     >
                         {showNoActions ? (
-                            <div className='text-delta-700 flex items-center gap-2 p-3 text-base'>
+                            <div className='ui:text-delta-700 ui:flex ui:items-center ui:gap-2 ui:p-3 ui:text-base'>
                                 <CircleWarningOutlineIcon width={20} height={20} />
                                 <span>{noActionsLabel}</span>
                             </div>
