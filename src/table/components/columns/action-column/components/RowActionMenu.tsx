@@ -82,7 +82,14 @@ export function RowActionMenu<TData>({
             size='small'
             // Icon-only (`startIcon`, no children): a 32 x 32px button, as Figma's table row "More" (Table cells, Type=More
             // menu). As children the icon took the label's padding, 42px, and its 40px slot clipped the focus ring's sides.
-            startIcon={<DotsVerticalIcon className={disabled ? 'text-delta-300' : 'text-delta-700'} width={20} height={20} />}
+            // Open: no class, the icon takes the button's Open colour (ASMA-9182).
+            startIcon={
+                <DotsVerticalIcon
+                    className={disabled ? 'text-delta-300' : open ? undefined : 'text-delta-700'}
+                    width={20}
+                    height={20}
+                />
+            }
             // Reached with the arrow keys in its row, not with Tab; the context-menu key opens it (ASMA-8875).
             tabIndex={-1}
             data-table-control=''

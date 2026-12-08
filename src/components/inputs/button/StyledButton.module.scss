@@ -41,7 +41,7 @@
         }
 
         // An expanded disclosure (an inline list it shows, no popup) keeps its expanded fill. A trigger whose layer is
-        // open takes the pressed look instead (`_pressed.scss`, ASMA-9182).
+        // open takes the Open look instead (`_pressed.scss`, ASMA-9182).
         &[aria-expanded='true'] {
             color: var(--colors-button-#{$type}-#{$color}-focused-text-color) #{!important};
             background-color: var(--colors-button-#{$type}-#{$color}-focused-bg-color) #{!important};

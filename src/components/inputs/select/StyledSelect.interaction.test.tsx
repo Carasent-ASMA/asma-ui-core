@@ -430,16 +430,16 @@ describe('StyledSelect standard trigger while open (ASMA-9182)', () => {
 
     const outlineOf = (button: HTMLElement): CSSStyleDeclaration => getComputedStyle(button.lastElementChild!)
 
-    const pressedFill = (): string => {
+    const gama = (step: number): string => {
         const probe = document.createElement('span')
-        probe.style.backgroundColor = 'var(--colors-gama-200)'
+        probe.style.color = `var(--colors-gama-${step})`
         document.body.append(probe)
-        const color = getComputedStyle(probe).backgroundColor
+        const color = getComputedStyle(probe).color
         probe.remove()
         return color
     }
 
-    it('shows the pressed fill and no ring while open, and the ring again once closed with the focus on it', async () => {
+    it('shows the Open look and no ring while open, and the ring again once closed with the focus on it', async () => {
         const { container } = mount(<StandardFixture />)
         const button = trigger(container)
         const rest = { fill: getComputedStyle(button).backgroundColor, frame: outlineOf(button).borderTopColor }
@@ -451,8 +451,10 @@ describe('StyledSelect standard trigger while open (ASMA-9182)', () => {
         await userEvent.keyboard('{ArrowDown}')
         await waitFor(() => expect(listbox()).not.toBeNull())
         await new Promise((resolve) => setTimeout(resolve, 400))
-        await expect(ring()).toBe(rest.frame)
-        await expect(getComputedStyle(button).backgroundColor).toBe(pressedFill())
+        await expect(ring()).toBe(gama(400))
+        await expect(outlineOf(button).boxShadow).toBe('none')
+        await expect(getComputedStyle(button).backgroundColor).toBe(gama(50))
+        await expect(getComputedStyle(button).color).toBe(gama(500))
 
         await userEvent.keyboard('{Escape}')
         await waitFor(() => expect(listbox()).toBeNull())
