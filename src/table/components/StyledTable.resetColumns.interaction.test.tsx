@@ -150,7 +150,7 @@ describe('Reset columns', () => {
         vi.restoreAllMocks()
     })
 
-    it('ST-06: puts order, widths and sorting back, removes their entries, and leaves the hidden column hidden (AC 11)', async () => {
+    it('ST-06: puts order, widths, sorting and the hidden column back, and removes their entries (designer ruling 2026-12-08)', async () => {
         const { table } = mountHarness()
 
         await openPopover()
@@ -173,19 +173,19 @@ describe('Reset columns', () => {
         await userEvent.click(popoverButton('Reset columns'))
 
         await waitFor(() => expect(isShown('Columns reset')).toBe(true))
-        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Age', 'Notes']))
+        // The hidden column is shown again (it was AC 11's exception until the designer ruling of 2026-12-08).
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Role', 'Age', 'Notes']))
         await expect(widthOf('Name')).toBe(SORTABLE_160)
         await expect(ariaSorts()).toMatchObject({ Name: 'ascending', Age: 'none' })
         await expect(localStorage.getItem(SORT_KEY)).toBeNull()
         await expect(localStorage.getItem(SIZING_KEY)).toBeNull()
         await expect(localStorage.getItem(ORDER_KEY)).toBeNull()
-        // Not part of Reset columns: page size, and the hidden column.
+        // Not part of Reset columns: page size.
         await expect(localStorage.getItem(PAGE_SIZE_KEY)).toBe(pageSize)
-        await expect(headerLabels()).not.toContain('Role')
 
-        // After a remount the defaults stay, and the column is still hidden.
+        // After a remount the defaults stay.
         await userEvent.click(document.querySelector<HTMLElement>('body > div button')!)
-        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Age', 'Notes']))
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Role', 'Age', 'Notes']))
         await expect(ariaSorts()).toMatchObject({ Name: 'ascending' })
         await expect(widthOf('Name')).toBe(SORTABLE_160)
     })
@@ -297,7 +297,7 @@ describe('Reset columns', () => {
         await expect(callsFor(removeItem.mock.calls, SORT_KEY)).toHaveLength(0)
     })
 
-    it('U-C04: leaves visibility and page size alone', async () => {
+    it('U-C04: leaves the page size alone and shows the hidden column again', async () => {
         const { table } = mountHarness()
         await act(() => table().setPageSize(10))
         await waitFor(() => expect(stored(PAGE_SIZE_KEY)).toBe(10))
@@ -309,7 +309,7 @@ describe('Reset columns', () => {
         await waitFor(() => expect(isShown('Columns reset')).toBe(true))
         await expect(table().getState().pagination.pageSize).toBe(10)
         await expect(stored(PAGE_SIZE_KEY)).toBe(10)
-        await expect(table().getColumn('role')!.getIsVisible()).toBe(false)
+        await expect(table().getColumn('role')!.getIsVisible()).toBe(true)
     })
 
     it('A-02 / K-07: the keys from before the table reach the pin (ASMA-8702, ASMA-8875), Enter opens it on its first row, one Tab reaches Reset columns without jumping to a body row, and Enter runs it', async () => {
@@ -371,6 +371,91 @@ describe('Reset columns', () => {
     })
 })
 
+describe('Reset columns puts the default visibility back on every table (designer ruling 2026-12-08)', () => {
+    beforeEach(() => localStorage.clear())
+    afterEach(() => {
+        cleanup()
+        vi.restoreAllMocks()
+    })
+
+    it('an app that owns the visibility and declares defaultColumnVisibility: Reset hides again what is hidden by default and shows what the user hid', async () => {
+        mount(<Harness hiddenByDefault={{ role: false }} defaultColumnVisibility={{ role: false }} onApi={() => undefined} />)
+
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Age', 'Notes']))
+        // The defaults are known, so the column hidden by default is no change.
+        await expect(dot()).toBeNull()
+
+        await openPopover()
+        await userEvent.click(columnCheckbox('Role'))
+        await userEvent.click(columnCheckbox('Notes'))
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Role', 'Age']))
+        await expect(dot()).not.toBeNull()
+
+        await userEvent.click(popoverButton('Reset columns'))
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Age', 'Notes']))
+        await expect(dot()).toBeNull()
+        await expect(pin()).toHaveAccessibleName('Column settings')
+    })
+
+    it('an app that owns the visibility and declares no defaults: Reset shows every column the user can hide', async () => {
+        const { table } = mountHarness()
+
+        await openPopover()
+        await userEvent.click(columnCheckbox('Role'))
+        await userEvent.click(columnCheckbox('Age'))
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Notes']))
+
+        await userEvent.click(popoverButton('Reset columns'))
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Role', 'Age', 'Notes']))
+        // The app's state got the change: it is what the table shows.
+        await expect(table().getState().columnVisibility).toMatchObject({ role: true, age: true })
+        await expect(dot()).toBeNull()
+    })
+
+    it('a table that leaves the visibility to StyledTable: Reset goes back to initialState.columnVisibility', async () => {
+        // Mounted without the harness: passing `onColumnVisibilityChange={undefined}` would replace TanStack's own setter.
+        mount(
+            <>
+                <SnackbarProvider />
+                <StyledTable<Person>
+                    columns={personColumns}
+                    data={people}
+                    hideFooter
+                    initialState={{ sorting: DEFAULT_SORTING, columnVisibility: { role: false } }}
+                    locale='en'
+                    uniqueKey={KEY}
+                />
+            </>,
+        )
+
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Age', 'Notes']))
+        await expect(dot()).toBeNull()
+
+        await openPopover()
+        await userEvent.click(columnCheckbox('Role'))
+        await userEvent.click(columnCheckbox('Age'))
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Role', 'Notes']))
+        await expect(dot()).not.toBeNull()
+
+        await userEvent.click(popoverButton('Reset columns'))
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Age', 'Notes']))
+        await expect(dot()).toBeNull()
+    })
+
+    it('a column the user cannot hide keeps what the app gives it', async () => {
+        const columns = personColumns.map((column) => (column.id === 'notes' ? { ...column, enableHiding: false } : column))
+        mount(<Harness columns={columns} hiddenByDefault={{ notes: false }} onApi={() => undefined} />)
+
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Role', 'Age']))
+        await openPopover()
+        await userEvent.click(columnCheckbox('Role'))
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Age']))
+
+        await userEvent.click(popoverButton('Reset columns'))
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Role', 'Age']))
+    })
+})
+
 describe('Column settings pin dot (AC 18)', () => {
     beforeEach(() => localStorage.clear())
     afterEach(() => {
@@ -402,7 +487,7 @@ describe('Column settings pin dot (AC 18)', () => {
         await expect(dot()).toBeNull()
     })
 
-    it('ST-13: Reset removes the dot, unless a column is still hidden', async () => {
+    it('ST-13: Reset removes the dot, a hidden column included', async () => {
         const { table } = mountHarness()
 
         await openPopover()
@@ -413,12 +498,7 @@ describe('Column settings pin dot (AC 18)', () => {
         await expect(pin()).toHaveAccessibleName('Column settings, changed')
 
         await userEvent.click(popoverButton('Reset columns'))
-        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Age', 'Notes']))
-        // Reordered no more, but Role is still hidden: the dot stays, and so does the name that says it.
-        await expect(dot()).not.toBeNull()
-        await expect(pin()).toHaveAccessibleName('Column settings, changed')
-
-        await userEvent.click(columnCheckbox('Role'))
+        await waitFor(() => expect(headerLabels()).toEqual(['Name', 'Role', 'Age', 'Notes']))
         await waitFor(() => expect(dot()).toBeNull())
         await expect(pin()).toHaveAccessibleName('Column settings')
     })
@@ -437,7 +517,7 @@ describe('Column settings pin dot (AC 18)', () => {
         await expect(dotAtFirstCommit).toBe(true)
     })
 
-    it('ST-13 / OQ-04: a column hidden by default shows the dot and the "changed" name on the first render (Q10)', async () => {
+    it('ST-13 / OQ-04: a column the app hides with no declared defaults shows the dot and the "changed" name on the first render (Q10)', async () => {
         let first: { dot: boolean; name: string | null } | undefined
 
         mount(

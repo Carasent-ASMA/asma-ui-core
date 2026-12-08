@@ -37,7 +37,7 @@ import {
 } from './usePersistedSorting'
 import { usePersistedStateWriter } from './usePersistedStateWriter'
 import { useColumnLayoutReconcile, useColumnLayoutWriter, useSavedColumnLayout } from './useColumnLayoutPersistence'
-import { normalizeDefaultColumnOrder } from '../custom-features/order-columns/columnLayout'
+import { normalizeDefaultColumnOrder, resetHideableColumns } from '../custom-features/order-columns/columnLayout'
 import { RowSelectionTooltipFeature } from 'src/table/custom-features/row-selection-tooltip/RowSelectionTooltipFeature'
 import { getLeafColumnInfos } from '../helpers/columnIds'
 import { resolveColumnSizingDefaults } from '../helpers/columnSizingDefaults'
@@ -51,6 +51,8 @@ import { tableStorage } from '../helpers/tableStorage'
 const NO_SORTING: SortingState = []
 const NO_COLUMN_SIZING: ColumnSizingState = {}
 const NO_COLUMN_ORDER: ColumnOrderState = []
+/** An app that owns the visibility and declares no defaults shows every column by default. */
+const NO_COLUMN_VISIBILITY: VisibilityState = {}
 /**
  * How a column follows the pointer while it is resized (ASMA-8597): live, as the user drags, unlike TanStack's own default
  * `'onEnd'`, which keeps the width until the button is released and then jumps. The one place the default is set; a table's
@@ -83,6 +85,7 @@ export const useStyledTable = <
         persistSorting,
         persistColumnLayout,
         legacyColumnVisibilityKey,
+        defaultColumnVisibility: appDefaultColumnVisibility,
         defaultColumn,
         ...rest
     } = props
@@ -271,6 +274,11 @@ export const useStyledTable = <
     })
 
     const controlsVisibility = rest.state?.columnVisibility !== undefined || rest.onColumnVisibilityChange !== undefined
+    // The visibility Reset columns puts back, and the column settings dot compares with, on a table that does not opt in
+    // (designer ruling 2026-12-08, ASMA-8597): the defaults its app declares; else, on a table that leaves the visibility to
+    // `StyledTable`, its `initialState`; else, where the app owns the visibility and declares none, every column shown.
+    const resetColumnVisibility =
+        appDefaultColumnVisibility ?? (controlsVisibility ? NO_COLUMN_VISIBILITY : defaultColumnVisibility)
 
     useEffect(() => {
         if (import.meta.env.DEV && layoutOptedIn && controlsVisibility) {
@@ -304,21 +312,25 @@ export const useStyledTable = <
         applyState: (columnSizing) => table.setColumnSizing(columnSizing),
     })
 
-    // What the column settings dot compares with: known only where the table saves the layout itself (ASMA-8695, DEC-05).
+    // What the column settings dot compares with (ASMA-8695, DEC-05): the table's own defaults where it saves the layout itself,
+    // and otherwise the definition order and the visibility Reset columns puts back.
     table.columnLayoutDefaults = layoutOptedIn
         ? { order: defaultColumnOrder, visibility: defaultColumnVisibility }
-        : undefined
+        : { order: NO_COLUMN_ORDER, visibility: resetColumnVisibility }
 
     // Reset columns (ASMA-8597, REQ-008): order and widths go back to the defaults of this render, and
-    // sorting does too on a table that saves it (ASMA-8698). On a table with `persistColumnLayout` the visibility
-    // goes back too (ASMA-8695, OQ-02); any other table's visibility, pinning, page size, selection and
-    // expansion are left alone. Assigned on every render so it always sees the current defaults.
+    // sorting does too on a table that saves it (ASMA-8698). The visibility goes back too: the whole state on a table with
+    // `persistColumnLayout` (ASMA-8695, OQ-02), and on any other table the columns the user can show or hide (designer ruling
+    // 2026-12-08). Pinning, page size, selection and expansion are left alone. Assigned on every render so it always sees the
+    // current defaults.
     table.resetColumnSettings = () => {
         table.setColumnOrder(layoutOptedIn ? defaultColumnOrder : [])
         table.setColumnSizing(defaultColumnSizing)
 
         if (layoutOptedIn) {
             table.setColumnVisibility(defaultColumnVisibility)
+        } else {
+            resetHideableColumns(table, resetColumnVisibility)
         }
 
         if (sortingStorageKey) {

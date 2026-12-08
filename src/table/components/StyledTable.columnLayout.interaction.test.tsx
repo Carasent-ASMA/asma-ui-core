@@ -334,7 +334,7 @@ describe('StyledTable per-user column layout', () => {
             await expect(document.querySelector('thead [role="checkbox"]')).not.toBeNull()
         })
 
-        it('L-15: a table that does not opt in keeps today\'s order of precedence, dot rule and visibility', async () => {
+        it('L-15: a table that does not opt in keeps today\'s order of precedence; its dot and Reset follow initialState.columnVisibility (2026-12-08)', async () => {
             // The unscoped order key and `initialState.columnOrder`: the app's order still wins.
             localStorage.setItem(LEGACY_ORDER_KEY, JSON.stringify(MOVED_ORDER))
             mount(
@@ -346,14 +346,19 @@ describe('StyledTable per-user column layout', () => {
             )
 
             await expect(headerLabels()).toEqual(['Name', 'Role', 'Age'])
-            // Today's dot rule: a hidden column the user may hide is a change, even one that is hidden by default.
-            await expect(dot()).not.toBeNull()
-            await expect(pin().getAttribute('aria-label')).toMatch(/changed/i)
-            // Nothing opted in: Reset leaves the visibility alone, and no layout entry exists.
+            // The table owns its visibility, so `initialState` is its default: Notes hidden by default is no change (designer
+            // ruling 2026-12-08; it was a change before).
+            await expect(dot()).toBeNull()
+            // Shown by the user, Notes is a change; Reset hides it again, and no layout entry exists (nothing opted in).
             await openPopover()
+            await userEvent.click(columnCheckbox('Notes'))
+            await settle()
+            await expect(headerLabels()).toEqual(['Name', 'Role', 'Age', 'Notes'])
+            await expect(dot()).not.toBeNull()
             await userEvent.click(popoverButton('Reset columns'))
             await settle()
             await expect(headerLabels()).toEqual(['Name', 'Role', 'Age'])
+            await expect(dot()).toBeNull()
             await expect(localStorage.getItem(ORDER_KEY)).toBeNull()
             await expect(localStorage.getItem(VISIBILITY_KEY)).toBeNull()
         })

@@ -15,6 +15,7 @@ import type {
     TableOptions,
     Table,
     ColumnDef,
+    VisibilityState,
 } from '@tanstack/react-table'
 export type * from '@tanstack/react-table'
 
@@ -272,6 +273,18 @@ export type StyledTableProps<TData, TCustomData> = {
      * `uniqueKey`; without a key the table neither reads nor deletes it (ASMA-8695, D-MIGRATE).
      */
     legacyColumnVisibilityKey?: string
+    /**
+     * The column visibility **Reset columns** puts back on a table whose app owns the visibility (it passes
+     * `state.columnVisibility` or `onColumnVisibilityChange`, without `persistColumnLayout`): the same defaults the app's own
+     * visibility state starts from, for example `{ category: false }` for a column hidden until the user shows it. A column it
+     * does not list is visible. Without it, Reset shows every column the user can hide. The column settings dot compares with
+     * it too, so a column hidden by default shows no dot (designer ruling 2026-12-08, ASMA-8597).
+     *
+     * Reset changes only the columns the user can show or hide in the column settings; a column the app hides itself (not
+     * hideable, or with no header) keeps what the app gives it. A table that leaves the visibility to `StyledTable`, or opts in
+     * with `persistColumnLayout`, declares its defaults in `initialState.columnVisibility` instead and needs no prop.
+     */
+    defaultColumnVisibility?: VisibilityState
     /**
      * Whether the table's columns can be resized with the pointer. **On by default** (ASMA-8597, UX round 4, D15): every data
      * column has a handle, except ui-core's own columns (select, expand, actions, drag handle, show full text), a column that
