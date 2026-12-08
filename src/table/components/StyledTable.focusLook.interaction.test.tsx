@@ -132,8 +132,11 @@ describe('ASMA-8875 AC 11: every focus indicator is 3px, a cell border part of i
     })
 
     it("the pin's frame does not move it, and its changed-layout dot stays on top", async () => {
-        // A hidden column, so the pin shows its changed-layout dot.
-        mountTable({ initialState: { columnVisibility: { select: true, notes: false } } })
+        // A column hidden by an app that owns the visibility and declares no defaults, so the pin shows its changed-layout dot.
+        mountTable({
+            state: { columnVisibility: { select: true, notes: false } },
+            onColumnVisibilityChange: () => undefined,
+        })
         button('Before').focus()
 
         const pin = document.querySelector<HTMLElement>('thead button[aria-haspopup="true"]')!

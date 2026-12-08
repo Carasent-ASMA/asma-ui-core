@@ -25,16 +25,18 @@ export interface ColumnLayoutDefaults {
 export interface ColumnSettingsInstance {
     /**
      * Reset columns (ASMA-8597): puts the column order and the widths back to the table's defaults, and the
-     * sorting too when the table saves it (a `uniqueKey`, unless `persistSorting={false}` or the app owns the sorting). It removes the saved entries of what it resets. On a table
-     * with `persistColumnLayout` (ASMA-8695, OQ-02) it also puts the visibility back to the default, unhiding what
-     * the user hid and hiding what is hidden by default; any other table never touches visibility. Set by
+     * sorting too when the table saves it (a `uniqueKey`, unless `persistSorting={false}` or the app owns the sorting). It removes the saved entries of what it resets. It
+     * also puts the visibility back to the default, unhiding what the user hid and hiding what is hidden by default: the whole
+     * state on a table with `persistColumnLayout` (ASMA-8695, OQ-02), and on any other table the columns the user can show
+     * or hide, to `defaultColumnVisibility` or `initialState.columnVisibility` (designer ruling 2026-12-08). Set by
      * `StyledTable`, which knows the defaults.
      */
     resetColumnSettings: () => void
     /**
-     * Set by `StyledTable` on every render for a table with `persistColumnLayout`, and `undefined` for any other table
-     * (ASMA-8695, DEC-05): the column settings dot compares the layout with these defaults only where ui-core knows
-     * them. Some apps pass the user's current visibility as `initialState`, so elsewhere it cannot.
+     * Set by `StyledTable` on every render (ASMA-8695, DEC-05): the defaults the column settings dot compares the layout
+     * with. On a table with `persistColumnLayout`, its `initialState` order and visibility; on any other table, the
+     * definition order and the visibility Reset columns puts back. Some apps pass the user's current visibility as
+     * `initialState`, so a table whose app owns the visibility takes it from `defaultColumnVisibility`, never `initialState`.
      */
     columnLayoutDefaults?: ColumnLayoutDefaults | undefined
 }

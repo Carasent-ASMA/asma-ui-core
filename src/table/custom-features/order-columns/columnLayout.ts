@@ -107,9 +107,25 @@ export const hasReorderedColumns = <TData>(table: Table<TData>): boolean => {
 }
 
 /**
- * `true` when the user's visibility is not the default. A table with `persistColumnLayout` knows its defaults, so a column
- * hidden by default is no change, while showing it, or hiding a column that is shown by default, is (ASMA-8695, Q10,
- * DEC-05). Any other table has no known defaults, so a hidden column the user may hide is the change, as before. Internal
+ * Reset columns on a table that does not opt in with `persistColumnLayout` (designer ruling 2026-12-08, ASMA-8597): every column
+ * the user can show or hide in the popover goes back to `defaults` (a column it does not list is visible). Every other entry, a
+ * column the app hides itself or an internal column such as select, stays as it is. Given as an updater, so an app that owns
+ * the visibility applies it to its own state.
+ */
+export const resetHideableColumns = <TData>(table: Table<TData>, defaults: VisibilityState): void => {
+    const hideable = table.getAllLeafColumns().filter((column) => isPopoverColumn(column) && column.getCanHide())
+
+    table.setColumnVisibility((current) => ({
+        ...current,
+        ...Object.fromEntries(hideable.map((column) => [column.id, isVisibleIn(defaults, column.id)])),
+    }))
+}
+
+/**
+ * `true` when the user's visibility is not the default. Where the table knows its defaults, a column hidden by default is no
+ * change, while showing it, or hiding a column that is shown by default, is (ASMA-8695, Q10, DEC-05). Every table knows them
+ * since Reset columns restores the visibility everywhere (2026-12-08); an app that owns the visibility and declares no
+ * `defaultColumnVisibility` has every column shown by default, so any hidden column is the change, as before. Internal
  * columns and columns fixed visible never count.
  */
 export const hasHiddenColumns = <TData>(table: Table<TData>): boolean => {
