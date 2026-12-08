@@ -29,8 +29,7 @@ snapshot are deleted.
   replace Tailwind's palette;
 - the app's own rule is weaker than ui-core's `!important` copy (not important, or layered): the app's
   own value now applies, e.g. an app's non-important `.mt-4` that ui-core's copy used to override;
-- the app writes one of ui-core's custom utilities, which are `ui:` only now: `noselect`, `allselect`,
-  `absolute-center`, `flip-180`, `overflow-wrap-anywhere`, `overflow-scroll`, `border-solid`,
+- the app writes one of ui-core's custom utilities, which are `ui:` only now: `flip-180`, `border-solid`,
   `border-{t,r,b,l,y}-solid`;
 - the app writes one of master's v3 spellings that ui-core kept generating (`!block`, `z-[1]`,
   `flex-shrink-0`, `data-[pressed]:…`, …): they are `ui:` only now as well.

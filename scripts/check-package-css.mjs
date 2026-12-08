@@ -137,6 +137,10 @@ export function prefixErrors(names, retired = []) {
 /** Everything except snapshot drift; `--write` refuses while any of these fail. */
 export function structuralErrors(names, retired = []) {
     const errors = [...moduleClassErrors(names), ...prefixErrors(names, retired)]
+    // An empty list would pass every other check, and `--write` would bless an empty snapshot.
+    if (![...names].some((name) => name.startsWith(UTILITY_PREFIX))) {
+        errors.push(`no ${UTILITY_PREFIX} utility classes found; the Tailwind prefix or import is broken`)
+    }
     const presentDropped = DROPPED_SAMPLE.filter((name) => names.has(name))
     if (presentDropped.length) errors.push(`story/test-only class present: ${presentDropped.join(', ')}`)
     return errors

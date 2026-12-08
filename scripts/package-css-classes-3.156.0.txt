@@ -36,7 +36,6 @@
 -translate-x-full
 -translate-y-1/2
 -translate-y-full
-98px
 [&::-webkit-scrollbar]:hidden
 [&:not(:last-child)]:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]
 [&:not([data-pressed])]:hover:shadow-[inset_0_-3px_0_0_var(--colors-delta-300)]

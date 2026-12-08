@@ -173,9 +173,11 @@ const restoreV3SpaceBetween = {
 }
 
 /*
- * The shims below exist because `dist/style.css` never renders alone in production. Every micro app
- * inlines its own pinned ui-core copy, so until all of them upgrade, v3 copies and this v4 copy
- * style the same class names on the same page.
+ * The shims below exist because `dist/style.css` never renders alone in production. Until every micro
+ * app upgrades, pinned v3 ui-core copies (and richeditor's v3 utilities) still style the unprefixed
+ * class names on the page and set v3 values on Tailwind's shared `--tw-*` properties. Since ASMA-9277
+ * this copy's own utilities are `ui:`-prefixed and no longer match app markup, but they read the same
+ * `--tw-*` properties, so the v3 values are still restored here.
  */
 
 /**

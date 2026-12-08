@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { compile } from 'tailwindcss'
 import {
     GLOBAL_CLASSES,
     MODULE_CLASS,
@@ -97,5 +100,27 @@ describe('structuralErrors (ASMA-9277)', () => {
     it('fails when a listed global is no longer emitted', () => {
         const errors = structuralErrors(classNames(BASE.replace('.rdp-custom-caption{color:inherit}', '')))
         assert.deepEqual(errors, ['GLOBAL_CLASSES lists classes the package no longer emits: rdp-custom-caption'])
+    })
+    it('fails when no ui: utility is emitted at all (seeded defect)', () => {
+        const withoutUtilities = [...GLOBAL_CLASSES].map((name) => `.${name}{color:inherit}`).join('') + STABLE
+        const errors = structuralErrors(classNames(withoutUtilities))
+        assert.deepEqual(errors, ['no ui: utility classes found; the Tailwind prefix or import is broken'])
+    })
+})
+
+describe('GLOBAL_CLASSES (ASMA-9277)', () => {
+    it('lists no name that Tailwind would generate as a utility', async () => {
+        const require = createRequire(import.meta.url)
+        const tailwind = await compile('@import "tailwindcss/theme.css"; @import "tailwindcss/utilities.css";', {
+            base: dirname(fileURLToPath(import.meta.url)),
+            loadStylesheet: async (id) => {
+                const path = require.resolve(id)
+                return { path, base: dirname(path), content: readFileSync(path, 'utf8') }
+            },
+        })
+        // Sanity: the same compiler does generate a real utility.
+        assert.match(tailwind.build(['flex']), /\.flex\s*\{/)
+        const generated = classNames(tailwind.build([...GLOBAL_CLASSES]))
+        assert.deepEqual([...GLOBAL_CLASSES].filter((name) => generated.has(name)), [])
     })
 })
