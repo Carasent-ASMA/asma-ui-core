@@ -29,8 +29,9 @@
     line-height: 12px;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    leading-trim: both;
-    text-edge: cap;
+    /* Vertical centring is measured, not assumed: StyledAIDisclosure.interaction.test.tsx
+       (ASMA-8602). The `leading-trim` / `text-edge` draft properties that stood here were never
+       implemented by any browser and did nothing. */
 }
 
 .label {
