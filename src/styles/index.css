@@ -19,8 +19,10 @@
  * silently break consumer overrides such as Ad Voca's safe-area `dialog:modal` padding over `.p-0`.
  *
  * `source(none)` turns off automatic detection: the config's `content` is the only source, the same
- * scope as v3, so README/docs examples are not compiled in. Story- and test-only classes still ship,
- * as they did in v3; apps currently rely on some of them (ASMA-9228).
+ * scope as v3, so README/docs examples are not compiled in. The package build
+ * (`ASMA_UI_CORE_LIBRARY_BUILD=1`) also excludes story and test sources; Storybook, VRT and vitest
+ * still scan everything. The 14 explicit app-compat classes below stay despite being story-only in
+ * origin (ASMA-9228).
  */
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' source(none);
@@ -62,6 +64,16 @@
 @source inline("max-dialog:py-0 max-dialog:py-1 max-xs:![overflow-wrap:anywhere] max-xs:pr-1 mt-0");
 @source inline("px-[0.375rem] text-ellipsis w-[26px] w-[5.25rem] z-[1200] z-[1300] z-[1400] z-[1500] z-[1]");
 @source inline("z-[2] z-[51] z-[52] z-[53] z-[9999] focus:outline-none");
+
+/*
+ * ASMA-9228 app-compat set — FROZEN. These 14 utilities used to reach apps only because the package
+ * scanned stories/tests; several apps rely on the unlayered `!important` copy. The list is owned by
+ * the ui-core maintainers and documented, with retirement tickets, in `docs/app-compat-utilities.md`.
+ * Do not add names. `@source inline` keeps 3.155.1's declarations and Tailwind's utility sort order;
+ * `scripts/check-package-css.mjs` fails if a rule or the emitted class list drifts.
+ */
+@source inline("shadow-md mb-4 mt-4 ml-1 mt-2 border-2 bg-error-500 pl-5 text-gray-500 text-red-500");
+@source inline("text-amber-700 bg-gray-100 bg-gray-200 border-gray-200");
 
 /*
  * v3 values for the theme keys whose v4 defaults differ. `inline` writes the literal into each
