@@ -495,6 +495,20 @@ similar, which beat your *inline* `style` / `sx` / `slotProps`. Override with a 
 style. (If you are authoring components here: a layout default on an element consumers are expected
 to size inline must be an inline-style default set before `resolveSx(...)`, never a utility class.)
 
+### Component class names are stable, but they are not an API
+
+The classes behind the component styles (`asma-ui-core_StyledCheckbox_Checkbox_38661c94`) depend on
+the style file's path and the class name inside it, not on the file's content
+([`scripts/css-module-name.mjs`](scripts/css-module-name.mjs)). They stay the same across builds and
+releases unless the file moves or the class is renamed. A host that already loads
+`asma-ui-core/dist/style.css` therefore also styles the ui-core components inside a widget it renders;
+the widget does not need to embed a second copy. Those components get the host's version of the rules,
+so a class that is new in the widget's release has no rule until the host upgrades.
+
+Do not write selectors against these names in app code. They are implementation details and can change
+in any release. The supported path is sharing the stylesheet; to change how a component looks, pass
+`className` or raise a library change.
+
 ---
 
 ## Theming

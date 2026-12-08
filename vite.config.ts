@@ -10,6 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
+import { createScopedNameGenerator } from './scripts/css-module-name.mjs'
 
 interface AssetEmitterContext {
     emitFile: (file: { type: 'asset'; fileName: string; source: string }) => void
@@ -354,6 +355,11 @@ export default defineConfig({
         },
     },
     css: {
+        // ASMA-9277: content-independent module class names, so one ui-core stylesheet can style the
+        // ui-core components of every release. See scripts/css-module-name.mjs.
+        modules: {
+            generateScopedName: createScopedNameGenerator(currentDirectory),
+        },
         postcss: {
             plugins: [
                 stripGeneratedBorderStyles,

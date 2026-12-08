@@ -12,10 +12,12 @@
  *    `.text-red-500` after `.text-delta-700`/`.text-delta-800`;
  * 3. a sample of story/test-only classes is absent;
  * 4. the complete emitted utility class list equals `scripts/package-css-classes.txt`;
- * 5. the 14 rows in the `## The frozen set` table of `docs/app-compat-utilities.md` match COMPAT.
+ * 5. the 14 rows in the `## The frozen set` table of `docs/app-compat-utilities.md` match COMPAT;
+ * 6. every CSS-module class has the stable `asma-ui-core_<file>_<local>_<path hash>` name
+ *    (ASMA-9277, `scripts/css-module-name.mjs`), and none has Vite's content-hashed `_name_hash_line`.
  *
- * CSS-module class names (`_name_hash_line`) are excluded from the class list: their hashes change
- * with every build and are not part of the public utility contract.
+ * CSS-module class names are excluded from the utility class list: they are not part of the public
+ * utility contract.
  *
  * Usage:
  *   node scripts/check-package-css.mjs          # verify
@@ -25,6 +27,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { MODULE_CLASS_PREFIX } from './css-module-name.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const CSS_PATH = resolve(ROOT, 'dist/asma-ui-core.css')
@@ -63,7 +66,10 @@ const DROPPED_SAMPLE = [
     'h-14',
 ]
 
-const MODULE_CLASS = /^_[\w-]+_[a-z0-9]{5}_\d+$/
+// `asma-ui-core_<file>_<local>_<path hash>` from scripts/css-module-name.mjs.
+export const MODULE_CLASS = /^asma-ui-core_[\w-]+_[\w-]+_[0-9a-f]{8}$/
+// Vite's default scoped name: the hash follows the file's content, so it renames on every edit.
+const HASHED_MODULE_CLASS = /^_[\w-]+_[a-z0-9]{5}_\d+$/
 
 function die(message) {
     console.error(`check-package-css: ${message}`)
@@ -76,7 +82,7 @@ function unescapeClass(raw) {
         .replace(/\\(.)/g, '$1')
 }
 
-function classNames(css) {
+export function classNames(css) {
     const names = new Set()
     for (const match of css.matchAll(/([^{}]+)\{/g)) {
         for (const token of match[1].matchAll(/\.((?:\\.|[\w-])+)/g)) {
@@ -84,6 +90,27 @@ function classNames(css) {
         }
     }
     return names
+}
+
+/** One message per problem: a content-hashed or malformed module class, or no stable module class at all. */
+export function moduleClassErrors(names) {
+    const errors = []
+    const hashed = [...names].filter((name) => HASHED_MODULE_CLASS.test(name))
+    if (hashed.length) {
+        errors.push(
+            `${hashed.length} content-hashed CSS-module class names (expected the stable ` +
+                `${MODULE_CLASS_PREFIX}<file>_<local>_<hash> names from scripts/css-module-name.mjs): ` +
+                hashed.slice(0, 20).join(', '),
+        )
+    }
+    const malformed = [...names].filter((name) => name.startsWith(MODULE_CLASS_PREFIX) && !MODULE_CLASS.test(name))
+    if (malformed.length) {
+        errors.push(`malformed CSS-module class names: ${malformed.slice(0, 20).join(', ')}`)
+    }
+    if (![...names].some((name) => MODULE_CLASS.test(name))) {
+        errors.push(`no ${MODULE_CLASS_PREFIX}* CSS-module class names found`)
+    }
+    return errors
 }
 
 function ruleText(css, className) {
@@ -156,7 +183,10 @@ function writeSnapshots(css) {
         if (!text) die(`compat class .${className} is missing from dist/asma-ui-core.css`)
         rules.push(`${className}\t${text}`)
     }
-    const classes = [...classNames(css)].filter((name) => !MODULE_CLASS.test(name)).sort()
+    const emittedClasses = classNames(css)
+    const moduleErrors = moduleClassErrors(emittedClasses)
+    if (moduleErrors.length) die(moduleErrors.join('; '))
+    const classes = [...emittedClasses].filter((name) => !MODULE_CLASS.test(name)).sort()
     writeFileSync(RULES_PATH, `${rules.join('\n')}\n`)
     writeFileSync(CLASSES_PATH, `${classes.join('\n')}\n`)
     console.log(`wrote ${rules.length} compat rules and ${classes.length} utility classes`)
@@ -214,7 +244,10 @@ function main() {
         }
     }
 
-    const actualClasses = [...classNames(css)].filter((name) => !MODULE_CLASS.test(name)).sort()
+    const emittedClasses = classNames(css)
+    errors.push(...moduleClassErrors(emittedClasses))
+
+    const actualClasses = [...emittedClasses].filter((name) => !MODULE_CLASS.test(name)).sort()
     const expectedClasses = readFileSync(CLASSES_PATH, 'utf8').split('\n').filter(Boolean).sort()
     const added = actualClasses.filter((name) => !expectedClasses.includes(name))
     const removed = expectedClasses.filter((name) => !actualClasses.includes(name))
@@ -265,12 +298,14 @@ function main() {
         process.exit(1)
     }
 
+    const moduleClasses = emittedClasses.size - actualClasses.length
     console.log(
-        `package CSS OK: ${actualClasses.length} utility classes, ${COMPAT.length} compat rules match the ` +
+        `package CSS OK: ${actualClasses.length} utility classes, ${moduleClasses} stable module classes, ` +
+            `${COMPAT.length} compat rules match the ` +
             `3.155.1 snapshot, docs ${docsRows.length}/${COMPAT.length} rows, ` +
             `0/${DROPPED_SAMPLE.length} dropped samples present, order m-0 < margins, border < border-2, ` +
             `text-red-500 after text-delta-700/800`,
     )
 }
 
-main()
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()
