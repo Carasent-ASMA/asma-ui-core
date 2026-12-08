@@ -14,8 +14,13 @@
     height: 16px;
     padding-left: 6px;
     padding-right: 6px;
-    padding-top: 2px;
-    padding-bottom: 2px;
+    /* Asymmetric on purpose (ASMA-8602). Flex centring centres the 12px line box, not the
+       glyphs, and the label is always uppercase — so the line's descender room stays empty and
+       the capitals sat 3px from the top and 5px from the bottom of the 16px box. Moving the
+       line 1px down centres the caps (4/4). Changing line-height or symmetric padding does not
+       move them. Guarded by StyledLabel.interaction.test.tsx. */
+    padding-top: 3px;
+    padding-bottom: 1px;
     border-radius: 3px;
     background-color: var(--colors-gama-50);
     color: var(--colors-gama-700);
