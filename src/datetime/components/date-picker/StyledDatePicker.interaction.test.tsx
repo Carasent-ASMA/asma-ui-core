@@ -228,7 +228,7 @@ describe('StyledDatePicker keyboard contract', () => {
         await expect(document.querySelector('[data-testid="StyledCalendarPickerSelectMonth"]')).toBe(month)
     })
 
-    // ASMA-9128 item 3: the opening button reads as expanded (and so takes the open-trigger pressed look, ASMA-9182).
+    // ASMA-9128 item 3: the opening button reads as expanded (and so takes the Open look, ASMA-9182).
     it('marks the calendar button as an expanded dialog trigger while the calendar is open (4.1.2)', async () => {
         const { container } = mount(<DatePickerFixture />)
         const button = calendarButton(container)

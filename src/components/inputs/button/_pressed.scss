@@ -1,8 +1,9 @@
 // Figma pressed look of both buttons, from `data-pressed` only; never disabled, aria-disabled or busy.
 // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
 $pressed: '[data-pressed]:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])';
-// A trigger whose popover, menu, listbox or calendar is open stays pressed until it closes, with no focus ring of its
-// own: the focus belongs to the element inside the layer. It rings again only with real keyboard focus (ASMA-9182).
+// A trigger whose popover, menu, listbox or calendar is open takes the Figma Open look until it closes, with no focus
+// ring of its own: the focus belongs to the element inside the layer. It rings again only with real keyboard focus
+// (ASMA-9182, Figma 48656:231495).
 $open: '[aria-expanded="true"]:is([aria-haspopup]:not([aria-haspopup="false"]), [data-popover-trigger]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])';
 
 @mixin pressed($type, $color) {
@@ -12,8 +13,14 @@ $open: '[aria-expanded="true"]:is([aria-haspopup]:not([aria-haspopup="false"]), 
         transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out #{!important};
     }
 
-    &#{$pressed},
     &#{$open} {
+        transition: none #{!important};
+        color: var(--colors-button-#{$type}-#{$color}-open-text-color) #{!important};
+        background-color: var(--colors-button-#{$type}-#{$color}-open-bg-color) #{!important};
+        border-color: var(--colors-button-#{$type}-#{$color}-open-border-color) #{!important};
+    }
+
+    &#{$pressed} {
         transition: none #{!important};
         color: var(--colors-button-#{$type}-#{$color}-active-text-color) #{!important};
         background-color: var(--colors-button-#{$type}-#{$color}-active-bg-color) #{!important};

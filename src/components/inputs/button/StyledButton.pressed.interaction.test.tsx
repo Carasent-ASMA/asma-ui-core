@@ -490,7 +490,7 @@ describe('StyledButton open layer trigger (ASMA-9182)', () => {
     afterEach(cleanup)
 
     it.each(ROWS)(
-        'shows the $variant (error: $error) pressed look, a hover included, and no focus ring while its menu is open',
+        'shows the $variant (error: $error) Open look, a hover included, and no focus ring while its menu is open',
         async ({ variant, error }) => {
             mount(<LayerFixture variant={variant} error={error} />)
             const trigger = byTest('trigger')
@@ -499,7 +499,8 @@ describe('StyledButton open layer trigger (ASMA-9182)', () => {
             await expect(trigger).toHaveAttribute('aria-expanded', 'true')
             await expect(document.activeElement).toHaveTextContent('First')
             await expect(trigger.matches(':hover')).toBe(true)
-            await expect(look(trigger)).toEqual(tokenLook(variant, error ? 'error' : 'common', 'active'))
+            await expect(look(trigger)).toEqual(tokenLook(variant, error ? 'error' : 'common', 'open'))
+            await expect(look(trigger)).not.toEqual(tokenLook(variant, error ? 'error' : 'common', 'active'))
             await expect(getComputedStyle(trigger).boxShadow).toBe('none')
         },
     )
@@ -513,7 +514,7 @@ describe('StyledButton open layer trigger (ASMA-9182)', () => {
         await expect(getComputedStyle(trigger).boxShadow).toMatch(/inset/)
         await userEvent.keyboard('{Enter}')
         await waitFor(() => expect(document.activeElement).toHaveTextContent('First'))
-        await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'active'))
+        await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'open'))
         await expect(getComputedStyle(trigger).boxShadow).toBe('none')
 
         await userEvent.keyboard('{Escape}')
@@ -536,16 +537,16 @@ describe('StyledButton open layer trigger (ASMA-9182)', () => {
         await expect(getComputedStyle(trigger).boxShadow).toBe('none')
     })
 
-    it('presses a PopoverSheet trigger (`data-popover-trigger`) while its sheet is open', async () => {
+    it('gives a PopoverSheet trigger (`data-popover-trigger`) the Open look while its sheet is open', async () => {
         mount(<LayerFixture trigger='popover' />)
         const trigger = byTest('trigger')
 
         await click(trigger)
-        await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'active'))
+        await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'open'))
         await expect(getComputedStyle(trigger).boxShadow).toBe('none')
     })
 
-    it('keeps the expanded fill, not the pressed look, on an expanded disclosure', async () => {
+    it('keeps the expanded fill, not the Open look, on an expanded disclosure', async () => {
         mount(<LayerFixture trigger='disclosure' />)
         const trigger = byTest('trigger')
 
