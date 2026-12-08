@@ -1,14 +1,17 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { compile } from 'tailwindcss'
 import {
     GLOBAL_CLASSES,
     MODULE_CLASS,
     classNames,
+    isDirectEntry,
     moduleClassErrors,
     prefixErrors,
     structuralErrors,
@@ -122,5 +125,41 @@ describe('GLOBAL_CLASSES (ASMA-9277)', () => {
         assert.match(tailwind.build(['flex']), /\.flex\s*\{/)
         const generated = classNames(tailwind.build([...GLOBAL_CLASSES]))
         assert.deepEqual([...GLOBAL_CLASSES].filter((name) => generated.has(name)), [])
+    })
+})
+
+describe('isDirectEntry (ASMA-9277)', () => {
+    const script = fileURLToPath(new URL('./check-package-css.mjs', import.meta.url))
+    const scriptUrl = pathToFileURL(script).href
+
+    const withSymlink = (run) => {
+        const dir = mkdtempSync(join(tmpdir(), 'asma-9277-guard-'))
+        const link = join(dir, 'check-package-css.mjs')
+        symlinkSync(script, link)
+        try {
+            assert.notEqual(link, realpathSync(link))
+            run(link)
+        } finally {
+            rmSync(dir, { force: true, recursive: true })
+        }
+    }
+
+    it('is true for the script reached through a symlinked path', () => {
+        withSymlink((link) => assert.equal(isDirectEntry(link, scriptUrl), true))
+        assert.equal(isDirectEntry(script, scriptUrl), true)
+    })
+
+    it('is false when the module is imported or the entry is missing', () => {
+        assert.equal(isDirectEntry(process.argv[1], scriptUrl), false)
+        assert.equal(isDirectEntry(undefined, scriptUrl), false)
+        assert.equal(isDirectEntry(join(tmpdir(), 'asma-9277-no-such-file.mjs'), scriptUrl), false)
+    })
+
+    it('runs the guard when started through a symlink (it printed nothing before)', () => {
+        withSymlink((link) => {
+            const run = spawnSync(process.execPath, [link], { encoding: 'utf8' })
+            // With dist/ it reports OK or the errors; without it, the missing-dist error. Never silence.
+            assert.match(`${run.stdout}${run.stderr}`, /package CSS OK|check-package-css: /)
+        })
     })
 })

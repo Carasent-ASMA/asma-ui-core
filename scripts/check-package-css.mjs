@@ -19,7 +19,7 @@
  *   node scripts/check-package-css.mjs --write  # regenerate the class snapshot (refused while 1–4 fail)
  */
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { MODULE_CLASS_PREFIX } from './css-module-name.mjs'
@@ -193,4 +193,18 @@ function main() {
     )
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()
+/**
+ * True when `entry` (`process.argv[1]`) is this module. Node resolves symlinks for `import.meta.url` but not
+ * for `argv[1]`, so both sides are compared as real paths: under a symlinked checkout (macOS `/tmp`) a
+ * plain string compare never matched, `main()` never ran and the guard passed silently.
+ */
+export function isDirectEntry(entry, moduleUrl = import.meta.url) {
+    if (!entry) return false
+    try {
+        return realpathSync(entry) === realpathSync(fileURLToPath(moduleUrl))
+    } catch {
+        return false
+    }
+}
+
+if (isDirectEntry(process.argv[1])) main()

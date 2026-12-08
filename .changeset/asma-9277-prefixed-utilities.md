@@ -30,7 +30,7 @@ snapshot are deleted.
 - the app's own rule is weaker than ui-core's `!important` copy (not important, or layered): the app's
   own value now applies, e.g. an app's non-important `.mt-4` that ui-core's copy used to override;
 - the app writes one of ui-core's custom utilities, which are `ui:` only now: `flip-180`, `border-solid`,
-  `border-{t,r,b,l,y}-solid`;
+  `border-t-solid`, `border-b-solid`, `border-l-solid`;
 - the app writes one of master's v3 spellings that ui-core kept generating (`!block`, `z-[1]`,
   `flex-shrink-0`, `data-[pressed]:…`, …): they are `ui:` only now as well.
 
