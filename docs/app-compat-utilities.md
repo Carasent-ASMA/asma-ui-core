@@ -101,7 +101,7 @@ real output; `dist/style.css` is only an `@import` pointer) and fails when:
 5. the 14 rows in the `## The frozen set` table differ from `COMPAT` in either direction, or the row
    count differs — the docs and the code list must match.
 
-The expected gated+compat build is A minus 221 classes: **1,328 → 1,107 class names** (1,022 → 801
+The expected gated+compat build is A minus 221 classes: **1,330 → 1,109 class names** (1,024 → 803
 non-module utility names; the 306 CSS-module names are unchanged and excluded from the snapshot).
 The default non-library build (`pnpm exec vite build` without the flag) still emits A's class list
 byte-for-byte for Storybook, VRT and vitest.

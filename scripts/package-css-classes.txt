@@ -116,6 +116,7 @@ bg-delta-800
 bg-error-50
 bg-error-500
 bg-error-600
+bg-gama-200
 bg-gama-25
 bg-gama-500
 bg-gama-700
@@ -688,6 +689,7 @@ text-error-500
 text-error-700
 text-gama-500
 text-gama-600
+text-gama-700
 text-gray-300
 text-gray-500
 text-info-700
