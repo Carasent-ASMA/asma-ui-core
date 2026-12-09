@@ -1,6 +1,6 @@
 import { flexRender, type Row } from '@tanstack/react-table'
 import { Fragment, useMemo, type CSSProperties, useEffect, useCallback, useLayoutEffect, useRef, useState } from 'react'
-import { ACTIONS_COLUMN_ID, INTERNAL_COLUMN_IDS, SELECT_COLUMN_ID, type StyledTableProps } from '../types'
+import { ACTIONS_COLUMN_ID, INTERNAL_COLUMN_IDS, SELECT_COLUMN_ID, type StyledTableRowProps } from '../types'
 import style from './StyledTable.module.scss'
 import clsx from 'clsx'
 import { useSortable } from '@dnd-kit/sortable'
@@ -17,7 +17,7 @@ export function TableRow<TData extends { id: string | number }, TCustomData = Re
     hasFocusedRow,
     columnWindow: { paddingLeft, paddingRight, indexes },
 }: {
-    styledTableProps: StyledTableProps<TData, TCustomData>
+    styledTableProps: StyledTableRowProps<TData, TCustomData>
     registerRowRef?: (id: string, element: HTMLTableRowElement | null) => void
     row: Row<TData>
     columnWindow: ColumnWindow
