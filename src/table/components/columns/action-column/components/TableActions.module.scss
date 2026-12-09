@@ -38,6 +38,7 @@
 }
 
 .pin-icon {
+    position: relative;
     color: var(--colors-delta-500);
     width: 20px;
     height: 20px;
@@ -45,5 +46,30 @@
 
     &:hover {
         color: var(--colors-delta-500);
+    }
+}
+
+// Open (ASMA-9294): the light button open look on the pin's 32px button, as the row ⋮ (Figma "Open state").
+.actions-header[aria-expanded='true'] {
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        box-sizing: border-box;
+        width: 32px;
+        height: 32px;
+        transform: translate(-50%, -50%);
+        border: 1px solid var(--colors-button-textGray-common-open-border-color);
+        border-radius: 4px;
+        background-color: var(--colors-button-textGray-common-open-bg-color);
+
+        @media (forced-colors: active) {
+            border-color: Highlight;
+        }
+    }
+
+    .pin-icon {
+        color: var(--colors-button-textGray-common-open-text-color);
     }
 }

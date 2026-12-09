@@ -1,7 +1,7 @@
 import { Stack } from 'src/components/mui-compat'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { ChevronDownIcon, FilterIcon } from 'src/components/icons'
+import { ChevronDownIcon, DeleteOutlineIcon, DotsVerticalIcon, FilterIcon, PlusIcon } from 'src/components/icons'
 import { expect } from 'storybook/test'
 import { MarkPressed } from 'src/test-utils/MarkPressed'
 import { StyledButton, type StyledButtonProps } from './StyledButton'
@@ -308,17 +308,19 @@ export const FocusVisible: Story = {
  * Full Figma variant matrix (node 13431-18852) rendered as a table:
  * rows = Figma **Type** (+ **Danger**), columns = Figma **State**, one table per **Size**.
  * Hovered/Focused are forced with `storybook-addon-pseudo-states` classes (`pseudo-hover` / `pseudo-focus`);
- * Pressed sets `data-pressed` (as a real press does, ASMA-9003); Disabled uses the native `disabled` attribute. `textWhite` is excluded — it has no Figma counterpart.
+ * Pressed sets `data-pressed` (as a real press does, ASMA-9003); Open sets `aria-expanded` on a menu trigger (ASMA-9294);
+ * Disabled uses the native `disabled` attribute. `textWhite` is excluded — it has no Figma counterpart.
  */
 export const Gallery: Story = {
-    // Pressed cells: momentary 3.83:1 (theme contrast gate, docs/a11y-contrast.md), not axe's 4.5:1 (4.34:1 default).
-    parameters: { a11y: { context: { include: ['body'], exclude: ['[data-pressed]'] } } },
+    // Pressed and open cells: momentary 3.83:1 (theme contrast gate, docs/a11y-contrast.md), not axe's 4.5:1.
+    parameters: { a11y: { context: { include: ['body'], exclude: ['[data-pressed]', '[aria-expanded="true"]'] } } },
     render: () => {
         // Figma "State" property -> how we force it statically
         const STATES = [
             { key: 'enabled', label: 'Enabled', className: '', disabled: false },
             { key: 'hovered', label: 'Hovered', className: 'pseudo-hover', disabled: false },
             { key: 'pressed', label: 'Pressed', className: '', disabled: false },
+            { key: 'open', label: 'Open', className: '', disabled: false },
             { key: 'focused', label: 'Focused', className: 'pseudo-focus', disabled: false },
             { key: 'disabled', label: 'Disabled', className: '', disabled: true },
         ] as const
@@ -373,6 +375,7 @@ export const Gallery: Story = {
                                                 dataTest: `gallery-${size}-${row.variant}-${row.danger ? 'danger' : 'off'}-${s.key}`,
                                                 children: 'Button',
                                                 ...(row.danger ? { error: true } : {}),
+                                                ...(s.key === 'open' ? { 'aria-haspopup': 'menu', 'aria-expanded': true } : {}),
                                             } as StyledButtonProps
                                             return (
                                                 <td key={s.key} style={cellStyle}>
@@ -393,6 +396,73 @@ export const Gallery: Story = {
                     </div>
                 ))}
             </Stack>
+        )
+    },
+}
+
+/**
+ * Figma "Open state" (48656:231495, ASMA-9294): Enabled, Hovered, Pressed and Open for each button type, as Figma lays
+ * them out. Open is a menu trigger with `aria-expanded="true"`: the hovered look, a 1px border on the light buttons, and
+ * a chevron turned up.
+ * @see asma-modules/_docs/ux/patterns/pattern-open-state.md
+ */
+export const OpenState: Story = {
+    parameters: { a11y: { context: { include: ['body'], exclude: ['[data-pressed]', '[aria-expanded="true"]'] } } },
+    render: () => {
+        const STATES = [
+            { key: 'enabled', label: 'Enabled' },
+            { key: 'hovered', label: 'Hovered' },
+            { key: 'pressed', label: 'Pressed' },
+            { key: 'open', label: 'Open' },
+        ] as const
+        const ROWS: { key: string; props: Partial<StyledButtonProps> }[] = [
+            {
+                key: 'contained',
+                props: { variant: 'contained', children: 'Do something', endIcon: <ChevronDownIcon width={24} height={24} /> },
+            },
+            { key: 'outlined', props: { variant: 'outlined', children: 'Filter', startIcon: <FilterIcon width={24} height={24} /> } },
+            { key: 'text', props: { variant: 'text', children: 'Add something', startIcon: <PlusIcon width={24} height={24} /> } },
+            {
+                key: 'textGray',
+                props: { variant: 'textGray', 'aria-label': 'More', startIcon: <DotsVerticalIcon width={24} height={24} /> },
+            },
+            {
+                key: 'contained-danger',
+                props: { variant: 'contained', error: true, 'aria-label': 'Delete', startIcon: <DeleteOutlineIcon width={24} height={24} /> },
+            },
+            {
+                key: 'outlined-danger',
+                props: { variant: 'outlined', error: true, 'aria-label': 'Delete', startIcon: <DeleteOutlineIcon width={24} height={24} /> },
+            },
+            {
+                key: 'text-danger',
+                props: { variant: 'text', error: true, 'aria-label': 'Delete', startIcon: <DeleteOutlineIcon width={24} height={24} /> },
+            },
+        ]
+        return (
+            <div style={{ display: 'flex', gap: 48 }}>
+                {STATES.map((state) => (
+                    <div key={state.key} style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 17 }}>
+                        <strong style={{ color: '#49525f' }}>{state.label}</strong>
+                        {ROWS.map((row) => {
+                            const props = {
+                                ...row.props,
+                                dataTest: `open-state-${row.key}-${state.key}`,
+                                'aria-haspopup': 'menu',
+                                'aria-expanded': state.key === 'open',
+                                className: state.key === 'hovered' ? 'pseudo-hover' : undefined,
+                            } as StyledButtonProps
+                            return state.key === 'pressed' ? (
+                                <MarkPressed key={row.key} selector='button'>
+                                    <StyledButton {...props} />
+                                </MarkPressed>
+                            ) : (
+                                <StyledButton key={row.key} {...props} />
+                            )
+                        })}
+                    </div>
+                ))}
+            </div>
         )
     },
 }

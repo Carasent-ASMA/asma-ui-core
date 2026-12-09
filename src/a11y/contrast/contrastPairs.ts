@@ -591,13 +591,20 @@ export const BUTTON_COLORS = ['common', 'error'] as const
  * interface component", and 1.4.11 exempts inactive components in the same words. See the
  * exemptions section of docs/a11y-contrast.md.
  */
-export const BUTTON_STATES = ['base', 'hover', 'active', 'focused'] as const
+export const BUTTON_STATES = ['base', 'hover', 'active', 'focused', 'open'] as const
 
 export type ButtonType = (typeof BUTTON_TYPES)[number]
 export type ButtonState = (typeof BUTTON_STATES)[number]
 
-/** `active` is the pressed look, held to the momentary levels; `hover` and `focused` keep the full ones. */
-export const MOMENTARY_BUTTON_STATES: readonly ButtonState[] = ['active']
+/**
+ * `active` is the pressed look and `open` the open look (ASMA-9294), both held to the momentary levels: the open-state
+ * pattern extends the pressed allowance to it (accepted risk). `hover` and `focused` keep the full ones.
+ * @see asma-modules/_docs/ux/patterns/pattern-open-state.md — OPEN-4, Accessibility
+ */
+export const MOMENTARY_BUTTON_STATES: readonly ButtonState[] = ['active', 'open']
+
+/** The open border is a second cue (the open surface is the first) and is not held to a ratio; the icon is. */
+export const BUTTON_STATES_WITH_UNASSERTED_BOUNDARY: readonly ButtonState[] = ['open']
 
 /** The requirement level a generated button pair is held to in a given state. */
 export const buttonRequirement = (state: ButtonState, aspect: 'text' | 'boundary'): ContrastRequirement => {

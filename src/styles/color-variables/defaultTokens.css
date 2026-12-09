@@ -71,9 +71,9 @@
     --colors-button-contained-common-active-text-color: #ffffff;
     --colors-button-contained-common-active-bg-color: var(--colors-gama-800);
     --colors-button-contained-common-active-border-color: var(--colors-gama-800);
-    --colors-button-contained-common-open-text-color: #ffffff;
-    --colors-button-contained-common-open-bg-color: var(--colors-gama-600);
-    --colors-button-contained-common-open-border-color: var(--colors-gama-600);
+    --colors-button-contained-common-open-text-color: var(--colors-button-contained-common-hover-text-color);
+    --colors-button-contained-common-open-bg-color: var(--colors-button-contained-common-hover-bg-color);
+    --colors-button-contained-common-open-border-color: var(--colors-button-contained-common-hover-border-color);
     --colors-button-contained-common-hover-text-color: #ffffff;
     --colors-button-contained-common-hover-bg-color: var(--colors-gama-600);
     --colors-button-contained-common-hover-border-color: var(--colors-gama-600);
@@ -90,9 +90,9 @@
     --colors-button-contained-error-active-text-color: #ffffff;
     --colors-button-contained-error-active-bg-color: var(--colors-error-800);
     --colors-button-contained-error-active-border-color: var(--colors-error-800);
-    --colors-button-contained-error-open-text-color: #ffffff;
-    --colors-button-contained-error-open-bg-color: var(--colors-error-600);
-    --colors-button-contained-error-open-border-color: var(--colors-error-600);
+    --colors-button-contained-error-open-text-color: var(--colors-button-contained-error-hover-text-color);
+    --colors-button-contained-error-open-bg-color: var(--colors-button-contained-error-hover-bg-color);
+    --colors-button-contained-error-open-border-color: var(--colors-button-contained-error-hover-border-color);
     --colors-button-contained-error-hover-text-color: #ffffff;
     --colors-button-contained-error-hover-bg-color: var(--colors-beta-600);
     --colors-button-contained-error-hover-border-color: var(--colors-beta-600);

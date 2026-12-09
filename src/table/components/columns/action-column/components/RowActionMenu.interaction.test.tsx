@@ -244,3 +244,44 @@ describe('RowActionMenu returns the focus to the ⋮ after a dialog its action o
         await waitFor(() => expect(document.activeElement).toBe(dots()))
     })
 })
+
+describe('Table action menus while open (ASMA-9294)', () => {
+    afterEach(cleanup)
+
+    const token = (name: string): string => {
+        const probe = document.createElement('span')
+        probe.style.color = `var(--colors-button-textGray-common-open-${name}-color)`
+        document.body.append(probe)
+        const color = getComputedStyle(probe).color
+        probe.remove()
+        return color
+    }
+
+    it('gives the row ⋮ and its icon the light open look while its menu is open', async () => {
+        mount(<StyledTable locale='en' columns={columns} data={data} actions={() => [{ label: 'Edit', onClick: () => undefined }]} />)
+        const trigger = document.querySelector<HTMLButtonElement>('[data-testid="row-actions-button"]')!
+        trigger.click()
+        await waitFor(() => expect(menuItem('Edit')).toBeTruthy())
+        await new Promise((resolve) => setTimeout(resolve, 400))
+
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+        await expect(getComputedStyle(trigger).backgroundColor).toBe(token('bg'))
+        await expect(getComputedStyle(trigger).borderTopColor).toBe(token('border'))
+        await expect(getComputedStyle(trigger.querySelector('svg')!).color).toBe(token('text'))
+    })
+
+    it('draws the same open look behind the header pin while the column settings are open', async () => {
+        mount(<StyledTable locale='en' columns={columns} data={data} hideFooter />)
+        const pin = document.querySelector<HTMLButtonElement>('button[aria-haspopup="true"]')!
+        const plate = (): CSSStyleDeclaration => getComputedStyle(pin, '::before')
+
+        await expect(plate().content).toBe('none')
+        pin.click()
+        await waitFor(() => expect(pin).toHaveAttribute('aria-expanded', 'true'))
+
+        await expect(plate().backgroundColor).toBe(token('bg'))
+        await expect(plate().borderTopColor).toBe(token('border'))
+        await expect(plate().width).toBe('32px')
+        await expect(getComputedStyle(pin.querySelector('svg')!).color).toBe(token('text'))
+    })
+})
