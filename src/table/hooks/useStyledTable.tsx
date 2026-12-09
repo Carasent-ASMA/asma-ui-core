@@ -1,5 +1,11 @@
+/*
+ * The React Compiler rules never checked this hook: they skipped it for calling TanStack's `useReactTable`, which they know
+ * cannot be memoised. It now calls `useLiveDataReactTable` (ASMA-9309), which is that same hook and cannot be memoised either,
+ * but the rules do not know it by name. The patterns they report are TanStack's own and were here before: the table is mutated
+ * during render, and refs are filled during render (see `sortingTableRef`). Hence these three rules are off for this file.
+ */
+/* eslint-disable react-hooks/refs, react-hooks/immutability, react-hooks/preserve-manual-memoization */
 import {
-    useReactTable,
     type ColumnOrderState,
     type ColumnResizeMode,
     type ColumnSizingState,
@@ -47,6 +53,7 @@ import {
 } from '../helpers/defaultSortingFn'
 import { tableStorage } from '../helpers/tableStorage'
 import { defaultGetRowId, mergeOptionsWithLiveData, readDataFrom, type LiveTableData } from '../helpers/liveTableData'
+import { useLiveDataReactTable } from './useLiveDataReactTable'
 
 const NO_SORTING: SortingState = []
 const NO_COLUMN_SIZING: ColumnSizingState = {}
@@ -86,6 +93,9 @@ export const useStyledTable = <
 >(
     props: StyledTableProps<TData, TCustomData>,
 ): { table: Table<TData> } => {
+    // Never compiled, as when it called TanStack's `useReactTable` (see the top of the file).
+    'use no memo'
+
     const {
         columns,
         data,
@@ -102,6 +112,10 @@ export const useStyledTable = <
         legacyColumnVisibilityKey,
         defaultColumnVisibility: appDefaultColumnVisibility,
         defaultColumn,
+        // The rows' sub-rows (ASMA-9309): TanStack never reads them, and its options are kept by every column, row and cell
+        // it builds, so an old options object held that load's whole sub-row map.
+        customSubRowData: _customSubRowData,
+        renderSubRows: _renderSubRows,
         ...rest
     } = props
 
@@ -206,7 +220,7 @@ export const useStyledTable = <
         [liveData, rest.mergeOptions],
     )
 
-    const table = useReactTable(
+    const table = useLiveDataReactTable(
         readDataFrom(
             {
                 _features: [ExpandedRowsFeature, FocusedRowsFeature, OrderColumnsFeature, RowSelectionTooltipFeature],
@@ -250,6 +264,7 @@ export const useStyledTable = <
             },
             liveData,
         ),
+        liveData,
     )
 
     sortingTableRef.current = table

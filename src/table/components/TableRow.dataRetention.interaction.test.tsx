@@ -174,4 +174,22 @@ describe('table rows and the data array (ASMA-9309)', () => {
         await expect(container.textContent).toContain('Visit of Alice')
         await expect(container.textContent).not.toContain('Visit of Bob')
     })
+
+    it('keeps the sub-rows out of the table options TanStack keeps', async () => {
+        const tableRef = createRef<Table<Person>>() as React.MutableRefObject<Table<Person> | null>
+        mount(
+            <StyledTable<Person, Visit>
+                columns={personColumns}
+                data={[...people]}
+                hideFooter
+                locale='en'
+                tableInstanceRef={tableRef}
+                customSubRowData={new Map(people.map((person) => [person.id, visitsOf(person)]))}
+                renderSubRows={() => null}
+            />,
+        )
+
+        await expect(tableRef.current!.options).not.toHaveProperty('customSubRowData')
+        await expect(tableRef.current!.options).not.toHaveProperty('renderSubRows')
+    })
 })
