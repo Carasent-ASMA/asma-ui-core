@@ -43,10 +43,10 @@ export interface FormControlLabelProps {
 }
 
 const PLACEMENT_CLASS: Record<LabelPlacement, string> = {
-    end: 'flex-row',
-    start: 'flex-row-reverse',
-    top: 'flex-col-reverse',
-    bottom: 'flex-col',
+    end: 'ui:flex-row',
+    start: 'ui:flex-row-reverse',
+    top: 'ui:flex-col-reverse',
+    bottom: 'ui:flex-col',
 }
 
 const hasText = (value: ReactNode): boolean =>
@@ -162,23 +162,23 @@ export const StyledFormControlLabel = ({
             {...pressedStateHandlers({ enabled: !isDisabled && !isReadOnly })}
             className={cn(
                 // Figma Checkbox+Label / Radiobutton / Switch: the label follows the control's target, in text-icon/body.
-                'asma-touch-ready text-delta-700 m-0 inline-flex align-middle',
+                'asma-touch-ready ui:text-delta-700 ui:m-0 ui:inline-flex ui:align-middle',
                 // First-line alignment needs the text column to start at the row's top; the label's
                 // own first-line margin (below) centres that line on the control. Vertical
                 // placements keep the old centred cross-axis alignment.
-                isHorizontal ? 'items-start' : 'items-center gap-2',
+                isHorizontal ? 'ui:items-start' : 'ui:items-center ui:gap-2',
                 labelPlacement === 'start' && styles['Start'],
-                isDisabled || isReadOnly ? 'cursor-default' : 'cursor-pointer',
+                isDisabled || isReadOnly ? 'ui:cursor-default' : 'ui:cursor-pointer',
                 PLACEMENT_CLASS[labelPlacement],
                 className,
             )}
             style={{ fontFamily: 'Roboto, Helvetica, Arial, sans-serif', ...resolveSx(sx) }}
         >
-            <span ref={controlHostRef} className='inline-flex shrink-0'>
+            <span ref={controlHostRef} className='ui:inline-flex ui:shrink-0'>
                 {injected}
             </span>
             {(label != null || hasHelperText) && (
-                <span className={cn('flex flex-col', 'max-xs:min-w-0')}>
+                <span className={cn('ui:flex ui:flex-col', 'ui:max-xs:min-w-0')}>
                     {label != null && (
                         <span
                             id={shouldLabelControl ? labelTextId : undefined}
@@ -186,8 +186,8 @@ export const StyledFormControlLabel = ({
                                 styles['Label'],
                                 isHorizontal && styles['FirstLineLabel'],
                                 // Narrower than a phone: a long word breaks instead of pushing past the screen edge.
-                                'max-xs:min-w-0 max-xs:hyphens-auto max-xs:[overflow-wrap:anywhere]!',
-                                isDisabled && 'text-delta-300',
+                                'ui:max-xs:min-w-0 ui:max-xs:hyphens-auto ui:max-xs:[overflow-wrap:anywhere]!',
+                                isDisabled && 'ui:text-delta-300',
                                 classes?.label,
                             )}
                         >
@@ -200,7 +200,7 @@ export const StyledFormControlLabel = ({
                             className={cn(
                                 styles['HelperText'],
                                 isDisabled && styles['HelperTextDisabled'],
-                                'max-xs:hyphens-auto max-xs:[overflow-wrap:anywhere]!',
+                                'ui:max-xs:hyphens-auto ui:max-xs:[overflow-wrap:anywhere]!',
                                 classes?.helperText,
                             )}
                         >

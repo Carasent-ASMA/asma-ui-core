@@ -112,7 +112,7 @@ export const DynamicSelectAutocomplete = forwardRef(
         const titleId = title ? `${dataTest}-title` : undefined
 
         return (
-            <div className='flex flex-col gap-y-1' data-field-width={width} style={fieldWidthStyle(width)}>
+            <div className='ui:flex ui:flex-col ui:gap-y-1' data-field-width={width} style={fieldWidthStyle(width)}>
                 <DynamicSelectTitle id={titleId} title={title} titleSize={titleSize} />
                 <StyledSelectAutocomplete<TOption, boolean, boolean, false>
                     open={open}
@@ -133,7 +133,7 @@ export const DynamicSelectAutocomplete = forwardRef(
                     options={options}
                     fullWidth
                     classes={{
-                        listbox: 'max-h-[300px]',
+                        listbox: 'ui:max-h-[300px]',
                     }}
                     getOptionLabel={autocompleteProps?.getOptionLabel ?? getOptionLabel}
                     onChange={(_, value) => {
@@ -168,8 +168,8 @@ export const DynamicSelectAutocomplete = forwardRef(
                                               variant='outlined'
                                               label={renderLabel ? renderLabel(option) : getOptionLabel(option)}
                                               classes={{
-                                                  root: 'h-fit w-fit min-h-[32px]',
-                                                  label: 'block whitespace-normal',
+                                                  root: 'ui:h-fit ui:w-fit ui:min-h-[32px]',
+                                                  label: 'ui:block ui:whitespace-normal',
                                               }}
                                               disabled={Boolean(disabled) || Boolean(loading)}
                                               deleteButtonTabIndex={-1}
@@ -213,7 +213,7 @@ export const DynamicSelectAutocomplete = forwardRef(
                         const tooltipOpen = reasonId && props['data-active'] !== undefined ? true : undefined
                         // aria-hidden keeps the reason out of the option's name; aria-describedby still reads it.
                         const reason = reasonId && (
-                            <span id={reasonId} className='sr-only' aria-hidden='true'>
+                            <span id={reasonId} className='ui:sr-only' aria-hidden='true'>
                                 {tooltipTitle}
                             </span>
                         )
@@ -242,17 +242,17 @@ export const DynamicSelectAutocomplete = forwardRef(
                                     className={cn(
                                         // Figma Menus item: Body Base 16/lh24. Row density: 'compact'
                                         // = 40px (default), 'regular' = 48px.
-                                        'asma-touch-ready text-delta-800 aria-selected:bg-gama-50 hover:bg-delta-50 relative box-border flex cursor-pointer items-center bg-white py-2 text-base',
+                                        'asma-touch-ready ui:text-delta-800 ui:aria-selected:bg-gama-50 ui:hover:bg-delta-50 ui:relative ui:box-border ui:flex ui:cursor-pointer ui:items-center ui:bg-white ui:py-2 ui:text-base',
                                         // Figma picker row (several choices, ASMA-8468): a 40 px checkbox
                                         // cell from the list's 16 px inset, label at 40 px — the 36 px
                                         // cell here, moved 2 px in. The list sets the right inset.
-                                        state.inPicker ? 'gap-x-0.5 pl-0.5' : 'gap-x-1 px-2',
-                                        rowSize === 'regular' ? 'min-h-12' : 'min-h-10',
+                                        state.inPicker ? 'ui:gap-x-0.5 ui:pl-0.5' : 'ui:gap-x-1 ui:px-2',
+                                        rowSize === 'regular' ? 'ui:min-h-12' : 'ui:min-h-10',
                                         disabled
-                                            ? 'bg-delta-50 aria-selected:!bg-delta-50 hover:!bg-delta-50 cursor-not-allowed **:cursor-not-allowed'
+                                            ? 'ui:bg-delta-50 ui:aria-selected:!bg-delta-50 ui:hover:!bg-delta-50 ui:cursor-not-allowed ui:**:cursor-not-allowed'
                                             : // ASMA-9003: the menu item's pressed look, as on StyledSelectAutocomplete's rows; the
                                               // accent turns the box gama-700. @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
-                                              'data-[pressed]:text-gama-700 [&[data-pressed][role][aria-selected]]:bg-gama-200 data-press-released:transition-colors data-press-released:duration-150 data-press-released:ease-[ease-out] data-pressed:[--control-pressed-accent:var(--colors-gama-700)] forced-colors:data-pressed:[outline:2px_solid_Highlight]! forced-colors:data-pressed:-outline-offset-2!',
+                                              'ui:data-[pressed]:text-gama-700 ui:[&[data-pressed][role][aria-selected]]:bg-gama-200 ui:data-press-released:transition-colors ui:data-press-released:duration-150 ui:data-press-released:ease-[ease-out] ui:data-pressed:[--control-pressed-accent:var(--colors-gama-700)] ui:forced-colors:data-pressed:[outline:2px_solid_Highlight]! ui:forced-colors:data-pressed:-outline-offset-2!',
                                     )}
                                     aria-disabled={disabled}
                                     aria-describedby={reasonId}
@@ -261,7 +261,7 @@ export const DynamicSelectAutocomplete = forwardRef(
                                     {props['data-active'] !== undefined && (
                                         <span
                                             aria-hidden='true'
-                                            className='border-l-solid border-focus-ring pointer-events-none absolute inset-y-0 left-0 border-l-[3px]'
+                                            className='ui:border-l-solid ui:border-focus-ring ui:pointer-events-none ui:absolute ui:inset-y-0 ui:left-0 ui:border-l-[3px]'
                                         />
                                     )}
                                     <StyledTooltip arrow title={tooltipTitle} open={tooltipOpen}>
@@ -278,7 +278,7 @@ export const DynamicSelectAutocomplete = forwardRef(
                                                 decorative
                                                 // No 38px hover wrapper: it would push the row past 40px.
                                                 hideWrapper
-                                                className='min-w-[36px]'
+                                                className='ui:min-w-[36px]'
                                                 checked={isSelected}
                                             />
                                             {renderLabel ? (
@@ -289,8 +289,8 @@ export const DynamicSelectAutocomplete = forwardRef(
                                                 // full-screen picker shows the whole label (ASMA-8468).
                                                 <span
                                                     className={cn(
-                                                        !state.inPicker && 'line-clamp-2',
-                                                        'h-fit min-w-0 flex-1 text-base wrap-break-word',
+                                                        !state.inPicker && 'ui:line-clamp-2',
+                                                        'ui:h-fit ui:min-w-0 ui:flex-1 ui:text-base ui:wrap-break-word',
                                                     )}
                                                 >
                                                     {getOptionLabel(option)}
@@ -317,13 +317,13 @@ export const DynamicSelectAutocomplete = forwardRef(
                                 className={cn(
                                     // Figma Menus item: Body Base 16/lh24. Row density: 'compact' =
                                     // 40px (default), 'regular' = 48px.
-                                    'asma-touch-ready group/option text-delta-800 aria-selected:bg-gama-50 hover:bg-delta-50 relative box-border flex cursor-pointer items-center gap-x-1 px-2 py-2 text-base',
-                                    rowSize === 'regular' ? 'min-h-12' : 'min-h-10',
+                                    'asma-touch-ready ui:group/option ui:text-delta-800 ui:aria-selected:bg-gama-50 ui:hover:bg-delta-50 ui:relative ui:box-border ui:flex ui:cursor-pointer ui:items-center ui:gap-x-1 ui:px-2 ui:py-2 ui:text-base',
+                                    rowSize === 'regular' ? 'ui:min-h-12' : 'ui:min-h-10',
                                     disabled
-                                        ? 'bg-delta-50 aria-selected:!bg-delta-50 hover:!bg-delta-50 cursor-not-allowed **:cursor-not-allowed'
+                                        ? 'ui:bg-delta-50 ui:aria-selected:!bg-delta-50 ui:hover:!bg-delta-50 ui:cursor-not-allowed ui:**:cursor-not-allowed'
                                         : // ASMA-9003: the menu item's pressed look, as on StyledSelectAutocomplete's rows.
                                           // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
-                                          'data-[pressed]:text-gama-700 [&[data-pressed][role][aria-selected]]:bg-gama-200 data-press-released:transition-colors data-press-released:duration-150 data-press-released:ease-[ease-out] forced-colors:data-pressed:[outline:2px_solid_Highlight]! forced-colors:data-pressed:-outline-offset-2!',
+                                          'ui:data-[pressed]:text-gama-700 ui:[&[data-pressed][role][aria-selected]]:bg-gama-200 ui:data-press-released:transition-colors ui:data-press-released:duration-150 ui:data-press-released:ease-[ease-out] ui:forced-colors:data-pressed:[outline:2px_solid_Highlight]! ui:forced-colors:data-pressed:-outline-offset-2!',
                                 )}
                                 onClick={!disabled ? props.onClick : undefined}
                                 aria-disabled={disabled}
@@ -333,16 +333,16 @@ export const DynamicSelectAutocomplete = forwardRef(
                                 {props['data-active'] !== undefined && (
                                     <span
                                         aria-hidden='true'
-                                        className='border-l-solid border-focus-ring pointer-events-none absolute inset-y-0 left-0 border-l-[3px]'
+                                        className='ui:border-l-solid ui:border-focus-ring ui:pointer-events-none ui:absolute ui:inset-y-0 ui:left-0 ui:border-l-[3px]'
                                     />
                                 )}
                                 <StyledTooltip arrow title={tooltipTitle} open={tooltipOpen}>
                                     <>
                                         {/* `flex` in the picker: an inline icon grows the row to 43 px. */}
-                                        <span className={cn('w-5 min-w-5', state.inPicker && 'flex')}>
+                                        <span className={cn('ui:w-5 ui:min-w-5', state.inPicker && 'ui:flex')}>
                                             {isSelected && (
                                                 <CheckIcon
-                                                    className='text-gama-500 group-data-[pressed]/option:text-gama-700 size-5 min-h-5 min-w-5 group-data-press-released/option:transition-colors group-data-press-released/option:duration-150 group-data-press-released/option:ease-[ease-out]'
+                                                    className='ui:text-gama-500 ui:group-data-[pressed]/option:text-gama-700 ui:size-5 ui:min-h-5 ui:min-w-5 ui:group-data-press-released/option:transition-colors ui:group-data-press-released/option:duration-150 ui:group-data-press-released/option:ease-[ease-out]'
                                                     height={20}
                                                     width={20}
                                                 />
@@ -356,8 +356,8 @@ export const DynamicSelectAutocomplete = forwardRef(
                                             // full-screen picker shows the whole label (ASMA-8468).
                                             <span
                                                 className={cn(
-                                                    !state.inPicker && 'line-clamp-2',
-                                                    'min-w-0 flex-1 text-base wrap-break-word',
+                                                    !state.inPicker && 'ui:line-clamp-2',
+                                                    'ui:min-w-0 ui:flex-1 ui:text-base ui:wrap-break-word',
                                                 )}
                                             >
                                                 {getOptionLabel(option)}

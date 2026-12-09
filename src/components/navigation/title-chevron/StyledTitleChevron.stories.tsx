@@ -36,7 +36,7 @@ const noop = () => undefined
 
 export const Default: Story = {
     render: () => (
-        <div className='w-80'>
+        <div className='ui:w-80'>
             <StyledTitleChevron dataTest='title-chevron-default' onClick={noop}>
                 Kartlegginger
             </StyledTitleChevron>
@@ -47,7 +47,7 @@ export const Default: Story = {
 /** All interaction states side by side (forced via the pseudo-states addon's `pseudo-*` classes). */
 export const States: Story = {
     render: () => (
-        <div className='flex w-96 flex-col gap-2'>
+        <div className='ui:flex ui:w-96 ui:flex-col ui:gap-2'>
             {(
                 [
                     ['Default', ''],
@@ -56,9 +56,9 @@ export const States: Story = {
                     ['Active', 'pseudo-active'],
                 ] as const
             ).map(([label, pseudoClass]) => (
-                <div key={label} className='flex items-center gap-6'>
-                    <span className='w-20 shrink-0 text-sm text-delta-600'>{label}</span>
-                    <div className='min-w-0 flex-1'>
+                <div key={label} className='ui:flex ui:items-center ui:gap-6'>
+                    <span className='ui:w-20 ui:shrink-0 ui:text-sm ui:text-delta-600'>{label}</span>
+                    <div className='ui:min-w-0 ui:flex-1'>
                         <StyledTitleChevron
                             dataTest={`title-chevron-${label}`}
                             onClick={noop}
@@ -76,7 +76,7 @@ export const States: Story = {
 /** A long title truncates to one line — the chevron keeps its size and position in the row. */
 export const Truncation: Story = {
     render: () => (
-        <div className='w-64'>
+        <div className='ui:w-64'>
             <StyledTitleChevron dataTest='title-chevron-truncated' onClick={noop}>
                 En veldig lang tittel som ikke får plass på én linje i kortet
             </StyledTitleChevron>
@@ -87,16 +87,16 @@ export const Truncation: Story = {
 /** The Figma variant matrix — Size (Base / Medium / Subtitle) × State (Default / Hovered). */
 export const Sizes: Story = {
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             {(['base', 'medium', 'subtitle'] as const).map((size) => (
-                <div key={size} className='flex items-center gap-10'>
-                    <span className='w-16 shrink-0 text-sm text-delta-600'>{size}</span>
-                    <div className='w-40'>
+                <div key={size} className='ui:flex ui:items-center ui:gap-10'>
+                    <span className='ui:w-16 ui:shrink-0 ui:text-sm ui:text-delta-600'>{size}</span>
+                    <div className='ui:w-40'>
                         <StyledTitleChevron dataTest={`title-chevron-${size}`} size={size} onClick={noop}>
                             Title
                         </StyledTitleChevron>
                     </div>
-                    <div className='w-40'>
+                    <div className='ui:w-40'>
                         <StyledTitleChevron
                             dataTest={`title-chevron-${size}-hover`}
                             size={size}
@@ -115,21 +115,21 @@ export const Sizes: Story = {
 /** Real usage: card and list-item headers where the title leads to a detail view. */
 export const PlacementInContext: Story = {
     render: () => (
-        <div className='flex w-96 flex-col gap-4'>
-            <div className='rounded-lg border border-solid border-delta-200 bg-white px-4 py-3'>
+        <div className='ui:flex ui:w-96 ui:flex-col ui:gap-4'>
+            <div className='ui:rounded-lg ui:border ui:border-solid ui:border-delta-200 ui:bg-white ui:px-4 ui:py-3'>
                 <StyledTitleChevron dataTest='card-title' size='medium' onClick={noop}>
                     Ola Nordmann
                 </StyledTitleChevron>
-                <div className='text-sm text-delta-600'>Vernepleier · Avdeling Nord</div>
+                <div className='ui:text-sm ui:text-delta-600'>Vernepleier · Avdeling Nord</div>
             </div>
-            <ul className='m-0 list-none rounded-lg border border-solid border-delta-200 bg-white p-0'>
+            <ul className='ui:m-0 ui:list-none ui:rounded-lg ui:border ui:border-solid ui:border-delta-200 ui:bg-white ui:p-0'>
                 {['Kartlegginger', 'Aktiviteter', 'Dokumenter'].map((label, index) => (
-                    <li key={label} className={index > 0 ? 'border-0 border-t border-solid border-delta-200' : ''}>
+                    <li key={label} className={index > 0 ? 'ui:border-0 ui:border-t ui:border-solid ui:border-delta-200' : ''}>
                         <StyledTitleChevron
                             dataTest={`list-title-${label}`}
                             size='medium'
                             onClick={noop}
-                            className='px-4'
+                            className='ui:px-4'
                         >
                             {label}
                         </StyledTitleChevron>
@@ -143,16 +143,16 @@ export const PlacementInContext: Story = {
 const InteractiveExample = () => {
     const [lastClicked, setLastClicked] = useState('—')
     return (
-        <div className='flex w-96 flex-col gap-3'>
+        <div className='ui:flex ui:w-96 ui:flex-col ui:gap-3'>
             {['Kalender', 'Nettverk', 'Stifinner'].map((label) => (
-                <div key={label} className='rounded-lg border border-solid border-delta-200 bg-white px-4 py-1'>
+                <div key={label} className='ui:rounded-lg ui:border ui:border-solid ui:border-delta-200 ui:bg-white ui:px-4 ui:py-1'>
                     <StyledTitleChevron dataTest={`interactive-${label}`} onClick={() => setLastClicked(label)}>
                         {label}
                     </StyledTitleChevron>
                 </div>
             ))}
-            <div className='text-sm text-delta-600'>
-                Navigated to: <span className='font-semibold text-delta-800'>{lastClicked}</span>
+            <div className='ui:text-sm ui:text-delta-600'>
+                Navigated to: <span className='ui:font-semibold ui:text-delta-800'>{lastClicked}</span>
             </div>
         </div>
     )

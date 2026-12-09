@@ -51,14 +51,14 @@ export const DynamicSelectReadOnlyValue = <TOption extends DynamicSelectOption>(
     return (
         <div
             data-testid={`${dataTest}-read-only`}
-            className='flex flex-col gap-y-1'
+            className='ui:flex ui:flex-col ui:gap-y-1'
             data-field-width={width}
             style={fieldWidthStyle(width)}
         >
             <DynamicSelectTitle title={title} titleSize={titleSize} />
             <div
                 data-testid={`${dataTest}-read-only-value`}
-                className='text-delta-700 text-base/6'
+                className='ui:text-delta-700 ui:text-base/6'
             >
                 {selected === null ? (
                     <StyledEmptyValue locale={locale} />

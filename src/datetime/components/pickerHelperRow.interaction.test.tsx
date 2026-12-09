@@ -22,7 +22,7 @@ const helperRow = (container: HTMLElement, testId: string): HTMLElement => {
 }
 
 const truncated = (row: HTMLElement): boolean => {
-    const text = row.querySelector<HTMLElement>('.truncate')!
+    const text = row.querySelector<HTMLElement>('.ui\\:truncate')!
     return text.scrollWidth > text.clientWidth
 }
 

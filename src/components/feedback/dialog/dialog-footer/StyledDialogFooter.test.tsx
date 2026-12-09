@@ -162,8 +162,8 @@ describe('StyledDialogFooter (ASMA-7099)', () => {
         )
         const without = renderToStaticMarkup(<StyledDialogFooter primaryAction={{ label: 'Save' }} />)
 
-        expect(withTooltip).toContain('<span class="inline-flex">')
-        expect(without).toContain('<span class="inline-flex">')
+        expect(withTooltip).toContain('<span class="ui:inline-flex">')
+        expect(without).toContain('<span class="ui:inline-flex">')
     })
 
     it('turns the tooltip of a disabled button into its reason (disabled-states DIS-1…DIS-3)', () => {
@@ -171,7 +171,7 @@ describe('StyledDialogFooter (ASMA-7099)', () => {
             <StyledDialogFooter primaryAction={{ label: 'Save', disabled: true, tooltip: 'Locked for editing' }} />,
         )
 
-        expect(html).toContain('<span class="inline-flex">')
+        expect(html).toContain('<span class="ui:inline-flex">')
         expect(html).not.toContain('disabled=""')
         expect(html).toContain('aria-disabled="true"')
         expect(html).toContain('Locked for editing')

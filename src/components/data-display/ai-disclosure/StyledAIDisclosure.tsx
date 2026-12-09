@@ -29,7 +29,7 @@ export const StyledAIDisclosure: FunctionComponent<{
             {tooltip && (
                 <StyledTooltip
                     arrow
-                    className='top-[-14px] left-[-3px] font-medium'
+                    className='ui:top-[-14px] ui:left-[-3px] ui:font-medium'
                     offsetDistance={16}
                     disableFocusListener
                     disableHoverListener

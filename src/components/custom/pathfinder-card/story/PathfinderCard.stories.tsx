@@ -27,15 +27,15 @@ const AVATAR_SRC = 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e
 function Avatar({ withAvatar }: { withAvatar: boolean }) {
     if (!withAvatar) return null
 
-    return <img src={AVATAR_SRC} alt='Recipient avatar' className='size-10 rounded-full object-cover' />
+    return <img src={AVATAR_SRC} alt='Recipient avatar' className='ui:size-10 ui:rounded-full ui:object-cover' />
 }
 
 function Lead({ withAvatar }: { withAvatar: boolean }) {
     return (
-        <div className={clsx('flex min-w-0 items-center gap-4', withAvatar ? 'pl-0' : 'pl-4')}>
+        <div className={clsx('ui:flex ui:min-w-0 ui:items-center ui:gap-4', withAvatar ? 'ui:pl-0' : 'ui:pl-4')}>
             <Avatar withAvatar={withAvatar} />
-            <div className='min-w-0'>
-                <div className='truncate text-lg font-semibold text-delta-900'>Ola Nordmann</div>
+            <div className='ui:min-w-0'>
+                <div className='ui:truncate ui:text-lg ui:font-semibold ui:text-delta-900'>Ola Nordmann</div>
             </div>
         </div>
     )
@@ -43,9 +43,9 @@ function Lead({ withAvatar }: { withAvatar: boolean }) {
 
 function FieldChip({ label, value }: { label: string; value: string; compact: boolean }) {
     return (
-        <div className='inline-flex max-w-full items-center whitespace-nowrap text-sm text-delta-700'>
-            <span className='text-delta-600'>{label}:</span>
-            <span className='ml-1 font-semibold text-delta-800'>{value}</span>
+        <div className='ui:inline-flex ui:max-w-full ui:items-center ui:whitespace-nowrap ui:text-sm ui:text-delta-700'>
+            <span className='ui:text-delta-600'>{label}:</span>
+            <span className='ui:ml-1 ui:font-semibold ui:text-delta-800'>{value}</span>
         </div>
     )
 }
@@ -129,12 +129,12 @@ function StoryShell({
     const frameWidth = FRAME_WIDTHS[breakpoint]
 
     return (
-        <div className='space-y-4 p-4'>
-            <div className='rounded-xl border border-gama-300 bg-white p-3 text-sm text-delta-700'>
+        <div className='ui:space-y-4 ui:p-4'>
+            <div className='ui:rounded-xl ui:border ui:border-gama-300 ui:bg-white ui:p-3 ui:text-sm ui:text-delta-700'>
                 {breakpoint} · {withAvatar ? 'with avatar' : 'without avatar'} · {open ? 'expanded' : 'collapsed'}
             </div>
 
-            <div style={{ width: frameWidth }} className='max-w-full'>
+            <div style={{ width: frameWidth }} className='ui:max-w-full'>
                 <PathfinderCard
                     items={items}
                     expanded={open}
@@ -245,7 +245,7 @@ export const BreakpointMatrixWithoutAvatar: Story = {
     // axe: color-contrast (text/background contrast below the 4.5:1 threshold); nested-interactive (focusable control nested inside an interactive control). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <div className='grid gap-6 p-4'>
+        <div className='ui:grid ui:gap-6 ui:p-4'>
             <StoryShell breakpoint='mobile' withAvatar={false} expanded={false} />
             <StoryShell breakpoint='mobile' withAvatar={false} expanded={true} />
             <StoryShell breakpoint='tablet' withAvatar={false} expanded={false} />
@@ -260,7 +260,7 @@ export const BreakpointMatrixWithAvatar: Story = {
     // axe: color-contrast (text/background contrast below the 4.5:1 threshold); nested-interactive (focusable control nested inside an interactive control). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <div className='grid gap-6 p-4'>
+        <div className='ui:grid ui:gap-6 ui:p-4'>
             <StoryShell breakpoint='mobile' withAvatar={true} expanded={false} />
             <StoryShell breakpoint='mobile' withAvatar={true} expanded={true} />
             <StoryShell breakpoint='tablet' withAvatar={true} expanded={false} />
@@ -279,14 +279,14 @@ export const InteractiveDemo: Story = {
             const [expanded, setExpanded] = useState(false)
 
             return (
-                <div className='space-y-4 p-4'>
-                    <div className='flex flex-wrap items-center gap-3 rounded-xl border border-gama-300 bg-white p-3'>
-                        <label className='flex items-center gap-2 text-sm'>
+                <div className='ui:space-y-4 ui:p-4'>
+                    <div className='ui:flex ui:flex-wrap ui:items-center ui:gap-3 ui:rounded-xl ui:border ui:border-gama-300 ui:bg-white ui:p-3'>
+                        <label className='ui:flex ui:items-center ui:gap-2 ui:text-sm'>
                             <span>Breakpoint</span>
                             <select
                                 value={breakpoint}
                                 onChange={(e) => setBreakpoint(e.target.value as Breakpoint)}
-                                className='rounded-md border border-gama-300 bg-white px-2 py-1 text-sm'
+                                className='ui:rounded-md ui:border ui:border-gama-300 ui:bg-white ui:px-2 ui:py-1 ui:text-sm'
                             >
                                 <option value='mobile'>Mobile</option>
                                 <option value='tablet'>Tablet</option>
@@ -294,7 +294,7 @@ export const InteractiveDemo: Story = {
                             </select>
                         </label>
 
-                        <label className='flex items-center gap-2 text-sm'>
+                        <label className='ui:flex ui:items-center ui:gap-2 ui:text-sm'>
                             <input
                                 type='checkbox'
                                 checked={withAvatar}
@@ -303,7 +303,7 @@ export const InteractiveDemo: Story = {
                             With avatar
                         </label>
 
-                        <label className='flex items-center gap-2 text-sm'>
+                        <label className='ui:flex ui:items-center ui:gap-2 ui:text-sm'>
                             <input type='checkbox' checked={expanded} onChange={(e) => setExpanded(e.target.checked)} />
                             Expanded
                         </label>

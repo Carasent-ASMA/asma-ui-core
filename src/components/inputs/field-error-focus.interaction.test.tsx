@@ -21,7 +21,7 @@ const FOCUS_EDGE = (): string => insetEdge('--colors-focus-ring')
 
 /** The `notchedOutlineClass` overlay of a `StyledInputField` (a `fieldset` or `div`, last in the 40px shell). */
 const inputOutline = (container: HTMLElement): Element =>
-    container.querySelector('[data-testid$="-shell"] > .pointer-events-none.border-solid')!
+    container.querySelector('[data-testid$="-shell"] > .ui\\:pointer-events-none.ui\\:border-solid')!
 
 /** `edge` = the inset shadow layer, or `'none'`. Tailwind prepends transparent ring layers, so match by inclusion. */
 const expectEdge = async (outline: Element, edge: string, borderToken: string): Promise<void> => {

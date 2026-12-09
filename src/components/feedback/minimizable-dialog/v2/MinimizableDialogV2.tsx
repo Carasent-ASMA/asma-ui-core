@@ -197,11 +197,11 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
                 className={cn(styles['minimized-dialog'], !minimized && styles['hidden'], classNameOverrides.minimized)}
             >
                 <div
-                    className={clsx('flex items-center justify-between', !minimized && 'hidden')}
+                    className={clsx('ui:flex ui:items-center ui:justify-between', !minimized && 'ui:hidden')}
                     data-testid={dataTest}
                 >
                     <div
-                        className='text-delta-800 max-w-[303px] min-w-0 truncate pr-1 text-lg font-semibold'
+                        className='ui:text-delta-800 ui:max-w-[303px] ui:min-w-0 ui:truncate ui:pr-1 ui:text-lg ui:font-semibold'
                     >
                         {/* The bar alone stays one line; the full title shows on hover and on keyboard focus. */}
                         <StyledTooltip title={title} placement='top'>
@@ -210,13 +210,13 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
                                 tabIndex={0}
                                 data-testid='minimized-title'
                                 // Inset ring: the bar clips overflow, so an outside outline would be cut off.
-                                className='truncate focus-visible:-outline-offset-2'
+                                className='ui:truncate ui:focus-visible:-outline-offset-2'
                             >
                                 {title}
                             </div>
                         </StyledTooltip>
                     </div>
-                    <div className='flex items-center gap-x-1'>
+                    <div className='ui:flex ui:items-center ui:gap-x-1'>
                         <MinimizeBtn
                             type='expand'
                             visibility={showExpandIcon}
@@ -242,7 +242,7 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
                 // backdrop must not be a way around it either.
                 // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
                 <div
-                    className='fixed inset-0 z-52 bg-[rgb(98,110,126)]/70'
+                    className='ui:fixed ui:inset-0 ui:z-52 ui:bg-[rgb(98,110,126)]/70'
                     onClick={() => {
                         if (isFullscreenLocked) return
                         setFullScreen(false)
@@ -263,7 +263,7 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
                     minimized && styles['hidden'],
                     !fullScreen && classNameOverrides.maximized,
                     fullScreen && classNameOverrides.fullscreen,
-                    isFullScreenActive && 'fixed z-53 duration-0',
+                    isFullScreenActive && 'ui:fixed ui:z-53 ui:duration-0',
                 )}
             >
                 <OverlayBackOwnerContext.Provider value={modalRef}>
@@ -275,14 +275,14 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
                     ref={bodyRef}
                     data-dialog-body=''
                     className={cn(
-                        minimized && 'hidden',
-                        'flex min-h-0 grow flex-col overflow-y-auto overscroll-contain',
+                        minimized && 'ui:hidden',
+                        'ui:flex ui:min-h-0 ui:grow ui:flex-col ui:overflow-y-auto ui:overscroll-contain',
                         // ASMA-8737: the body is the one scroller. A direct StyledDialogContent keeps its full
                         // height instead of shrinking into a second scroller, so an unpinned header really
                         // scrolls away (the same rule StyledDialog applies).
-                        "[&>[data-dialog-content-flow]>[data-dialog-content]]:flex-[1_0_auto]!",
+                        "ui:[&>[data-dialog-content-flow]>[data-dialog-content]]:flex-[1_0_auto]!",
                         // The footer stays pinned while the body scrolls (PIN-5), also inside a consumer form.
-                        '**:data-dialog-footer:sticky **:data-dialog-footer:bottom-0 **:data-dialog-footer:z-2 **:data-dialog-footer:bg-white',
+                        'ui:**:data-dialog-footer:sticky ui:**:data-dialog-footer:bottom-0 ui:**:data-dialog-footer:z-2 ui:**:data-dialog-footer:bg-white',
                     )}
                     style={dialogScrollerStyle(scrollPaddingTop, scrollPaddingBottom)}
                 >
@@ -295,9 +295,9 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
                     className={cn(
                         DIALOG_HEADER_CLASSES,
                         // The paper is rounded from 640 px; the white header must not square its corners.
-                        'sm:rounded-t-lg',
-                        pinned && 'sticky top-0 z-2',
-                        headerHidden && 'hidden',
+                        'ui:sm:rounded-t-lg',
+                        pinned && 'ui:sticky ui:top-0 ui:z-2',
+                        headerHidden && 'ui:hidden',
                     )}
                 >
                     <div className={label ? DIALOG_HEADER_ACTIONS_ROW_CLASSES : DIALOG_HEADER_TITLE_ROW_CLASSES}>
@@ -310,7 +310,7 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
                         <div
                             className={cn(
                                 DIALOG_HEADER_BUTTONS_CLASSES,
-                                'max-xs:flex-wrap max-xs:justify-end max-xs:gap-y-2',
+                                'ui:max-xs:flex-wrap ui:max-xs:justify-end ui:max-xs:gap-y-2',
                             )}
                         >
                             <DialogBusyContext.Provider value={contextValue}>{actionNode}</DialogBusyContext.Provider>

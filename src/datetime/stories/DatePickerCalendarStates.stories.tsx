@@ -14,7 +14,7 @@ const range = { from: new Date(2026, 0, 10), to: new Date(2026, 0, 18) }
 
 export const AllDayStates: Story = {
     render: () => (
-        <div className='inline-block rounded border border-delta-300 p-4' style={{ width: 360 }}>
+        <div className='ui:inline-block ui:rounded ui:border ui:border-delta-300 ui:p-4' style={{ width: 360 }}>
             <StyledDayPicker
                 datePickerProps={
                     {

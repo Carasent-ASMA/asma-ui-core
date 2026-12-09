@@ -93,26 +93,26 @@ export const StyledTab: FC<StyledTabProps> = ({
             className={cn(
                 // Figma Tab set 15981:32783: Medium h48 (28px line centred: py10) px16 18px, Small h40 py8 px12
                 // 16px, gap 8; the label is SemiBold in every state and size.
-                'inline-flex min-w-[90px] shrink-0 items-center justify-center gap-2 rounded-t-lg border-0 bg-transparent tracking-normal whitespace-nowrap transition-colors outline-none',
-                ctx?.size === 'small' ? 'min-h-10 px-3 py-2' : 'min-h-12 px-4 py-2.5',
-                !hasTextSize && (ctx?.size === 'small' ? 'text-base' : 'text-lg'),
-                !hasFontWeight && 'font-semibold',
-                !hasTextTransform && 'normal-case',
+                'ui:inline-flex ui:min-w-[90px] ui:shrink-0 ui:items-center ui:justify-center ui:gap-2 ui:rounded-t-lg ui:border-0 ui:bg-transparent ui:tracking-normal ui:whitespace-nowrap ui:transition-colors ui:outline-none',
+                ctx?.size === 'small' ? 'ui:min-h-10 ui:px-3 ui:py-2' : 'ui:min-h-12 ui:px-4 ui:py-2.5',
+                !hasTextSize && (ctx?.size === 'small' ? 'ui:text-base' : 'ui:text-lg'),
+                !hasFontWeight && 'ui:font-semibold',
+                !hasTextTransform && 'ui:normal-case',
                 // No `asma-touch-target`: that min-height override would change the Figma 40/48px heights.
                 'asma-touch-ready',
                 // Label colour — single source so precedence is exact: disabled → selected → inactive.
                 // Disabled = text-icon/disabled #bdc4cf (delta-300); active = gama-500; inactive = delta-600.
-                disabled ? 'text-delta-300' : selected ? 'text-gama-500' : 'text-delta-600',
-                disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+                disabled ? 'ui:text-delta-300' : selected ? 'ui:text-gama-500' : 'ui:text-delta-600',
+                disabled ? 'ui:cursor-not-allowed' : 'ui:cursor-pointer',
                 // Figma Focused = 3px focus-ring border on ALL sides. Inset box-shadow ring hugs the box
                 // (follows the rounded top) with no layout shift.
-                'focus-visible:shadow-[inset_0_0_0_3px_var(--colors-focus-ring)]',
+                'ui:focus-visible:shadow-[inset_0_0_0_3px_var(--colors-focus-ring)]',
                 // Figma Hover (not selected) = 3px delta-300 bottom underline.
-                !disabled && !selected && '[&:not([data-pressed])]:hover:shadow-[inset_0_-3px_0_0_var(--colors-delta-300)]',
+                !disabled && !selected && 'ui:[&:not([data-pressed])]:hover:shadow-[inset_0_-3px_0_0_var(--colors-delta-300)]',
                 // ASMA-9003 Figma Tab State=Pressed: the 1px separator line, not the hover underline, under the fill.
                 // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
                 !disabled &&
-                    'data-[pressed]:bg-gama-200 data-[pressed]:text-gama-700 data-press-released:duration-150 data-press-released:ease-[ease-out] data-pressed:bg-[linear-gradient(to_top,var(--colors-delta-200)_1px,transparent_1px)] data-pressed:transition-none forced-colors:data-pressed:[outline:2px_solid_Highlight]! forced-colors:data-pressed:-outline-offset-2!',
+                    'ui:data-[pressed]:bg-gama-200 ui:data-[pressed]:text-gama-700 ui:data-press-released:duration-150 ui:data-press-released:ease-[ease-out] ui:data-pressed:bg-[linear-gradient(to_top,var(--colors-delta-200)_1px,transparent_1px)] ui:data-pressed:transition-none ui:forced-colors:data-pressed:[outline:2px_solid_Highlight]! ui:forced-colors:data-pressed:-outline-offset-2!',
                 className,
             )}
             style={{ fontFamily: 'Roboto, Helvetica, Arial, sans-serif', ...resolveSx(sx) }}

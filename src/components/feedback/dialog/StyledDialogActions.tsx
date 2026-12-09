@@ -24,12 +24,12 @@ export const StyledDialogActions = ({
             data-testid='styled-dialog-actions'
             // Pinned to the bottom of the dialog body while header and content scroll (ASMA-8737).
             data-dialog-footer=''
-            className='m-0 flex shrink-0 justify-center p-0'
+            className='ui:m-0 ui:flex ui:shrink-0 ui:justify-center ui:p-0'
             style={mergedStyle}
             {...(rest)}
         >
             {/* Narrower than a phone: the buttons wrap instead of overflowing to the left (`justify-end`). */}
-            <div className={clsx('max-xs:flex-wrap flex w-full justify-end gap-2 p-4', className)}>{children}</div>
+            <div className={clsx('ui:max-xs:flex-wrap ui:flex ui:w-full ui:justify-end ui:gap-2 ui:p-4', className)}>{children}</div>
         </div>
     )
 }

@@ -32,7 +32,7 @@ export const CardControl = ({ children, className }: CardControlProps): JSX.Elem
     return (
         <div
             data-card-control=''
-            className={cn('relative z-1 inline-flex min-h-10 max-w-full min-w-10 items-center self-start select-text', className)}
+            className={cn('ui:relative ui:z-1 ui:inline-flex ui:min-h-10 ui:max-w-full ui:min-w-10 ui:items-center ui:self-start ui:select-text', className)}
         >
             {children}
         </div>
@@ -44,7 +44,7 @@ export const CardControl = ({ children, className }: CardControlProps): JSX.Elem
  * spell it out. Sized in rem with no fixed height, so larger text and spacing never clip it (CARD-10, Q10).
  */
 export const CardTag = ({ children }: { children: string }): JSX.Element => (
-    <span className='bg-success-300 inline-flex min-h-4 items-center rounded-[0.1875rem] px-1.5 text-[0.6875rem] leading-3 font-semibold tracking-[0.034375rem] text-black uppercase'>
+    <span className='ui:bg-success-300 ui:inline-flex ui:min-h-4 ui:items-center ui:rounded-[0.1875rem] ui:px-1.5 ui:text-[0.6875rem] ui:leading-3 ui:font-semibold ui:tracking-[0.034375rem] ui:text-black ui:uppercase'>
         {children}
     </span>
 )
@@ -65,7 +65,7 @@ export const CardCheckboxControl = ({ checkbox, titleText, labels, dataTest }: C
 
     // The visible "Velg" is a second label of the same input, so it sits inside the hit area (CARD-5).
     const control = (
-        <span className='inline-flex items-center'>
+        <span className='ui:inline-flex ui:items-center'>
             <StyledCheckbox
                 dataTest={`${dataTest}-checkbox`}
                 id={inputId}
@@ -77,7 +77,7 @@ export const CardCheckboxControl = ({ checkbox, titleText, labels, dataTest }: C
                 onChange={(_event, checked) => checkbox.onChange(checked)}
             />
             {!checkbox.hideLabel && (
-                <label htmlFor={inputId} className='text-delta-700 cursor-pointer pr-2 text-base leading-6 select-none'>
+                <label htmlFor={inputId} className='ui:text-delta-700 ui:cursor-pointer ui:pr-2 ui:text-base ui:leading-6 ui:select-none'>
                     {labels.select}
                 </label>
             )}
@@ -125,14 +125,14 @@ export const CardMenuControl = ({ menu, titleText, labels, dataTest }: CardMenuC
     }, [actionCount])
 
     return (
-        <CardControl className='ml-auto'>
+        <CardControl className='ui:ml-auto'>
             <StyledButton
                 dataTest={`${dataTest}-menu-trigger`}
                 type='button'
                 variant='textGray'
                 startIcon={<DotsVerticalIcon width={24} height={24} />}
                 // 1 + 7 + 24 + 7 + 1 (border, padding, icon): the 40 × 40 icon button.
-                className='px-[7px]'
+                className='ui:px-[7px]'
                 aria-label={labels.moreActionsFor(titleText)}
                 aria-haspopup={menu.actions ? 'menu' : 'dialog'}
                 aria-expanded={open}
@@ -152,7 +152,7 @@ export const CardMenuControl = ({ menu, titleText, labels, dataTest }: CardMenuC
                         <StyledMenuItem
                             key={action.label}
                             data-testid={`${dataTest}-menu-action-${index}`}
-                            className={cn(action.icon && 'gap-2', action.danger && 'text-error-500')}
+                            className={cn(action.icon && 'ui:gap-2', action.danger && 'ui:text-error-500')}
                             disabled={Boolean(action.disabledReason)}
                             disabledReason={action.disabledReason}
                             onClick={() => {

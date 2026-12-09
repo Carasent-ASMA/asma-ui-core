@@ -31,7 +31,7 @@ export const StyledLoading: FC<StyledLoadingProps> = ({ isLoading, className = '
     return (
         <div
             className={clsx(
-                'animate-opacity-appear-3 text-gama-500 flex h-[50px] w-full items-center justify-center',
+                'ui:animate-opacity-appear-3 ui:text-gama-500 ui:flex ui:h-[50px] ui:w-full ui:items-center ui:justify-center',
                 className,
             )}
         >

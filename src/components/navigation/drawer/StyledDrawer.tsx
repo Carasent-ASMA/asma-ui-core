@@ -31,17 +31,17 @@ export interface DrawerProps {
 }
 
 const EDGE_CLASS: Record<DrawerAnchor, string> = {
-    left: 'inset-y-0 left-0 h-full',
-    right: 'inset-y-0 right-0 h-full',
-    top: 'inset-x-0 top-0 w-full',
-    bottom: 'inset-x-0 bottom-0 w-full',
+    left: 'ui:inset-y-0 ui:left-0 ui:h-full',
+    right: 'ui:inset-y-0 ui:right-0 ui:h-full',
+    top: 'ui:inset-x-0 ui:top-0 ui:w-full',
+    bottom: 'ui:inset-x-0 ui:bottom-0 ui:w-full',
 }
 
 const CLOSED_TRANSFORM: Record<DrawerAnchor, string> = {
-    left: '-translate-x-full',
-    right: 'translate-x-full',
-    top: '-translate-y-full',
-    bottom: 'translate-y-full',
+    left: 'ui:-translate-x-full',
+    right: 'ui:translate-x-full',
+    top: 'ui:-translate-y-full',
+    bottom: 'ui:translate-y-full',
 }
 
 // The UA stylesheet gives every [popover] `inset:0; margin:auto; border:solid; padding:0.25em;
@@ -153,7 +153,7 @@ export const StyledDrawer: FC<DrawerProps> = ({
                     }}
                     {...(usesPopoverTopLayer ? TOP_LAYER_PROPS : undefined)}
                     // Figma modal overlay bg/modal = #626e7eb2 (delta-600 @ ~70%), matching StyledDialog.
-                    className='fixed inset-0 z-1200 bg-[#626e7eb2]'
+                    className='ui:fixed ui:inset-0 ui:z-1200 ui:bg-[#626e7eb2]'
                     style={usesPopoverTopLayer ? UA_POPOVER_BACKDROP_RESET : undefined}
                     onClick={(event) => onClose?.(event, 'backdropClick')}
                 />
@@ -168,11 +168,11 @@ export const StyledDrawer: FC<DrawerProps> = ({
                 aria-modal={isTemporary && open ? true : undefined}
                 aria-hidden={!open}
                 className={cn(
-                    'fixed z-1200 overflow-auto bg-white transition-transform duration-300',
+                    'ui:fixed ui:z-1200 ui:overflow-auto ui:bg-white ui:transition-transform ui:duration-300',
                     // Dialogue-popup elevation (#22213366, 0 4 40), matching StyledDialog's modal surface.
-                    open && 'shadow-[0px_4px_40px_0px_#22213366]',
+                    open && 'ui:shadow-[0px_4px_40px_0px_#22213366]',
                     EDGE_CLASS[anchor],
-                    !open && cn(CLOSED_TRANSFORM[anchor], 'pointer-events-none'),
+                    !open && cn(CLOSED_TRANSFORM[anchor], 'ui:pointer-events-none'),
                     className,
                     PaperProps?.className,
                 )}

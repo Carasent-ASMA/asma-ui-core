@@ -23,7 +23,7 @@ export const SubMenuExample = <TData,>({ row }: { row: Row<TData> }): ReactEleme
                 onMouseDown={preventEventPropagation}
                 onMouseUp={preventEventPropagation}
             >
-                <div className='flex items-center gap-x-2'>
+                <div className='ui:flex ui:items-center ui:gap-x-2'>
                     Status
                     <ChevronRightIcon color='var(--colors-delta-700)' height={20} width={20} />
                 </div>

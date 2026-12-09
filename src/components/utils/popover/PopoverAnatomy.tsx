@@ -29,10 +29,10 @@ import { cn } from 'src/helpers/cn'
  * caller, so the Gallery story can render the same surface statically in a grid.
  */
 export const POPOVER_SURFACE_CLASSNAME =
-    'box-border flex flex-col overflow-hidden rounded-lg bg-white text-delta-700 outline-none shadow-[0px_4px_40px_0px_#22213366]'
+    'ui:box-border ui:flex ui:flex-col ui:overflow-hidden ui:rounded-lg ui:bg-white ui:text-delta-700 ui:outline-none ui:shadow-[0px_4px_40px_0px_#22213366]'
 
 const SURFACE_EDGE_CLASSNAME =
-    'pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_var(--colors-delta-300)]'
+    'ui:pointer-events-none ui:absolute ui:inset-0 ui:rounded-[inherit] ui:shadow-[inset_0_0_0_1px_var(--colors-delta-300)]'
 
 export interface PopoverAnatomyProps {
     dataTest: string
@@ -79,20 +79,20 @@ export const PopoverAnatomy = ({
             The Close is drawn over the space the title row and the body row leave for it, but stays
             LAST in the DOM — after the footer rows too — so `action` still opens on the first body
             control, and Tab walks body, footer, then Close. `min-h-0` lets the body shrink and scroll. */}
-            <div className='flex min-h-0 flex-1 flex-col'>
+            <div className='ui:flex ui:min-h-0 ui:flex-1 ui:flex-col'>
                 {title && (
                     <div
                         id={titleId}
-                        className='text-delta-800 shrink-0 truncate py-1 pr-[52px] pl-4 text-lg leading-10 font-semibold'
+                        className='ui:text-delta-800 ui:shrink-0 ui:truncate ui:py-1 ui:pr-[52px] ui:pl-4 ui:text-lg ui:leading-10 ui:font-semibold'
                     >
                         {title}
                     </div>
                 )}
-                <div className='flex min-h-0 flex-1'>
-                    <div className='flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-2'>
+                <div className='ui:flex ui:min-h-0 ui:flex-1'>
+                    <div className='ui:flex ui:min-h-0 ui:min-w-0 ui:flex-1 ui:flex-col ui:gap-4 ui:overflow-y-auto ui:px-4 ui:py-2'>
                         {children}
                     </div>
-                    {!title && <div aria-hidden className='w-12 shrink-0' />}
+                    {!title && <div aria-hidden className='ui:w-12 ui:shrink-0' />}
                 </div>
             </div>
             {(viewResultsAction ?? resetAction) && (
@@ -101,11 +101,11 @@ export const PopoverAnatomy = ({
                 // which `justify-between` alone would not do.
                 <div
                     className={cn(
-                        'flex shrink-0 items-start p-1',
-                        viewResultsAction ? 'justify-between' : 'justify-end',
+                        'ui:flex ui:shrink-0 ui:items-start ui:p-1',
+                        viewResultsAction ? 'ui:justify-between' : 'ui:justify-end',
                         // Narrower than a phone: the reset button wraps onto its own line, still on the
                         // right, instead of being pushed off screen.
-                        'max-xs:flex-wrap max-xs:gap-y-2 max-xs:[&>:last-child]:ml-auto',
+                        'ui:max-xs:flex-wrap ui:max-xs:gap-y-2 ui:max-xs:[&>:last-child]:ml-auto',
                     )}
                 >
                     {viewResultsAction}
@@ -115,8 +115,8 @@ export const PopoverAnatomy = ({
             {footerActions && (
                 <div
                     className={cn(
-                        'flex shrink-0 flex-col items-end p-3',
-                        (viewResultsAction ?? resetAction) && 'max-xs:pt-1',
+                        'ui:flex ui:shrink-0 ui:flex-col ui:items-end ui:p-3',
+                        (viewResultsAction ?? resetAction) && 'ui:max-xs:pt-1',
                     )}
                 >
                     {footerActions}
@@ -124,7 +124,7 @@ export const PopoverAnatomy = ({
             )}
             {/* After the footer rows, so Tab reaches it last: body, footer, then Close. Positioned on the
                 surface (its caller's position). */}
-            <div className='absolute top-1 right-1'>
+            <div className='ui:absolute ui:top-1 ui:right-1'>
                 <StyledButton
                     dataTest={`${dataTest}-close`}
                     variant='textGray'

@@ -29,10 +29,10 @@ export const CharacterCounter = ({ id, length, limit, locale = 'en', className }
 
     return (
         <>
-            <span id={id} aria-hidden='true' className={cn('font-roboto text-delta-600 text-sm leading-5', className)}>
+            <span id={id} aria-hidden='true' className={cn('ui:font-roboto ui:text-delta-600 ui:text-sm ui:leading-5', className)}>
                 {text}
             </span>
-            <span aria-live='polite' className='sr-only'>
+            <span aria-live='polite' className='ui:sr-only'>
                 {isNearCharacterLimit(length, limit) ? text : ''}
             </span>
         </>

@@ -6,6 +6,7 @@ import { cleanup, isEntirelyObscured, mount, parkPointer, resolveTokenColor } fr
 import { mouse, settle, space, systemColor, transitionOf } from 'src/test-utils/pressedInteraction'
 import { StyledFormControlLabel } from 'src/components/miscellaneous/StyledFormControlLabel'
 import { StyledCheckbox } from './StyledCheckbox'
+import styles from './StyledCheckbox.module.scss'
 
 const CheckboxFixture = (): JSX.Element => {
     const [checked, setChecked] = useState(false)
@@ -85,7 +86,10 @@ const circleOf = (wrapper: Element): CSSStyleDeclaration | null => {
     return circle && getComputedStyle(circle)
 }
 
-const boxElementOf = (wrapper: Element): Element => wrapper.querySelector('[class*="Checkbox_"], [class*="_Checkbox_"]')!
+/** The box itself; matched by its module class so `CheckboxCircle`/`CheckboxWrapper` cannot match. */
+const BOX = `.${styles['Checkbox']}`
+
+const boxElementOf = (wrapper: Element): Element => wrapper.querySelector(BOX)!
 
 /** Master's (HEAD's) hover timing of the circle; the box has no transition there. */
 const MASTER_CIRCLE = { property: 'opacity, transform', duration: '0.2s, 0.2s', timing: 'ease, ease' }
@@ -372,7 +376,7 @@ describe('StyledCheckbox read-only state (Figma State=Read only)', () => {
             getComputedStyle(
                 container
                     .querySelector(`[data-testid="${dataTest}"]`)!
-                    .querySelector<HTMLElement>('[class*="Checkbox_"], [class*="_Checkbox_"]')!,
+                    .querySelector<HTMLElement>(BOX)!,
             )
 
         await expect(indicatorColor(container, 'unchecked')).toBe('rgba(0, 0, 0, 0)')

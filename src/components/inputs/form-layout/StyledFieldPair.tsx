@@ -25,7 +25,7 @@ export const StyledFieldPair = ({ children, legend, className, dataTest }: Style
         return (
             // Narrower than a phone a field is never wider than the row, so e.g. a 200px date field stays inside a
             // 160px screen; above that every field keeps its width step.
-            <div data-testid={dataTest} className={cn(styles['row'], 'max-xs:[&>*]:max-w-full', className)}>
+            <div data-testid={dataTest} className={cn(styles['row'], 'ui:max-xs:[&>*]:max-w-full', className)}>
                 {children}
             </div>
         )
@@ -35,7 +35,7 @@ export const StyledFieldPair = ({ children, legend, className, dataTest }: Style
         <fieldset data-testid={dataTest} className={cn(styles['fieldset'], className)}>
             <legend className={cn(styles['legend'], fieldLabelAboveClass())}>{legend}</legend>
             {/* Narrower than a phone a field is never wider than the row (see above). */}
-            <div className={cn(styles['row'], 'max-xs:[&>*]:max-w-full')}>{children}</div>
+            <div className={cn(styles['row'], 'ui:max-xs:[&>*]:max-w-full')}>{children}</div>
         </fieldset>
     )
 }

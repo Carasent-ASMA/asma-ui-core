@@ -16,7 +16,7 @@ const meta = {
         },
     },
     args: {
-        containerClassName: 'max-w-[600px]',
+        containerClassName: 'ui:max-w-[600px]',
         id: 'textarea',
         label: 'Label',
         description: 'Description message',
@@ -147,7 +147,7 @@ export const WithExternalRef: Story = {
         const [value, setValue] = useState('')
 
         return (
-            <div className='flex flex-col gap-2'>
+            <div className='ui:flex ui:flex-col ui:gap-2'>
                 <StyledTextarea
                     {...args}
                     refLink={ref}
@@ -156,7 +156,7 @@ export const WithExternalRef: Story = {
                     counterLimit={120}
                     onChange={(e) => setValue(e.target.value)}
                 />
-                <div className='text-sm'>Current height: {ref.current?.style.height}</div>
+                <div className='ui:text-sm'>Current height: {ref.current?.style.height}</div>
             </div>
         )
     },

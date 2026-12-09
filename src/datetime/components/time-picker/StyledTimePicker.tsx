@@ -204,10 +204,10 @@ export const StyledTimePicker: React.FC<StyledTimePickerProps> = (props) => {
     if (isMobile)
         return (
             <div
-                className={cn('relative h-auto', typeof props.width === 'number' && 'w-auto')}
+                className={cn('ui:relative ui:h-auto', typeof props.width === 'number' && 'ui:w-auto')}
                 {...timePickerWidthProps(props.width)}
             >
-                <div className='m-0 flex h-fit items-center justify-center p-0'>{input}</div>
+                <div className='ui:m-0 ui:flex ui:h-fit ui:items-center ui:justify-center ui:p-0'>{input}</div>
                 {/* Drawer owns backdrop/Escape dismissal — no ClickAwayListener (its portalled
                     content would register as a click-away and close the sheet on any tap inside). */}
                 <StyledDrawer
@@ -217,7 +217,7 @@ export const StyledTimePicker: React.FC<StyledTimePickerProps> = (props) => {
                     anchorEl={popupState.anchorEl}
                     registerBackClose={false}
                 >
-                    <div className='mx-auto w-full max-w-[360px] px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]'>
+                    <div className='ui:mx-auto ui:w-full ui:max-w-[360px] ui:px-4 ui:pt-2 ui:pb-[max(1rem,env(safe-area-inset-bottom))]'>
                         <TimePickerPanel
                             dataTest={props.dataTest}
                             value={value}
@@ -237,10 +237,10 @@ export const StyledTimePicker: React.FC<StyledTimePickerProps> = (props) => {
     return (
         <ClickAwayListener mouseEvent='onMouseDown' onClickAway={popupState.close}>
             <div
-                className={cn('relative h-auto', typeof props.width === 'number' && 'w-auto')}
+                className={cn('ui:relative ui:h-auto', typeof props.width === 'number' && 'ui:w-auto')}
                 {...timePickerWidthProps(props.width)}
             >
-                <div className='m-0 flex h-fit items-center justify-center p-0'>{input}</div>
+                <div className='ui:m-0 ui:flex ui:h-fit ui:items-center ui:justify-center ui:p-0'>{input}</div>
                 {popupState.isOpen && (
                     <TimePickerPopper
                         {...props}

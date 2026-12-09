@@ -14,18 +14,24 @@
  * ignores, and `@import 'tailwindcss'` would ship the full reset to every app that loads
  * `dist/style.css` (the shell leaves it out the same way).
  *
+ * Every utility is written with the `ui:` prefix (`ui:flex`, `ui:hover:bg-delta-100`) and emitted as
+ * `.ui\:flex`, so it matches only ui-core's own markup: an app's unprefixed `.mt-4` or `.flex` is never
+ * restyled by this stylesheet (ASMA-9277). Theme variables follow (`--ui-spacing`, `--ui-color-*`);
+ * Tailwind's internal `--tw-*` properties keep their names.
+ *
  * Utilities stay UNLAYERED, as v3 emitted them. They carry `!important` (`important: true`), and an
  * important declaration inside a cascade layer beats every unlayered one, so a layered import would
  * silently break consumer overrides such as Ad Voca's safe-area `dialog:modal` padding over `.p-0`.
+ * With the prefix, that `!important` only decides ui-core's internal cascade and fights over ui-core's
+ * own elements; it no longer reaches the apps' classes.
  *
  * `source(none)` turns off automatic detection: the config's `content` is the only source, the same
  * scope as v3, so README/docs examples are not compiled in. The package build
  * (`ASMA_UI_CORE_LIBRARY_BUILD=1`) also excludes story and test sources; Storybook, VRT and vitest
- * still scan everything. The 14 explicit app-compat classes below stay despite being story-only in
- * origin (ASMA-9228).
+ * still scan everything.
  */
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/utilities.css' source(none);
+@import 'tailwindcss/theme.css' layer(theme) prefix(ui);
+@import 'tailwindcss/utilities.css' source(none) prefix(ui);
 
 @plugin 'tailwind-scrollbar';
 
@@ -33,47 +39,37 @@
 
 /*
  * Master's v3 class names that the v4 source now spells differently (`!block` → `block!`,
- * `z-[1]` → `z-1`, `flex-shrink-0` → `shrink-0`, `data-[pressed]:` → `data-pressed:`, …). Apps
- * still write the old names and, as with every utility, get ui-core's `!important` copy by class
- * name, so these keep shipping: the package has master's class list, with the same values (the
- * `outline-none` names via a shim in `vite.config.ts`). Only `bg-opacity-70` is left out: v4 no longer
- * generates it. Remove with the other parity pieces (ASMA-9229).
+ * `z-[1]` → `z-1`, `flex-shrink-0` → `shrink-0`, `data-[pressed]:` → `data-pressed:`, …), kept so
+ * the package keeps master's class list with the same values (the `outline-none` names via a shim in
+ * `vite.config.ts`). Since ASMA-9277 they are `ui:`-prefixed like every utility, so apps no longer
+ * get them by class name. Only `bg-opacity-70` is left out: v4 no longer generates it. Remove with the
+ * other parity pieces (ASMA-9229).
  */
-@source inline("!block !font-semibold !h-0 !invisible !max-w-[400px] !min-w-0 !min-w-[100px] !p-4 !px-1");
-@source inline("!sticky !table !text-[color:var(--colors-link-text-standart)] !visible !w-0 -left-[3px]");
-@source inline("-mt-0 -mx-[7px] -my-[5px] -top-[14px] -translate-x-[6.5px]");
-@source inline("[&:not(:last-child)]:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)] [&>*]:flex-1");
-@source inline("[&>:only-child]:flex-grow");
-@source inline("[&>[data-dialog-content-flow]>[data-dialog-content]]:!flex-[1_0_auto] [&>svg]:h-4");
-@source inline("[&>svg]:w-4 [&_*]:cursor-not-allowed [&_[data-dialog-footer]]:bg-white");
-@source inline("[&_[data-dialog-footer]]:bottom-0 [&_[data-dialog-footer]]:sticky");
-@source inline("[&_[data-dialog-footer]]:z-[2] [scrollbar-width:none] aria-disabled:!bg-transparent");
-@source inline("aria-disabled:hover:!bg-transparent bg-[rgb(98,110,126)] bg-[var(--colors-gray-10)]");
-@source inline("border-[1px] border-t-[1px] data-[press-released]:duration-150");
-@source inline("data-[press-released]:ease-[ease-out] data-[press-released]:transition-colors");
-@source inline("data-[pressed]:[--control-pressed-accent:var(--colors-gama-700)]");
-@source inline("data-[pressed]:bg-[linear-gradient(to_top,var(--colors-delta-200)_1px,transparent_1px)]");
-@source inline("data-[pressed]:transition-none drop-shadow flex-grow flex-shrink-0");
-@source inline("focus-visible:[outline-offset:-2px] forced-colors:data-[pressed]:![outline-offset:-2px]");
-@source inline("forced-colors:data-[pressed]:![outline:2px_solid_Highlight] gap-0 gap-x-0 gap-y-10");
-@source inline("group-data-[press-released]/item:[transition:color_150ms_ease-out]");
-@source inline("group-data-[press-released]/option:duration-150");
-@source inline("group-data-[press-released]/option:ease-[ease-out]");
-@source inline("group-data-[press-released]/option:transition-colors");
-@source inline("group-data-[pressed]/item:transition-none h-[100lvh] h-[26px] h-[5.25rem] m-2");
-@source inline("max-dialog:py-0 max-dialog:py-1 max-xs:![overflow-wrap:anywhere] max-xs:pr-1 mt-0");
-@source inline("px-[0.375rem] text-ellipsis w-[26px] w-[5.25rem] z-[1200] z-[1300] z-[1400] z-[1500] z-[1]");
-@source inline("z-[2] z-[51] z-[52] z-[53] z-[9999] focus:outline-none");
-
-/*
- * ASMA-9228 app-compat set — FROZEN. These 14 utilities used to reach apps only because the package
- * scanned stories/tests; several apps rely on the unlayered `!important` copy. The list is owned by
- * the ui-core maintainers and documented, with retirement tickets, in `docs/app-compat-utilities.md`.
- * Do not add names. `@source inline` keeps 3.155.1's declarations and Tailwind's utility sort order;
- * `scripts/check-package-css.mjs` fails if a rule or the emitted class list drifts.
- */
-@source inline("shadow-md mb-4 mt-4 ml-1 mt-2 border-2 bg-error-500 pl-5 text-gray-500 text-red-500");
-@source inline("text-amber-700 bg-gray-100 bg-gray-200 border-gray-200");
+@source inline("ui:!block ui:!font-semibold ui:!h-0 ui:!invisible ui:!max-w-[400px] ui:!min-w-0 ui:!min-w-[100px] ui:!p-4 ui:!px-1");
+@source inline("ui:!sticky ui:!table ui:!text-[color:var(--colors-link-text-standart)] ui:!visible ui:!w-0 ui:-left-[3px]");
+@source inline("ui:-mt-0 ui:-mx-[7px] ui:-my-[5px] ui:-top-[14px] ui:-translate-x-[6.5px]");
+@source inline("ui:[&:not(:last-child)]:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)] ui:[&>*]:flex-1");
+@source inline("ui:[&>:only-child]:flex-grow");
+@source inline("ui:[&>[data-dialog-content-flow]>[data-dialog-content]]:!flex-[1_0_auto] ui:[&>svg]:h-4");
+@source inline("ui:[&>svg]:w-4 ui:[&_*]:cursor-not-allowed ui:[&_[data-dialog-footer]]:bg-white");
+@source inline("ui:[&_[data-dialog-footer]]:bottom-0 ui:[&_[data-dialog-footer]]:sticky");
+@source inline("ui:[&_[data-dialog-footer]]:z-[2] ui:[scrollbar-width:none] ui:aria-disabled:!bg-transparent");
+@source inline("ui:aria-disabled:hover:!bg-transparent ui:bg-[rgb(98,110,126)] ui:bg-[var(--colors-gray-10)]");
+@source inline("ui:border-[1px] ui:border-t-[1px] ui:data-[press-released]:duration-150");
+@source inline("ui:data-[press-released]:ease-[ease-out] ui:data-[press-released]:transition-colors");
+@source inline("ui:data-[pressed]:[--control-pressed-accent:var(--colors-gama-700)]");
+@source inline("ui:data-[pressed]:bg-[linear-gradient(to_top,var(--colors-delta-200)_1px,transparent_1px)]");
+@source inline("ui:data-[pressed]:transition-none ui:drop-shadow ui:flex-grow ui:flex-shrink-0");
+@source inline("ui:focus-visible:[outline-offset:-2px] ui:forced-colors:data-[pressed]:![outline-offset:-2px]");
+@source inline("ui:forced-colors:data-[pressed]:![outline:2px_solid_Highlight] ui:gap-0 ui:gap-x-0 ui:gap-y-10");
+@source inline("ui:group-data-[press-released]/item:[transition:color_150ms_ease-out]");
+@source inline("ui:group-data-[press-released]/option:duration-150");
+@source inline("ui:group-data-[press-released]/option:ease-[ease-out]");
+@source inline("ui:group-data-[press-released]/option:transition-colors");
+@source inline("ui:group-data-[pressed]/item:transition-none ui:h-[100lvh] ui:h-[26px] ui:h-[5.25rem] ui:m-2");
+@source inline("ui:max-dialog:py-0 ui:max-dialog:py-1 ui:max-xs:![overflow-wrap:anywhere] ui:max-xs:pr-1 ui:mt-0");
+@source inline("ui:px-[0.375rem] ui:text-ellipsis ui:w-[26px] ui:w-[5.25rem] ui:z-[1200] ui:z-[1300] ui:z-[1400] ui:z-[1500] ui:z-[1]");
+@source inline("ui:z-[2] ui:z-[51] ui:z-[52] ui:z-[53] ui:z-[9999] ui:focus:outline-none");
 
 /*
  * v3 values for the theme keys whose v4 defaults differ. `inline` writes the literal into each
@@ -160,7 +156,7 @@
 }
 
 @utility absolute-center {
-    @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2;
+    @apply ui:absolute ui:left-1/2 ui:top-1/2 ui:-translate-x-1/2 ui:-translate-y-1/2;
 }
 
 @utility noselect {
@@ -333,8 +329,8 @@
  * Four opt-in utilities. Every one of them is inert until a finger or a mouse button is on the
  * control, or until the viewport is mobile, so no resting style changes anywhere: the frozen
  * barrel (`api-surface.test.ts`) and the VRT baselines — captured at 1280x720 with a fine
- * pointer — are untouched by design, not by luck. They reach consumers through `dist/style.css`,
- * the same route as `.noselect` and `.absolute-center`, so no new export is needed to use them.
+ * pointer — are untouched by design, not by luck. They reach consumers through `dist/style.css`
+ * as plain (unprefixed) classes, so no new export is needed to use them.
  *
  * Deliberately UNLAYERED (like the reduced-motion block above), not in `@layer utilities`:
  * `tailwind.config.ts` sets `important: true`, and Tailwind v3 importantifies custom utilities

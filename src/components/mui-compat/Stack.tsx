@@ -4,10 +4,10 @@ import clsx from 'clsx'
 import { resolveSx } from 'src/helpers/sx'
 
 const DIRECTION_CLASS: Record<string, string> = {
-    row: 'flex-row',
-    'row-reverse': 'flex-row-reverse',
-    column: 'flex-col',
-    'column-reverse': 'flex-col-reverse',
+    row: 'ui:flex-row',
+    'row-reverse': 'ui:flex-row-reverse',
+    column: 'ui:flex-col',
+    'column-reverse': 'ui:flex-col-reverse',
 }
 
 const withDividers = (children: ReactNode, divider: ReactNode): ReactNode => {
@@ -47,7 +47,7 @@ export const Stack = ({
     return createElement(
         component as string,
         {
-            className: clsx('flex', DIRECTION_CLASS[direction as string] ?? 'flex-col', className),
+            className: clsx('ui:flex', DIRECTION_CLASS[direction as string] ?? 'ui:flex-col', className),
             style: mergedStyle,
             ...rest,
         },

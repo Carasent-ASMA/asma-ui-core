@@ -32,7 +32,7 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
 
-                    return <div className='py-[12px] text-base text-black'>{`${proxy.template_uuid}`}</div>
+                    return <div className='ui:py-[12px] ui:text-base ui:text-black'>{`${proxy.template_uuid}`}</div>
                 },
             },
             {
@@ -44,11 +44,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>
+                            <div className='ui:text-base ui:text-black'>
                                 {proxy.title}
                                 {proxy.title.length < 10 && proxy.template_uuid}
                                 {proxy.title.length < 10 && proxy.template_uuid}
@@ -66,11 +66,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.context}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.context}</div>
                         </div>
                     )
                 },
@@ -84,11 +84,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.archived ? 'true' : 'false'}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.archived ? 'true' : 'false'}</div>
                         </div>
                     )
                 },
@@ -102,11 +102,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.updated_at}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.updated_at}</div>
                         </div>
                     )
                 },
@@ -137,7 +137,7 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
 
-                    return <span className='text-base text-black'>{`${proxy.template_uuid}`}</span>
+                    return <span className='ui:text-base ui:text-black'>{`${proxy.template_uuid}`}</span>
                 },
             },
             {
@@ -149,11 +149,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>
+                            <div className='ui:text-base ui:text-black'>
                                 {proxy.title}
                                 {proxy.title.length < 10 && proxy.template_uuid}
                                 {proxy.title.length < 10 && proxy.template_uuid}
@@ -171,11 +171,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.context}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.context}</div>
                         </div>
                     )
                 },
@@ -189,11 +189,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.archived ? 'true' : 'false'}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.archived ? 'true' : 'false'}</div>
                         </div>
                     )
                 },
@@ -207,11 +207,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.updated_at}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.updated_at}</div>
                         </div>
                     )
                 },
@@ -242,7 +242,7 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
 
-                    return <span className='text-base text-black'>{`${proxy.template_uuid}`}</span>
+                    return <span className='ui:text-base ui:text-black'>{`${proxy.template_uuid}`}</span>
                 },
             },
             {
@@ -254,11 +254,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>
+                            <div className='ui:text-base ui:text-black'>
                                 {proxy.title}
                                 {proxy.title.length < 10 && proxy.template_uuid}
                                 {proxy.title.length < 10 && proxy.template_uuid}
@@ -276,11 +276,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.context}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.context}</div>
                         </div>
                     )
                 },
@@ -294,11 +294,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.archived ? 'true' : 'false'}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.archived ? 'true' : 'false'}</div>
                         </div>
                     )
                 },
@@ -312,11 +312,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.updated_at}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.updated_at}</div>
                         </div>
                     )
                 },
@@ -347,7 +347,7 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
 
-                    return <span className='text-base text-black'>{`${proxy.template_uuid}`}</span>
+                    return <span className='ui:text-base ui:text-black'>{`${proxy.template_uuid}`}</span>
                 },
             },
             {
@@ -359,11 +359,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>
+                            <div className='ui:text-base ui:text-black'>
                                 {proxy.title}
                                 {proxy.title.length < 10 && proxy.template_uuid}
                                 {proxy.title.length < 10 && proxy.template_uuid}
@@ -381,11 +381,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.context}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.context}</div>
                         </div>
                     )
                 },
@@ -399,11 +399,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.archived ? 'true' : 'false'}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.archived ? 'true' : 'false'}</div>
                         </div>
                     )
                 },
@@ -417,11 +417,11 @@ export const useColumns = (): { columns: ColumnDef<ITemplate, ITemplate>[] } => 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div className='ui:py-[12px]' style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <div style={{ minWidth: 25, minHeight: 25 }}>
                                 {/* <QnrIcon width={20} height={20} color='blue' /> */}
                             </div>
-                            <div className='text-base text-black'>{proxy.updated_at}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.updated_at}</div>
                         </div>
                     )
                 },

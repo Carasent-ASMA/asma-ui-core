@@ -177,7 +177,7 @@ describe('StyledBadge notification contract', () => {
     })
 
     it('puts className on the root of a hostless count so callers can place it', async () => {
-        const { container } = mount(<StyledBadge dataTest='placed-count' badgeContent={7} className='absolute' />)
+        const { container } = mount(<StyledBadge dataTest='placed-count' badgeContent={7} className='ui:absolute' />)
         const root = container.querySelector<HTMLElement>('[data-testid="placed-count"]')!
 
         // On the root, not the pill — otherwise placing a badge would position it inside its own box.
@@ -240,7 +240,7 @@ describe('StyledBadge notification contract', () => {
                     dataTest='filter-dot'
                     variant='dot'
                     purpose='filter'
-                    className='absolute top-1 right-1'
+                    className='ui:absolute ui:top-1 ui:right-1'
                 />
             </div>,
         )

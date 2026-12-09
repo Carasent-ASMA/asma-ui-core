@@ -247,7 +247,7 @@ export const useIconsList = ({
         },
         {
             name: 'FindReplacePeopleIcon',
-            component: <FindReplacePeopleIcon className='size-[26px]' />,
+            component: <FindReplacePeopleIcon className='ui:size-[26px]' />,
             clipboardText: '<FindReplacePeopleIcon />',
             tags: ['find replace people'],
         },

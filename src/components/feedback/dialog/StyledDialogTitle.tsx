@@ -49,7 +49,7 @@ export const StyledDialogTitle = ({
         <h2
             data-testid='styled-dialog-title'
             id={titleId}
-            className={clsx(DIALOG_TITLE_CLASSES, !titleSlot && 'mx-3 p-4', className)}
+            className={clsx(DIALOG_TITLE_CLASSES, !titleSlot && 'ui:mx-3 ui:p-4', className)}
             style={mergedStyle}
             {...rest}
         >

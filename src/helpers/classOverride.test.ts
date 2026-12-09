@@ -76,4 +76,22 @@ describe('consumerOverrides — reliable overrides without tailwind-merge', () =
             expect(consumerOverrides('table-fixed', 'display')).toBe(false)
         })
     })
+
+    // ASMA-9277: ui-core's own classes carry `ui:`; one ui-core component passing them to another
+    // must gate the default the same way an app's unprefixed class does.
+    describe('ui:-prefixed classes', () => {
+        it('matches the same axes as the unprefixed class', () => {
+            expect(consumerOverrides('ui:px-0', 'padding-x')).toBe(true)
+            expect(consumerOverrides('ui:flex ui:py-2', 'padding-y')).toBe(true)
+            expect(consumerOverrides('ui:-mt-2', 'margin')).toBe(true)
+            expect(consumerOverrides('ui:w-full', 'width')).toBe(true)
+            expect(consumerOverrides('ui:max-w-xs', 'max-width')).toBe(true)
+            expect(consumerOverrides('ui:hidden', 'display')).toBe(true)
+        })
+        it('keeps the axis distinctions', () => {
+            expect(consumerOverrides('ui:py-2', 'padding-x')).toBe(false)
+            expect(consumerOverrides('ui:min-w-0', 'width')).toBe(false)
+            expect(consumerOverrides('ui:flex-col', 'display')).toBe(false)
+        })
+    })
 })

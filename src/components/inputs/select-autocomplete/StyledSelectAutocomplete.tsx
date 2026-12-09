@@ -580,19 +580,19 @@ export function StyledSelectAutocomplete<
         : undefined
 
     const endAdornment = (
-        <span className='flex items-center gap-1'>
-            {loading && <LoadingIcon width={20} height={20} className='animate-spin' />}
+        <span className='ui:flex ui:items-center ui:gap-1'>
+            {loading && <LoadingIcon width={20} height={20} className='ui:animate-spin' />}
             {showClear && (
                 <button
                     type='button'
                     tabIndex={-1}
                     aria-label={locale === 'no' ? (isMultiple ? 'Fjern alle valg' : 'Fjern valget') : 'Clear'}
                     data-testid={`${dataTest}-clear`}
-                    className='bg-delta-50 invisible flex min-h-6 min-w-6 cursor-pointer items-center justify-center rounded-full border-0 group-focus-within:visible'
+                    className='ui:bg-delta-50 ui:invisible ui:flex ui:min-h-6 ui:min-w-6 ui:cursor-pointer ui:items-center ui:justify-center ui:rounded-full ui:border-0 ui:group-focus-within:visible'
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={clearValue}
                 >
-                    <CloseIcon width={20} height={20} className='text-delta-700' />
+                    <CloseIcon width={20} height={20} className='ui:text-delta-700' />
                 </button>
             )}
             {readOnly ? null : (
@@ -602,18 +602,18 @@ export function StyledSelectAutocomplete<
                     aria-label={locale === 'no' ? 'Vis eller skjul valg' : 'Toggle options'}
                     aria-expanded={open}
                     data-testid={`${dataTest}-popup-indicator`}
-                    className='flex cursor-pointer items-center border-0 bg-transparent'
+                    className='ui:flex ui:cursor-pointer ui:items-center ui:border-0 ui:bg-transparent'
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={togglePopupFromIcon}
                 >
-                    {popupIcon ?? (isMultiple ? <PlusIconCircle width={24} height={24} className='text-delta-700' /> : (
+                    {popupIcon ?? (isMultiple ? <PlusIconCircle width={24} height={24} className='ui:text-delta-700' /> : (
                         <ChevronDownIcon
                             width={24}
                             height={24}
                             className={cn(
                                 style['select-custom-icon'],
                                 open && style['select-custom-icon-open'],
-                                'text-delta-700',
+                                'ui:text-delta-700',
                             )}
                         />
                     ))}
@@ -681,18 +681,18 @@ export function StyledSelectAutocomplete<
         // Figma Menus item (Autocomplete section 20474:27966): Body Base 16/lh24 in text-icon/body (delta-700), a 1px
         // border/separator between rows; Check mark rows 8px / gap 4, Checkbox rows a 12px box inset / gap 12.
         // A custom `renderOption` keeps its own spacing.
-        'group/option text-delta-700 relative box-border flex cursor-pointer items-center py-2 text-base not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]',
-        renderOption ? 'gap-x-3 px-3' : isMultiple ? 'gap-x-3 pr-4 pl-3' : 'gap-x-1 pr-4 pl-2',
+        'ui:group/option ui:text-delta-700 ui:relative ui:box-border ui:flex ui:cursor-pointer ui:items-center ui:py-2 ui:text-base ui:not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]',
+        renderOption ? 'ui:gap-x-3 ui:px-3' : isMultiple ? 'ui:gap-x-3 ui:pr-4 ui:pl-3' : 'ui:gap-x-1 ui:pr-4 ui:pl-2',
         // Row density: 'compact' = 40px (Figma Menus item); 'regular' = roomier 48px. min-height only,
         // so a wrapped 2-line label still grows the row past this.
-        rowSize === 'regular' ? 'min-h-12' : 'min-h-10',
+        rowSize === 'regular' ? 'ui:min-h-12' : 'ui:min-h-10',
         // Figma Menus item: hover bg/hover-default; selected bg/selected, hovered bg/hover-selected.
-        'aria-selected:bg-gama-25 hover:bg-delta-50 aria-selected:hover:bg-gama-50',
+        'ui:aria-selected:bg-gama-25 ui:hover:bg-delta-50 ui:aria-selected:hover:bg-gama-50',
         // Disabled options never take a highlight (hover, selected or keyboard) and read as muted.
-        'aria-disabled:text-delta-300 aria-disabled:cursor-default aria-disabled:bg-transparent! aria-disabled:hover:bg-transparent!',
+        'ui:aria-disabled:text-delta-300 ui:aria-disabled:cursor-default ui:aria-disabled:bg-transparent! ui:aria-disabled:hover:bg-transparent!',
         // ASMA-9003: the menu item's pressed look; the booster beats `aria-selected:hover:`.
         // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
-        'data-[pressed]:text-gama-700 [&[data-pressed][role][aria-selected]]:bg-gama-200 data-press-released:transition-colors data-press-released:duration-150 data-press-released:ease-[ease-out] data-pressed:[--control-pressed-accent:var(--colors-gama-700)] forced-colors:data-pressed:[outline:2px_solid_Highlight]! forced-colors:data-pressed:-outline-offset-2!',
+        'ui:data-[pressed]:text-gama-700 ui:[&[data-pressed][role][aria-selected]]:bg-gama-200 ui:data-press-released:transition-colors ui:data-press-released:duration-150 ui:data-press-released:ease-[ease-out] ui:data-pressed:[--control-pressed-accent:var(--colors-gama-700)] ui:forced-colors:data-pressed:[outline:2px_solid_Highlight]! ui:forced-colors:data-pressed:-outline-offset-2!',
     )
 
     const defaultRenderOption = (props: OptionLiProps, option: T, state: AutocompleteRenderOptionState): ReactNode => {
@@ -702,7 +702,7 @@ export function StyledSelectAutocomplete<
                 {props['data-active'] !== undefined && (
                     <span
                         aria-hidden='true'
-                        className='border-l-solid border-focus-ring pointer-events-none absolute inset-y-0 left-0 border-l-[3px]'
+                        className='ui:border-l-solid ui:border-focus-ring ui:pointer-events-none ui:absolute ui:inset-y-0 ui:left-0 ui:border-l-[3px]'
                     />
                 )}
                 {isMultiple ? (
@@ -718,19 +718,19 @@ export function StyledSelectAutocomplete<
                         // component frame — 4px smaller than the design-system `medium` box. There is
                         // no 16px size on StyledCheckbox, so pin this instance's box to 16px. The even
                         // box keeps the checked/indeterminate glyph centred on integer pixels.
-                        checkboxClassName='!h-4 !w-4'
+                        checkboxClassName='ui:!h-4 ui:!w-4'
                         hideWrapper
                         decorative
                     />
                 ) : (
                     // `flex`: an inline 20 px icon sits on the text baseline and grows the selected row to 43 px,
                     // off Figma's 40.
-                    <span className='flex w-5'>
+                    <span className='ui:flex ui:w-5'>
                         {state.selected && (
                             <CheckIcon
                                 width={20}
                                 height={20}
-                                className='text-gama-500 group-data-[pressed]/option:text-gama-700 group-data-press-released/option:transition-colors group-data-press-released/option:duration-150 group-data-press-released/option:ease-[ease-out]'
+                                className='ui:text-gama-500 ui:group-data-[pressed]/option:text-gama-700 ui:group-data-press-released/option:transition-colors ui:group-data-press-released/option:duration-150 ui:group-data-press-released/option:ease-[ease-out]'
                             />
                         )}
                     </span>
@@ -738,7 +738,7 @@ export function StyledSelectAutocomplete<
                 {/* Long labels wrap to a second line and only then ellipsise (ASMA-7847): one
                     clipped line hid which organisation a row actually was. `wrap-break-word` mirrors
                     Figma's `word-break: break-word`, so an unbroken name still wraps. */}
-                <span className={cn(!state.inPicker && 'line-clamp-2', 'min-w-0 flex-1 wrap-break-word')}>{getLabel(option)}</span>
+                <span className={cn(!state.inPicker && 'ui:line-clamp-2', 'ui:min-w-0 ui:flex-1 ui:wrap-break-word')}>{getLabel(option)}</span>
             </li>
         )
     }
@@ -841,11 +841,11 @@ export function StyledSelectAutocomplete<
                             // border/outline delta-300 (#bdc4cf), Menus shadow. Matches StyledSelect/StyledMenu.
                             // Figma Menus (node 34522-151497) pads the list `8px 0` — the rows run
                             // edge to edge horizontally, with 8px of breathing room top and bottom.
-                            'border-delta-300 z-1300 m-0 list-none overflow-auto rounded-[4px] border border-solid bg-white px-0 py-2 shadow-[0px_2px_4px_0px_rgba(34,33,51,0.15)]',
+                            'ui:border-delta-300 ui:z-1300 ui:m-0 ui:list-none ui:overflow-auto ui:rounded-[4px] ui:border ui:border-solid ui:bg-white ui:px-0 ui:py-2 ui:shadow-[0px_2px_4px_0px_rgba(34,33,51,0.15)]',
                             // With a group-select header the Figma popover has no vertical padding:
                             // the grey header bar sits flush against the top edge and the last option
                             // against the bottom, so drop both `py-2` paddings.
-                            hasSelectAllHeader && 'py-0',
+                            hasSelectAllHeader && 'ui:py-0',
                             // Figma Menus (node 34522-151497) separates the rows and leaves the last
                             // one clean. Owned by the LISTBOX, not the row, for two reasons: a custom
                             // `renderOption` that replaces `props.className` (a real pattern in
@@ -857,7 +857,7 @@ export function StyledSelectAutocomplete<
                             // no separators at all, which still reads correctly.
                             // Painted as an inset shadow, not a border: a border adds 1px to the row,
                             // and every Figma Menus item is exactly 40px (8px + 24px + 8px).
-                            '[&>li:not(:last-child)]:shadow-[inset_0_-1px_0_var(--colors-delta-200)]',
+                            'ui:[&>li:not(:last-child)]:shadow-[inset_0_-1px_0_var(--colors-delta-200)]',
                             classes?.listbox,
                             slotProps?.popper?.className,
                         )}
@@ -887,12 +887,12 @@ export function StyledSelectAutocomplete<
                                     // select-all, so hover deepens the grey rather than turning the header
                                     // green like a selected option.
                                     // ASMA-9003: pressed like the option rows (optionRowClassName).
-                                    className='asma-touch-ready text-delta-600 data-[pressed]:text-gama-700 [&[data-pressed][role]]:bg-gama-200 hover:bg-delta-50 relative box-border flex h-8 cursor-pointer items-center gap-x-3 bg-(--colors-gray-10) px-3 text-xs font-semibold tracking-[0.2px] uppercase data-press-released:transition-colors data-press-released:duration-150 data-press-released:ease-[ease-out] data-pressed:[--control-pressed-accent:var(--colors-gama-700)] forced-colors:data-pressed:[outline:2px_solid_Highlight]! forced-colors:data-pressed:-outline-offset-2!'
+                                    className='asma-touch-ready ui:text-delta-600 ui:data-[pressed]:text-gama-700 ui:[&[data-pressed][role]]:bg-gama-200 ui:hover:bg-delta-50 ui:relative ui:box-border ui:flex ui:h-8 ui:cursor-pointer ui:items-center ui:gap-x-3 ui:bg-(--colors-gray-10) ui:px-3 ui:text-xs ui:font-semibold ui:tracking-[0.2px] ui:uppercase ui:data-press-released:transition-colors ui:data-press-released:duration-150 ui:data-press-released:ease-[ease-out] ui:data-pressed:[--control-pressed-accent:var(--colors-gama-700)] ui:forced-colors:data-pressed:[outline:2px_solid_Highlight]! ui:forced-colors:data-pressed:-outline-offset-2!'
                                 >
                                     {activeIndex === -1 && (
                                         <span
                                             aria-hidden='true'
-                                            className='border-l-solid border-focus-ring pointer-events-none absolute inset-y-0 left-0 border-l-[3px]'
+                                            className='ui:border-l-solid ui:border-focus-ring ui:pointer-events-none ui:absolute ui:inset-y-0 ui:left-0 ui:border-l-[3px]'
                                         />
                                     )}
                                     <StyledCheckbox
@@ -903,22 +903,22 @@ export function StyledSelectAutocomplete<
                                         // 16px visible box to match the Figma Reports table checkbox
                                         // (see the option-row checkbox above); keeps the indeterminate
                                         // dash centred on integer pixels and aligned with the options.
-                                        checkboxClassName='!h-4 !w-4'
+                                        checkboxClassName='ui:!h-4 ui:!w-4'
                                         hideWrapper
                                         decorative
                                     />
-                                    <span className='flex-1 truncate'>{selectAllLabel}</span>
+                                    <span className='ui:flex-1 ui:truncate'>{selectAllLabel}</span>
                                 </li>
                             )}
                             {loading ? (
                                 // Placeholder text, not a selectable option — `role='presentation'`
                                 // exempts it from `role='listbox'`'s required-children check (axe
                                 // `aria-required-children`), which a bare, roleless <li> doesn't satisfy.
-                                <li role='presentation' className='text-delta-600 px-3 py-2 text-sm'>
+                                <li role='presentation' className='ui:text-delta-600 ui:px-3 ui:py-2 ui:text-sm'>
                                     {loadingText}
                                 </li>
                             ) : visibleOptions.length === 0 ? (
-                                <li role='presentation' className='text-delta-600 px-3 py-2 text-sm'>
+                                <li role='presentation' className='ui:text-delta-600 ui:px-3 ui:py-2 ui:text-sm'>
                                     {noOptionsText}
                                 </li>
                             ) : (

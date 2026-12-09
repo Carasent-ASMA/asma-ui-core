@@ -9,11 +9,10 @@ const boxShadow = twConfigs.boxShadow,
     width = twConfigs.width,
     maxWidth = twConfigs.maxWidth
 
-/* The published CSS reaches every app on the page as unlayered `!important` rules, so the package
- * build (`ASMA_UI_CORE_LIBRARY_BUILD=1`) leaves out classes that only stories and tests use. A story's
- * `grid-cols-1` beat the apps' layered `tablet:grid-cols-*` and stacked workspace columns (ASMA-8701).
- * Storybook, VRT and the vitest projects still scan everything. The 14 explicit app-compat classes in
- * `src/styles/index.css` are kept on purpose; see `docs/app-compat-utilities.md` (ASMA-9228). */
+/* The package build (`ASMA_UI_CORE_LIBRARY_BUILD=1`) leaves out classes that only stories and tests
+ * use, so the published CSS carries only what components render. Before the `ui:` prefix (ASMA-9277)
+ * a story's `grid-cols-1` reached every app as an unlayered `!important` rule and beat the apps'
+ * layered `tablet:grid-cols-*` (ASMA-8701). Storybook, VRT and the vitest projects still scan everything. */
 const STORY_AND_TEST_SOURCES = [
     '!src/**/*.stories.{js,jsx,ts,tsx}',
     '!src/**/story/**',
@@ -34,7 +33,7 @@ export default {
         // `@custom-variant hover` in `src/styles/index.css`; both stay until the team decides.
         hoverOnlyWhenSupported: true,
     },
-    blocklist: ['rotate-180'],
+    blocklist: ['ui:rotate-180'],
     content: ['src/**/*.{js,jsx,ts,tsx}', ...(isLibraryBuild ? STORY_AND_TEST_SOURCES : [])],
     theme: {
         fontFamily,

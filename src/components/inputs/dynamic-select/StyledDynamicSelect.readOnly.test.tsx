@@ -45,7 +45,7 @@ describe('StyledDynamicSelect — read-only single select', () => {
                 <StyledDynamicSelect dataTest='ro' options={options} value={null} onChange={noop} readOnly />,
             )
             expect(readOnlyValue(html)).toBe(
-                '<span aria-hidden="true">—</span><span class="sr-only">Not provided</span>',
+                '<span aria-hidden="true">—</span><span class="ui:sr-only">Not provided</span>',
             )
         }
     })
@@ -86,7 +86,7 @@ describe('StyledDynamicSelect — read-only single select', () => {
         expect(html).toContain('data-testid="ro-title-node"')
         expect(html).toContain('text-lg/7')
         // Title and value share one tight column: the select owns the gap, not a stacked form label.
-        expect(html).toMatch(/data-testid="ro-read-only" class="flex flex-col gap-y-1"/)
+        expect(html).toMatch(/data-testid="ro-read-only" class="ui:flex ui:flex-col ui:gap-y-1"/)
     })
 
     it('drops the helper and error row', () => {
@@ -171,7 +171,7 @@ describe('StyledDynamicSelect — read-only single select', () => {
         )
         const valueClass = /data-testid="ro-read-only-value" class="([^"]*)"/.exec(html)?.[1] ?? ''
 
-        expect(valueClass.split(' ')).toEqual(expect.arrayContaining(['text-base/6', 'text-delta-700']))
+        expect(valueClass.split(' ')).toEqual(expect.arrayContaining(['ui:text-base/6', 'ui:text-delta-700']))
         expect(valueClass).not.toContain('text-sm')
     })
 })
@@ -217,7 +217,7 @@ describe('StyledDynamicSelect — rule does not apply', () => {
             <StyledDynamicSelect dataTest='ro' options={FEW} value={[]} onChange={noop} multiple readOnly locale='no' />,
         )
 
-        expect(html).toContain('<span aria-hidden="true">—</span><span class="sr-only">Ikke oppgitt</span>')
+        expect(html).toContain('<span aria-hidden="true">—</span><span class="ui:sr-only">Ikke oppgitt</span>')
     })
 
     it('keeps read-only multiple select as chips with 6+ options', () => {

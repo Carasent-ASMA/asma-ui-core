@@ -49,14 +49,14 @@ export const Variants: Story = {
                 {...args}
                 filteredByDefault
                 onResetFilters={() => undefined}
-                className='min-h-[220px]'
+                className='ui:min-h-[220px]'
             />
 
             <StyledFilteredEmptyState
                 {...args}
                 filteredByDefault={false}
                 onResetFilters={() => undefined}
-                className='min-h-[220px]'
+                className='ui:min-h-[220px]'
             />
         </Stack>
     ),

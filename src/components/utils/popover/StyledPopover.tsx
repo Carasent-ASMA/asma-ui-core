@@ -318,8 +318,8 @@ export const StyledPopover = ({
                 {...floatingProps}
                 className={cn(
                     // Figma DS floating surface: radius 4 (`menus` token) + Float shadow (0 1 12 rgba(0,0,0,.15)).
-                    'z-1300 overflow-auto rounded-[4px] bg-white shadow-[0px_1px_12px_0px_rgba(0,0,0,0.15)]',
-                    className ?? 'my-1',
+                    'ui:z-1300 ui:overflow-auto ui:rounded-[4px] ui:bg-white ui:shadow-[0px_1px_12px_0px_rgba(0,0,0,0.15)]',
+                    className ?? 'ui:my-1',
                     slotProps?.paper?.className,
                 )}
             >

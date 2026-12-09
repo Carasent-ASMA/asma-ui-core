@@ -36,7 +36,7 @@ const toolbar = (): ReactElement => (
                 Consents
             </StyledAccordionSummary>
         }
-        className='px-4'
+        className='ui:px-4'
         filter={<StyledFilterButton dataTest='filter' filterIsActive={false} size='medium' label='Filter' />}
         search={
             <StyledSearchField
@@ -56,7 +56,7 @@ const accordion = (width: number, toolbarHeader: boolean | undefined, extra?: Re
     <div style={{ width }}>
         <StyledAccordion defaultExpanded>
             {toolbar()}
-            <StyledAccordionDetails className='flex flex-col' toolbarHeader={toolbarHeader} data-testid='details'>
+            <StyledAccordionDetails className='ui:flex ui:flex-col' toolbarHeader={toolbarHeader} data-testid='details'>
                 {tableOf()}
                 {extra}
             </StyledAccordionDetails>
@@ -191,7 +191,7 @@ describe('StyledAccordionDetails toolbarHeader (ASMA-8600)', () => {
         const inner = (
             <div style={{ width: 800 }}>
                 <StyledAccordion defaultExpanded data-testid='inner'>
-                    <DynamicToolbar dataTest='inner-toolbar' title='Inner' className='px-4' />
+                    <DynamicToolbar dataTest='inner-toolbar' title='Inner' className='ui:px-4' />
                     <StyledAccordionDetails toolbarHeader data-testid='inner-details'>
                         <p>inner body</p>
                     </StyledAccordionDetails>
@@ -239,7 +239,7 @@ describe('StyledAccordionDetails toolbarHeader by layout value (ASMA-8600)', () 
         for (const [layout] of cases) {
             mount(
                 <StyledAccordion defaultExpanded>
-                    <div data-layout={layout} data-testid='fixture-toolbar' className='flex flex-col'>
+                    <div data-layout={layout} data-testid='fixture-toolbar' className='ui:flex ui:flex-col'>
                         {/* inline: the 72px summary row; others: title row, then the controls last */}
                         <div style={{ height: layout === 'inline' ? 72 : 0, display: 'flex', alignItems: 'center' }}>
                             <div data-testid='stub' style={{ height: 40, width: 100 }} />
@@ -331,7 +331,7 @@ const variantAccordion = (variant: Variant, toolbarHeader: boolean): ReactElemen
         <StyledAccordion defaultExpanded>
             <DynamicToolbar
                 dataTest='toolbar'
-                className='px-4'
+                className='ui:px-4'
                 helperText={variant.helper ? 'Helper text' : undefined}
                 selectedCount={variant.layout === 'selection-split' ? 3 : 0}
                 onClearSelection={() => undefined}
@@ -356,7 +356,7 @@ const variantAccordion = (variant: Variant, toolbarHeader: boolean): ReactElemen
                     />
                 }
             />
-            <StyledAccordionDetails className='flex flex-col' toolbarHeader={toolbarHeader} data-testid='details'>
+            <StyledAccordionDetails className='ui:flex ui:flex-col' toolbarHeader={toolbarHeader} data-testid='details'>
                 {tableOf()}
             </StyledAccordionDetails>
         </StyledAccordion>

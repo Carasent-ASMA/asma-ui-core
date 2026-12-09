@@ -213,7 +213,7 @@ export const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
             <input
                 ref={inputRef}
                 type='checkbox'
-                className='sr-only'
+                className='ui:sr-only'
                 checked={checked}
                 disabled={disabled}
                 readOnly={readOnly}

@@ -23,11 +23,11 @@ export const WidgetHeader = (): JSX.Element => {
         <StyledWidgetHeader
             title='Widget header example'
             actions={
-                <div className='flex w-full flex-wrap justify-between gap-2'>
+                <div className='ui:flex ui:w-full ui:flex-wrap ui:justify-between ui:gap-2'>
                     <StyledButton
                         dataTest='clear-selected-button'
                         variant='text'
-                        startIcon={<CloseIcon height={24} width={24} className='text-gama-500' />}
+                        startIcon={<CloseIcon height={24} width={24} className='ui:text-gama-500' />}
                     >
                         3 selected
                     </StyledButton>
@@ -36,7 +36,7 @@ export const WidgetHeader = (): JSX.Element => {
                     </StyledButton>
                 </div>
             }
-            actionsClassname='w-full'
+            actionsClassname='ui:w-full'
         />
     )
 }

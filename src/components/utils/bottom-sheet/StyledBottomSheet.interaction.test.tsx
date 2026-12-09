@@ -499,7 +499,7 @@ describe('StyledBottomSheet — drag to dismiss (2.5.7)', () => {
         handle.dispatchEvent(new PointerEvent('pointerup', { ...init, clientY: toY }))
     }
 
-    const handleOf = (dialog: HTMLDialogElement): Element => dialog.querySelector('.touch-none')!
+    const handleOf = (dialog: HTMLDialogElement): Element => dialog.querySelector('.ui\\:touch-none')!
 
     it('dismisses when dragged down past 30% of the sheet height', async () => {
         mount(<FilterFixture />)
@@ -547,7 +547,7 @@ describe('StyledBottomSheet — drag to dismiss (2.5.7)', () => {
         mount(<FilterFixture />)
         const dialog = await openSheet()
         const sheetHeight = dialog.querySelector('[data-state]')!.getBoundingClientRect().height
-        const body = dialog.querySelector<HTMLElement>('.overflow-y-auto')!
+        const body = dialog.querySelector<HTMLElement>('.ui\\:overflow-y-auto')!
         const touch = (type: string, y: number): void => {
             const point = new Touch({ identifier: 1, target: body, clientX: 100, clientY: y })
             body.dispatchEvent(
@@ -688,7 +688,7 @@ describe('StyledBottomSheet — heights and the drag handle (Figma DS_draft 7-10
 
         await userEvent.click(byTestId('hs-add'))
         await waitFor(() => expect(panel().getBoundingClientRect().height).toBeGreaterThan(PHONE.height / 2 + 1))
-        const body = panel().querySelector<HTMLElement>('.overflow-y-auto')!
+        const body = panel().querySelector<HTMLElement>('.ui\\:overflow-y-auto')!
         await waitFor(() => expect(body.scrollHeight).toBeLessThanOrEqual(body.clientHeight + 1))
         await expect(panel().getBoundingClientRect().height).toBeLessThanOrEqual(PHONE.height * 0.9 + 1)
     })
@@ -729,7 +729,7 @@ describe('StyledBottomSheet — heights and the drag handle (Figma DS_draft 7-10
         const init = { bubbles: true, pointerId: 13, pointerType: 'touch', clientX: 100 }
         row.dispatchEvent(new PointerEvent('pointerdown', { ...init, clientY: 500 }))
         row.dispatchEvent(new PointerEvent('pointermove', { ...init, clientY: 200 }))
-        const body = panel().querySelector<HTMLElement>('.overflow-y-auto')!
+        const body = panel().querySelector<HTMLElement>('.ui\\:overflow-y-auto')!
         await waitFor(() => expect(body.scrollHeight).toBeLessThanOrEqual(body.clientHeight + 1))
         await waitFor(() => expect(handle().tagName).not.toBe('BUTTON'))
 

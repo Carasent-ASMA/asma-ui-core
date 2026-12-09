@@ -85,7 +85,7 @@ export const StyledFormControl = ({
                 convenience. Giving the wrapper its own role='button'/tabIndex would misrepresent a
                 multi-control container as one control to assistive tech. */}
             <div
-                className={cn('relative flex-col', className)}
+                className={cn('ui:relative ui:flex-col', className)}
                 data-field-width={width}
                 style={{ display: 'flex', ...fieldWidthStyle(width), ...resolveSx(sx), ...style }}
                 onFocus={onFocus}

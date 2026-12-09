@@ -318,7 +318,7 @@ describe('StyledMenu keyboard contract', () => {
                         Filter
                     </StyledButton>
                     <StyledMenu open={Boolean(anchorEl)} anchorEl={anchorEl} onClose={() => setAnchorEl(null)}>
-                        <div className='flex flex-col gap-2 p-4'>
+                        <div className='ui:flex ui:flex-col ui:gap-2 ui:p-4'>
                             <input data-testid='search' placeholder='search' />
                             <button type='button' data-testid='result'>
                                 Result

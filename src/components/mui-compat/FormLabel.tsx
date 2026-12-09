@@ -25,12 +25,12 @@ export const FormLabel = ({
 
     return (
         <label
-            className={clsx('font-roboto text-[1rem] leading-[1.4375em] text-[rgba(0,0,0,0.6)]', className)}
+            className={clsx('ui:font-roboto ui:text-[1rem] ui:leading-[1.4375em] ui:text-[rgba(0,0,0,0.6)]', className)}
             style={mergedStyle}
             {...rest}
         >
             {children}
-            {required && <span className='ml-0.5 text-[#d32f2f]'>&thinsp;*</span>}
+            {required && <span className='ui:ml-0.5 ui:text-[#d32f2f]'>&thinsp;*</span>}
         </label>
     )
 }

@@ -10,6 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
+import { createScopedNameGenerator } from './scripts/css-module-name.mjs'
 
 interface AssetEmitterContext {
     emitFile: (file: { type: 'asset'; fileName: string; source: string }) => void
@@ -137,7 +138,8 @@ const restoreV3SpaceBetween = {
     postcssPlugin: 'asma-restore-v3-space-between',
     Once(root: PostcssRoot) {
         root.walkRules((rule) => {
-            const axis = /\.-?space-([xy])-/.exec(rule.selector)?.[1]
+            // `.ui\:space-y-2`: every utility carries the `ui:` prefix (ASMA-9277).
+            const axis = /\.ui\\:-?space-([xy])-/.exec(rule.selector)?.[1]
             if (axis !== 'y' && axis !== 'x') return
             if (!rule.selector.includes(':not(:last-child)')) return
 
@@ -171,9 +173,11 @@ const restoreV3SpaceBetween = {
 }
 
 /*
- * The shims below exist because `dist/style.css` never renders alone in production. Every micro app
- * inlines its own pinned ui-core copy, so until all of them upgrade, v3 copies and this v4 copy
- * style the same class names on the same page.
+ * The shims below exist because `dist/style.css` never renders alone in production. Until every micro
+ * app upgrades, pinned v3 ui-core copies (and richeditor's v3 utilities) still style the unprefixed
+ * class names on the page and set v3 values on Tailwind's shared `--tw-*` properties. Since ASMA-9277
+ * this copy's own utilities are `ui:`-prefixed and no longer match app markup, but they read the same
+ * `--tw-*` properties, so the v3 values are still restored here.
  */
 
 /**
@@ -213,7 +217,7 @@ const restoreV3TransformUtilities = {
                     declaration.value = value.startsWith('translateZ(0)')
                         ? V3_TRANSFORM.replace(/^translate\((.+?)\) /, 'translate3d($1, 0) ')
                         : V3_TRANSFORM
-                } else if (declaration.prop === 'rotate' && /\.-?rotate-/.test(rule.selector)) {
+                } else if (declaration.prop === 'rotate' && /\.ui\\:-?rotate-/.test(rule.selector)) {
                     rule.append(declaration.clone({ prop: 'transform', value: V3_TRANSFORM }))
                     declaration.prop = '--tw-rotate'
                 }
@@ -354,6 +358,11 @@ export default defineConfig({
         },
     },
     css: {
+        // ASMA-9277: content-independent module class names, so one ui-core stylesheet can style the
+        // ui-core components of every release. See scripts/css-module-name.mjs.
+        modules: {
+            generateScopedName: createScopedNameGenerator(currentDirectory),
+        },
         postcss: {
             plugins: [
                 stripGeneratedBorderStyles,

@@ -160,7 +160,7 @@ const FilterExample = (): JSX.Element => {
     const matchCount = matchCountFor(activeCount)
 
     return (
-        <div className='flex flex-col items-start gap-4'>
+        <div className='ui:flex ui:flex-col ui:items-start ui:gap-4'>
             <PopoverSheet
                 dataTest='filter-popover'
                 variant='action'
@@ -220,7 +220,7 @@ const FilterExample = (): JSX.Element => {
             </PopoverSheet>
             {/* The list behind the popover owns the announcement — applying a filter changes the
                 result set, and without this nothing confirms it to a screen reader user. */}
-            <p aria-live='polite' className='m-0 text-base leading-6 text-delta-700'>
+            <p aria-live='polite' className='ui:m-0 ui:text-base ui:leading-6 ui:text-delta-700'>
                 {`${matchCount} søknader`}
             </p>
         </div>
@@ -288,8 +288,8 @@ const ChipSelectFilterExample = (): JSX.Element => {
                 </StyledButton>
             }
         >
-            <div className='flex w-[416px] max-w-full flex-col'>
-                <p className='m-0 mb-1 text-sm font-semibold leading-5 text-delta-800'>Role</p>
+            <div className='ui:flex ui:w-[416px] ui:max-w-full ui:flex-col'>
+                <p className='ui:m-0 ui:mb-1 ui:text-sm ui:font-semibold ui:leading-5 ui:text-delta-800'>Role</p>
                 <StyledSelectAutocomplete<string, true, false, false>
                     dataTest='chip-select-filter-popover-select'
                     multiple
@@ -322,7 +322,7 @@ const ActionsExample = (): JSX.Element => {
     const [lastAction, setLastAction] = useState<string>()
 
     return (
-        <div className='flex flex-col items-start gap-4'>
+        <div className='ui:flex ui:flex-col ui:items-start ui:gap-4'>
             <PopoverSheet
                 dataTest='actions-popover'
                 variant='action'
@@ -356,7 +356,7 @@ const ActionsExample = (): JSX.Element => {
                     ))
                 }
             </PopoverSheet>
-            <p className='m-0 text-base leading-6 text-delta-700'>{lastAction ?? 'Ingen handling valgt'}</p>
+            <p className='ui:m-0 ui:text-base ui:leading-6 ui:text-delta-700'>{lastAction ?? 'Ingen handling valgt'}</p>
         </div>
     )
 }
@@ -464,7 +464,7 @@ const ClassicScrollbarExample = (): JSX.Element => {
                 {/* The consumers' From / To layout: two pickers that wrap when they do not fit. `label`, not
                     `title`: the picker's `title` names its input only through a `title` attribute
                     (axe `label-title-only`), a separate, pre-existing date-picker issue. Same 156px input. */}
-                <div className='flex w-full flex-wrap gap-4'>
+                <div className='ui:flex ui:w-full ui:flex-wrap ui:gap-4'>
                     <StyledDatePicker
                         dataTest='classic-scrollbar-from'
                         mode='single'
@@ -509,7 +509,7 @@ export const ClassicScrollbarSitsAtBodyEdge: Story = {
     play: async (context) => {
         await openFrom('Dated filter')(context)
         const surface = document.querySelector<HTMLElement>("[data-test='classic-scrollbar-popover']")
-        const body = surface?.querySelector<HTMLElement>('.overflow-y-auto')
+        const body = surface?.querySelector<HTMLElement>('.ui\\:overflow-y-auto')
         const close = document.querySelector<HTMLElement>("[data-testid='classic-scrollbar-popover-close']")
         if (!surface || !body || !close) throw new Error('popover body or close not rendered')
 
@@ -574,7 +574,7 @@ export const UntitledScrollingBodyStaysBesideClose: Story = {
     play: async (context) => {
         await openFrom('Untitled tall filter')(context)
         const surface = document.querySelector<HTMLElement>("[data-test='untitled-scrolling-popover']")
-        const body = surface?.querySelector<HTMLElement>('.overflow-y-auto')
+        const body = surface?.querySelector<HTMLElement>('.ui\\:overflow-y-auto')
         const close = document.querySelector<HTMLElement>("[data-testid='untitled-scrolling-popover-close']")
         if (!surface || !body || !close) throw new Error('popover body or close not rendered')
 
@@ -593,7 +593,7 @@ export const UntitledShortBodyStaysBesideClose: Story = {
     play: async (context) => {
         await openFrom('Om løpenummer')(context)
         const surface = document.querySelector<HTMLElement>("[data-test='info-popover']")
-        const body = surface?.querySelector<HTMLElement>('.overflow-y-auto')
+        const body = surface?.querySelector<HTMLElement>('.ui\\:overflow-y-auto')
         if (!surface || !body) throw new Error('popover body not rendered')
 
         await expect(body.scrollHeight).toBeLessThanOrEqual(body.clientHeight)
@@ -606,7 +606,7 @@ export const UntitledShortBodyStaysBesideClose: Story = {
 /** Opening a second popover closes the first — the outside press that opens B dismisses A. */
 export const OnlyOneOpenAtATime: Story = {
     render: () => (
-        <div className='flex w-[900px] justify-between'>
+        <div className='ui:flex ui:w-[900px] ui:justify-between'>
             <PopoverSheet
                 dataTest='first-popover'
                 title='Første'

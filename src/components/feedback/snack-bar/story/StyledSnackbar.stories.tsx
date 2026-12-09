@@ -77,9 +77,9 @@ const expectHitTestable = async (element: HTMLElement): Promise<void> => {
 }
 
 const Section = ({ heading, children }: { heading: string; children: React.ReactNode }): JSX.Element => (
-    <div className='flex flex-col gap-3'>
-        <h4 className='m-0 text-sm font-semibold text-delta-600'>{heading}</h4>
-        <div className='flex flex-wrap gap-4'>{children}</div>
+    <div className='ui:flex ui:flex-col ui:gap-3'>
+        <h4 className='ui:m-0 ui:text-sm ui:font-semibold ui:text-delta-600'>{heading}</h4>
+        <div className='ui:flex ui:flex-wrap ui:gap-4'>{children}</div>
     </div>
 )
 
@@ -128,7 +128,7 @@ export const AllVariants: Story = {
     // axe: color-contrast (text/background contrast below the 4.5:1 threshold). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <div className='flex flex-col gap-8'>
+        <div className='ui:flex ui:flex-col ui:gap-8'>
             <Section heading='Severities (title + message + action)'>
                 {SEVERITIES.map((severity) => (
                     <StyledDefaultSnackbar key={severity} {...toast(severity)} />
@@ -171,7 +171,7 @@ export const InsideDialog: Story = {
     parameters: { a11y: { test: 'todo' } },
     render: () => (
         <StyledDialog open onClose={() => undefined} dataTest='snackbar-dialog' dialogTitle='Send SMS'>
-            <div className='p-6'>
+            <div className='ui:p-6'>
                 <StyledButton
                     dataTest='enqueue-in-dialog'
                     variant='outlined'
@@ -215,7 +215,7 @@ const NestedDialogsHarness = (): JSX.Element => {
             dialogTitle='Outer dialog'
             showCloseIcon={false}
         >
-            <div className='flex gap-3 p-6'>
+            <div className='ui:flex ui:gap-3 ui:p-6'>
                 <StyledButton dataTest='open-nested' variant='outlined' onClick={() => setNestedOpen(true)}>
                     Open nested
                 </StyledButton>
@@ -231,7 +231,7 @@ const NestedDialogsHarness = (): JSX.Element => {
                 dialogTitle='Nested dialog'
                 showCloseIcon={false}
             >
-                <div className='flex gap-3 p-6'>
+                <div className='ui:flex ui:gap-3 ui:p-6'>
                     <StyledButton
                         dataTest='enqueue-nested'
                         variant='outlined'
@@ -295,18 +295,18 @@ export const PlacementInContext: Story = {
     // axe: color-contrast (text/background contrast below the 4.5:1 threshold). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <div className='relative h-[560px] overflow-hidden rounded border border-solid border-delta-200 bg-white'>
+        <div className='ui:relative ui:h-[560px] ui:overflow-hidden ui:rounded ui:border ui:border-solid ui:border-delta-200 ui:bg-white'>
             {/* Fake app chrome, so the stack is seen in front of real content. */}
-            <div className='flex h-12 items-center border-0 border-b border-solid border-delta-200 bg-delta-10 px-4 font-semibold text-delta-800'>
+            <div className='ui:flex ui:h-12 ui:items-center ui:border-0 ui:border-b ui:border-solid ui:border-delta-200 ui:bg-delta-10 ui:px-4 ui:font-semibold ui:text-delta-800'>
                 Module title
             </div>
-            <div className='flex flex-col gap-3 p-4'>
+            <div className='ui:flex ui:flex-col ui:gap-3 ui:p-4'>
                 {Array.from({ length: 8 }, (_, index) => (
-                    <div key={index} className='h-8 rounded bg-delta-50' />
+                    <div key={index} className='ui:h-8 ui:rounded ui:bg-delta-50' />
                 ))}
             </div>
 
-            <div className='absolute right-4 top-16 flex flex-col items-end gap-2'>
+            <div className='ui:absolute ui:right-4 ui:top-16 ui:flex ui:flex-col ui:items-end ui:gap-2'>
                 <StyledDefaultSnackbar {...toast('success', { action: undefined })} />
                 <StyledDefaultSnackbar {...toast('info', { action: undefined })} />
                 <StyledDefaultSnackbar {...toast('error')} />
@@ -318,7 +318,7 @@ export const PlacementInContext: Story = {
 /** Real usage: trigger positioned, auto-stacking toasts through `processDefaultSnackbar`. */
 export const Interactive: Story = {
     render: () => (
-        <div className='flex flex-wrap gap-3'>
+        <div className='ui:flex ui:flex-wrap ui:gap-3'>
             {SEVERITIES.map((severity) => (
                 <StyledButton
                     key={severity}

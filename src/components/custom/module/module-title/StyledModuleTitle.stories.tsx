@@ -21,7 +21,7 @@ export default meta
 
 export const ModuleTitle = (): JSX.Element => {
     return (
-        <div className='max-w-sm'>
+        <div className='ui:max-w-sm'>
             <StyledModuleTitle dataTest='anonyme-schema'>Anonyme skjema</StyledModuleTitle>
         </div>
     )

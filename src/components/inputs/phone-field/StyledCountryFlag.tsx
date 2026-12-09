@@ -43,7 +43,7 @@ export const StyledCountryFlag = ({
 }: StyledCountryFlagProps): JSX.Element => {
     const [failed, setFailed] = useState(false)
 
-    const box = cn('bg-delta-100 h-4 w-6 shrink-0 rounded-sm', className)
+    const box = cn('ui:bg-delta-100 ui:h-4 ui:w-6 ui:shrink-0 ui:rounded-sm', className)
 
     // Decorative: every row and the trigger already name the country in text, so announcing the
     // flag would only repeat it.
@@ -60,7 +60,7 @@ export const StyledCountryFlag = ({
             width={24}
             height={16}
             onError={() => setFailed(true)}
-            className={cn(box, 'object-cover')}
+            className={cn(box, 'ui:object-cover')}
         />
     )
 }

@@ -355,7 +355,7 @@ export function StyledSlider<T>({
             className={cn(
                 styles['SliderInput'],
                 isVertical ? styles['Vertical'] : styles['Horizontal'],
-                !isVertical && 'z-0',
+                !isVertical && 'ui:z-0',
                 size === 'small' && styles['Small'],
                 disabled && styles['Disabled'],
                 classes?.thumb,
@@ -367,31 +367,31 @@ export function StyledSlider<T>({
     )
 
     return (
-        <div className={cn('max-w-form-column flex flex-col gap-3', isVertical && 'h-full')}>
+        <div className={cn('ui:max-w-form-column ui:flex ui:flex-col ui:gap-3', isVertical && 'ui:h-full')}>
             {!isVertical && (fromLabel ?? toLabel) && (
-                <div className='grid w-full grid-cols-2 gap-4'>
+                <div className='ui:grid ui:w-full ui:grid-cols-2 ui:gap-4'>
                     {!isVertical && fromLabel && (
-                        <span className='text-delta-800 min-w-0 text-left font-normal wrap-break-word'>{fromLabel}</span>
+                        <span className='ui:text-delta-800 ui:min-w-0 ui:text-left ui:font-normal ui:wrap-break-word'>{fromLabel}</span>
                     )}
 
                     {!isVertical && toLabel && (
-                        <span className='text-delta-800 min-w-0 text-right font-normal wrap-break-word'>{toLabel}</span>
+                        <span className='ui:text-delta-800 ui:min-w-0 ui:text-right ui:font-normal ui:wrap-break-word'>{toLabel}</span>
                     )}
                 </div>
             )}
 
             <div
                 className={cn(
-                    'flex',
-                    !isVertical && 'w-full items-start gap-3',
-                    isVertical && 'h-full flex-col items-center',
+                    'ui:flex',
+                    !isVertical && 'ui:w-full ui:items-start ui:gap-3',
+                    isVertical && 'ui:h-full ui:flex-col ui:items-center',
                 )}
             >
                 {!isVertical && showButtons && (
                     <StyledButton
                         dataTest='slider-from-button'
                         aria-label='Decrease value'
-                        className='-mt-0.5 w-8'
+                        className='ui:-mt-0.5 ui:w-8'
                         variant='outlined'
                         disabled={disabled ?? isMinDisabled}
                         startIcon={<RemoveIcon width={24} height={24} />}
@@ -401,17 +401,17 @@ export function StyledSlider<T>({
 
                 <div
                     className={cn(
-                        'relative flex',
-                        isVertical ? 'h-full w-8 flex-col items-center' : 'mt-px w-full flex-col',
+                        'ui:relative ui:flex',
+                        isVertical ? 'ui:h-full ui:w-8 ui:flex-col ui:items-center' : 'ui:mt-px ui:w-full ui:flex-col',
                         classes?.root,
                         className,
                     )}
                 >
                     <div
                         className={cn(
-                            'relative',
-                            isVertical ? 'h-full w-8' : 'h-4 w-full',
-                            disabled ? 'cursor-default' : 'cursor-pointer',
+                            'ui:relative',
+                            isVertical ? 'ui:h-full ui:w-8' : 'ui:h-4 ui:w-full',
+                            disabled ? 'ui:cursor-default' : 'ui:cursor-pointer',
                         )}
                         style={{ touchAction: 'none' }}
                         onPointerDown={handlePointerDown}
@@ -423,10 +423,10 @@ export function StyledSlider<T>({
                     Setting both edges (no width/height) auto-sizes the track to length − 2·halfThumb. */}
                         <div
                             className={cn(
-                                'absolute',
+                                'ui:absolute',
                                 isVertical
-                                    ? 'left-1/2 w-1 -translate-x-1/2'
-                                    : 'top-[calc(50%+6px)] h-1 -translate-y-1/2',
+                                    ? 'ui:left-1/2 ui:w-1 ui:-translate-x-1/2'
+                                    : 'ui:top-[calc(50%+6px)] ui:h-1 ui:-translate-y-1/2',
                             )}
                             style={
                                 isVertical
@@ -437,7 +437,7 @@ export function StyledSlider<T>({
                             {/* Rail — Figma unfilled track = delta-100 (#e7eaee), 4px. */}
                             <div
                                 className={cn(
-                                    'bg-delta-100 absolute inset-0 rounded-full',
+                                    'ui:bg-delta-100 ui:absolute ui:inset-0 ui:rounded-full',
                                     classes?.rail,
                                     slotProps?.rail?.className,
                                 )}
@@ -445,9 +445,9 @@ export function StyledSlider<T>({
                             {/* Filled track */}
                             <div
                                 className={cn(
-                                    'absolute rounded-full',
-                                    isVertical ? 'left-0 w-full' : 'top-0 h-full',
-                                    disabled ? 'bg-delta-200' : 'bg-gama-500',
+                                    'ui:absolute ui:rounded-full',
+                                    isVertical ? 'ui:left-0 ui:w-full' : 'ui:top-0 ui:h-full',
+                                    disabled ? 'ui:bg-delta-200' : 'ui:bg-gama-500',
                                     classes?.track,
                                 )}
                                 style={fillStyle}
@@ -459,16 +459,16 @@ export function StyledSlider<T>({
                                     <span
                                         key={mark.value}
                                         className={cn(
-                                            'absolute z-10 box-border size-2 -translate-x-1/2 rounded-full border border-solid',
-                                            isVertical ? 'left-1/2 translate-y-1/2' : 'top-1/2 -translate-y-1/2',
+                                            'ui:absolute ui:z-10 ui:box-border ui:size-2 ui:-translate-x-1/2 ui:rounded-full ui:border ui:border-solid',
+                                            isVertical ? 'ui:left-1/2 ui:translate-y-1/2' : 'ui:top-1/2 ui:-translate-y-1/2',
                                             active
                                                 ? cn(
                                                       disabled
-                                                          ? 'border-delta-200 bg-delta-200'
-                                                          : 'border-gama-500 bg-gama-500',
+                                                          ? 'ui:border-delta-200 ui:bg-delta-200'
+                                                          : 'ui:border-gama-500 ui:bg-gama-500',
                                                       classes?.markActive,
                                                   )
-                                                : cn('border-delta-300 bg-white', classes?.mark),
+                                                : cn('ui:border-delta-300 ui:bg-white', classes?.mark),
                                         )}
                                         style={markPosStyle(mark.value)}
                                     />
@@ -488,7 +488,7 @@ export function StyledSlider<T>({
                             // system (marks live inside the half-thumb-inset track); else labels drift from
                             // their dots — worst at the extremes.
                             className={cn(
-                                isVertical ? 'pointer-events-none absolute inset-x-0' : 'relative mt-[14px] h-6',
+                                isVertical ? 'ui:pointer-events-none ui:absolute ui:inset-x-0' : 'ui:relative ui:mt-[14px] ui:h-6',
                             )}
                             style={
                                 isVertical
@@ -504,8 +504,8 @@ export function StyledSlider<T>({
                                             // Figma scale numbers = Body Base SemiBold 16/24, text-icon/body
                                             // (delta-700), uniform (no active/inactive color split).
                                             // vertical: translate-y-1/2 centres the label on its tick (matches dots).
-                                            'text-delta-700 absolute text-base font-semibold',
-                                            isVertical ? 'left-[37px] translate-y-1/2' : '-translate-x-1/2',
+                                            'ui:text-delta-700 ui:absolute ui:text-base ui:font-semibold',
+                                            isVertical ? 'ui:left-[37px] ui:translate-y-1/2' : 'ui:-translate-x-1/2',
                                             isMarkActive(mark.value) && classes?.markLabelActive,
                                             classes?.markLabel,
                                             slotProps?.markLabel?.className,
@@ -524,7 +524,7 @@ export function StyledSlider<T>({
                     <StyledButton
                         dataTest='slider-to-button'
                         aria-label='Increase value'
-                        className='-mt-0.5 w-8'
+                        className='ui:-mt-0.5 ui:w-8'
                         variant='outlined'
                         disabled={disabled ?? isMaxDisabled}
                         startIcon={<PlusIcon width={24} height={24} />}
@@ -539,7 +539,7 @@ export function StyledSlider<T>({
                     role={helperAlertRole}
                     error={error}
                     message={message}
-                    className='m-0 items-center'
+                    className='ui:m-0 ui:items-center'
                 />
             )}
         </div>

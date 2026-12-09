@@ -199,8 +199,8 @@ export const StyledButton = ({
                 // Narrower than a phone: a label that does not fit wraps inside a button capped at its
                 // container; a label that fits keeps the one-line Figma size (the height floor). Only
                 // the label (the one `div` child) gives up width, the icons keep theirs.
-                'max-xs:h-auto max-xs:max-w-full max-xs:py-1 max-xs:[&>:not(div)]:shrink-0',
-                size === 'small' ? 'max-xs:min-h-8' : 'max-xs:min-h-10',
+                'ui:max-xs:h-auto ui:max-xs:max-w-full ui:max-xs:py-1 ui:max-xs:[&>:not(div)]:shrink-0',
+                size === 'small' ? 'ui:max-xs:min-h-8' : 'ui:max-xs:min-h-10',
                 className,
             )}
             // A button with a text label must fit its content: as a flex item in a tight row it would
@@ -220,8 +220,8 @@ export const StyledButton = ({
             {children && (
                 <div
                     className={clsx(
-                        'max-xs:hyphens-auto max-xs:whitespace-normal max-xs:[overflow-wrap:anywhere]!',
-                        'max-xs:text-center',
+                        'ui:max-xs:hyphens-auto ui:max-xs:whitespace-normal ui:max-xs:[overflow-wrap:anywhere]!',
+                        'ui:max-xs:text-center',
                     )}
                     style={{
                         opacity: loading ? 0 : undefined,
@@ -277,7 +277,7 @@ export const StyledButton = ({
         <>
             {tooltipped}
             {loading !== undefined && (
-                <span role='status' className='sr-only'>
+                <span role='status' className='ui:sr-only'>
                     {loading ? loadingAnnouncement ?? IN_PROGRESS[locale] : ''}
                 </span>
             )}

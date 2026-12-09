@@ -41,10 +41,10 @@ const DrawerInsidePopoverExample: FC = () => {
     const [drawerAnchor, setDrawerAnchor] = useState<null | HTMLElement>(null)
 
     return (
-        <div className='mb-8 mt-4 flex flex-col'>
+        <div className='ui:mb-8 ui:mt-4 ui:flex ui:flex-col'>
             <StyledButton
                 dataTest='open-popover'
-                className='self-start'
+                className='ui:self-start'
                 onClick={(event) => setPopoverAnchor(event.currentTarget)}
             >
                 Open filter popover
@@ -54,7 +54,7 @@ const DrawerInsidePopoverExample: FC = () => {
                 anchorEl={popoverAnchor}
                 onClose={() => setPopoverAnchor(null)}
             >
-                <div className='flex w-64 flex-col gap-2 p-4'>
+                <div className='ui:flex ui:w-64 ui:flex-col ui:gap-2 ui:p-4'>
                     <StyledTypography variant='body1'>Top-layer popover (like a filter menu)</StyledTypography>
                     <StyledButton dataTest='open-drawer' onClick={(event) => setDrawerAnchor(event.currentTarget)}>
                         Open bottom drawer
@@ -67,7 +67,7 @@ const DrawerInsidePopoverExample: FC = () => {
                 anchorEl={drawerAnchor}
                 onClose={() => setDrawerAnchor(null)}
             >
-                <div className='p-6'>
+                <div className='ui:p-6'>
                     <StyledTypography variant='body1'>
                         This sheet must render ABOVE the popover (like the mobile date picker).
                     </StyledTypography>
@@ -90,12 +90,12 @@ const StyledDrawerExample: FC<{ args: Partial<DrawerProps> }> = ({ args }) => {
     }
 
     return (
-        <div className='mb-8 mt-4 flex flex-col'>
+        <div className='ui:mb-8 ui:mt-4 ui:flex ui:flex-col'>
             <StyledTypography variant='h6'>Standard Drawer</StyledTypography>
             <StyledButton
                 dataTest='test'
                 id='basic-button'
-                className='self-start'
+                className='ui:self-start'
                 aria-controls={open ? 'basic-drawer' : undefined}
                 aria-haspopup='true'
                 aria-expanded={open ? 'true' : undefined}
@@ -104,14 +104,14 @@ const StyledDrawerExample: FC<{ args: Partial<DrawerProps> }> = ({ args }) => {
                 Dashboard
             </StyledButton>
             <StyledDrawer {...meta.args} {...args} anchor='right' open={open} onClose={handleClose}>
-                <ul className='m-0 w-64 list-none p-0'>
+                <ul className='ui:m-0 ui:w-64 ui:list-none ui:p-0'>
                     {['Inbox', 'Starred', 'Send email', 'Drafts'].map((text, index) => (
                         <li key={text}>
                             <button
                                 type='button'
-                                className='flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-delta-50'
+                                className='ui:flex ui:w-full ui:items-center ui:gap-3 ui:px-4 ui:py-3 ui:text-left ui:hover:bg-delta-50'
                             >
-                                <span className='flex'>
+                                <span className='ui:flex'>
                                     {index % 2 === 0 ? <InboxOutboxIcon /> : <PeopleIcon />}
                                 </span>
                                 <span>{text}</span>

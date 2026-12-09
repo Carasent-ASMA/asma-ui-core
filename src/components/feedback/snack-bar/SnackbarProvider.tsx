@@ -84,8 +84,8 @@ export const SnackbarProvider = (props: SnackbarProviderProps): JSX.Element => {
             }}
             domRoot={domRoot}
             maxSnack={3}
-            classes={{ root: 'min-w-fit flex justify-center' }}
-            className='w-fit max-w-fit min-w-fit'
+            classes={{ root: 'ui:min-w-fit ui:flex ui:justify-center' }}
+            className='ui:w-fit ui:max-w-fit ui:min-w-fit'
         >
             <SnackbarHostRegistration />
             {props.children}

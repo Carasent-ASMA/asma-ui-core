@@ -65,12 +65,12 @@ export const VirtualList = <TItem,>({
             // — a generic, standalone primitive with no built-in alternative keyboard-scroll mechanism.
             // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- see comment above
             tabIndex={0}
-            className={clsx('overflow-auto', className)}
+            className={clsx('ui:overflow-auto', className)}
             style={{ height, width }}
             data-testid={dataTest}
         >
             <div
-                className={clsx('relative w-full', contentClassName)}
+                className={clsx('ui:relative ui:w-full', contentClassName)}
                 style={{ height: virtualizer.getTotalSize(), ...contentStyle }}
             >
                 {virtualizer.getVirtualItems().map((virtualRow) => {
@@ -83,7 +83,7 @@ export const VirtualList = <TItem,>({
                             key={virtualRow.key}
                             data-index={virtualRow.index}
                             ref={measureRows ? virtualizer.measureElement : undefined}
-                            className='absolute top-0 left-0 w-full'
+                            className='ui:absolute ui:top-0 ui:left-0 ui:w-full'
                             style={{
                                 transform: `translateY(${virtualRow.start}px)`,
                                 height: measureRows ? undefined : virtualRow.size,

@@ -23,7 +23,7 @@ export const StyledFormGroup = ({
     const mergedStyle: CSSProperties = { ...resolveSx(sx), ...style }
     return (
         <div
-            className={clsx('flex flex-wrap', row ? 'flex-row' : 'flex-col', className)}
+            className={clsx('ui:flex ui:flex-wrap', row ? 'ui:flex-row' : 'ui:flex-col', className)}
             style={mergedStyle}
             {...(rest)}
         >

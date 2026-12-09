@@ -46,25 +46,25 @@ export interface AlertProps {
 // have no DS reference and keep their MUI-compat styling.
 const VARIANT_CLASS: Record<AlertVariant, Record<AlertColor, string>> = {
     standard: {
-        success: 'bg-success-50 border border-success-300 text-delta-800',
-        info: 'bg-info-50 border border-info-300 text-delta-800',
-        warning: 'bg-warning-50 border border-warning-500 text-delta-800',
-        error: 'bg-error-50 border border-error-300 text-delta-800',
+        success: 'ui:bg-success-50 ui:border ui:border-success-300 ui:text-delta-800',
+        info: 'ui:bg-info-50 ui:border ui:border-info-300 ui:text-delta-800',
+        warning: 'ui:bg-warning-50 ui:border ui:border-warning-500 ui:text-delta-800',
+        error: 'ui:bg-error-50 ui:border ui:border-error-300 ui:text-delta-800',
     },
     filled: {
-        success: 'bg-success-500 text-white',
-        info: 'bg-info-500 text-white',
-        warning: 'bg-warning-500 text-white',
+        success: 'ui:bg-success-500 ui:text-white',
+        info: 'ui:bg-info-500 ui:text-white',
+        warning: 'ui:bg-warning-500 ui:text-white',
         // error-500 (#e10700) is a near-neon red; the MUI Alert this replaced used a muted red, so the
         // filled error toast (processServerError) read as too harsh. error-600 (#b6120d) is the DS's
         // deeper error red — a filled-surface-appropriate shade closer to the previous look.
-        error: 'bg-error-600 text-white',
+        error: 'ui:bg-error-600 ui:text-white',
     },
     outlined: {
-        success: 'border border-success-500 text-success-700',
-        info: 'border border-info-500 text-info-700',
-        warning: 'border border-warning-500 text-warning-700',
-        error: 'border border-error-500 text-error-700',
+        success: 'ui:border ui:border-success-500 ui:text-success-700',
+        info: 'ui:border ui:border-info-500 ui:text-info-700',
+        warning: 'ui:border ui:border-warning-500 ui:text-warning-700',
+        error: 'ui:border ui:border-error-500 ui:text-error-700',
     },
 }
 
@@ -73,10 +73,10 @@ const VARIANT_CLASS: Record<AlertVariant, Record<AlertColor, string>> = {
 // outlined already colours its text severity-700 so the icon inherits.
 const ICON_CLASS: Record<AlertVariant, Record<AlertColor, string>> = {
     standard: {
-        success: 'text-success-700',
-        info: 'text-info-700',
-        warning: 'text-warning-700',
-        error: 'text-error-700',
+        success: 'ui:text-success-700',
+        info: 'ui:text-info-700',
+        warning: 'ui:text-warning-700',
+        error: 'ui:text-error-700',
     },
     filled: { success: '', info: '', warning: '', error: '' },
     outlined: { success: '', info: '', warning: '', error: '' },
@@ -86,9 +86,9 @@ const ICON_CLASS: Record<AlertVariant, Record<AlertColor, string>> = {
 // are MUI-compat surfaces (e.g. the processServerError toast) and were cramped at `px-2 py-1` (4/8px)
 // vs the MUI Alert's ~6/16px — give them comfortable padding so they don't read as a thin bar.
 const PADDING_CLASS: Record<AlertVariant, string> = {
-    standard: 'px-2 py-1',
-    filled: 'px-4 py-2',
-    outlined: 'px-4 py-2',
+    standard: 'ui:px-2 ui:py-1',
+    filled: 'ui:px-4 ui:py-2',
+    outlined: 'ui:px-4 ui:py-2',
 }
 
 const DEFAULT_ICON: Record<AlertColor, ReactNode> = {
@@ -123,18 +123,18 @@ export const StyledAlert = ({
     return (
         <div
             role={role}
-            className={cn('flex items-center gap-2 rounded-[4px] text-sm', PADDING_CLASS[variant], VARIANT_CLASS[variant][severity], className)}
+            className={cn('ui:flex ui:items-center ui:gap-2 ui:rounded-[4px] ui:text-sm', PADDING_CLASS[variant], VARIANT_CLASS[variant][severity], className)}
             style={resolveSx(sx)}
         >
-            {shownIcon && <span className={cn('flex shrink-0 items-center', ICON_CLASS[variant][severity])}>{shownIcon}</span>}
-            <span className='max-xs:hyphens-auto max-xs:[overflow-wrap:anywhere]! min-w-0 flex-1'>{children}</span>
+            {shownIcon && <span className={cn('ui:flex ui:shrink-0 ui:items-center', ICON_CLASS[variant][severity])}>{shownIcon}</span>}
+            <span className='ui:max-xs:hyphens-auto ui:max-xs:[overflow-wrap:anywhere]! ui:min-w-0 ui:flex-1'>{children}</span>
             {action ??
                 (onClose && (
                     <button
                         type='button'
                         aria-label='Close'
                         onClick={onClose}
-                        className='flex h-8 min-w-8 shrink-0 items-center justify-center rounded-[4px] border-0 bg-transparent px-1.5 hover:bg-black/10'
+                        className='ui:flex ui:h-8 ui:min-w-8 ui:shrink-0 ui:items-center ui:justify-center ui:rounded-[4px] ui:border-0 ui:bg-transparent ui:px-1.5 ui:hover:bg-black/10'
                     >
                         <CloseIcon width={20} height={20} />
                     </button>

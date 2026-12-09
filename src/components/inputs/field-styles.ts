@@ -74,9 +74,9 @@ export type FieldLabelPlacement = 'above' | 'floating'
  */
 export const fieldLabelAboveClass = ({ disabled, flush }: { disabled?: boolean; flush?: boolean } = {}): string =>
     cn(
-        'block text-base font-semibold',
-        !flush && 'pb-1',
-        disabled ? 'text-delta-300' : 'text-delta-800',
+        'ui:block ui:text-base ui:font-semibold',
+        !flush && 'ui:pb-1',
+        disabled ? 'ui:text-delta-300' : 'ui:text-delta-800',
     )
 
 /**
@@ -96,7 +96,7 @@ interface FieldState {
 }
 
 /** Error + focused: the 1px error border plus a 2px inset edge = 3px, layout-neutral like the focus ring. ASMA-8561 */
-const ERROR_FOCUS_SHADOW = 'shadow-[inset_0_0_0_2px_var(--colors-error-500)]'
+const ERROR_FOCUS_SHADOW = 'ui:shadow-[inset_0_0_0_2px_var(--colors-error-500)]'
 
 /**
  * The border overlay (an absolutely-positioned sibling so width changes never reflow the input).
@@ -104,18 +104,18 @@ const ERROR_FOCUS_SHADOW = 'shadow-[inset_0_0_0_2px_var(--colors-error-500)]'
  */
 export const outlineClass = ({ focused, error, disabled, readOnly, borderless }: FieldState): string =>
     cn(
-        'pointer-events-none absolute inset-0 rounded-[4px] border border-solid transition-colors',
+        'ui:pointer-events-none ui:absolute ui:inset-0 ui:rounded-[4px] ui:border ui:border-solid ui:transition-colors',
         borderless && !focused
-            ? 'border-transparent'
+            ? 'ui:border-transparent'
             : disabled
-              ? 'border-delta-300'
+              ? 'ui:border-delta-300'
               : readOnly
-                ? 'border-delta-200'
+                ? 'ui:border-delta-200'
                 : error
-                  ? cn('border-error-500', focused && ERROR_FOCUS_SHADOW)
+                  ? cn('ui:border-error-500', focused && ERROR_FOCUS_SHADOW)
                   : focused
-                    ? 'border-focus-ring shadow-[inset_0_0_0_2px_var(--colors-focus-ring)]'
-                    : 'border-delta-500 group-hover:border-gama-300 group-hover:border-2', // Figma border/hover #60bdbd
+                    ? 'ui:border-focus-ring ui:shadow-[inset_0_0_0_2px_var(--colors-focus-ring)]'
+                    : 'ui:border-delta-500 ui:group-hover:border-gama-300 ui:group-hover:border-2', // Figma border/hover #60bdbd
     )
 
 /** MUI-compatible fieldset outline used by text fields with floating labels. Same states as `outlineClass`. */
@@ -127,25 +127,25 @@ export const notchedOutlineClass = ({
     notched = true,
 }: FieldState & { notched?: boolean }): string =>
     cn(
-        'pointer-events-none absolute z-0 m-0 box-border min-w-0 overflow-hidden rounded-[4px] border border-solid transition-colors',
+        'ui:pointer-events-none ui:absolute ui:z-0 ui:m-0 ui:box-border ui:min-w-0 ui:overflow-hidden ui:rounded-[4px] ui:border ui:border-solid ui:transition-colors',
         // ponytail: notch only when a label needs the gap — no label = inset-0 so border is exactly 40px
-        notched ? 'inset-x-0 top-[-5px] bottom-0 px-2 py-0' : 'inset-0',
+        notched ? 'ui:inset-x-0 ui:top-[-5px] ui:bottom-0 ui:px-2 ui:py-0' : 'ui:inset-0',
         disabled
-            ? 'border-delta-300'
+            ? 'ui:border-delta-300'
             : readOnly
-              ? 'border-delta-200'
+              ? 'ui:border-delta-200'
             : error
-              ? cn('border-error-500', focused && ERROR_FOCUS_SHADOW)
+              ? cn('ui:border-error-500', focused && ERROR_FOCUS_SHADOW)
               : focused
-                ? 'border-focus-ring shadow-[inset_0_0_0_2px_var(--colors-focus-ring)]'
-                : 'border-delta-500 group-hover:border-gama-300 group-hover:border-2', // Figma border/hover #60bdbd
+                ? 'ui:border-focus-ring ui:shadow-[inset_0_0_0_2px_var(--colors-focus-ring)]'
+                : 'ui:border-delta-500 ui:group-hover:border-gama-300 ui:group-hover:border-2', // Figma border/hover #60bdbd
     )
 
 export const notchedLegendClass = (shrink: boolean): string =>
     cn(
         // The legend's opaque box masks the inset focus shadow in exactly the same gap as its native border.
-        'block h-[11px] overflow-hidden bg-white p-0 text-xs leading-[23px] text-transparent transition-[max-width] duration-150',
-        shrink ? 'max-w-full' : 'max-w-[0.01px]',
+        'ui:block ui:h-[11px] ui:overflow-hidden ui:bg-white ui:p-0 ui:text-xs ui:leading-[23px] ui:text-transparent ui:transition-[max-width] ui:duration-150',
+        shrink ? 'ui:max-w-full' : 'ui:max-w-[0.01px]',
     )
 
 /**
@@ -162,22 +162,22 @@ export const floatingLabelClass = ({
     cn(
         // ponytail: position lives in `floatingLabelLayoutStyle` (inline) — not `transition-all`, which
         // animates mount-on-focus labels from a wrong resting point when duplicate app CSS shifts the shell.
-        'pointer-events-none absolute left-[14px] z-10 max-w-[calc(100%-1.75rem)] truncate transition-colors duration-150',
+        'ui:pointer-events-none ui:absolute ui:left-[14px] ui:z-10 ui:max-w-[calc(100%-1.75rem)] ui:truncate ui:transition-colors ui:duration-150',
         // Colour precedence: disabled → error → focused → resting/shrunk.
         disabled
-            ? 'text-delta-300'
+            ? 'ui:text-delta-300'
             : readOnly
-              ? 'text-delta-800'
+              ? 'ui:text-delta-800'
               : error
-                ? 'text-error-500'
+                ? 'ui:text-error-500'
                 : focused
-                  ? 'text-gama-500'
+                  ? 'ui:text-gama-500'
                   : shrink
-                    ? 'text-delta-800'
-                    : 'text-delta-500',
+                    ? 'ui:text-delta-800'
+                    : 'ui:text-delta-500',
         shrink
-            ? 'bg-white px-1 text-xs leading-[16px] tracking-[0.24px]' // Figma Small 12/16, ls 0.24px
+            ? 'ui:bg-white ui:px-1 ui:text-xs ui:leading-[16px] ui:tracking-[0.24px]' // Figma Small 12/16, ls 0.24px
             // Resting label doubles as the placeholder → must match the input text (Figma Body Base 16,
             // `text-base`) at every `size`; a smaller size only changes height/padding, not text size.
-            : 'text-base leading-[23px] tracking-[0.00938em]',
+            : 'ui:text-base ui:leading-[23px] ui:tracking-[0.00938em]',
     )

@@ -236,7 +236,7 @@ describe('StyledFormControlLabel aligns the control with the first label line (A
 
     it('keeps a mixed small radio/checkbox list on one icon column and one label indent', async () => {
         const { container } = mount(
-            <div className='flex flex-col'>
+            <div className='ui:flex ui:flex-col'>
                 <StyledFormControlLabel label='Radio option' control={<StyledRadio dataTest='radio' size='small' value='a' />} />
                 <StyledFormControlLabel label='Checkbox option' control={<StyledCheckbox dataTest='checkbox' size='small' />} />
             </div>,

@@ -32,14 +32,14 @@ export function SelectionIndicator({
 }): JSX.Element {
     return (
         <div
-            className='flex shrink-0 items-center whitespace-nowrap'
+            className='ui:flex ui:shrink-0 ui:items-center ui:whitespace-nowrap'
             aria-live='polite'
             aria-atomic='true'
         >
             <StyledButton
                 dataTest='dynamic-toolbar-clear-selection'
                 variant='text'
-                className='min-w-0! px-1! font-semibold!'
+                className='ui:min-w-0! ui:px-1! ui:font-semibold!'
                 startIcon={onClearSelection ? <CloseIcon width={20} height={20} /> : undefined}
                 onClick={onClearSelection}
                 aria-label={translations.clearSelection}
@@ -62,7 +62,7 @@ export function SelectionRow({
     bulkActionsPlan: PlannedToolbarActions
 }): JSX.Element {
     return (
-        <div className='max-xs:flex-wrap max-xs:gap-y-2 flex w-full min-w-0 flex-nowrap items-center justify-between gap-3'>
+        <div className='ui:max-xs:flex-wrap ui:max-xs:gap-y-2 ui:flex ui:w-full ui:min-w-0 ui:flex-nowrap ui:items-center ui:justify-between ui:gap-3'>
             <SelectionIndicator
                 selectedCount={selectedCount}
                 onClearSelection={onClearSelection}
@@ -94,8 +94,8 @@ export function SearchSlot({
             className={cn(
                 expanded
                     ? // Utility row only: narrower than a phone the search takes its own line.
-                      'max-xs:basis-full min-w-0 flex-1'
-                    : 'w-40 shrink-0',
+                      'ui:max-xs:basis-full ui:min-w-0 ui:flex-1'
+                    : 'ui:w-40 ui:shrink-0',
             )}
         >
             {search}
@@ -117,13 +117,13 @@ export function FadeSlot({
     return (
         <div
             className={cn(
-                'overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200 ease-in-out',
-                visible ? 'max-w-[2000px] opacity-100' : 'pointer-events-none max-w-0 opacity-0',
-                flattenBelowXs && 'max-xs:contents',
+                'ui:overflow-hidden ui:whitespace-nowrap ui:transition-[max-width,opacity] ui:duration-200 ui:ease-in-out',
+                visible ? 'ui:max-w-[2000px] ui:opacity-100' : 'ui:pointer-events-none ui:max-w-0 ui:opacity-0',
+                flattenBelowXs && 'ui:max-xs:contents',
             )}
             aria-hidden={!visible}
         >
-            <div className={cn('inline-flex items-center gap-2', flattenBelowXs && 'max-xs:contents')}>{children}</div>
+            <div className={cn('ui:inline-flex ui:items-center ui:gap-2', flattenBelowXs && 'ui:max-xs:contents')}>{children}</div>
         </div>
     )
 }
@@ -136,8 +136,8 @@ export function TitleText({ title, measureRef }: { title: ToolbarSlot; measureRe
             <StyledWidgetTitle
                 ref={measureRef}
                 className={cn(
-                    'min-w-0! truncate',
-                    'max-xs:hyphens-auto max-xs:whitespace-normal max-xs:[overflow-wrap:anywhere]!',
+                    'ui:min-w-0! ui:truncate',
+                    'ui:max-xs:hyphens-auto ui:max-xs:whitespace-normal ui:max-xs:[overflow-wrap:anywhere]!',
                 )}
             >
                 {title}
@@ -149,8 +149,8 @@ export function TitleText({ title, measureRef }: { title: ToolbarSlot; measureRe
         <div
             ref={measureRef}
             className={cn(
-                'min-w-0 truncate',
-                'max-xs:hyphens-auto max-xs:whitespace-normal max-xs:[overflow-wrap:anywhere]!',
+                'ui:min-w-0 ui:truncate',
+                'ui:max-xs:hyphens-auto ui:max-xs:whitespace-normal ui:max-xs:[overflow-wrap:anywhere]!',
             )}
         >
             {title}
@@ -172,9 +172,9 @@ export function TitleBlock({
     }
 
     return (
-        <div className='max-w-full min-w-0'>
+        <div className='ui:max-w-full ui:min-w-0'>
             {title && <TitleText title={title} measureRef={titleMeasureRef} />}
-            {helperText && <div className='text-delta-700 mt-1 text-sm'>{helperText}</div>}
+            {helperText && <div className='ui:text-delta-700 ui:mt-1 ui:text-sm'>{helperText}</div>}
         </div>
     )
 }
@@ -220,7 +220,7 @@ export function UtilityCluster({
     /* Narrower than a phone, the utility row wraps button by button: the action groups give up their
      * nowrap wrappers, so an action that fits stays next to the filter and the next one wraps. */
     const flattenBelowXs = variant === 'utility-row'
-    const actionGroupClassName = flattenBelowXs ? 'max-xs:contents' : undefined
+    const actionGroupClassName = flattenBelowXs ? 'ui:max-xs:contents' : undefined
 
     if (!hasFilterOrSearch && !hasBeforeFilterActions && !hasAfterSearchActions && !hasBulkActions) {
         return null
@@ -239,7 +239,7 @@ export function UtilityCluster({
 
     const afterSearchBlock = hasAfterSearchActions ? (
         <FadeSlot visible={hasAfterSearchActions} flattenBelowXs={flattenBelowXs}>
-            <div className={cn('flex flex-nowrap items-center gap-2', actionGroupClassName)}>
+            <div className={cn('ui:flex ui:flex-nowrap ui:items-center ui:gap-2', actionGroupClassName)}>
                 <ToolbarActionGroup
                     plan={afterSearchActionsPlan}
                     className={actionGroupClassName}
@@ -260,10 +260,10 @@ export function UtilityCluster({
     return (
         <div
             className={cn(
-                'flex w-full min-w-0 flex-nowrap items-center gap-2',
-                align === 'end' ? 'justify-end' : 'justify-start',
+                'ui:flex ui:w-full ui:min-w-0 ui:flex-nowrap ui:items-center ui:gap-2',
+                align === 'end' ? 'ui:justify-end' : 'ui:justify-start',
                 // Narrower than a phone: search, filter and actions wrap, the search on its own line.
-                variant === 'utility-row' && 'max-xs:flex-wrap',
+                variant === 'utility-row' && 'ui:max-xs:flex-wrap',
             )}
         >
             {variant === 'inline-selection' && (

@@ -70,21 +70,21 @@ export const TEdward = () => {
     return (
         <div
             className={
-                'border-2 border-solid border-black rounded-lg pl-8 pr-6 pt-8 pb-4 flex flex-col gap-2 h-[800px]'
+                'ui:border-2 ui:border-solid ui:border-black ui:rounded-lg ui:pl-8 ui:pr-6 ui:pt-8 ui:pb-4 ui:flex ui:flex-col ui:gap-2 ui:h-[800px]'
             }
         >
             <input
                 value={globalFilter ?? ''}
                 onChange={(e) => setGlobalFilter(String(e.target.value))}
-                className='p-2 font-lg shadow border border-block max-w-[200px]'
+                className='ui:p-2 font-lg ui:shadow ui:border border-block ui:max-w-[200px]'
                 placeholder='Search'
             />
-            <div className={'w-full h-full min-h-0'}>
+            <div className={'ui:w-full ui:h-full ui:min-h-0'}>
                 <StyledTable<IFixedTest, IFixedTest>
                     stickyHeader={true}
                     tableInstanceRef={tableRef}
                     setData={(callback) => setData(callback(data))}
-                    className={'w-full h-full'}
+                    className={'ui:w-full ui:h-full'}
                     height={'100%'}
                     locale='en'
                     data={data}
@@ -112,8 +112,8 @@ export const TEdward = () => {
                     enableResizing={true}
                     paginationAlignLeft={true}
                     noRowsOverlay={
-                        <div className='flex h-full w-full items-center justify-center'>
-                            <div className='flex flex-col items-center'>No content</div>
+                        <div className='ui:flex ui:h-full ui:w-full ui:items-center ui:justify-center'>
+                            <div className='ui:flex ui:flex-col ui:items-center'>No content</div>
                         </div>
                     }
                     uniqueKey={'TableEdward'}
@@ -144,15 +144,15 @@ const useColumns = () => {
                 // enableResizing: true,
                 accessorFn: (row: IFixedTest) => row.text,
                 id,
-                header: () => <div className={`${id === 'col2' ? 'pl-4' : ''} truncate`}>{headerText}</div>,
+                header: () => <div className={`${id === 'col2' ? 'ui:pl-4' : ''} ui:truncate`}>{headerText}</div>,
                 pinnedHeaderText: headerText,
                 cell: (info) => {
                     return (
-                        <div className={`flex items-start gap-[2px] ${id === 'col2' ? 'pl-4' : ''}`}>
-                            <div className='py-[12px]'>{info.row.original.text}</div>
+                        <div className={`ui:flex ui:items-start ui:gap-[2px] ${id === 'col2' ? 'ui:pl-4' : ''}`}>
+                            <div className='ui:py-[12px]'>{info.row.original.text}</div>
                             {id === 'col1' && (
                                 // if you want Checkbox to be visible -> Use <p> instead of <div>
-                                <div className='mt-1'>
+                                <div className='ui:mt-1'>
                                     <StyledCheckbox dataTest='test' aria-label={`Select row ${info.row.index + 1}`} disabled={true} />
                                 </div>
                             )}
@@ -184,9 +184,9 @@ const useColumns = () => {
 
 const getFooter = (table: Table<IFixedTest>, tableRef: React.RefObject<Table<IFixedTest> | null>) => {
     return (
-        <div className='uppercase w-full justify-end font-semibold text-gama-500 mr-2 flex gap-4 items-center'>
+        <div className='ui:uppercase ui:w-full ui:justify-end ui:font-semibold ui:text-gama-500 ui:mr-2 ui:flex ui:gap-4 ui:items-center'>
             <StyledButton
-                className='self-end uppercase'
+                className='ui:self-end ui:uppercase'
                 variant='text'
                 dataTest='toggle-selection-tableV3'
                 onClick={() =>

@@ -16,6 +16,6 @@ export interface IStyledEmptyValue {
 export const StyledEmptyValue: React.FC<IStyledEmptyValue> = ({ label, locale = 'en' }) => (
     <>
         <span aria-hidden='true'>—</span>
-        <span className='sr-only'>{label ?? EMPTY_VALUE_LABEL[locale] ?? EMPTY_VALUE_LABEL.en}</span>
+        <span className='ui:sr-only'>{label ?? EMPTY_VALUE_LABEL[locale] ?? EMPTY_VALUE_LABEL.en}</span>
     </>
 )

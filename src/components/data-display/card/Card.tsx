@@ -32,13 +32,13 @@ const UnreadMarker = ({ unread, labels, id, dataTest }: UnreadMarkerProps): JSX.
     // The description reads a hidden normal-case copy: Chrome exposes CSS `uppercase` in the
     // accessible text, and screen readers may spell out "ULEST" (CARD-10).
     return (
-        <span className='inline-flex items-center gap-1'>
+        <span className='ui:inline-flex ui:items-center ui:gap-1'>
             <StyledBadge dataTest={`${dataTest}-unread`} variant='dot' purpose='unread' aria-hidden='true' />
             <span id={id} hidden>
                 {labels.unread}
             </span>
             {isLabelVisible && (
-                <span aria-hidden='true' className='text-gama-600 text-[0.6875rem] leading-3 font-semibold tracking-[0.034375rem] uppercase'>
+                <span aria-hidden='true' className='ui:text-gama-600 ui:text-[0.6875rem] ui:leading-3 ui:font-semibold ui:tracking-[0.034375rem] ui:uppercase'>
                     {labels.unread}
                 </span>
             )}
@@ -63,11 +63,11 @@ const CardHeaderTopRow = ({ checkbox, unread, tags, menu, titleText, labels, unr
     // A checkbox or ⋮ brings its own 40 × 40 hit area; the unread marker and tags alone get the
     // body's inset instead (Figma "Top": 12 px start, 8 px top, 4 px bottom).
     return (
-        <div className={cn('flex flex-wrap items-center gap-2', !checkbox && 'pl-3', !checkbox && !menu && 'pt-2 pb-1')}>
+        <div className={cn('ui:flex ui:flex-wrap ui:items-center ui:gap-2', !checkbox && 'ui:pl-3', !checkbox && !menu && 'ui:pt-2 ui:pb-1')}>
             {checkbox && <CardCheckboxControl checkbox={checkbox} titleText={titleText} labels={labels} dataTest={dataTest} />}
             {unread && <UnreadMarker unread={unread} labels={labels} id={unreadId} dataTest={dataTest} />}
             {Boolean(tags?.length) && (
-                <span className={cn('inline-flex flex-wrap gap-2', Boolean(checkbox ?? unread) && 'pl-1')}>
+                <span className={cn('ui:inline-flex ui:flex-wrap ui:gap-2', Boolean(checkbox ?? unread) && 'ui:pl-1')}>
                     {tags?.map((tag, index) => (
                         // Tags are a fixed, ordered set; a string may repeat, so the index is the key.
                         <Fragment key={index}>{typeof tag === 'string' ? <CardTag>{tag}</CardTag> : tag}</Fragment>
@@ -92,14 +92,14 @@ const CardHeaderTypeRow = ({ type, status, overdue, ids, hasTopRow, isDisabled }
     if (!type && !status && !overdue) return null
 
     return (
-        <div className={cn('flex flex-wrap items-start justify-between gap-x-4 gap-y-2', !hasTopRow && 'pt-2')}>
+        <div className={cn('ui:flex ui:flex-wrap ui:items-start ui:justify-between ui:gap-x-4 ui:gap-y-2', !hasTopRow && 'ui:pt-2')}>
             {type && (
                 <span
                     id={ids.type}
                     className={cn(
-                        'inline-flex min-w-0 items-center wrap-anywhere',
-                        type.size === 'body' ? 'gap-1 text-base leading-6' : 'gap-[3px] text-sm leading-5',
-                        overdue && 'text-warning-800',
+                        'ui:inline-flex ui:min-w-0 ui:items-center ui:wrap-anywhere',
+                        type.size === 'body' ? 'ui:gap-1 ui:text-base ui:leading-6' : 'ui:gap-[3px] ui:text-sm ui:leading-5',
+                        overdue && 'ui:text-warning-800',
                     )}
                     style={{ color: overdue ? undefined : type.color }}
                 >
@@ -107,14 +107,14 @@ const CardHeaderTypeRow = ({ type, status, overdue, ids, hasTopRow, isDisabled }
                         <span
                             aria-hidden='true'
                             className={cn(
-                                'inline-flex items-center justify-center',
-                                type.size === 'body' ? 'size-5 [&>svg]:size-5' : 'size-4 [&>svg]:size-4',
+                                'ui:inline-flex ui:items-center ui:justify-center',
+                                type.size === 'body' ? 'ui:size-5 ui:[&>svg]:size-5' : 'ui:size-4 ui:[&>svg]:size-4',
                             )}
                         >
                             {type.icon}
                         </span>
                     )}
-                    <span data-card-type-label='' className='min-w-0'>
+                    <span data-card-type-label='' className='ui:min-w-0'>
                         {type.label}
                     </span>
                 </span>
@@ -122,20 +122,20 @@ const CardHeaderTypeRow = ({ type, status, overdue, ids, hasTopRow, isDisabled }
             <span
                 id={ids.status}
                 className={cn(
-                    'ml-auto inline-flex min-w-0 flex-wrap items-center justify-end gap-x-2 text-right text-sm leading-5 wrap-anywhere',
-                    isDisabled ? 'text-delta-600' : 'text-delta-700',
+                    'ui:ml-auto ui:inline-flex ui:min-w-0 ui:flex-wrap ui:items-center ui:justify-end ui:gap-x-2 ui:text-right ui:text-sm ui:leading-5 ui:wrap-anywhere',
+                    isDisabled ? 'ui:text-delta-600' : 'ui:text-delta-700',
                 )}
             >
                 {status && (
-                    <span className='inline-flex min-w-0 items-center gap-2'>
+                    <span className='ui:inline-flex ui:min-w-0 ui:items-center ui:gap-2'>
                         {status.label}
-                        {status.squareColor && <span aria-hidden='true' className='size-3 shrink-0 rounded-sm' style={{ backgroundColor: status.squareColor }} />}
+                        {status.squareColor && <span aria-hidden='true' className='ui:size-3 ui:shrink-0 ui:rounded-sm' style={{ backgroundColor: status.squareColor }} />}
                     </span>
                 )}
                 {overdue && (
-                    <span className='text-warning-700 inline-flex min-w-0 items-center gap-2'>
+                    <span className='ui:text-warning-700 ui:inline-flex ui:min-w-0 ui:items-center ui:gap-2'>
                         {overdue.label}
-                        <WarningAmberOutlineIcon aria-hidden='true' className='size-5 shrink-0' />
+                        <WarningAmberOutlineIcon aria-hidden='true' className='ui:size-5 ui:shrink-0' />
                     </span>
                 )}
             </span>
@@ -162,23 +162,23 @@ interface CardTitleProps {
 
 // One line uses `text-overflow`, which cuts at the edge, so the chevron sits right after the
 // ellipsis; `line-clamp` cuts after the last whole word and leaves a gap before it (CARD-4, CARD-8).
-const CLAMP_CLASS = { 1: 'min-w-0 truncate', 2: 'line-clamp-2 [overflow-wrap:anywhere]' } as const
+const CLAMP_CLASS = { 1: 'ui:min-w-0 ui:truncate', 2: 'ui:line-clamp-2 ui:[overflow-wrap:anywhere]' } as const
 
 /**
  * The title chevron sits inline after the last word and wraps with it, joined by a word joiner (CARD-4).
  * Under a clamp it moves beside the clamped text, so the cut never hides it.
  */
 const TitleChevron = (): JSX.Element => (
-    <span aria-hidden='true' data-card-chevron='' className='inline-block align-top whitespace-nowrap'>
+    <span aria-hidden='true' data-card-chevron='' className='ui:inline-block ui:align-top ui:whitespace-nowrap'>
         {'⁠'}
-        <ChevronRightIcon className='-my-px inline-block size-6 align-top' />
+        <ChevronRightIcon className='ui:-my-px ui:inline-block ui:size-6 ui:align-top' />
     </span>
 )
 
 const TitleText = ({ title, titleId, titleClamp, titleChevron }: Pick<CardTitleProps, 'title' | 'titleId' | 'titleClamp' | 'titleChevron'>): JSX.Element => {
     if (titleClamp) {
         return (
-            <span className='inline-flex max-w-full items-start'>
+            <span className='ui:inline-flex ui:max-w-full ui:items-start'>
                 <span id={titleId} className={CLAMP_CLASS[titleClamp]}>
                     {title}
                 </span>
@@ -189,7 +189,7 @@ const TitleText = ({ title, titleId, titleClamp, titleChevron }: Pick<CardTitleP
 
     return (
         <>
-            <span id={titleId} className='wrap-anywhere'>
+            <span id={titleId} className='ui:wrap-anywhere'>
                 {title}
             </span>
             {titleChevron && <TitleChevron />}
@@ -206,7 +206,7 @@ const TitleText = ({ title, titleId, titleClamp, titleChevron }: Pick<CardTitleP
  */
 const CardTitle = ({ level, model, open, labelledBy, describedBy, selected, disabled, className, ...text }: CardTitleProps): JSX.Element => {
     const Heading = `h${level}` as const
-    const headingClass = cn('text-delta-800 m-0 min-w-0 text-base leading-6 font-semibold', className)
+    const headingClass = cn('ui:text-delta-800 ui:m-0 ui:min-w-0 ui:text-base ui:leading-6 ui:font-semibold', className)
 
     if (model === 'static' || !open) {
         return (
@@ -275,7 +275,7 @@ interface CardFooterProps {
     className?: string
 }
 
-const CUE_CLASS = 'inline-flex items-center pb-2 text-base font-semibold leading-6'
+const CUE_CLASS = 'ui:inline-flex ui:items-center ui:pb-2 ui:text-base ui:font-semibold ui:leading-6'
 
 /**
  * Call-to-action label, shown when the app passes one (any product), its content passed by the app: not a
@@ -290,8 +290,8 @@ const OpenCue = ({ ctaContent, ctaId, selected, overdue, labels }: Omit<CardFoot
         // gama-500 as Figma draws it, like the CTA it replaces: about 4.4:1 on the selected tint, the
         // same accepted Q14 risk as the CTA on hover and selected (user decision, 2026-11-02).
         return (
-            <span aria-hidden='true' data-card-viewing-now='' className={cn(CUE_CLASS, 'gap-1 pr-3', overdue ? 'text-warning-800' : 'text-gama-500')}>
-                <VisibilityOutlineIcon className='size-6' />
+            <span aria-hidden='true' data-card-viewing-now='' className={cn(CUE_CLASS, 'ui:gap-1 ui:pr-3', overdue ? 'ui:text-warning-800' : 'ui:text-gama-500')}>
+                <VisibilityOutlineIcon className='ui:size-6' />
                 {labels.viewingNow}
             </span>
         )
@@ -300,7 +300,7 @@ const OpenCue = ({ ctaContent, ctaId, selected, overdue, labels }: Omit<CardFoot
     if (ctaContent === undefined) return null
 
     return (
-        <span id={ctaId} aria-hidden='true' className={cn(CUE_CLASS, 'pr-1', overdue ? 'text-warning-800' : 'text-gama-500')}>
+        <span id={ctaId} aria-hidden='true' className={cn(CUE_CLASS, 'ui:pr-1', overdue ? 'ui:text-warning-800' : 'ui:text-gama-500')}>
             {ctaContent}
         </span>
     )
@@ -314,9 +314,9 @@ const CardFooter = ({ footerAction, ctaAction, className, ...cue }: CardFooterPr
     return (
         // `mt-auto`: in a row of equally tall cards (CardList grid) the footer stays at the bottom.
         // `items-end`: the CTA's 8px bottom padding then puts its text on the line of a 40px button's text.
-        <div className={cn('mt-auto flex flex-wrap items-end gap-x-4 pl-3', className)}>
-            {footerAction && <CardControl className='gap-x-4'>{footerAction}</CardControl>}
-            <div className='ml-auto flex flex-wrap items-end justify-end gap-x-4'>
+        <div className={cn('ui:mt-auto ui:flex ui:flex-wrap ui:items-end ui:gap-x-4 ui:pl-3', className)}>
+            {footerAction && <CardControl className='ui:gap-x-4'>{footerAction}</CardControl>}
+            <div className='ui:ml-auto ui:flex ui:flex-wrap ui:items-end ui:justify-end ui:gap-x-4'>
                 {ctaAction && !cue.selected ? <CardControl>{ctaAction}</CardControl> : <OpenCue {...cue} />}
             </div>
         </div>
@@ -457,11 +457,11 @@ export const Card = (props: CardProps): JSX.Element => {
                         dataTest={dataTest}
                     />
                 )}
-                <div className={cn('flex flex-col gap-2 px-3 py-1', props.classes?.body)}>
+                <div className={cn('ui:flex ui:flex-col ui:gap-2 ui:px-3 ui:py-1', props.classes?.body)}>
                     <CardHeaderTypeRow type={props.type} status={props.status} overdue={overdue} ids={ids} hasTopRow={hasTopRow} isDisabled={isDisabled} />
-                    <div className='flex flex-wrap items-start gap-2'>
-                        <div className='flex min-w-[min(12rem,100%)] flex-[1_1_12rem] flex-col'>
-                            <div data-card-title-row='' className='flex items-start gap-1'>
+                    <div className='ui:flex ui:flex-wrap ui:items-start ui:gap-2'>
+                        <div className='ui:flex ui:min-w-[min(12rem,100%)] ui:flex-[1_1_12rem] ui:flex-col'>
+                            <div data-card-title-row='' className='ui:flex ui:items-start ui:gap-1'>
                                 <CardTitle
                                     title={title}
                                     level={headingLevel}
@@ -478,10 +478,10 @@ export const Card = (props: CardProps): JSX.Element => {
                                 />
                             </div>
                             {props.subtitle && (
-                                <div className='text-delta-700 text-base leading-6 wrap-anywhere'>{props.subtitle}</div>
+                                <div className='ui:text-delta-700 ui:text-base ui:leading-6 ui:wrap-anywhere'>{props.subtitle}</div>
                             )}
                         </div>
-                        {props.media && <div className='shrink-0'>{props.media}</div>}
+                        {props.media && <div className='ui:shrink-0'>{props.media}</div>}
                     </div>
                     {props.children}
                 </div>

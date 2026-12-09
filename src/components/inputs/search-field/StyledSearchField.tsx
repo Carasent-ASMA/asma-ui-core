@@ -30,7 +30,7 @@ export const StyledSearchField: FC<StyledSearchFieldProps> = ({
     const placeholderText = typeof label === 'string' ? label : undefined
 
     return (
-        <div className='relative w-full'>
+        <div className='ui:relative ui:w-full'>
             <StyledInputField
                 size='small'
                 variant='outlined'
@@ -80,11 +80,11 @@ export const StyledSearchField: FC<StyledSearchFieldProps> = ({
                                     // a 44px overlay on this 24px button would extend back over the
                                     // input text and steal taps meant to place the caret.
                                     'asma-pressable',
-                                    'bg-delta-50 cursor-pointer rounded-full border-0',
-                                    'flex items-center justify-center',
-                                    'transform-gpu transition-all duration-300 ease-in-out',
-                                    value ? 'scale-100 opacity-100' : 'pointer-events-none scale-75 opacity-0',
-                                    props.readOnly && 'translate-x-[-6.5px]',
+                                    'ui:bg-delta-50 ui:cursor-pointer ui:rounded-full ui:border-0',
+                                    'ui:flex ui:items-center ui:justify-center',
+                                    'ui:transform-gpu ui:transition-all ui:duration-300 ui:ease-in-out',
+                                    value ? 'ui:scale-100 ui:opacity-100' : 'ui:pointer-events-none ui:scale-75 ui:opacity-0',
+                                    props.readOnly && 'ui:translate-x-[-6.5px]',
                                 )}
                                 style={{
                                     width: 24,
@@ -101,17 +101,17 @@ export const StyledSearchField: FC<StyledSearchFieldProps> = ({
                                     width={20}
                                     height={20}
                                     color='var(--colors-delta-700)'
-                                    className='pointer-events-none'
+                                    className='ui:pointer-events-none'
                                 />
                             </button>
                         ) : null,
                         startAdornment: !hasInteraction ? (
-                            <span data-testid='styled-search-icon' className='flex items-center'>
+                            <span data-testid='styled-search-icon' className='ui:flex ui:items-center'>
                                 <SearchIcon
                                     width={24}
                                     height={24}
                                     color='var(--colors-delta-700)'
-                                    className='pointer-events-none'
+                                    className='ui:pointer-events-none'
                                 />
                             </span>
                         ) : undefined,
@@ -120,7 +120,7 @@ export const StyledSearchField: FC<StyledSearchFieldProps> = ({
                 }}
                 {...props}
                 // Narrower than a phone: never wider than its container (the width is a fixed 160px by default).
-                className={cn('max-xs:max-w-full', props.className)}
+                className={cn('ui:max-xs:max-w-full', props.className)}
                 sx={{
                     width: props.fullWidth ? '100%' : 'var(--dynamic-toolbar-search-width, 160px)',
                     // Toolbars are outside the form column (pattern §11 Q7), so the Full cap does not apply.

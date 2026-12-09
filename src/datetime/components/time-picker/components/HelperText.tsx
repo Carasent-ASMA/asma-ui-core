@@ -46,13 +46,13 @@ export const HelperText: React.FC<{
               : helperText
 
     return (
-        <span className='flex min-w-0 items-start gap-1'>
-            <span className={cn('flex', 'transform-gpu transition-all duration-300 ease-in-out')}>
+        <span className='ui:flex ui:min-w-0 ui:items-start ui:gap-1'>
+            <span className={cn('ui:flex', 'ui:transform-gpu ui:transition-all ui:duration-300 ui:ease-in-out')}>
                 {hasError && <OutlineErrorRounded width={20} height={20} color='var(--colors-error-500)' />}
             </span>
 
             <span
-                className='min-w-0 flex-1 truncate pt-[2px] text-left leading-4'
+                className='ui:min-w-0 ui:flex-1 ui:truncate ui:pt-[2px] ui:text-left ui:leading-4'
                 title={typeof text === 'string' ? text : undefined}
                 style={{
                     fontFamily: 'roboto, sans-serif',

@@ -21,13 +21,13 @@ export function getRowActions(row: Row<Person>): RowAction[] {
         },
         {
             label: 'Action 3',
-            className: 'text-error-700',
+            className: 'ui:text-error-700',
             onClick: () => console.info('click'),
         },
         {
             label: 'Hidden action',
             hide: true,
-            className: 'text-gama-700',
+            className: 'ui:text-gama-700',
             onClick: () => console.info('click'),
         },
     ]

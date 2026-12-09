@@ -17,9 +17,9 @@ export interface StyledTitleChevronProps {
 }
 
 const SIZE_TEXT: Record<NonNullable<StyledTitleChevronProps['size']>, string> = {
-    base: 'text-sm',
-    medium: 'text-base',
-    subtitle: 'text-xl',
+    base: 'ui:text-sm',
+    medium: 'ui:text-base',
+    subtitle: 'ui:text-xl',
 }
 
 const SIZE_ICON: Record<NonNullable<StyledTitleChevronProps['size']>, number> = {
@@ -52,10 +52,10 @@ export const StyledTitleChevron: React.FC<StyledTitleChevronProps> = ({
         data-testid={dataTest}
         onClick={onClick}
         className={cn(
-            'group flex min-h-11 w-full cursor-pointer items-center rounded-[4px] border-0 bg-transparent p-0 text-left',
-            'text-delta-800 font-semibold transition-colors duration-300',
+            'ui:group ui:flex ui:min-h-11 ui:w-full ui:cursor-pointer ui:items-center ui:rounded-[4px] ui:border-0 ui:bg-transparent ui:p-0 ui:text-left',
+            'ui:text-delta-800 ui:font-semibold ui:transition-colors ui:duration-300',
             SIZE_TEXT[size],
-            'hover:text-gama-500 active:text-gama-600 outline-none',
+            'ui:hover:text-gama-500 ui:active:text-gama-600 ui:outline-none',
             // ASMA-8220 (TB-14): designed `active:` colour above → touch-ready. Already `min-h-11`
             // (44px), so no `asma-touch-target` — that rule is an override, not a floor.
             'asma-touch-ready',
@@ -67,15 +67,15 @@ export const StyledTitleChevron: React.FC<StyledTitleChevronProps> = ({
             negative margin, so the rest geometry is unchanged. */}
         <span
             className={cn(
-                'flex max-w-[calc(100%+14px)] min-w-0 items-center rounded-[4px] border-[3px] border-solid border-transparent',
-                'mx-[-7px] my-[-5px] px-1 py-0.5',
-                'group-focus-visible:border-focus-ring',
+                'ui:flex ui:max-w-[calc(100%+14px)] ui:min-w-0 ui:items-center ui:rounded-[4px] ui:border-[3px] ui:border-solid ui:border-transparent',
+                'ui:mx-[-7px] ui:my-[-5px] ui:px-1 ui:py-0.5',
+                'ui:group-focus-visible:border-focus-ring',
             )}
         >
             <span
                 className={cn(
-                    'min-w-0 truncate',
-                    'max-xs:hyphens-auto max-xs:whitespace-normal max-xs:[overflow-wrap:anywhere]!',
+                    'ui:min-w-0 ui:truncate',
+                    'ui:max-xs:hyphens-auto ui:max-xs:whitespace-normal ui:max-xs:[overflow-wrap:anywhere]!',
                 )}
             >
                 {children}
@@ -84,7 +84,7 @@ export const StyledTitleChevron: React.FC<StyledTitleChevronProps> = ({
                 width={SIZE_ICON[size]}
                 height={SIZE_ICON[size]}
                 aria-hidden
-                className='shrink-0 transition-transform duration-300 group-hover:translate-x-1'
+                className='ui:shrink-0 ui:transition-transform ui:duration-300 ui:group-hover:translate-x-1'
             />
         </span>
     </button>

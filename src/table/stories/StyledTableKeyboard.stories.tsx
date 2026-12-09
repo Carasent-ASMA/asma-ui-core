@@ -64,7 +64,7 @@ const wideColumns: ColumnDef<Report>[] = Array.from({ length: 30 }, (_, index) =
 
 /** Every story frames its table with a button before and after it, to Tab into and out of. */
 const betweenButtons: Decorator = (Story) => (
-    <div className='flex w-[860px] flex-col items-start gap-3'>
+    <div className='ui:flex ui:w-[860px] ui:flex-col ui:items-start ui:gap-3'>
         <button type='button'>Before the table</button>
         <Story />
         <button type='button'>After the table</button>
@@ -192,7 +192,7 @@ export const SubRows: Story = {
             customSubRowData={new Map(templates.map((template) => [template.id, sentFrom(template)]))}
             renderSubRows={({ rows, row }) => (
                 <tr>
-                    <td colSpan={6} className='p-0'>
+                    <td colSpan={6} className='ui:p-0'>
                         <StyledTable<SentQuestionnaire>
                             columns={sentColumns}
                             data={rows}

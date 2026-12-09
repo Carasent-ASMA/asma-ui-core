@@ -9,7 +9,7 @@ describe('VirtualizedList keyboard contract', () => {
     it('puts the scroll container in the tab order (2.1.1)', async () => {
         const { container } = mount(
             <VirtualizedList
-                className='h-10 overflow-y-auto'
+                className='ui:h-10 ui:overflow-y-auto'
                 dataTest='virtualized-list'
                 getItemKey={(item) => item}
                 items={['First', 'Second']}

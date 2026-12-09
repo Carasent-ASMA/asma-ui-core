@@ -766,8 +766,8 @@ const useMarkedOptionRows = (expected: number): void =>
 const PressedOptionRowsExample: FC = () => {
     useMarkedOptionRows(PRESSED_SINGLE.length + PRESSED_MULTIPLE.length)
     return (
-        <div className='flex min-h-[340px] items-start gap-10'>
-            <div className='w-60'>
+        <div className='ui:flex ui:min-h-[340px] ui:items-start ui:gap-10'>
+            <div className='ui:w-60'>
                 <StyledSelectAutocomplete<string, false, false, false>
                     dataTest='pressed-single'
                     open
@@ -777,7 +777,7 @@ const PressedOptionRowsExample: FC = () => {
                     renderInput={namedInput('Single select')}
                 />
             </div>
-            <div className='w-60'>
+            <div className='ui:w-60'>
                 <StyledSelectAutocomplete<string, true, false, false>
                     dataTest='pressed-multiple'
                     open

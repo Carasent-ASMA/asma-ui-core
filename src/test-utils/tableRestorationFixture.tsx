@@ -22,7 +22,7 @@ export const RestorationTable = ({
             data={loading ? [] : data.filter((row) => row.name.includes(search))}
             loading={loading}
             height='100%'
-            tableClassName='flex-1 overflow-auto'
+            tableClassName='ui:flex-1 ui:overflow-auto'
             stickyHeader
             stickyFooter={stickyFooter}
             pageSize={40}

@@ -34,7 +34,7 @@ const QUESTION = 'Which statement fits your week best?'
 const Controlled = (props: StyledEmojiChoiceProps): JSX.Element => {
     const [value, setValue] = useState(props.value)
     return (
-        <div className='w-[632px] p-4'>
+        <div className='ui:w-[632px] ui:p-4'>
             <StyledEmojiChoice
                 {...props}
                 value={value}
@@ -116,7 +116,7 @@ export const Narrow: Story = {
         const NarrowControlled = (): JSX.Element => {
             const [value, setValue] = useState(args.value)
             return (
-                <div className='w-[160px] p-4'>
+                <div className='ui:w-[160px] ui:p-4'>
                     <StyledEmojiChoice {...args} value={value} onValueChange={(next) => setValue(next)} />
                 </div>
             )

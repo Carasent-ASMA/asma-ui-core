@@ -11,8 +11,8 @@ const LONG_LABEL =
     'Show/hide transition: ~300–400 ms slide and fade, matching the recommended duration for a partially persistent header.'
 
 /** Mirrors the ASMA-8787 chips-view consumer override: let the label block-wrap inside a fixed width. */
-const DESKTOP_WRAP_LABEL_CLASSES = 'block whitespace-normal break-words overflow-visible'
-const DESKTOP_WRAP_CHIP_CLASSES = 'h-full min-h-[32px] w-[200px]'
+const DESKTOP_WRAP_LABEL_CLASSES = 'ui:block ui:whitespace-normal ui:break-words ui:overflow-visible'
+const DESKTOP_WRAP_CHIP_CLASSES = 'ui:h-full ui:min-h-[32px] ui:w-[200px]'
 
 const linesOf = (element: Element): DOMRect[] => {
     const range = document.createRange()

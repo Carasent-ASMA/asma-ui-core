@@ -24,14 +24,14 @@ export const HelperRow = forwardRef<HTMLDivElement, HelperRowProps>(
             id={id}
             role={role}
             className={cn(
-                'flex min-h-[24px] gap-1 pt-1 text-sm leading-5 tracking-[0.03333em]',
-                error ? 'text-error-500' : 'text-delta-600',
+                'ui:flex ui:min-h-[24px] ui:gap-1 ui:pt-1 ui:text-sm ui:leading-5 ui:tracking-[0.03333em]',
+                error ? 'ui:text-error-500' : 'ui:text-delta-600',
                 className,
             )}
             style={style}
         >
-            {error && !hideErrorIcon && <ErrorOutlineIcon width={20} height={20} className='min-w-5 shrink-0' />}
-            <span className='min-w-0'>{message}</span>
+            {error && !hideErrorIcon && <ErrorOutlineIcon width={20} height={20} className='ui:min-w-5 ui:shrink-0' />}
+            <span className='ui:min-w-0'>{message}</span>
         </div>
     ),
 )

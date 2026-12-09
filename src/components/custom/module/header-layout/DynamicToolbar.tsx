@@ -306,7 +306,7 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
     const searchMeasureRef = register(KEY_SEARCH)
 
     const filterSlot = filter != null ? (
-        <span ref={register(filterKey(filterIconOnly))} className='inline-flex shrink-0 items-center'>
+        <span ref={register(filterKey(filterIconOnly))} className='ui:inline-flex ui:shrink-0 ui:items-center'>
             {filter}
         </span>
     ) : undefined
@@ -347,7 +347,7 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
                 data-has-helper={helperText ? 'true' : 'false'}
                 data-filter-icon-only={filterIconOnly ? 'true' : 'false'}
                 data-trailing-icon-only={trailingIconOnly ? 'true' : 'false'}
-                className={cn('relative flex w-full flex-col gap-2', className)}
+                className={cn('ui:relative ui:flex ui:w-full ui:flex-col ui:gap-2', className)}
                 style={style}
             >
                 {measurementStrip}
@@ -380,11 +380,11 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
     if (layoutMode === 'selection-split') {
         return toolbarShell(
             <>
-                <div className='flex w-full min-w-0 flex-nowrap items-center justify-between gap-3'>
-                    <div className='min-w-0 flex-1 overflow-hidden'>
+                <div className='ui:flex ui:w-full ui:min-w-0 ui:flex-nowrap ui:items-center ui:justify-between ui:gap-3'>
+                    <div className='ui:min-w-0 ui:flex-1 ui:overflow-hidden'>
                         <TitleBlock title={title} helperText={helperText} titleMeasureRef={titleMeasureRef} />
                     </div>
-                    <div className='flex shrink-0 flex-nowrap items-center gap-2'>
+                    <div className='ui:flex ui:shrink-0 ui:flex-nowrap ui:items-center ui:gap-2'>
                         {filterSlot}
                         {search != null && <SearchSlot search={search} measureRef={searchMeasureRef} />}
                     </div>
@@ -396,9 +396,9 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
     }
 
     return toolbarShell(
-        <div className='flex w-full min-w-0 flex-col gap-1'>
-            <div className='flex w-full min-w-0 flex-nowrap items-center gap-3'>
-                <div className='flex min-w-0 flex-1 items-center gap-3'>
+        <div className='ui:flex ui:w-full ui:min-w-0 ui:flex-col ui:gap-1'>
+            <div className='ui:flex ui:w-full ui:min-w-0 ui:flex-nowrap ui:items-center ui:gap-3'>
+                <div className='ui:flex ui:min-w-0 ui:flex-1 ui:items-center ui:gap-3'>
                     {title && <TitleText title={title} measureRef={titleMeasureRef} />}
                     {isSelectionMode && (
                         <SelectionIndicator
@@ -408,7 +408,7 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
                         />
                     )}
                 </div>
-                <div className='min-w-0 shrink-0'>
+                <div className='ui:min-w-0 ui:shrink-0'>
                     <UtilityCluster
                         variant={isSelectionMode ? 'inline-selection' : 'inline-normal'}
                         beforeFilterActionsPlan={beforeFilterActionsPlan}
@@ -423,7 +423,7 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
                     />
                 </div>
             </div>
-            {helperText && <div className='text-delta-700 text-sm'>{helperText}</div>}
+            {helperText && <div className='ui:text-delta-700 ui:text-sm'>{helperText}</div>}
         </div>,
         'inline',
     )

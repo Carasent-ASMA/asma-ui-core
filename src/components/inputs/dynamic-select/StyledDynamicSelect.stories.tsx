@@ -120,23 +120,23 @@ function SelectFrame(props: {
     const [noOptionsText, setNoOptionsText] = useState(initialNoOptionsText)
 
     const renderLabel = (option: Option) => (
-        <div className='flex flex-col'>
-            <span className='font-semibold'>{option.name}</span>
-            <span className='text-sm opacity-70'>Description</span>
+        <div className='ui:flex ui:flex-col'>
+            <span className='ui:font-semibold'>{option.name}</span>
+            <span className='ui:text-sm ui:opacity-70'>Description</span>
         </div>
     )
 
     return (
-        <div className='grid min-h-screen gap-6 p-6 lg:grid-cols-[1fr_320px]'>
-            <section className='rounded-2xl border border-delta-200 bg-white p-4 shadow-sm'>
-                <div className='mb-4'>
-                    <h2 className='text-lg font-semibold text-delta-900'>{title}</h2>
-                    <p className='text-sm text-delta-600'>
+        <div className='ui:grid ui:min-h-screen ui:gap-6 ui:p-6 ui:lg:grid-cols-[1fr_320px]'>
+            <section className='ui:rounded-2xl ui:border ui:border-delta-200 ui:bg-white ui:p-4 ui:shadow-sm'>
+                <div className='ui:mb-4'>
+                    <h2 className='ui:text-lg ui:font-semibold ui:text-delta-900'>{title}</h2>
+                    <p className='ui:text-sm ui:text-delta-600'>
                         {multiple ? 'Multiple selection' : 'Single selection'} · {options.length} options
                     </p>
                 </div>
 
-                <div className='max-w-xl'>
+                <div className='ui:max-w-xl'>
                     {multiple ? (
                         <StyledDynamicSelect<Option>
                             dataTest='styled-dynamic-select'
@@ -185,13 +185,13 @@ function SelectFrame(props: {
                 </div>
             </section>
 
-            <aside className='rounded-2xl border border-delta-200 bg-delta-50 p-4 shadow-sm'>
-                <StyledFormLabel title='Extras' className='mb-3 flex items-center' />
+            <aside className='ui:rounded-2xl ui:border ui:border-delta-200 ui:bg-delta-50 ui:p-4 ui:shadow-sm'>
+                <StyledFormLabel title='Extras' className='ui:mb-3 ui:flex ui:items-center' />
 
-                <div className='flex flex-col gap-3'>
+                <div className='ui:flex ui:flex-col ui:gap-3'>
                     <StyledFormControlLabel
                         label='Override render label'
-                        className='w-fit'
+                        className='ui:w-fit'
                         control={
                             <StyledSwitch
                                 dataTest='override-render-label-switch'
@@ -201,7 +201,7 @@ function SelectFrame(props: {
                         }
                     />
 
-                    <div className='space-y-2'>
+                    <div className='ui:space-y-2'>
                         <StyledFormLabel title='Helper text' />
                         <StyledInputField
                             dataTest='helper-text-input'
@@ -212,7 +212,7 @@ function SelectFrame(props: {
                         />
                     </div>
 
-                    <div className='space-y-2'>
+                    <div className='ui:space-y-2'>
                         <StyledFormLabel title='No options text' />
                         <StyledInputField
                             dataTest='no-options-text-input'
@@ -252,19 +252,19 @@ function PlaygroundFrame() {
     )
 
     const renderLabel = (option: Option) => (
-        <div className='flex flex-col'>
-            <span className='font-semibold'>{option.name}</span>
-            <span className='text-sm opacity-70'>Description</span>
+        <div className='ui:flex ui:flex-col'>
+            <span className='ui:font-semibold'>{option.name}</span>
+            <span className='ui:text-sm ui:opacity-70'>Description</span>
         </div>
     )
 
     return (
-        <div className='grid min-h-screen gap-6 p-6 lg:grid-cols-[1fr_320px]'>
-            <section className='rounded-2xl border border-delta-200 bg-white p-4 shadow-sm'>
-                <div className='mb-4 flex items-center justify-between gap-4'>
+        <div className='ui:grid ui:min-h-screen ui:gap-6 ui:p-6 ui:lg:grid-cols-[1fr_320px]'>
+            <section className='ui:rounded-2xl ui:border ui:border-delta-200 ui:bg-white ui:p-4 ui:shadow-sm'>
+                <div className='ui:mb-4 ui:flex ui:items-center ui:justify-between ui:gap-4'>
                     <div>
-                        <h2 className='text-lg font-semibold text-delta-900'>Playground</h2>
-                        <p className='text-sm text-delta-600'>
+                        <h2 className='ui:text-lg ui:font-semibold ui:text-delta-900'>Playground</h2>
+                        <p className='ui:text-sm ui:text-delta-600'>
                             {multiple ? 'Multiple selection' : 'Single selection'} · {empty ? 0 : options.length}{' '}
                             options
                         </p>
@@ -279,7 +279,7 @@ function PlaygroundFrame() {
                     </StyledButton>
                 </div>
 
-                <div className='max-w-xl'>
+                <div className='ui:max-w-xl'>
                     {multiple ? (
                         <StyledDynamicSelect<Option>
                             ref={selectRef}
@@ -330,13 +330,13 @@ function PlaygroundFrame() {
                 </div>
             </section>
 
-            <aside className='rounded-2xl border border-delta-200 bg-delta-50 p-4 shadow-sm'>
-                <StyledFormLabel title='Controls' className='mb-3 flex items-center' />
+            <aside className='ui:rounded-2xl ui:border ui:border-delta-200 ui:bg-delta-50 ui:p-4 ui:shadow-sm'>
+                <StyledFormLabel title='Controls' className='ui:mb-3 ui:flex ui:items-center' />
 
-                <div className='flex flex-col gap-3'>
+                <div className='ui:flex ui:flex-col ui:gap-3'>
                     <StyledFormControlLabel
                         label='Multiple'
-                        className='w-fit'
+                        className='ui:w-fit'
                         control={
                             <StyledSwitch
                                 dataTest='multiple-switch'
@@ -347,7 +347,7 @@ function PlaygroundFrame() {
                     />
                     <StyledFormControlLabel
                         label='Read only'
-                        className='w-fit'
+                        className='ui:w-fit'
                         control={
                             <StyledSwitch
                                 dataTest='readonly-switch'
@@ -358,7 +358,7 @@ function PlaygroundFrame() {
                     />
                     <StyledFormControlLabel
                         label='Loading'
-                        className='w-fit'
+                        className='ui:w-fit'
                         control={
                             <StyledSwitch
                                 dataTest='loading-switch'
@@ -369,7 +369,7 @@ function PlaygroundFrame() {
                     />
                     <StyledFormControlLabel
                         label='Disabled'
-                        className='w-fit'
+                        className='ui:w-fit'
                         control={
                             <StyledSwitch
                                 dataTest='disabled-switch'
@@ -380,7 +380,7 @@ function PlaygroundFrame() {
                     />
                     <StyledFormControlLabel
                         label='Required'
-                        className='w-fit'
+                        className='ui:w-fit'
                         control={
                             <StyledSwitch
                                 dataTest='required-switch'
@@ -391,7 +391,7 @@ function PlaygroundFrame() {
                     />
                     <StyledFormControlLabel
                         label='Error'
-                        className='w-fit'
+                        className='ui:w-fit'
                         control={
                             <StyledSwitch
                                 dataTest='error-switch'
@@ -402,7 +402,7 @@ function PlaygroundFrame() {
                     />
                     <StyledFormControlLabel
                         label='Empty options'
-                        className='w-fit'
+                        className='ui:w-fit'
                         control={
                             <StyledSwitch
                                 dataTest='empty-switch'
@@ -413,7 +413,7 @@ function PlaygroundFrame() {
                     />
                     <StyledFormControlLabel
                         label='Override render label'
-                        className='w-fit'
+                        className='ui:w-fit'
                         control={
                             <StyledSwitch
                                 dataTest='override-render-label-switch'
@@ -423,9 +423,9 @@ function PlaygroundFrame() {
                         }
                     />
 
-                    <div className='space-y-2'>
+                    <div className='ui:space-y-2'>
                         <StyledFormLabel title='Size' />
-                        <div className='flex flex-wrap gap-2'>
+                        <div className='ui:flex ui:flex-wrap ui:gap-2'>
                             <StyledButton
                                 dataTest='small-btn'
                                 variant={size === 'small' ? 'contained' : 'outlined'}
@@ -445,7 +445,7 @@ function PlaygroundFrame() {
                         </div>
                     </div>
 
-                    <div className='space-y-2'>
+                    <div className='ui:space-y-2'>
                         <StyledFormLabel title='Helper text' />
                         <StyledInputField
                             dataTest='helper-text-input'
@@ -456,7 +456,7 @@ function PlaygroundFrame() {
                         />
                         <StyledFormControlLabel
                             label='Show helper text'
-                            className='w-fit'
+                            className='ui:w-fit'
                             control={
                                 <StyledSwitch
                                     dataTest='helper-text-toggle'
@@ -469,7 +469,7 @@ function PlaygroundFrame() {
                         />
                     </div>
 
-                    <div className='space-y-2'>
+                    <div className='ui:space-y-2'>
                         <StyledFormLabel title='No options text' />
                         <StyledInputField
                             dataTest='no-options-text-input'
@@ -480,7 +480,7 @@ function PlaygroundFrame() {
                         />
                     </div>
 
-                    <div className='space-y-2'>
+                    <div className='ui:space-y-2'>
                         <StyledFormLabel title='Max tags' />
                         <StyledInputField
                             dataTest='max-tags-input'
@@ -635,7 +635,7 @@ export const MultiplePrimitiveOptions: Story = {
         const CITIES = ['Oslo', 'Bergen', 'Trondheim', 'Stavanger', 'Tromsø', 'Drammen', 'Kristiansand']
         const [val, setVal] = useState<string[] | null>([])
         return (
-            <div className='max-w-xl p-6'>
+            <div className='ui:max-w-xl ui:p-6'>
                 <StyledDynamicSelect<string>
                     dataTest='primitive-select'
                     multiple
@@ -674,7 +674,7 @@ export const MultiplePrimitiveOptions: Story = {
  */
 export const ReadOnlyMultipleReservesNoHelperRow: Story = {
     render: () => (
-        <div className='flex w-[420px] flex-col'>
+        <div className='ui:flex ui:w-[420px] ui:flex-col'>
             <StyledDynamicSelect<Option>
                 dataTest='ro-multi'
                 title='Pathway category'
@@ -686,7 +686,7 @@ export const ReadOnlyMultipleReservesNoHelperRow: Story = {
                 multiple
                 readOnly
             />
-            <div data-testid='next-field' className='bg-delta-100 text-sm/5 text-delta-700'>
+            <div data-testid='next-field' className='ui:bg-delta-100 ui:text-sm/5 ui:text-delta-700'>
                 Next field starts here
             </div>
         </div>
@@ -799,8 +799,8 @@ export const FocusDemo: Story = {
         const options = useMemo(() => createOptions(8), [])
 
         return (
-            <div className='p-6'>
-                <div className='mb-4'>
+            <div className='ui:p-6'>
+                <div className='ui:mb-4'>
                     <StyledButton
                         dataTest='focus-select-btn'
                         variant='outlined'
@@ -810,7 +810,7 @@ export const FocusDemo: Story = {
                         Focus select
                     </StyledButton>
                 </div>
-                <div className='max-w-xl'>
+                <div className='ui:max-w-xl'>
                     <StyledDynamicSelect<Option>
                         ref={ref}
                         dataTest='focus-demo'
@@ -844,15 +844,15 @@ const MODE_OPTIONS: Option[] = [
 
 /** A title node: an icon, the label and a required marker — what a plain `string` title cannot carry. */
 const referenceEventTitle = (required: boolean) => (
-    <span className='flex items-center gap-1'>
-        <CalendarIcon width={16} height={16} className='shrink-0 text-gama-600' />
+    <span className='ui:flex ui:items-center ui:gap-1'>
+        <CalendarIcon width={16} height={16} className='ui:shrink-0 ui:text-gama-600' />
         {`Reference event${required ? '*' : ''}`}
     </span>
 )
 
 const TitleCell = ({ caption, children }: { caption: string; children: React.ReactNode }) => (
-    <div className='flex min-w-0 flex-col gap-y-3 rounded-lg border border-delta-200 p-4'>
-        <span className='text-xs uppercase tracking-wide text-delta-700'>{caption}</span>
+    <div className='ui:flex ui:min-w-0 ui:flex-col ui:gap-y-3 ui:rounded-lg ui:border ui:border-delta-200 ui:p-4'>
+        <span className='ui:text-xs ui:uppercase ui:tracking-wide ui:text-delta-700'>{caption}</span>
         {children}
     </div>
 )
@@ -868,7 +868,7 @@ const TitleOptionsFrame = () => {
     }
 
     return (
-        <div className='grid max-w-[960px] grid-cols-1 gap-4 p-6 md:grid-cols-3'>
+        <div className='ui:grid ui:max-w-[960px] ui:grid-cols-1 ui:gap-4 ui:p-6 ui:md:grid-cols-3'>
             <TitleCell caption='title: string (unchanged)'>
                 <StyledDynamicSelect<Option>
                     {...props}
@@ -940,7 +940,7 @@ const TitleOptionsFrame = () => {
             </TitleCell>
 
             <TitleCell caption='read-only: stacked StyledFormLabel (before)'>
-                <div className='flex flex-col gap-1'>
+                <div className='ui:flex ui:flex-col ui:gap-1'>
                     <StyledFormLabel title='If the time has passed' />
                     <StyledDynamicSelect<Option>
                         {...props}
@@ -989,11 +989,11 @@ export const TitleSizesAndNodeTitles: Story = {
 
         // `lg` switches the type ramp; the default stays Body Base.
         await expect(within(canvas.getByTestId('title-lg-read-only-read-only')).getByText('Send module')).toHaveClass(
-            'text-lg/7',
+            'ui:text-lg/7',
         )
         await expect(
             within(canvas.getByTestId('title-string-read-only-read-only')).getByText('Send module'),
-        ).toHaveClass('text-base')
+        ).toHaveClass('ui:text-base')
     },
 }
 

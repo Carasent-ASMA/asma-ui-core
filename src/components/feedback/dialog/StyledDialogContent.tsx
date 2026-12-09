@@ -39,8 +39,8 @@ export const StyledDialogContent = ({
                 // `min-w-0` is required so this flex child can shrink to the paper width instead of
                 // growing to its min-content width — otherwise wide content is clipped by the paper's
                 // overflow-hidden and `overflow-x-auto` never shows a horizontal scrollbar.
-                'min-h-0 w-full min-w-0 flex-auto overflow-auto px-6 py-4',
-                dividers && 'border-y border-solid border-[rgba(0,0,0,0.12)]',
+                'ui:min-h-0 ui:w-full ui:min-w-0 ui:flex-auto ui:overflow-auto ui:px-6 ui:py-4',
+                dividers && 'ui:border-y ui:border-solid ui:border-[rgba(0,0,0,0.12)]',
                 className,
             )}
             style={mergedStyle}

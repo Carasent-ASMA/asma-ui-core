@@ -234,7 +234,7 @@ export function ColumnSettingsMenu<TData>({
                         // CRM column-reset tests still query the legacy `data-test` hook.
                         data-test='reset-order-button'
                         variant='text'
-                        className='h-10'
+                        className='ui:h-10'
                         onClick={() => {
                             table.resetColumnSettings()
                             message.info(t.columns_reset, { closeButton: true })
@@ -249,7 +249,7 @@ export function ColumnSettingsMenu<TData>({
                         {hintText}
                     </span>
                 </div>
-                <div role='status' aria-live='polite' aria-atomic='true' className='sr-only'>
+                <div role='status' aria-live='polite' aria-atomic='true' className='ui:sr-only'>
                     {announcement}
                 </div>
             </div>

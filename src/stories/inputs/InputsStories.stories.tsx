@@ -22,7 +22,7 @@ export const FormInputs = (): JSX.Element => {
         <div>
             <h2>Not filled</h2>
             <StyledFormLabel title='Enabled' size='xl' />
-            <div className={'flex max-w-lg flex-col gap-5'}>
+            <div className={'ui:flex ui:max-w-lg ui:flex-col ui:gap-5'}>
                 <StyledInputField
                     autoComplete='off'
                     size='small'
