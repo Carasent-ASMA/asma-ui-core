@@ -14,7 +14,7 @@ import { StyledTable } from './StyledTableIndex'
  * own data from `row.original`; only `TableBody` needs the list.
  */
 
-type FiberLike = {
+interface FiberLike {
     return: FiberLike | null
     alternate: FiberLike | null
     memoizedProps?: Record<string, unknown> | null
@@ -58,15 +58,15 @@ const table = (data: Person[]): JSX.Element => (
 describe('table rows and the data array (ASMA-9309)', () => {
     afterEach(cleanup)
 
-    it('gives a row the table options without data', () => {
+    it('gives a row the table options without data', async () => {
         const { container } = mount(table([...people]))
 
         const rowOptions = optionsHeldByRows(container)
-        expect(rowOptions.length).toBeGreaterThan(0)
-        rowOptions.forEach((options) => expect(options).not.toHaveProperty('data'))
+        await expect(rowOptions.length).toBeGreaterThan(0)
+        for (const options of rowOptions) await expect(options).not.toHaveProperty('data')
     })
 
-    it('leaves no earlier data array reachable from the rows after the data changes', () => {
+    it('leaves no earlier data array reachable from the rows after the data changes', async () => {
         const first = [...people]
         const { container, rerender } = mount(table(first))
 
@@ -76,9 +76,9 @@ describe('table rows and the data array (ASMA-9309)', () => {
         rerender(table(latest))
 
         const rowOptions = optionsHeldByRows(container)
-        expect(rowOptions.length).toBeGreaterThan(0)
+        await expect(rowOptions.length).toBeGreaterThan(0)
         const arraysHeldByRows = rowOptions.map((options) => options['data']).filter(Array.isArray)
-        expect(arraysHeldByRows).not.toContain(first)
-        expect(arraysHeldByRows).toEqual([])
+        await expect(arraysHeldByRows).not.toContain(first)
+        await expect(arraysHeldByRows).toEqual([])
     })
 })
