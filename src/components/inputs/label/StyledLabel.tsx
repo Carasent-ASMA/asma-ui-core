@@ -23,6 +23,7 @@ export interface StyledLabelProps {
     style?: CSSProperties
 }
 const styledLabelCss = style['styled-label']
+const styledLabelTextCss = style['styled-label-text']
 export const StyledLabel: FC<StyledLabelProps> = ({ children, onClick, className, dataTest, style }) => {
     // Only when a consumer supplies `onClick` does this become interactive — add the matching
     // role/keyboard support so it's never a mouse-only div masquerading as clickable.
@@ -45,7 +46,8 @@ export const StyledLabel: FC<StyledLabelProps> = ({ children, onClick, className
             tabIndex={onClick ? 0 : undefined}
             data-testid={dataTest}
         >
-            {children}
+            {/* A flex item, so a block box `text-box` can trim (the flex container itself cannot). */}
+            <span className={styledLabelTextCss}>{children}</span>
         </div>
     )
 }
