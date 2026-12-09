@@ -145,7 +145,7 @@ export interface TableScrollRestoration {
  * large table (an Outbox of ~8,700 rows) left one full list behind per reload, until the tab passed a gigabyte.
  * Rows read their own data from `row.original`; only `TableBody` needs the list.
  */
-export type StyledTableRowProps<TData, TCustomData> = Omit<StyledTableProps<TData, TCustomData>, 'data'>
+export type StyledTableRowProps<TData, TCustomData> = Omit<StyledTableProps<TData, TCustomData>, 'data' | 'customSubRowData'>
 
 export type StyledTableProps<TData, TCustomData> = {
     scrollRestoration?: TableScrollRestoration

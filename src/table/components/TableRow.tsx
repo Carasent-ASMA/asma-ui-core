@@ -11,6 +11,7 @@ import { COMPACT_COLUMN_MAX_WIDTH } from 'src/table/helpers/columnSpacing'
 
 export function TableRow<TData extends { id: string | number }, TCustomData = Record<string, unknown>>({
     styledTableProps,
+    subRows,
     registerRowRef,
     row,
     index,
@@ -18,6 +19,8 @@ export function TableRow<TData extends { id: string | number }, TCustomData = Re
     columnWindow: { paddingLeft, paddingRight, indexes },
 }: {
     styledTableProps: StyledTableRowProps<TData, TCustomData>
+    /** This row's own sub-rows; `undefined` when the table has no `customSubRowData`. */
+    subRows?: TCustomData[]
     registerRowRef?: (id: string, element: HTMLTableRowElement | null) => void
     row: Row<TData>
     columnWindow: ColumnWindow
@@ -34,7 +37,6 @@ export function TableRow<TData extends { id: string | number }, TCustomData = Re
         enableDnd,
         disableDndForRow,
         tdClassName,
-        customSubRowData,
         renderSubRows,
         defaultExpanded,
         actions,
@@ -408,9 +410,9 @@ export function TableRow<TData extends { id: string | number }, TCustomData = Re
             </tr>
             {row.getIsExpanded() && (
                 <>
-                    {customSubRowData &&
+                    {subRows &&
                         renderSubRows?.({
-                            rows: customSubRowData.get(row.original.id.toString()) ?? [],
+                            rows: subRows,
                             row: row.original,
                         })}
                 </>
