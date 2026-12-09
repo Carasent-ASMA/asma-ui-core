@@ -1,5 +1,5 @@
 import type { Table } from '@tanstack/react-table'
-import type { StyledTableProps } from '../types'
+import type { StyledTableRowProps } from '../types'
 import { TableRow } from './TableRow'
 import type { ColumnWindow } from 'src/table/hooks/useColumnVirtualizer'
 
@@ -14,7 +14,7 @@ export function TableRows<
     table,
     columnWindow,
 }: {
-    styledTableProps: StyledTableProps<TData, TCustomData>
+    styledTableProps: StyledTableRowProps<TData, TCustomData>
     registerRowRef?: (id: string, element: HTMLTableRowElement | null) => void
     table: Table<TData>
     columnWindow: ColumnWindow
