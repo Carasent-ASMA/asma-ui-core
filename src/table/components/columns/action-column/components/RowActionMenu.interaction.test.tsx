@@ -6,6 +6,7 @@ import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { StyledTable } from 'src/table/components/StyledTableIndex'
 import { StyledDialog } from 'src/components/feedback/dialog'
 import { menuItem, row, rowActionsTrigger } from 'src/test-utils/tableFixture'
+import { mouse } from 'src/test-utils/pressedInteraction'
 
 interface Row {
     id: string
@@ -162,6 +163,26 @@ describe('RowActionMenu keyboard', () => {
         await waitFor(() => expect(document.activeElement).toBe(menuItem('Edit')))
     })
 
+    it('draws no focus ring on the ⋮ a real mouse click opened, and rings it when the focus comes back from the menu (ASMA-9294)', async () => {
+        mount(<StyledTable locale='en' columns={columns} data={data} actions={() => [{ label: 'Edit', onClick: () => undefined }]} />)
+        const trigger = rowActionsTrigger('r-1')
+
+        await mouse('mouseMoved', trigger)
+        await mouse('mousePressed', trigger)
+        await mouse('mouseReleased', trigger)
+        await waitFor(() => expect(menuItem('Edit')).toBeDefined())
+
+        await expect(document.activeElement).toBe(trigger)
+        await expect(trigger.matches(':focus-visible')).toBe(false)
+        await expect(getComputedStyle(trigger).boxShadow).not.toMatch(/inset/)
+
+        await userEvent.keyboard('{ArrowDown}')
+        await waitFor(() => expect(document.activeElement).toBe(menuItem('Edit')))
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'false'))
+        await waitFor(() => expect(document.activeElement).toBe(trigger))
+        await expect(trigger.matches(':focus-visible')).toBe(true)
+    })
 })
 
 const dots = (): HTMLElement => document.querySelector<HTMLElement>('[data-row-actions-trigger]')!

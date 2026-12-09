@@ -105,7 +105,8 @@ export function RowActionMenu<TData>({
 
                 // `onMouseDown` preserves table selection, so a pointer click does not natively
                 // focus this button. The menu trigger—not its containing row—owns keyboard focus.
-                e.currentTarget.focus({ preventScroll: true })
+                // Chrome would ring a scripted focus after a mouse click; only a key click rings it.
+                e.currentTarget.focus({ preventScroll: true, focusVisible: e.detail === 0 })
                 if (open) {
                     handleClose()
                 } else {
