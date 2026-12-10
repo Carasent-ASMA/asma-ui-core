@@ -1,9 +1,14 @@
+/*
+ * The React Compiler rules never checked this hook: they skipped it for calling TanStack's `useReactTable`, which they know
+ * cannot be memoised. It now calls `useLiveDataReactTable` (ASMA-9309), which is that same hook and cannot be memoised either,
+ * but the rules do not know it by name. The patterns they report are TanStack's own and were here before: the table is mutated
+ * during render, and refs are filled during render (see `sortingTableRef`). Hence these three rules are off for this file.
+ */
+/* eslint-disable react-hooks/refs, react-hooks/immutability, react-hooks/preserve-manual-memoization */
 import {
-    useReactTable,
     type ColumnOrderState,
     type ColumnResizeMode,
     type ColumnSizingState,
-    type Row,
     type SortingState,
     type Table,
     type VisibilityState,
@@ -13,7 +18,7 @@ import {
     getSortedRowModel,
     getPaginationRowModel,
 } from '@tanstack/react-table'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { SELECT_COLUMN_ID, type StyledTableProps } from '../types'
 import { ExpandedRowsFeature } from 'src/table/custom-features/expand-rows'
 import { FocusedRowsFeature } from 'src/table/custom-features/focus-rows/FocusRowsFeature'
@@ -47,6 +52,8 @@ import {
     STYLED_DEFAULT_SORTING_FN,
 } from '../helpers/defaultSortingFn'
 import { tableStorage } from '../helpers/tableStorage'
+import { defaultGetRowId, mergeOptionsWithLiveData, readDataFrom, type LiveTableData } from '../helpers/liveTableData'
+import { useLiveDataReactTable } from './useLiveDataReactTable'
 
 const NO_SORTING: SortingState = []
 const NO_COLUMN_SIZING: ColumnSizingState = {}
@@ -63,6 +70,21 @@ const DEFAULT_COLUMN_RESIZE_MODE: ColumnResizeMode = 'onChange'
 /** What a table opens with when the app declares no visibility: the select column is hidden until the app shows it. */
 const DEFAULT_COLUMN_VISIBILITY: VisibilityState = { [SELECT_COLUMN_ID]: false }
 
+const createLiveData = <TData,>(): LiveTableData<TData> => ({ current: [] })
+
+/**
+ * TanStack caches each row's accessor values and rebuilds the rows only when the identity of `data` changes. Label columns
+ * read the current language in their accessors, so a language switch (a new `locale`, the same data) would keep sorting
+ * by the old language's cached values. A new array for a new locale makes TanStack rebuild the rows (ASMA-8698). Row ids,
+ * selection, expanded rows, focus and sorting are keyed by row id, so they survive the rebuild.
+ *
+ * A hook of its own so that the function below, which reads `data`, is not created in `useStyledTable`'s scope (ASMA-9309).
+ */
+const useRowsForLocale = <TData,>(data: TData[], locale: string | undefined): TData[] =>
+    // `locale` is not read in the callback: it is the reason for the new array.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    useMemo(() => data.slice(), [data, locale])
+
 export const useStyledTable = <
     TData extends {
         id: string | number
@@ -71,6 +93,9 @@ export const useStyledTable = <
 >(
     props: StyledTableProps<TData, TCustomData>,
 ): { table: Table<TData> } => {
+    // Never compiled, as when it called TanStack's `useReactTable` (see the top of the file).
+    'use no memo'
+
     const {
         columns,
         data,
@@ -87,6 +112,10 @@ export const useStyledTable = <
         legacyColumnVisibilityKey,
         defaultColumnVisibility: appDefaultColumnVisibility,
         defaultColumn,
+        // The rows' sub-rows (ASMA-9309): TanStack never reads them, and its options are kept by every column, row and cell
+        // it builds, so an old options object held that load's whole sub-row map.
+        customSubRowData: _customSubRowData,
+        renderSubRows: _renderSubRows,
         ...rest
     } = props
 
@@ -179,55 +208,64 @@ export const useStyledTable = <
         [defaultColumn],
     )
 
-    // TanStack caches each row's accessor values and rebuilds the rows only when the identity of `data` changes. Label columns
-    // read the current language in their accessors, so a language switch (a new `locale`, the same data) would keep sorting
-    // by the old language's cached values. A new array for a new locale makes TanStack rebuild the rows (ASMA-8698). Row ids,
-    // selection, expanded rows, focus and sorting are keyed by row id, so they survive the rebuild.
-    // `locale` is not read in the callback: it is the reason for the new array.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    const rows = useMemo(() => data.slice(), [data, locale])
+    const rows = useRowsForLocale(data, locale)
 
-    const table = useReactTable({
-        _features: [ExpandedRowsFeature, FocusedRowsFeature, OrderColumnsFeature, RowSelectionTooltipFeature],
-        columns: sizedColumns,
-        data: rows,
-        meta: { locale: locale ?? 'en' },
-        initialState: {
-            pagination: { pageIndex: 0, pageSize: resolvedPageSize },
-            columnVisibility: {
-                ...initialState?.columnVisibility,
-                [SELECT_COLUMN_ID]: false,
+    // TanStack's options read the rows through this holder instead of holding them (ASMA-9309): see `liveTableData`.
+    // Nothing in this hook may create a function that reads `data` or `rows`, or that function, sharing the hook's scope,
+    // would hold them again; `useRowsForLocale` and `defaultGetRowId` live outside it for that reason.
+    const [liveData] = useState<LiveTableData<TData>>(createLiveData)
+    liveData.current = rows
+    const mergeOptions = useMemo(
+        () => mergeOptionsWithLiveData(liveData, rest.mergeOptions),
+        [liveData, rest.mergeOptions],
+    )
+
+    const table = useLiveDataReactTable(
+        readDataFrom(
+            {
+                _features: [ExpandedRowsFeature, FocusedRowsFeature, OrderColumnsFeature, RowSelectionTooltipFeature],
+                columns: sizedColumns,
+                data: rows,
+                meta: { locale: locale ?? 'en' },
+                initialState: {
+                    pagination: { pageIndex: 0, pageSize: resolvedPageSize },
+                    columnVisibility: {
+                        ...initialState?.columnVisibility,
+                        [SELECT_COLUMN_ID]: false,
+                    },
+                    ...(columnOrder && { columnOrder }),
+                    ...initialState,
+                    // A table that opted in with `persistColumnLayout` also lets a saved order and saved visibility beat the app's
+                    // (ASMA-8695, REQ-02); any other table keeps its order of precedence (REQ-08).
+                    ...(layoutOptedIn && defaultColumnOrder.length > 0 && { columnOrder: defaultColumnOrder }),
+                    ...(savedLayout.order && { columnOrder: savedLayout.order }),
+                    ...(savedLayout.visibility && { columnVisibility: savedLayout.visibility }),
+                    // Saved values beat the app's own, widths and sorting alike (ASMA-8597, trap B). Sorting is
+                    // tested with `!== undefined` so a saved `[]` (sorting turned off) beats a non-empty default.
+                    ...(persistedColumnSizing && { columnSizing: persistedColumnSizing }),
+                    ...(persistedSorting !== undefined && { sorting: persistedSorting }),
+                },
+                enableRowSelection,
+                getCoreRowModel: getCoreRowModel(),
+                getExpandedRowModel: getExpandedRowModel(),
+                getFilteredRowModel: getFilteredRowModel(),
+                getSortedRowModel: getSortedRowModel(),
+                getPaginationRowModel: getPaginationRowModel(),
+                getRowId: rest.getRowId ?? defaultGetRowId<TData>,
+                defaultColumn: tableDefaultColumn,
+                columnResizeMode: DEFAULT_COLUMN_RESIZE_MODE,
+                ...rest,
+                // After `...rest`, so the resolved default is what TanStack gets whether or not the app passed the prop (D15).
+                enableColumnResizing: canResize,
+                // The same, for the sorting functions: ours is kept beside the app's own, which stay available to its columns.
+                sortingFns: { [STYLED_DEFAULT_SORTING_FN]: styledDefaultSortingFn, ...rest.sortingFns },
+                // After `...rest` too: an app's own `mergeOptions` runs inside this one.
+                mergeOptions,
             },
-            ...(columnOrder && { columnOrder }),
-            ...initialState,
-            // A table that opted in with `persistColumnLayout` also lets a saved order and saved visibility beat the app's
-            // (ASMA-8695, REQ-02); any other table keeps its order of precedence (REQ-08).
-            ...(layoutOptedIn && defaultColumnOrder.length > 0 && { columnOrder: defaultColumnOrder }),
-            ...(savedLayout.order && { columnOrder: savedLayout.order }),
-            ...(savedLayout.visibility && { columnVisibility: savedLayout.visibility }),
-            // Saved values beat the app's own, widths and sorting alike (ASMA-8597, trap B). Sorting is
-            // tested with `!== undefined` so a saved `[]` (sorting turned off) beats a non-empty default.
-            ...(persistedColumnSizing && { columnSizing: persistedColumnSizing }),
-            ...(persistedSorting !== undefined && { sorting: persistedSorting }),
-        },
-        enableRowSelection,
-        getCoreRowModel: getCoreRowModel(),
-        getExpandedRowModel: getExpandedRowModel(),
-        getFilteredRowModel: getFilteredRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-        getPaginationRowModel: getPaginationRowModel(),
-        getRowId:
-            rest.getRowId ??
-            ((row: TData, _index: number, parent?: Row<TData>) =>
-                parent ? [parent.id, row.id].join('.') : row.id.toString()),
-        defaultColumn: tableDefaultColumn,
-        columnResizeMode: DEFAULT_COLUMN_RESIZE_MODE,
-        ...rest,
-        // After `...rest`, so the resolved default is what TanStack gets whether or not the app passed the prop (D15).
-        enableColumnResizing: canResize,
-        // The same, for the sorting functions: ours is kept beside the app's own, which stay available to its columns.
-        sortingFns: { [STYLED_DEFAULT_SORTING_FN]: styledDefaultSortingFn, ...rest.sortingFns },
-    })
+            liveData,
+        ),
+        liveData,
+    )
 
     sortingTableRef.current = table
 
