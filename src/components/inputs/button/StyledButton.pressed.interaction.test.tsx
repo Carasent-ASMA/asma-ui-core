@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { afterEach, describe, it } from 'vitest'
 import { cdp } from 'vitest/browser'
+import { ChevronDownIcon } from 'src/components/icons/chevron-down-icon/ChevronDownIcon'
 import { StyledDatePicker } from 'src/datetime/components/date-picker/StyledDatePicker'
 import { expect, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { centreOf, holdPressed, mouse, settle, systemColor, transitionOf } from 'src/test-utils/pressedInteraction'
@@ -434,10 +435,12 @@ const LayerFixture = ({
     variant = 'outlined',
     error = false,
     trigger = 'menu',
+    chevron = false,
 }: {
     variant?: 'contained' | 'outlined' | 'text' | 'textGray'
     error?: boolean
     trigger?: 'menu' | 'popover' | 'disclosure'
+    chevron?: boolean
 }): JSX.Element => {
     const [open, setOpen] = useState(false)
     const button = useRef<HTMLButtonElement | null>(null)
@@ -454,6 +457,7 @@ const LayerFixture = ({
                 refLink={button}
                 variant={variant}
                 {...(error ? { error: true } : {})}
+                {...(chevron ? { endIcon: <ChevronDownIcon /> } : {})}
                 {...triggerProps}
                 aria-expanded={open}
                 onClick={() => setOpen((value) => !value)}
@@ -486,12 +490,16 @@ const click = async (element: Element): Promise<void> => {
     await mouse('mouseReleased', element)
 }
 
-describe('StyledButton open layer trigger (ASMA-9182)', () => {
+/** The open look eases in after the release (150 ms), like a released press. */
+const EASE = 400
+
+describe('StyledButton open state (ASMA-9294)', () => {
     afterEach(cleanup)
 
     it.each(ROWS)(
-        'shows the $variant (error: $error) Open look, a hover included, and no focus ring while its menu is open',
+        'shows the $variant (error: $error) open look, a hover included, and no focus ring while its menu is open',
         async ({ variant, error }) => {
+            const color = error ? 'error' : 'common'
             mount(<LayerFixture variant={variant} error={error} />)
             const trigger = byTest('trigger')
 
@@ -499,11 +507,64 @@ describe('StyledButton open layer trigger (ASMA-9182)', () => {
             await expect(trigger).toHaveAttribute('aria-expanded', 'true')
             await expect(document.activeElement).toHaveTextContent('First')
             await expect(trigger.matches(':hover')).toBe(true)
-            await expect(look(trigger)).toEqual(tokenLook(variant, error ? 'error' : 'common', 'open'))
-            await expect(look(trigger)).not.toEqual(tokenLook(variant, error ? 'error' : 'common', 'active'))
+            await settle(EASE)
+            await expect(look(trigger)).toEqual(tokenLook(variant, color, 'open'))
+            await expect(look(trigger)).not.toEqual(tokenLook(variant, color, 'active'))
             await expect(getComputedStyle(trigger).boxShadow).toBe('none')
+
+            await mouse('mouseMoved', { x: 0, y: 0 })
+            await settle(EASE)
+            await expect(look(trigger)).toEqual(tokenLook(variant, color, 'open'))
         },
     )
+
+    it.each([false, true])('gives a contained (error: %s) trigger its hover look while open', async (error) => {
+        const color = error ? 'error' : 'common'
+        mount(<LayerFixture variant='contained' error={error} />)
+        const trigger = byTest('trigger')
+
+        await click(trigger)
+        await mouse('mouseMoved', { x: 0, y: 0 })
+        await settle(EASE)
+        await expect(look(trigger)).toEqual(tokenLook('contained', color, 'hover'))
+    })
+
+    it('eases into the open look after the release instead of snapping', async () => {
+        mount(<LayerFixture />)
+        const trigger = byTest('trigger')
+
+        await click(trigger)
+        await expect(trigger).toHaveAttribute('data-press-released')
+        await expect(transitionOf(trigger).duration).toMatch(/^0\.15s/)
+        await expect(transitionOf(trigger).timing).toMatch(/^ease-out/)
+    })
+
+    it('shows the pressed look over the open look while an open trigger is pressed', async () => {
+        mount(<LayerFixture />)
+        const trigger = byTest('trigger')
+
+        await click(trigger)
+        await settle(EASE)
+        await holdPressed(trigger, async () => {
+            await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+            await expect(trigger).toHaveAttribute('data-pressed')
+            await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'active'))
+        })
+    })
+
+    it('turns the chevron up while open and back down when closed', async () => {
+        mount(<LayerFixture variant='contained' chevron />)
+        const trigger = byTest('trigger')
+        const chevron = trigger.querySelector('svg[data-icon="chevron-down"]')!
+
+        await expect(getComputedStyle(chevron).transform).toBe('none')
+        await click(trigger)
+        await settle(EASE)
+        await expect(getComputedStyle(chevron).transform).toMatch(/^matrix\(-1, /)
+        await userEvent.keyboard('{Escape}')
+        await settle(EASE)
+        await expect(getComputedStyle(chevron).transform).toMatch(/^(none|matrix\(1, )/)
+    })
 
     it('drops the ring when the keyboard opens the menu and rings again at rest when the focus returns', async () => {
         mount(<LayerFixture />)
@@ -514,6 +575,7 @@ describe('StyledButton open layer trigger (ASMA-9182)', () => {
         await expect(getComputedStyle(trigger).boxShadow).toMatch(/inset/)
         await userEvent.keyboard('{Enter}')
         await waitFor(() => expect(document.activeElement).toHaveTextContent('First'))
+        await settle(EASE)
         await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'open'))
         await expect(getComputedStyle(trigger).boxShadow).toBe('none')
 
@@ -521,7 +583,7 @@ describe('StyledButton open layer trigger (ASMA-9182)', () => {
         await expect(document.activeElement).toBe(trigger)
         await expect(trigger).toHaveAttribute('aria-expanded', 'false')
         await expect(getComputedStyle(trigger).boxShadow).toMatch(/inset/)
-        await settle(400)
+        await settle(EASE)
         await expect(look(trigger).background).toBe(tokenLook('outlined', 'common', 'base').background)
     })
 
@@ -532,38 +594,56 @@ describe('StyledButton open layer trigger (ASMA-9182)', () => {
         await click(trigger)
         await click(trigger)
         await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-        await settle(400)
+        await settle(EASE)
         await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'hover'))
         await expect(getComputedStyle(trigger).boxShadow).toBe('none')
     })
 
-    it('gives a PopoverSheet trigger (`data-popover-trigger`) the Open look while its sheet is open', async () => {
+    it('gives a PopoverSheet trigger (`data-popover-trigger`) the open look while its sheet is open', async () => {
         mount(<LayerFixture trigger='popover' />)
         const trigger = byTest('trigger')
 
         await click(trigger)
+        await settle(EASE)
         await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'open'))
         await expect(getComputedStyle(trigger).boxShadow).toBe('none')
     })
 
-    it('keeps the expanded fill, not the Open look, on an expanded disclosure', async () => {
+    it('keeps the expanded fill, not the open look, on an expanded disclosure', async () => {
         mount(<LayerFixture trigger='disclosure' />)
         const trigger = byTest('trigger')
 
         await click(trigger)
         await mouse('mouseMoved', { x: 0, y: 0 })
-        await settle(400)
+        await settle(EASE)
         await expect(look(trigger).background).toBe(tokenLook('outlined', 'common', 'focused').background)
     })
 
-    it('fills an open trigger with Highlight in forced colours', async () => {
+    it('marks an open trigger with a Highlight border, not a Highlight fill, in forced colours', async () => {
+        mount(<LayerFixture />)
+        const trigger = byTest('trigger')
+
+        await inForcedColours(async () => {
+            const highlight = systemColor('Highlight')
+            await click(trigger)
+            await mouse('mouseMoved', { x: 0, y: 0 })
+            await settle(EASE)
+            await expect(getComputedStyle(trigger).borderTopColor).toBe(highlight)
+            await expect(getComputedStyle(trigger).backgroundColor).not.toBe(highlight)
+            await expect(getComputedStyle(trigger).outlineStyle).toBe('none')
+        })
+    })
+
+    it('fills an open trigger with Highlight while it is pressed in forced colours', async () => {
         mount(<LayerFixture />)
         const trigger = byTest('trigger')
 
         await inForcedColours(async () => {
             await click(trigger)
-            await expect(getComputedStyle(trigger).backgroundColor).toBe(systemColor('Highlight'))
-            await expect(getComputedStyle(trigger).outlineStyle).toBe('none')
+            await settle(EASE)
+            await holdPressed(trigger, async () => {
+                await expect(getComputedStyle(trigger).backgroundColor).toBe(systemColor('Highlight'))
+            })
         })
     })
 })

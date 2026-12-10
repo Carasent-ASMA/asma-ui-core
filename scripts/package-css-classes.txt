@@ -108,7 +108,6 @@ ui:bg-delta-800
 ui:bg-error-50
 ui:bg-error-600
 ui:bg-gama-25
-ui:bg-gama-50
 ui:bg-gama-500
 ui:bg-gama-700
 ui:bg-info-50
@@ -139,7 +138,6 @@ ui:border-delta-500
 ui:border-error-300
 ui:border-error-500
 ui:border-focus-ring
-ui:border-gama-400
 ui:border-gama-500
 ui:border-info-300
 ui:border-info-500

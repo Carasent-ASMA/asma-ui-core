@@ -76,20 +76,20 @@ agree.
 
 | | |
 | --- | --- |
-| Assertions passing | 525 |
+| Assertions passing | 567 |
 | — of which quarantined, held to a regression floor | 84 |
-| — of which held to the momentary level (pressed, see below) | 192 |
+| — of which held to the momentary level (pressed and open, see below) | 234 |
 | Skipped (no computable ratio — F-15 only) | 0 |
 | Distinct findings quarantined | 14 |
 | Themes covered | 3 (`default`, `fretex`, `greenish`) |
 
 Counted on 2026-11-24 (ASMA-9003); updated 2026-11-25 for ASMA-8963 (+3, `empty-page/text`) and ASMA-9053
-(−3, F-17 resolved).
+(−3, F-17 resolved); 2026-12-09 for ASMA-9294 (+42, the `open` label and icon rows).
 
 Regenerate the floors after any token change:
 `npx vitest --project=unit --run src/a11y`
 
-## Momentary states (pressed)
+## Momentary states (pressed, open)
 
 The pressed-state pattern lets a pressed look sit up to 15 % below the WCAG minimum, because it lasts
 only while the pointer or Space key is down: at least **3.83:1** for text (85 % of 4.5:1, SC 1.4.3)
@@ -104,7 +104,11 @@ The gate holds these pairs to the momentary levels (`momentaryText`, `momentaryN
 - the `active` rows of the button token matrix (`MOMENTARY_BUTTON_STATES`): label, boundary, and for
   `outlined` / `text` / `textGray` the focus ring on the pressed fill, which shows while Space is held
   on a focused button (pattern Q9);
-- the pressed looks of the checkbox, radio, switch, chip, tab, option rows and time picker cells (`pressedPairs.ts`).
+- the pressed looks of the checkbox, radio, switch, chip, tab, option rows and time picker cells (`pressedPairs.ts`);
+- the `open` rows of the button token matrix (ASMA-9294): the open-state pattern extends the allowance to the open
+  look (Eugen, 2026-12-08, accepted risk; open lasts while the surface is open, so an audit is more likely to report
+  it). Label at 3.83:1 and icon at 2.55:1; the 1px open border is a second cue and is not asserted
+  (`BUTTON_STATES_WITH_UNASSERTED_BOUNDARY`). Source: `_docs/ux/patterns/pattern-open-state.md`, OPEN-4.
 
 `hover` and `focused` keep the full levels in this gate (ASMA-9003 scope), although the pattern
 allows hover the same 15 %. Every other state keeps the full minimum.

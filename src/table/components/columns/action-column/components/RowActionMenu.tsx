@@ -82,7 +82,7 @@ export function RowActionMenu<TData>({
             size='small'
             // Icon-only (`startIcon`, no children): a 32 x 32px button, as Figma's table row "More" (Table cells, Type=More
             // menu). As children the icon took the label's padding, 42px, and its 40px slot clipped the focus ring's sides.
-            // Open: no class, the icon takes the button's Open colour (ASMA-9182).
+            // Open: no class, the icon takes the button's open colour (ASMA-9294).
             startIcon={
                 <DotsVerticalIcon
                     className={disabled ? 'ui:text-delta-300' : open ? undefined : 'ui:text-delta-700'}
@@ -105,7 +105,8 @@ export function RowActionMenu<TData>({
 
                 // `onMouseDown` preserves table selection, so a pointer click does not natively
                 // focus this button. The menu trigger—not its containing row—owns keyboard focus.
-                e.currentTarget.focus({ preventScroll: true })
+                // Chrome would ring a scripted focus after a mouse click; only a key click rings it.
+                e.currentTarget.focus({ preventScroll: true, focusVisible: e.detail === 0 })
                 if (open) {
                     handleClose()
                 } else {

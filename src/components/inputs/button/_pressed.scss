@@ -1,26 +1,28 @@
 // Figma pressed look of both buttons, from `data-pressed` only; never disabled, aria-disabled or busy.
 // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
 $pressed: '[data-pressed]:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])';
-// A trigger whose popover, menu, listbox or calendar is open takes the Figma Open look until it closes, with no focus
-// ring of its own: the focus belongs to the element inside the layer. It rings again only with real keyboard focus
-// (ASMA-9182, Figma 48656:231495).
+// Open state (ASMA-9294): a trigger whose menu or popover is open, from `aria-expanded` alone. Figma "Open state"
+// 48656:231495. Inline disclosures (no popup) are not triggers and keep their expanded fill.
+// @see asma-modules/_docs/ux/patterns/pattern-open-state.md
 $open: '[aria-expanded="true"]:is([aria-haspopup]:not([aria-haspopup="false"]), [data-popover-trigger]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])';
 
 @mixin pressed($type, $color) {
-    // Released: the pressed colours ease back over 150 ms (beats `:focus-visible`'s `none` by order); hover and
-    // focus keep the master timing.
+    // Released: the pressed colours ease back over 150 ms, to rest or into the open look (beats `:focus-visible`'s
+    // `none` by order); hover and focus keep the master timing.
     &[data-press-released] {
         transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out #{!important};
     }
 
+    // Outranks `:hover`, so hover does not change an open trigger (OPEN-5). With keyboard focus the ring shows over it.
     &#{$open} {
-        transition: none #{!important};
         color: var(--colors-button-#{$type}-#{$color}-open-text-color) #{!important};
         background-color: var(--colors-button-#{$type}-#{$color}-open-bg-color) #{!important};
         border-color: var(--colors-button-#{$type}-#{$color}-open-border-color) #{!important};
     }
 
-    &#{$pressed} {
+    // Pressed shows over open (OPEN-5): the compound outranks `$open`.
+    &#{$pressed},
+    &#{$open}#{$pressed} {
         transition: none #{!important};
         color: var(--colors-button-#{$type}-#{$color}-active-text-color) #{!important};
         background-color: var(--colors-button-#{$type}-#{$color}-active-bg-color) #{!important};
@@ -29,16 +31,30 @@ $open: '[aria-expanded="true"]:is([aria-haspopup]:not([aria-haspopup="false"]), 
 
     // Space held: the focus ring's edge stays over the pressed border.
     &#{$pressed}:focus-visible,
-    &#{$open}:focus-visible {
+    &#{$open}#{$pressed}:focus-visible {
         border-color: var(--colors-focus-ring) #{!important};
     }
 
-    // Forced colours drop the fill: the press fills Highlight with a HighlightText label (`none`: no backplate).
+    // A chevron turns up while open (Figma "Do something").
+    svg[data-icon='chevron-down'] {
+        transition: transform 300ms ease-in-out;
+    }
+
+    &#{$open} svg[data-icon='chevron-down'] {
+        transform: rotate(180deg);
+    }
+
     @media (forced-colors: active) {
+        // Fills drop out: the open border turns Highlight (OPEN-7).
+        &#{$open} {
+            border-color: Highlight #{!important};
+        }
+
+        // The press fills Highlight with a HighlightText label (`none`: no backplate).
         &#{$pressed},
         &#{$pressed}:focus-visible,
-        &#{$open},
-        &#{$open}:focus-visible {
+        &#{$open}#{$pressed},
+        &#{$open}#{$pressed}:focus-visible {
             forced-color-adjust: none;
             color: HighlightText #{!important};
             background-color: Highlight #{!important};

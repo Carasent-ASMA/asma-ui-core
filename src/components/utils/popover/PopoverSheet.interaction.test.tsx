@@ -409,13 +409,14 @@ describe('PopoverSheet — focus visibility', () => {
         await expect(isEntirelyObscured(trigger)).toBe(false)
     })
 
-    it('gives the trigger the Open look without a ring while open, and rings it again when keyboard focus returns (ASMA-9182)', async () => {
+    it('gives the trigger the open look without a ring while open, and rings it again when keyboard focus returns (ASMA-9294)', async () => {
         const { container } = mount(<ActionFixture />)
         const trigger = triggerOf(container)
         const rest = getComputedStyle(trigger).backgroundColor
         trigger.focus()
         await userEvent.keyboard('{Enter}')
         await waitFor(() => expect(document.activeElement).toHaveTextContent('First'))
+        await new Promise((resolve) => setTimeout(resolve, 400))
 
         await expect(trigger).toHaveAttribute('aria-expanded', 'true')
         await expect(getComputedStyle(trigger).boxShadow).toBe('none')

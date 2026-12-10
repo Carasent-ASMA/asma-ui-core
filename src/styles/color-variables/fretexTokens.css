@@ -61,9 +61,9 @@
     --colors-button-contained-common-active-text-color: #ffffff;
     --colors-button-contained-common-active-bg-color: var(--colors-gama-800);
     --colors-button-contained-common-active-border-color: var(--colors-gama-800);
-    --colors-button-contained-common-open-text-color: #ffffff;
-    --colors-button-contained-common-open-bg-color: var(--colors-gama-600);
-    --colors-button-contained-common-open-border-color: var(--colors-gama-600);
+    --colors-button-contained-common-open-text-color: var(--colors-button-contained-common-hover-text-color);
+    --colors-button-contained-common-open-bg-color: var(--colors-button-contained-common-hover-bg-color);
+    --colors-button-contained-common-open-border-color: var(--colors-button-contained-common-hover-border-color);
     --colors-button-contained-common-hover-text-color: #ffffff;
     --colors-button-contained-common-hover-bg-color: var(--colors-gama-600);
     --colors-button-contained-common-hover-border-color: var(--colors-gama-600);
@@ -80,9 +80,9 @@
     --colors-button-contained-error-active-text-color: #ffffff;
     --colors-button-contained-error-active-bg-color: var(--colors-error-800);
     --colors-button-contained-error-active-border-color: var(--colors-error-800);
-    --colors-button-contained-error-open-text-color: #ffffff;
-    --colors-button-contained-error-open-bg-color: var(--colors-error-600);
-    --colors-button-contained-error-open-border-color: var(--colors-error-600);
+    --colors-button-contained-error-open-text-color: var(--colors-button-contained-error-hover-text-color);
+    --colors-button-contained-error-open-bg-color: var(--colors-button-contained-error-hover-bg-color);
+    --colors-button-contained-error-open-border-color: var(--colors-button-contained-error-hover-border-color);
     --colors-button-contained-error-hover-text-color: #ffffff;
     --colors-button-contained-error-hover-bg-color: var(--colors-beta-600);
     --colors-button-contained-error-hover-border-color: var(--colors-beta-600);
@@ -99,9 +99,10 @@
     --colors-button-outlined-common-active-text-color: var(--colors-gama-700);
     --colors-button-outlined-common-active-bg-color: var(--colors-gama-200);
     --colors-button-outlined-common-active-border-color: var(--colors-gama-300);
-    --colors-button-outlined-common-open-text-color: var(--colors-gama-500);
-    --colors-button-outlined-common-open-bg-color: var(--colors-gama-50);
-    --colors-button-outlined-common-open-border-color: var(--colors-gama-400);
+    /* Light open reads the focused names it replaced, so apps that override those keep their colours (ASMA-9294). */
+    --colors-button-outlined-common-open-text-color: var(--colors-button-outlined-common-focused-text-color);
+    --colors-button-outlined-common-open-bg-color: var(--colors-button-outlined-common-focused-bg-color);
+    --colors-button-outlined-common-open-border-color: var(--colors-button-outlined-common-focused-border-color);
     --colors-button-outlined-common-hover-text-color: var(--colors-gama-500);
     --colors-button-outlined-common-hover-bg-color: var(--colors-gama-100);
     --colors-button-outlined-common-hover-border-color: var(--colors-gama-300);
@@ -136,8 +137,8 @@
     --colors-button-text-common-active-text-color: var(--colors-gama-700);
     --colors-button-text-common-active-bg-color: var(--colors-gama-200);
     --colors-button-text-common-active-border-color: var(--colors-gama-200);
-    --colors-button-text-common-open-text-color: var(--colors-gama-500);
-    --colors-button-text-common-open-bg-color: var(--colors-gama-50);
+    --colors-button-text-common-open-text-color: var(--colors-button-text-common-focused-text-color);
+    --colors-button-text-common-open-bg-color: var(--colors-button-text-common-focused-bg-color);
     --colors-button-text-common-open-border-color: var(--colors-gama-400);
     --colors-button-text-common-hover-text-color: var(--colors-gama-500);
     --colors-button-text-common-hover-bg-color: var(--colors-gama-50);
@@ -173,8 +174,8 @@
     --colors-button-textGray-common-active-text-color: var(--colors-gama-700);
     --colors-button-textGray-common-active-bg-color: var(--colors-gama-200);
     --colors-button-textGray-common-active-border-color: var(--colors-gama-200);
-    --colors-button-textGray-common-open-text-color: var(--colors-gama-500);
-    --colors-button-textGray-common-open-bg-color: var(--colors-gama-50);
+    --colors-button-textGray-common-open-text-color: var(--colors-button-textGray-common-focused-text-color);
+    --colors-button-textGray-common-open-bg-color: var(--colors-button-textGray-common-focused-bg-color);
     --colors-button-textGray-common-open-border-color: var(--colors-gama-400);
     --colors-button-textGray-common-hover-text-color: var(--colors-gama-500);
     --colors-button-textGray-common-hover-bg-color: var(--colors-gama-50);

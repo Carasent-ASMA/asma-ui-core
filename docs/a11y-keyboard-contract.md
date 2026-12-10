@@ -387,11 +387,14 @@ StyledDialog.tsx`, `table/components/columns/action-column/actionColumn.tsx`, `R
   the Focused look (the Figma focus ring) with its rest fill and text, a hover included, while the popup is open. An
   expanded disclosure (no `aria-haspopup`, e.g. `StyledEmojiChoice`'s "Hide options") keeps its expanded fill: a lasting
   ring there would read as focus.
-  *Superseded by ASMA-9182:* the ring competed with the focus inside the open layer. An open popup's trigger now takes
-  the Figma Open look (`open-*` tokens, `_pressed.scss`, Figma 48656:231495) with no ring, while the popup is open; a `PopoverSheet` trigger
-  (`data-popover-trigger`) does the same. It rings again only on `:focus-visible`, when the focus returns to it. The
-  `standard` `StyledSelect` (calendar month and year) follows: the Open look while open (gama-50 fill,
-  gama-500 text, 1px gama-400 edge), its ring only when closed.
+  *Superseded by ASMA-9182 and ASMA-9294:* the ring competed with the focus inside the open layer. An open popup's
+  trigger now takes the open look (`open-*` tokens, `_pressed.scss`, Figma 48656:231495,
+  `_docs/ux/patterns/pattern-open-state.md`) while the popup is open; a `PopoverSheet` trigger (`data-popover-trigger`)
+  does the same. The look comes from `aria-expanded` only, eases in after the release, ignores hover, yields to the
+  pressed look while pressed, turns a `ChevronDownIcon` up, and draws a `Highlight` border in forced colours. It rings
+  again on `:focus-visible`, when the focus returns to it. A select is a field-look trigger, not a button: the
+  `standard` `StyledSelect` (calendar month and year) keeps its focus border while open (ASMA-9294 reverts ASMA-9182
+  there).
 - **`StyledDialog` returns the focus when it is unmounted to close.** A consumer that closes it by removing it (`open`
   always set, e.g. crm's organization details) got the open effect's clean-up before React removed the `<dialog>`: still
   modal, it left the page inert, the opener refused the focus, and it fell to `<body>`. The clean-up closes the native

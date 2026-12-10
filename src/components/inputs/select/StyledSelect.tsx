@@ -379,11 +379,11 @@ export const StyledSelect = ({
     }
 
     // `standard` reads as a text button (calendar month/year, DS "Date picker month" 23437:73532), so its
-    // states mirror StyledButton `textGray`'s: focused is only the 3px focus ring (outline overlay below, ASMA-9128);
-    // open is the Open look (Figma 48656:231495) with no ring, the active option showing the focus (ASMA-9182).
-    const isOpenLook = isStandard && open && !isDisabled && !readOnly
-    const triggerTextClass = isDisabled ? 'ui:text-delta-300' : isOpenLook ? 'ui:text-gama-500' : 'ui:text-delta-800'
-    const chevronRestingClass = isDisabled ? 'ui:text-delta-300' : isOpenLook ? 'ui:text-gama-500' : 'ui:text-delta-700'
+    // focused/open state is the 3px focus ring (outline overlay below) with the chevron turned; fill, label and
+    // chevron colour stay at rest (ASMA-9128). A select is a field-look trigger, not a button: no open look
+    // (pattern-open-state.md, ASMA-9294).
+    const triggerTextClass = isDisabled ? 'ui:text-delta-300' : 'ui:text-delta-800'
+    const chevronRestingClass = isDisabled ? 'ui:text-delta-300' : 'ui:text-delta-700'
     // Its hover is StyledButton `textGray`'s (gama-50 fill, gama-500 text, 300ms ease-in-out).
     const hasTextButtonHover = isStandard && !isDisabled && !readOnly && !open
 
@@ -448,7 +448,7 @@ export const StyledSelect = ({
                     // touch-ready. No `asma-touch-target`: growing 40→44px on a phone would desync
                     // the trigger from StyledInputField's h-10 in a mixed form.
                     'asma-touch-ready',
-                    isOpenLook ? 'ui:bg-gama-50' : 'ui:bg-transparent',
+                    'ui:bg-transparent',
                     triggerTextClass,
                     hasTextButtonHover && 'ui:group/trigger ui:hover:bg-gama-50 ui:hover:text-gama-500 ui:duration-300 ui:ease-in-out',
                     isStandard && 'ui:min-w-0',
@@ -490,17 +490,13 @@ export const StyledSelect = ({
                     />
                 </span>
                 <div
-                    className={
-                        isOpenLook
-                            ? 'ui:border-gama-400 ui:pointer-events-none ui:absolute ui:inset-0 ui:rounded-[4px] ui:border ui:border-solid'
-                            : outlineClass({
-                                  focused: isStandard ? focused && !open : open || focused,
-                                  error: isError,
-                                  disabled: isDisabled,
-                                  readOnly,
-                                  borderless: isStandard,
-                              })
-                    }
+                    className={outlineClass({
+                        focused: open || focused,
+                        error: isError,
+                        disabled: isDisabled,
+                        readOnly,
+                        borderless: isStandard,
+                    })}
                 />
             </button>
 

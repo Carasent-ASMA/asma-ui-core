@@ -7,6 +7,7 @@ import {
     BUTTON_COLORS,
     BUTTON_FINDINGS,
     BUTTON_STATES,
+    BUTTON_STATES_WITH_UNASSERTED_BOUNDARY,
     BUTTON_TYPES,
     BUTTON_TYPES_WITHOUT_KNOWN_SURFACE,
     BUTTON_TYPES_WITH_BOUNDARY,
@@ -104,7 +105,7 @@ describe('theme colour contrast (WCAG 2.2 AA)', () => {
             expect(momentary).toBeGreaterThanOrEqual(full * 0.85 - 1e-9)
             expect(momentary).toBeLessThan(full * 0.85 + 0.01)
         }
-        expect(MOMENTARY_BUTTON_STATES).toEqual(['active'])
+        expect(MOMENTARY_BUTTON_STATES).toEqual(['active', 'open'])
     })
 
     describe.each(THEMES)('theme "%s"', (theme) => {
@@ -207,6 +208,18 @@ describe('theme colour contrast (WCAG 2.2 AA)', () => {
                                 () => measure(theme, '--colors-focus-ring', names.background),
                                 REQUIREMENT_RATIO[edgeLevel],
                             )
+                        }
+
+                        if (BUTTON_STATES_WITH_UNASSERTED_BOUNDARY.includes(state)) {
+                            // Open: the icon takes the label colour; the 1px border is not asserted (ASMA-9294).
+                            register(
+                                BUTTON_FINDINGS[`${combination}/icon`],
+                                `${combination}/icon`,
+                                `${combination} icon meets ${REQUIREMENT_CRITERION[edgeLevel]} ${REQUIREMENT_RATIO[edgeLevel]}:1`,
+                                () => measure(theme, names.text, names.background),
+                                REQUIREMENT_RATIO[edgeLevel],
+                            )
+                            continue
                         }
 
                         if (!BUTTON_TYPES_WITH_BOUNDARY.includes(type)) {

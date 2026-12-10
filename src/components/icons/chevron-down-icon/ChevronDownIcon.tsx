@@ -13,6 +13,7 @@ export const ChevronDownIcon: React.FC<IIcon> = ({ width = 20, height = 20, clas
             className={className}
             onClick={onClick}
             style={style}
+            data-icon='chevron-down'
             aria-hidden='true'
             focusable='false'
         >
