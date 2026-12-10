@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import {
     DEFAULT_THEME,
@@ -107,6 +110,26 @@ describe('resolveTheme', () => {
         }
         expect(resolved.get('--colors-beta-400')).toMatch(/^#[\da-f]{6}$/i)
 
+    })
+
+    it('reads the light open colours from the focused names apps override (ASMA-9294)', () => {
+        const sheets = ['default', 'jade', 'fretex'].map((name) =>
+            readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), `../../styles/color-variables/${name}Tokens.css`), 'utf8'),
+        )
+        const aliases = [
+            ...['outlined', 'text', 'textGray'].flatMap((variant) =>
+                ['text', 'bg'].map((part) => [variant, part] as const),
+            ),
+            ['outlined', 'border'] as const,
+        ]
+
+        for (const sheet of sheets) {
+            for (const [variant, part] of aliases) {
+                expect(sheet).toContain(
+                    `--colors-button-${variant}-common-open-${part}-color: var(--colors-button-${variant}-common-focused-${part}-color);`,
+                )
+            }
+        }
     })
 
     it('reports a dangling var() chain instead of dropping it silently', () => {
