@@ -225,7 +225,7 @@ export function PathfinderCard({
             ref={ref}
             // ASMA-8220 (TB-14): the root is the whole tap target (`role='button'`, no nested
             // interactive children) and has no pressed state → pressable.
-            className={cn(styles['root'], 'asma-pressable', compact ? 'overflow-hidden' : 'overflow-visible', className)}
+            className={cn(styles['root'], 'asma-pressable', compact ? 'ui:overflow-hidden' : 'ui:overflow-visible', className)}
             aria-expanded={expanded}
             role='button'
             tabIndex={0}
@@ -238,7 +238,7 @@ export function PathfinderCard({
             }}
         >
             <div className={cn(styles['shell'], compact ? styles['shellCompact'] : styles['shellExpanded'])}>
-                {leadSlot ? <div className='shrink-0'>{leadSlot}</div> : null}
+                {leadSlot ? <div className='ui:shrink-0'>{leadSlot}</div> : null}
 
                 <div className={cn(styles['content'], compact && styles['contentCompact'])}>
                     {compact ? (
@@ -251,8 +251,8 @@ export function PathfinderCard({
                                     // `truncate` text ellipsizes instead. Stacked items are capped at
                                     // the card's width, not stretched to it, so they stay at the line start.
                                     className={cn(
-                                        'min-w-0 whitespace-nowrap',
-                                        shouldStackCompactItems ? 'max-w-full' : 'shrink',
+                                        'ui:min-w-0 ui:whitespace-nowrap',
+                                        shouldStackCompactItems ? 'ui:max-w-full' : 'ui:shrink',
                                     )}
                                 >
                                     <ItemRenderer item={item} compact={compact} />
@@ -266,14 +266,14 @@ export function PathfinderCard({
                                     key={item.id}
                                     // ASMA-8427: capped at the card's width, so a value longer than the
                                     // card can wrap or truncate instead of running past its edge.
-                                    className='max-w-full min-w-0 shrink-0 whitespace-nowrap'
+                                    className='ui:max-w-full ui:min-w-0 ui:shrink-0 ui:whitespace-nowrap'
                                 >
                                     <ItemRenderer item={item} compact={compact} />
                                 </div>
                             ))}
 
                             {actionSlot ? (
-                                <div className='shrink-0'>
+                                <div className='ui:shrink-0'>
                                     <div ref={actionRef}>{actionSlot}</div>
                                 </div>
                             ) : null}
@@ -283,7 +283,7 @@ export function PathfinderCard({
             </div>
 
             <div className={styles['chevron']}>
-                {expanded ? <ChevronUpIcon className='size-6' /> : <ChevronDownIcon className='size-6' />}
+                {expanded ? <ChevronUpIcon className='ui:size-6' /> : <ChevronDownIcon className='ui:size-6' />}
             </div>
 
             {/* Off-screen measurement copy of the same slots. It is `aria-hidden`, but the lead
@@ -300,19 +300,19 @@ export function PathfinderCard({
             <div aria-hidden {...({ inert: 'true' } as Record<string, string>)} className={styles['measureLayer']}>
                 <div className={styles['measureRow']}>
                     {leadSlot ? (
-                        <div className='shrink-0'>
+                        <div className='ui:shrink-0'>
                             <div ref={leadRef}>{leadSlot}</div>
                         </div>
                     ) : null}
 
                     {sortedItems.map((item) => (
-                        <div key={item.id} ref={registerItemRef(item.id)} className='shrink-0 whitespace-nowrap'>
+                        <div key={item.id} ref={registerItemRef(item.id)} className='ui:shrink-0 ui:whitespace-nowrap'>
                             <ItemRenderer item={item} compact />
                         </div>
                     ))}
 
                     {actionSlot ? (
-                        <div className='shrink-0'>
+                        <div className='ui:shrink-0'>
                             <div ref={actionRef}>{actionSlot}</div>
                         </div>
                     ) : null}

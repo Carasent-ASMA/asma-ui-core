@@ -20,12 +20,12 @@ export interface SnackbarProps {
 }
 
 const POSITION_CLASS: Record<string, string> = {
-    'top-left': 'top-6 left-6',
-    'top-center': 'top-6 left-1/2 -translate-x-1/2',
-    'top-right': 'top-6 right-6',
-    'bottom-left': 'bottom-6 left-6',
-    'bottom-center': 'bottom-6 left-1/2 -translate-x-1/2',
-    'bottom-right': 'bottom-6 right-6',
+    'top-left': 'ui:top-6 ui:left-6',
+    'top-center': 'ui:top-6 ui:left-1/2 ui:-translate-x-1/2',
+    'top-right': 'ui:top-6 ui:right-6',
+    'bottom-left': 'ui:bottom-6 ui:left-6',
+    'bottom-center': 'ui:bottom-6 ui:left-1/2 ui:-translate-x-1/2',
+    'bottom-right': 'ui:bottom-6 ui:right-6',
 }
 
 /**
@@ -72,7 +72,7 @@ export const StyledSnackbar = ({
     return (
         <FloatingPortal root={portalRoot}>
             <div
-                className={cn('fixed z-1400 flex items-center gap-2', position, className)}
+                className={cn('ui:fixed ui:z-1400 ui:flex ui:items-center ui:gap-2', position, className)}
                 onMouseEnter={() => setHovered(true)}
                 onMouseLeave={() => setHovered(false)}
                 onFocusCapture={() => setFocused(true)}
@@ -84,7 +84,7 @@ export const StyledSnackbar = ({
                     <div
                         role='status'
                         aria-atomic='true'
-                        className='bg-delta-800 flex items-center gap-2 rounded-[4px] px-4 py-3 text-sm text-white shadow-lg'
+                        className='ui:bg-delta-800 ui:flex ui:items-center ui:gap-2 ui:rounded-[4px] ui:px-4 ui:py-3 ui:text-sm ui:text-white ui:shadow-lg'
                     >
                         {message}
                         {action}

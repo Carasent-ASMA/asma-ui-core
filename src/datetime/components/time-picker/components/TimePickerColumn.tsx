@@ -122,7 +122,7 @@ export const TimePickerColumn: React.FC<TimePickerColumnProps> = ({
                         // ASMA-9003: `data-pressed` while pressed (pointer or a held Space); never an unavailable cell.
                         {...pressedStateHandlers({ enabled: !isDisabled && !isInert, keyboard: true })}
                         className={clsx(
-                            'asma-touch-ready border-0',
+                            'asma-touch-ready ui:border-0',
                             styles['styled-time-picker-root_cell'],
                             isNow && styles['styled-time-picker-root_cell__cell-now'],
                             isSelected && styles['styled-time-picker-root_cell__cell-selected'],

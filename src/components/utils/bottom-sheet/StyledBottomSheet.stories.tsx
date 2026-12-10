@@ -54,7 +54,7 @@ export default meta
 type Story = StoryObj<typeof StyledBottomSheet>
 
 const Screen = ({ children }: { children: React.ReactNode }): JSX.Element => (
-    <div className='flex min-h-screen flex-col items-start gap-4 p-4'>{children}</div>
+    <div className='ui:flex ui:min-h-screen ui:flex-col ui:items-start ui:gap-4 ui:p-4'>{children}</div>
 )
 
 /** Every case behind its own trigger — open them in turn. */

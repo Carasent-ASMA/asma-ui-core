@@ -16,7 +16,7 @@ export default {
 
 export const FormLabel = (): JSX.Element => (
     <>
-        <div className='m-2.5 flex flex-col gap-2.5'>
+        <div className='ui:m-2.5 ui:flex ui:flex-col ui:gap-2.5'>
             <StyledFormLabel size='md' title='Label-md' />
             <StyledFormLabel size='base' title='Label-base' />
             <StyledFormLabel size='xl' title='Label-xl' />
@@ -28,7 +28,7 @@ export const FormLabel = (): JSX.Element => (
 const ALL_SIZES: IFormLabelSize[] = ['md', 'base', 'lg', 'xl']
 
 export const Gallery = (): JSX.Element => (
-    <div className='m-2.5 flex flex-col gap-2.5'>
+    <div className='ui:m-2.5 ui:flex ui:flex-col ui:gap-2.5'>
         {ALL_SIZES.map((size) => (
             <StyledFormLabel key={size} size={size} title={`Label-${size}`} />
         ))}

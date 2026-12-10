@@ -76,17 +76,17 @@ export const StyledFilteredEmptyState: FC<StyledFilteredEmptyStateProps> = ({
     return (
         <div
             data-test={dataTest}
-            className={cn('flex size-full flex-col items-center justify-center gap-4 py-4 text-center', className)}
+            className={cn('ui:flex ui:size-full ui:flex-col ui:items-center ui:justify-center ui:gap-4 ui:py-4 ui:text-center', className)}
         >
             <div>
-                <StyledEmptyPage isEmpty emptyText={resolvedEmptyText} className={cn('py-6', emptyPageClassName)} />
+                <StyledEmptyPage isEmpty emptyText={resolvedEmptyText} className={cn('ui:py-6', emptyPageClassName)} />
             </div>
 
             {isFiltered && (
-                <div className={cn('flex flex-col items-center gap-2', filterContentClassName)}>
+                <div className={cn('ui:flex ui:flex-col ui:items-center ui:gap-2', filterContentClassName)}>
                     {/* Figma: title = Helper Semibold 14/20 delta-800, description = Helper 14/20 delta-600 */}
-                    <div className='text-delta-800 text-lg font-semibold'>{displayFilterTitle}</div>
-                    <div className='text-delta-600'>{description}</div>
+                    <div className='ui:text-delta-800 ui:text-lg ui:font-semibold'>{displayFilterTitle}</div>
+                    <div className='ui:text-delta-600'>{description}</div>
 
                     {onResetFilters && (
                         <StyledButton
@@ -97,7 +97,7 @@ export const StyledFilteredEmptyState: FC<StyledFilteredEmptyStateProps> = ({
                             dataTest={`${dataTest}-reset`}
                             onClick={onResetFilters}
                             startIcon={actionIcon}
-                            className={cn('inline-flex items-center', resetButtonClassName)}
+                            className={cn('ui:inline-flex ui:items-center', resetButtonClassName)}
                         >
                             <span>{resolvedResetButtonText}</span>
                         </StyledButton>

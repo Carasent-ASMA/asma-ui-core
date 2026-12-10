@@ -155,9 +155,9 @@ export const StyledMenuList = ({
         id,
         className: cn(
             styles['list'],
-            'm-0 list-none outline-none',
-            !hasCustomPadding && 'px-0',
-            !hasCustomPadding && (disablePadding ? 'py-0' : 'py-2'),
+            'ui:m-0 ui:list-none ui:outline-none',
+            !hasCustomPadding && 'ui:px-0',
+            !hasCustomPadding && (disablePadding ? 'ui:py-0' : 'ui:py-2'),
             className,
         ),
         style: { fontFamily: 'Roboto, Helvetica, Arial, sans-serif' },

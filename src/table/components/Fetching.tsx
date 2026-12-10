@@ -5,7 +5,7 @@ import style from './StyledTable.module.scss'
 
 export const Fetching: React.FC<{ fetching?: boolean }> = ({ fetching = false }) => {
     return fetching ? (
-        <div className='absolute inset-0 z-10 flex items-center justify-center bg-white/40'>
+        <div className='ui:absolute ui:inset-0 ui:z-10 ui:flex ui:items-center ui:justify-center ui:bg-white/40'>
             <LoadingIcon className={style['loading-icon']} width={50} height={50} />
         </div>
     ) : null

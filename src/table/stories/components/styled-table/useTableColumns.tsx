@@ -23,7 +23,7 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                 },
                 cell() {
                     return (
-                        <div className='py-[14px]'>
+                        <div className='ui:py-[14px]'>
                             <CheckIcon color={'#7a899e'} width='20' cursor={'pointer'} />
                         </div>
                     )
@@ -39,8 +39,8 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='flex items-center gap-5 py-[12px]'>
-                            <div className='text-base text-black'>{proxy.firstName}</div>
+                        <div className='ui:flex ui:items-center ui:gap-5 ui:py-[12px]'>
+                            <div className='ui:text-base ui:text-black'>{proxy.firstName}</div>
                         </div>
                     )
                 },
@@ -54,7 +54,7 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                     const proxy = info.row.original
                     return (
                         <div
-                            className='flex items-center gap-5 py-[12px]'
+                            className='ui:flex ui:items-center ui:gap-5 ui:py-[12px]'
                             style={{
                                 paddingLeft: `${info.row.depth * 2}rem`,
                             }}
@@ -62,7 +62,7 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                             {info.row.getCanExpand() && (
                                 <button onClick={info.row.getToggleExpandedHandler()}>expand here</button>
                             )}
-                            <div className='text-base text-black'>{proxy.lastName}</div>
+                            <div className='ui:text-base ui:text-black'>{proxy.lastName}</div>
                         </div>
                     )
                 },
@@ -74,7 +74,7 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                 header: 'About Me',
                 cell: () => {
                     return (
-                        <div className='py-[12px]'>
+                        <div className='ui:py-[12px]'>
                             Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corporis quas exercitationem sed
                             similique incidunt excepturi adipisci veritatis nemo et harum.
                         </div>
@@ -89,7 +89,7 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                 header: 'About',
                 cell: () => {
                     return (
-                        <div className='py-[12px]'>
+                        <div className='ui:py-[12px]'>
                             Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corporis quas exercitationem sed
                                 similique incidunt excepturi adipisci veritatis nemo et harum.
                         </div>
@@ -106,8 +106,8 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='flex items-center gap-5 py-[12px]'>
-                            <div className='text-base text-black'>{proxy.lastName}</div>
+                        <div className='ui:flex ui:items-center ui:gap-5 ui:py-[12px]'>
+                            <div className='ui:text-base ui:text-black'>{proxy.lastName}</div>
                         </div>
                     )
                 },
@@ -120,8 +120,8 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='flex items-center gap-5 py-[12px]'>
-                            <div className='text-base text-black'>{proxy.lastName}</div>
+                        <div className='ui:flex ui:items-center ui:gap-5 ui:py-[12px]'>
+                            <div className='ui:text-base ui:text-black'>{proxy.lastName}</div>
                         </div>
                     )
                 },
@@ -134,8 +134,8 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='flex items-center gap-5 py-[12px]'>
-                            <div className='text-base text-black'>{proxy.lastName}</div>
+                        <div className='ui:flex ui:items-center ui:gap-5 ui:py-[12px]'>
+                            <div className='ui:text-base ui:text-black'>{proxy.lastName}</div>
                         </div>
                     )
                 },
@@ -148,8 +148,8 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='flex items-center gap-5 py-[12px]'>
-                            <div className='text-base text-black'>{proxy.lastName}</div>
+                        <div className='ui:flex ui:items-center ui:gap-5 ui:py-[12px]'>
+                            <div className='ui:text-base ui:text-black'>{proxy.lastName}</div>
                         </div>
                     )
                 },
@@ -162,8 +162,8 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='flex items-center gap-5 py-[12px]'>
-                            <div className='text-base text-black'>{proxy.lastName}</div>
+                        <div className='ui:flex ui:items-center ui:gap-5 ui:py-[12px]'>
+                            <div className='ui:text-base ui:text-black'>{proxy.lastName}</div>
                         </div>
                     )
                 },
@@ -176,8 +176,8 @@ export const useStyledTableColumns = (): { columns: ColumnDef<Person, Person>[] 
                 cell: (info) => {
                     const proxy = info.row.original
                     return (
-                        <div className='flex items-center gap-5 py-[12px]'>
-                            <div className='text-base text-black'>{proxy.lastName}</div>
+                        <div className='ui:flex ui:items-center ui:gap-5 ui:py-[12px]'>
+                            <div className='ui:text-base ui:text-black'>{proxy.lastName}</div>
                         </div>
                     )
                 },

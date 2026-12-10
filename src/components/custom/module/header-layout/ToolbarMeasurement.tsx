@@ -48,13 +48,13 @@ export function ToolbarMeasurementStrip({
         <div
             aria-hidden
             {...INERT_PROPS}
-            className='pointer-events-none invisible absolute top-0 left-0 h-0 overflow-hidden'
+            className='ui:pointer-events-none ui:invisible ui:absolute ui:top-0 ui:left-0 ui:h-0 ui:overflow-hidden'
         >
-            <div className='flex h-0 flex-nowrap items-center overflow-hidden'>
+            <div className='ui:flex ui:h-0 ui:flex-nowrap ui:items-center ui:overflow-hidden'>
                 {title != null && (
                     <span
                         ref={register(KEY_TITLE)}
-                        className={`inline-flex shrink-0 whitespace-nowrap ${titleClassName ?? ''}`}
+                        className={`ui:inline-flex ui:shrink-0 ui:whitespace-nowrap ${titleClassName ?? ''}`}
                     >
                         {title}
                     </span>
@@ -68,11 +68,11 @@ export function ToolbarMeasurementStrip({
                         <Fragment key={action.id}>
                             <span
                                 ref={register(actionKey(action.id, true))}
-                                className='inline-flex shrink-0 whitespace-nowrap'
+                                className='ui:inline-flex ui:shrink-0 ui:whitespace-nowrap'
                             >
                                 <ToolbarActionButton action={{ ...action, dataTest: measureTest('label') }} showLabel />
                             </span>
-                            <span ref={register(actionKey(action.id, false))} className='inline-flex shrink-0'>
+                            <span ref={register(actionKey(action.id, false))} className='ui:inline-flex ui:shrink-0'>
                                 <ToolbarActionButton
                                     action={{ ...action, dataTest: measureTest('icon') }}
                                     showLabel={false}
@@ -82,12 +82,12 @@ export function ToolbarMeasurementStrip({
                     )
                 })}
 
-                <span ref={register(KEY_MORE_BUTTON)} className='inline-flex shrink-0'>
+                <span ref={register(KEY_MORE_BUTTON)} className='ui:inline-flex ui:shrink-0'>
                     <MoreTriggerButton overflowMenuLabel={overflowMenuLabel} />
                 </span>
 
                 {selectionIndicator && (
-                    <span ref={register(KEY_SELECTION_INDICATOR)} className='inline-flex shrink-0 whitespace-nowrap'>
+                    <span ref={register(KEY_SELECTION_INDICATOR)} className='ui:inline-flex ui:shrink-0 ui:whitespace-nowrap'>
                         <SelectionIndicator
                             selectedCount={selectionIndicator.selectedCount}
                             onClearSelection={selectionIndicator.hasClear ? () => undefined : undefined}

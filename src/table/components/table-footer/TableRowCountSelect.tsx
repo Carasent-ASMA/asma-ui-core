@@ -67,7 +67,7 @@ export function TableRowCountSelect<TData>({
                 aria-label={`${pageSize} ${isNo ? 'rader' : 'rows'}`}
                 endIcon={
                     <ChevronDownIcon
-                        className={`${open ? 'flip-180' : 'rotate-0'} transition-transform duration-300`}
+                        className={`${open ? 'ui:flip-180' : 'ui:rotate-0'} ui:transition-transform ui:duration-300`}
                         height={24}
                         width={24}
                     />
@@ -82,7 +82,7 @@ export function TableRowCountSelect<TData>({
                 tabIntoContent={false}
                 slotProps={{
                     paper: {
-                        className: 'border border-solid border-delta-200',
+                        className: 'ui:border ui:border-solid ui:border-delta-200',
                         sx: {
                             width: anchorEl ? anchorEl.clientWidth : undefined,
                             maxHeight: 288,
@@ -109,7 +109,7 @@ export function TableRowCountSelect<TData>({
                             }}
                             selected={pageSize === size}
                         >
-                            <span className={'text-delta-700 text-base font-normal whitespace-nowrap'}>
+                            <span className={'ui:text-delta-700 ui:text-base ui:font-normal ui:whitespace-nowrap'}>
                                 {size} {isNo ? 'rader' : 'rows'}
                             </span>
                         </StyledSelectItem>

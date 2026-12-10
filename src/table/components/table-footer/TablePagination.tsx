@@ -78,7 +78,7 @@ export function TablePagination<TData>({
                         aria-activedescendant={activeIndex === null ? undefined : `${listboxId}-option-${activeIndex}`}
                         endIcon={
                             <ChevronDownIcon
-                                className={`${open ? 'flip-180' : 'rotate-0'} transition-transform duration-300`}
+                                className={`${open ? 'ui:flip-180' : 'ui:rotate-0'} ui:transition-transform ui:duration-300`}
                                 height={24}
                                 width={24}
                             />
@@ -94,7 +94,7 @@ export function TablePagination<TData>({
                 tabIntoContent={false}
                 slotProps={{
                     paper: {
-                        className: 'border border-solid border-delta-200',
+                        className: 'ui:border ui:border-solid ui:border-delta-200',
                         sx: {
                             width: anchorEl ? anchorEl.clientWidth : undefined,
                             maxHeight: 288,
@@ -121,7 +121,7 @@ export function TablePagination<TData>({
                             }}
                             selected={page === currentPage}
                         >
-                            <span className={'text-delta-700 text-base font-normal'}>
+                            <span className={'ui:text-delta-700 ui:text-base ui:font-normal'}>
                                 {isNo ? 'Side' : 'Page'} {page}
                             </span>
                         </StyledSelectItem>

@@ -43,9 +43,9 @@ export const ChipGroup = ({
     onToggle: (option: string) => void
     type: 'checkbox' | 'radio'
 }): JSX.Element => (
-    <div className='flex flex-col gap-1'>
-        <p className='text-delta-800 m-0 text-base/6 font-semibold'>{heading}</p>
-        <div className='flex flex-wrap gap-2'>
+    <div className='ui:flex ui:flex-col ui:gap-1'>
+        <p className='ui:text-delta-800 ui:m-0 ui:text-base/6 ui:font-semibold'>{heading}</p>
+        <div className='ui:flex ui:flex-wrap ui:gap-2'>
             {options.map((option) => (
                 <StyledInteractiveChip
                     key={option}

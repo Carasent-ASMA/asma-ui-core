@@ -12,7 +12,7 @@ const rows = (count: number): DemoRow[] =>
     Array.from({ length: count }, (_, index) => ({ id: `row-${index}`, label: `Rad ${index + 1}` }))
 
 const DemoRowView = ({ row }: { row: DemoRow }) => (
-    <div className='flex items-center border-b border-gray-200 px-4 py-3 text-sm'>{row.label}</div>
+    <div className='ui:flex ui:items-center ui:border-b ui:border-gray-200 ui:px-4 ui:py-3 ui:text-sm'>{row.label}</div>
 )
 
 const meta = {
@@ -21,7 +21,7 @@ const meta = {
     tags: [],
     argTypes: {},
     args: {
-        className: 'h-[400px] overflow-auto rounded-lg border border-gray-200',
+        className: 'ui:h-[400px] ui:overflow-auto ui:rounded-lg ui:border ui:border-gray-200',
         getItemKey: (row: DemoRow) => row.id,
         items: rows(5_000),
         renderItem: (row: DemoRow) => <DemoRowView row={row} />,
@@ -60,7 +60,7 @@ export const VariableHeights: Story = {
         estimatedItemHeight: 48,
         items: rows(500),
         renderItem: (row: DemoRow, index: number) => (
-            <div className='border-b border-gray-200 px-4 py-3 text-sm' style={{ height: 40 + (index % 5) * 24 }}>
+            <div className='ui:border-b ui:border-gray-200 ui:px-4 ui:py-3 ui:text-sm' style={{ height: 40 + (index % 5) * 24 }}>
                 {row.label}
             </div>
         ),
@@ -70,7 +70,7 @@ export const VariableHeights: Story = {
 export const Empty: Story = {
     args: {
         className: undefined,
-        emptyState: <p className='p-8 text-center text-sm text-gray-500'>Ingen rader</p>,
+        emptyState: <p className='ui:p-8 ui:text-center ui:text-sm ui:text-gray-500'>Ingen rader</p>,
         items: [],
     },
 }

@@ -129,8 +129,8 @@ function MinimizableDialogStoryFrame(props: StoryArgs) {
     )
 
     return (
-        <div className='min-h-screen p-6'>
-            <div className='flex items-center gap-4'>
+        <div className='ui:min-h-screen ui:p-6'>
+            <div className='ui:flex ui:items-center ui:gap-4'>
                 <StyledButton dataTest='dialog-open-button' variant='contained' onClick={() => setOpen(true)}>
                     Open dialog
                 </StyledButton>
@@ -138,7 +138,7 @@ function MinimizableDialogStoryFrame(props: StoryArgs) {
                 <StyledButton
                     dataTest='dialog-close-external-button'
                     variant='outlined'
-                    className='ml-3'
+                    className='ui:ml-3'
                     onClick={() => setOpen(false)}
                 >
                     Close dialog

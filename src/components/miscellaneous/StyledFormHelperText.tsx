@@ -27,8 +27,8 @@ export const StyledFormHelperText = ({
     return (
         <p
             className={cn(
-                'm-0 min-h-6 text-sm leading-6',
-                isError ? 'text-error-500' : isDisabled ? 'text-gray-300' : 'text-delta-600',
+                'ui:m-0 ui:min-h-6 ui:text-sm ui:leading-6',
+                isError ? 'ui:text-error-500' : isDisabled ? 'ui:text-gray-300' : 'ui:text-delta-600',
                 className,
             )}
             {...rest}

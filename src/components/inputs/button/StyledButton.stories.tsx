@@ -189,7 +189,7 @@ export const Loading: Story = {
  */
 export const AriaDisabled: Story = {
     render: (args) => (
-        <div className='flex gap-4'>
+        <div className='ui:flex ui:gap-4'>
             <StyledButton {...args} dataTest='native-disabled' disabled>
                 Native disabled
             </StyledButton>

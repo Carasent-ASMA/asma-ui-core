@@ -29,7 +29,7 @@ const renderFlag = (iso2: string): JSX.Element => (
         data-country={iso2.toLowerCase()}
         width={24}
         height={16}
-        className='h-4 w-6 shrink-0 rounded-xs'
+        className='ui:h-4 ui:w-6 ui:shrink-0 ui:rounded-xs'
     />
 )
 
@@ -60,7 +60,7 @@ const Controlled = (args: StyledPhoneFieldProps): JSX.Element => {
     const [value, setValue] = useState(args.value)
 
     return (
-        <div className='w-[360px]'>
+        <div className='ui:w-[360px]'>
             <StyledPhoneField
                 {...args}
                 country={country}
@@ -245,11 +245,11 @@ export const OnTintedPanelWithFlag: Story = {
         dataTest: 'phone',
         value: '48103252',
         size: 'small',
-        fieldClassName: 'bg-white',
+        fieldClassName: 'ui:bg-white',
         renderFlag,
     },
     render: (args) => (
-        <div className='rounded bg-[#E8F6F6] p-4'>
+        <div className='ui:rounded ui:bg-[#E8F6F6] ui:p-4'>
             <Controlled {...args} />
         </div>
     ),
@@ -261,7 +261,7 @@ export const OnTintedPanelWithFlag: Story = {
 
         await expect(flag).not.toBeNull()
         // Painted above the outline overlay, not behind it.
-        await expect(shell.querySelector('.z-1')).toContainElement(flag as HTMLElement)
+        await expect(shell.querySelector('.ui\\:z-1')).toContainElement(flag as HTMLElement)
     },
 }
 

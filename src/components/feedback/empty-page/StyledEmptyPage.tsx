@@ -18,15 +18,15 @@ export const StyledEmptyPage: FC<{ emptyText: string; isEmpty?: boolean; classNa
         <div
             data-testid='empty-page-container'
             // text-icon/helper, not text-icon/placeholder (delta-500 is 3.56:1 on white, below 4.5:1); design sign-off ASMA-8963.
-            className={`animate-opacity-in text-delta-600 flex h-full min-h-[106px] w-full items-center justify-center gap-2 text-sm duration-300 ${className}`}
+            className={`ui:animate-opacity-in ui:text-delta-600 ui:flex ui:h-full ui:min-h-[106px] ui:w-full ui:items-center ui:justify-center ui:gap-2 ui:text-sm ui:duration-300 ${className}`}
         >
             <EmptyPageIcon
                 data-testid='empty-page-icon'
                 width={24}
                 height={24}
-                className='text-delta-600 cursor-default'
+                className='ui:text-delta-600 ui:cursor-default'
             />
-            <span className='font-normal'>{emptyText}</span>
+            <span className='ui:font-normal'>{emptyText}</span>
         </div>
     )
 }

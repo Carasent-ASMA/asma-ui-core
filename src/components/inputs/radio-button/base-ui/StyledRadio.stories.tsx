@@ -48,7 +48,7 @@ const RadioWrapper = ({
             {/* `StyledRadio` renders its own <label> around the real <input>, so this wrapper
                 <label> nests and axe resolves the input's implicit label to the inner, textless
                 one. Name the input directly instead (axe `label`, ASMA-8143). */}
-            <label className='flex items-center'>
+            <label className='ui:flex ui:items-center'>
                 <StyledRadio {...radioArgs} aria-label={label} />
                 {label}
             </label>
@@ -128,11 +128,11 @@ export const Interactive: Story = {
         const [value, setValue] = useState<string | number | boolean | null>('a')
         return (
             <StyledRadioGroup name='radio-interactive' value={value} onValueChange={(v) => setValue(v)}>
-                <label className='flex items-center'>
+                <label className='ui:flex ui:items-center'>
                     <StyledRadio dataTest='radio-a' value='a' aria-label='Option A' />
                     Option A
                 </label>
-                <label className='flex items-center'>
+                <label className='ui:flex ui:items-center'>
                     <StyledRadio dataTest='radio-b' value='b' aria-label='Option B' />
                     Option B
                 </label>
@@ -227,7 +227,7 @@ export const Group: Story = {
     render: (args) => {
         return (
             <>
-                <div id='group-example-label' className='text-delta-800 text-base font-semibold'>
+                <div id='group-example-label' className='ui:text-delta-800 ui:text-base ui:font-semibold'>
                     Line length is how many characters are on a single line of text. For shorter lines of text, the
                     ideal length is 20 to 40 characters?
                 </div>
@@ -237,27 +237,27 @@ export const Group: Story = {
                     name='radio-group'
                     helperText='Custom helper text for radio group'
                 >
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Nursing assistant' aria-label='Nursing assistant' />
                         Nursing assistant
                     </label>
 
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Medical assistant' aria-label='Medical assistant' />
                         Medical assistant
                     </label>
 
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Tech assistant' aria-label='Tech assistant' />
                         Tech assistant
                     </label>
 
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Tax assistant' aria-label='Tax assistant' />
                         Tax assistant
                     </label>
 
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Diet assistant' aria-label='Diet assistant' />
                         Diet assistant
                     </label>
@@ -272,7 +272,7 @@ export const ErrorText: Story = {
     render: (args) => {
         return (
             <>
-                <div id='group-example-label' className='text-delta-800 text-base font-semibold'>
+                <div id='group-example-label' className='ui:text-delta-800 ui:text-base ui:font-semibold'>
                     Line length is how many characters are on a single line of text. For shorter lines of text, the
                     ideal length is 20 to 40 characters?
                 </div>
@@ -283,27 +283,27 @@ export const ErrorText: Story = {
                     error
                     errorText='Custom error text here'
                 >
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Nursing assistant' aria-label='Nursing assistant' />
                         Nursing assistant
                     </label>
 
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Medical assistant' aria-label='Medical assistant' />
                         Medical assistant
                     </label>
 
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Tech assistant' aria-label='Tech assistant' />
                         Tech assistant
                     </label>
 
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Tax assistant' aria-label='Tax assistant' />
                         Tax assistant
                     </label>
 
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Diet assistant' aria-label='Diet assistant' />
                         Diet assistant
                     </label>
@@ -318,23 +318,23 @@ export const DefaultErrorText: Story = {
     render: (args) => {
         return (
             <>
-                <div id='group-example-label' className='text-delta-800 text-base font-semibold'>
+                <div id='group-example-label' className='ui:text-delta-800 ui:text-base ui:font-semibold'>
                     Line length is how many characters are on a single line of text. For shorter lines of text, the
                     ideal length is 20 to 40 characters?
                 </div>
 
                 <StyledRadioGroup aria-labelledby='group-example-label' name='radio-group' error>
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Nursing assistant' aria-label='Nursing assistant' />
                         Nursing assistant
                     </label>
 
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Medical assistant' aria-label='Medical assistant' />
                         Medical assistant
                     </label>
 
-                    <label className='flex items-center'>
+                    <label className='ui:flex ui:items-center'>
                         <StyledRadio {...args} value='Tech assistant' aria-label='Tech assistant' />
                         Tech assistant
                     </label>

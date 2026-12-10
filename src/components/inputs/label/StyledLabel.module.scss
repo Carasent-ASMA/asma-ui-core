@@ -14,15 +14,39 @@
     height: 16px;
     padding-left: 6px;
     padding-right: 6px;
-    /* Asymmetric on purpose (ASMA-8602). Flex centring centres the 12px line box, not the
-       glyphs, and the label is always uppercase — so the line's descender room stays empty and
-       the capitals sat 3px from the top and 5px from the bottom of the 16px box. Moving the
-       line 1px down centres the caps (4/4). Changing line-height or symmetric padding does not
-       move them. Guarded by StyledLabel.interaction.test.tsx. */
+    /* Fallback only (ASMA-8602): browsers without `text-box` centre the 12px line box, whose
+       descender room an uppercase label never uses, so the line is moved 1px down. Right at
+       100% zoom, but the browser rounds the font's ascent differently at other zoom levels. */
     padding-top: 3px;
     padding-bottom: 1px;
     border-radius: 3px;
     background-color: var(--colors-gama-50);
     color: var(--colors-gama-700);
     box-sizing: border-box;
+}
+
+/* The text. A flex item, so `min-width: 0` lets a consumer's `min-w-0` label shrink and end in an
+   ellipsis. Clipped sideways only: a vertical clip would cut the ring of an Å once the box is
+   trimmed to cap height below. */
+.styled-label-text {
+    min-width: 0;
+    white-space: nowrap;
+    overflow-x: clip;
+    overflow-y: visible;
+    text-overflow: ellipsis;
+}
+
+/* The text, trimmed to the capitals (ASMA-8602). With the line box cut down to cap height and
+   baseline, flex centring centres the glyphs themselves, so they stay centred at every zoom
+   level instead of depending on how the font's ascent rounds. Guarded at several zoom levels by
+   StyledLabel.interaction.test.tsx. */
+@supports (text-box: trim-both cap alphabetic) {
+    .styled-label {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .styled-label-text {
+        text-box: trim-both cap alphabetic;
+    }
 }

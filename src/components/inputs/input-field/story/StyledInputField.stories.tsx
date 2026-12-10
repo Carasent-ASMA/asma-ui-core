@@ -268,7 +268,7 @@ export const WithClear: Story = {
 
 export const Multiline: Story = {
     args: {
-        className: 'w-[600px]',
+        className: 'ui:w-[600px]',
         multiline: true,
         value: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus fringilla ex elit, in interdum arcu accumsan ut. Praesent quis leo nibh. Integer tempus semper ante at malesuada. Cras pretium vel magna at suscipit. Mauris id nisi gravida diam posuere pulvinar quis pulvinar magna. Curabitur dapibus felis vitae ornare viverra. Fusce faucibus sollicitudin dolor.',
     },
@@ -285,7 +285,7 @@ export const MultilineEmpty: Story = {
     // axe: color-contrast (text/background contrast below the 4.5:1 threshold). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     args: {
-        className: 'w-[600px]',
+        className: 'ui:w-[600px]',
         label: 'Notes',
         multiline: true,
         minRows: 3,
@@ -303,7 +303,7 @@ const LONG_TEXT = Array.from({ length: 12 }, (_, i) => `Line ${i + 1}`).join('\n
 
 /** Capped by `maxRows`: grows to the cap, then scrolls instead of clipping. */
 export const MultilineMaxRowsScrolls: Story = {
-    args: { className: 'w-[320px]', label: 'Notes', multiline: true, maxRows: 4, value: LONG_TEXT },
+    args: { className: 'ui:w-[320px]', label: 'Notes', multiline: true, maxRows: 4, value: LONG_TEXT },
     play: async ({ canvas }) => {
         const textarea = canvas.getByTestId('storybook-input') as HTMLTextAreaElement
         await waitFor(async () => {
@@ -315,7 +315,7 @@ export const MultilineMaxRowsScrolls: Story = {
 
 /** Fixed `rows` (the v2 questionnaire editor's shape): same scrolling behaviour. */
 export const MultilineFixedRowsScrolls: Story = {
-    args: { className: 'w-[320px]', label: 'Notes', multiline: true, rows: 4, value: LONG_TEXT },
+    args: { className: 'ui:w-[320px]', label: 'Notes', multiline: true, rows: 4, value: LONG_TEXT },
     play: async ({ canvas }) => {
         const textarea = canvas.getByTestId('storybook-input') as HTMLTextAreaElement
         await waitFor(async () => {
@@ -327,7 +327,7 @@ export const MultilineFixedRowsScrolls: Story = {
 
 /** readOnly ignores the row cap and shows the whole value (MLF-2). */
 export const MultilineReadOnlyShowsAll: Story = {
-    args: { className: 'w-[320px]', label: 'Notes', multiline: true, maxRows: 3, readOnly: true, value: LONG_TEXT },
+    args: { className: 'ui:w-[320px]', label: 'Notes', multiline: true, maxRows: 3, readOnly: true, value: LONG_TEXT },
     play: async ({ canvas }) => {
         const textarea = canvas.getByTestId('storybook-input') as HTMLTextAreaElement
         await waitFor(async () => {
@@ -348,7 +348,7 @@ export const ReadOnlyValue: Story = {
 
 export const ReadOnlyValueMultiline: Story = {
     args: {
-        className: 'w-[320px]',
+        className: 'ui:w-[320px]',
         label: 'Notes',
         multiline: true,
         value: LONG_TEXT,
@@ -358,7 +358,7 @@ export const ReadOnlyValueMultiline: Story = {
 
 export const LockedMultiline: Story = {
     args: {
-        className: 'w-[320px]',
+        className: 'ui:w-[320px]',
         label: 'Notes',
         multiline: true,
         value: LONG_TEXT,
@@ -502,7 +502,7 @@ export const ChipAdornmentList: Story = {
                         key='user'
                         dataTest='chip-adornment-user'
                         avatar={
-                            <div className='flex h-6 w-6 items-center justify-center rounded-full bg-[#FF7B2E] text-[10px] font-semibold text-white'>
+                            <div className='ui:flex ui:h-6 ui:w-6 ui:items-center ui:justify-center ui:rounded-full ui:bg-[#FF7B2E] ui:text-[10px] ui:font-semibold ui:text-white'>
                                 NN
                             </div>
                         }
@@ -625,10 +625,10 @@ export const HelperAreaWithCounter: Story = {
     // axe: color-contrast (text/background contrast below the 4.5:1 threshold). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: () => (
-        <div className='flex w-[400px] flex-col gap-6'>
+        <div className='ui:flex ui:w-[400px] ui:flex-col ui:gap-6'>
             {HELPER_AREA_CASES.map(({ title, props }) => (
-                <div key={title} className='flex flex-col gap-2'>
-                    <span className='text-xs text-delta-600'>{title}</span>
+                <div key={title} className='ui:flex ui:flex-col ui:gap-2'>
+                    <span className='ui:text-xs ui:text-delta-600'>{title}</span>
                     <StatefulField label='Title' required dataTest={`helper-area-${title}`} {...props} />
                 </div>
             ))}
@@ -650,8 +650,8 @@ const RequiredCounterField = (): JSX.Element => {
     const error = touched && value.trim() === ''
 
     return (
-        <div className='flex w-[400px] flex-col gap-4'>
-            <label className='flex items-center gap-2 text-sm'>
+        <div className='ui:flex ui:w-[400px] ui:flex-col ui:gap-4'>
+            <label className='ui:flex ui:items-center ui:gap-2 ui:text-sm'>
                 <input type='checkbox' checked={withHint} onChange={(event) => setWithHint(event.target.checked)} />
                 With hint
             </label>

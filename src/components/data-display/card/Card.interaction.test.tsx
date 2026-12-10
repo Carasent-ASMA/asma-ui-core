@@ -268,7 +268,7 @@ describe('Card — fully clickable', () => {
     })
 
     it('takes the resting edge colour from the app, and still draws the focus edge over it', async () => {
-        const { card, link } = renderCard({ classes: { root: '[--card-border-color:rgb(211,216,223)]' } })
+        const { card, link } = renderCard({ classes: { root: 'ui:[--card-border-color:rgb(211,216,223)]' } })
 
         await expect(getComputedStyle(card).borderTopColor).toBe('rgb(211, 216, 223)')
         const previousControl = document.createElement('button')

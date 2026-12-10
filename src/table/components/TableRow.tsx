@@ -1,6 +1,6 @@
 import { flexRender, type Row } from '@tanstack/react-table'
 import { Fragment, useMemo, type CSSProperties, useEffect, useCallback, useLayoutEffect, useRef, useState } from 'react'
-import { ACTIONS_COLUMN_ID, INTERNAL_COLUMN_IDS, SELECT_COLUMN_ID, type StyledTableProps } from '../types'
+import { ACTIONS_COLUMN_ID, INTERNAL_COLUMN_IDS, SELECT_COLUMN_ID, type StyledTableRowProps } from '../types'
 import style from './StyledTable.module.scss'
 import clsx from 'clsx'
 import { useSortable } from '@dnd-kit/sortable'
@@ -11,13 +11,16 @@ import { COMPACT_COLUMN_MAX_WIDTH } from 'src/table/helpers/columnSpacing'
 
 export function TableRow<TData extends { id: string | number }, TCustomData = Record<string, unknown>>({
     styledTableProps,
+    subRows,
     registerRowRef,
     row,
     index,
     hasFocusedRow,
     columnWindow: { paddingLeft, paddingRight, indexes },
 }: {
-    styledTableProps: StyledTableProps<TData, TCustomData>
+    styledTableProps: StyledTableRowProps<TData, TCustomData>
+    /** This row's own sub-rows; `undefined` when the table has no `customSubRowData`. */
+    subRows?: TCustomData[]
     registerRowRef?: (id: string, element: HTMLTableRowElement | null) => void
     row: Row<TData>
     columnWindow: ColumnWindow
@@ -34,7 +37,6 @@ export function TableRow<TData extends { id: string | number }, TCustomData = Re
         enableDnd,
         disableDndForRow,
         tdClassName,
-        customSubRowData,
         renderSubRows,
         defaultExpanded,
         actions,
@@ -243,7 +245,7 @@ export function TableRow<TData extends { id: string | number }, TCustomData = Re
                         !INTERNAL_COLUMN_IDS.includes(cell.column.id) && cell.column.getSize() > COMPACT_COLUMN_MAX_WIDTH && style['data-cell'],
                         cell.column.id === SELECT_COLUMN_ID && style['select-cell'],
                         INTERNAL_COLUMN_IDS.includes(cell.column.id) && style['control-cell'],
-                        hasRowClickHandler && 'cursor-pointer',
+                        hasRowClickHandler && 'ui:cursor-pointer',
                         tdClassName,
                         isActionsCell && isActionsColumnSticky && style['action-cell'],
                         isActionsCell &&
@@ -408,9 +410,9 @@ export function TableRow<TData extends { id: string | number }, TCustomData = Re
             </tr>
             {row.getIsExpanded() && (
                 <>
-                    {customSubRowData &&
+                    {subRows &&
                         renderSubRows?.({
-                            rows: customSubRowData.get(row.original.id.toString()) ?? [],
+                            rows: subRows,
                             row: row.original,
                         })}
                 </>

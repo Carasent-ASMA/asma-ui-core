@@ -21,9 +21,9 @@ export const StyledWidgetHeader: React.FC<{
             className={cn(
                 style['styled-widget-header'],
                 // The actions wrap below the title once both no longer fit on one line.
-                'flex-wrap gap-y-2',
+                'ui:flex-wrap ui:gap-y-2',
                 containerClassname,
-                !hasTitle && actions && 'block!',
+                !hasTitle && actions && 'ui:block!',
             )}
         >
             {hasTitle && <StyledWidgetTitle>{title}</StyledWidgetTitle>}
@@ -31,9 +31,9 @@ export const StyledWidgetHeader: React.FC<{
                 className={cn(
                     // Beside a title, the actions take the rest of the row, right-aligned, and wrap only
                     // when their content does not fit there (`basis-0` also overrides a `w-full`).
-                    hasTitle && 'flex min-w-fit grow basis-0 justify-end',
+                    hasTitle && 'ui:flex ui:min-w-fit ui:grow ui:basis-0 ui:justify-end',
                     actionsClassname,
-                    !hasTitle && 'w-full',
+                    !hasTitle && 'ui:w-full',
                 )}
             >
                 {actions}

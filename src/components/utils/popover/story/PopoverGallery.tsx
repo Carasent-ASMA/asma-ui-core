@@ -60,7 +60,7 @@ const GallerySurface = ({
     children: ReactNode
     className?: string
 }): JSX.Element => (
-    <div className={cn('relative', POPOVER_SURFACE_CLASSNAME, className)} style={{ width }}>
+    <div className={cn('ui:relative', POPOVER_SURFACE_CLASSNAME, className)} style={{ width }}>
         <PopoverAnatomy
             dataTest={id}
             title={withTitle ? 'Title' : undefined}
@@ -76,11 +76,11 @@ const GallerySurface = ({
 )
 
 const GalleryLabel = ({ children }: { children: ReactNode }): JSX.Element => (
-    <p className='text-delta-800 m-0 text-base/6 font-semibold'>{children}</p>
+    <p className='ui:text-delta-800 ui:m-0 ui:text-base/6 ui:font-semibold'>{children}</p>
 )
 
 const GalleryCaption = ({ children }: { children: ReactNode }): JSX.Element => (
-    <p className='text-delta-600 m-0 text-sm/5'>{children}</p>
+    <p className='ui:text-delta-600 ui:m-0 ui:text-sm/5'>{children}</p>
 )
 
 const FOOTER_ROWS: { label: string; caption: string; reset?: boolean; actions?: boolean }[] = [
@@ -91,17 +91,17 @@ const FOOTER_ROWS: { label: string; caption: string; reset?: boolean; actions?: 
 ]
 
 export const PopoverGallery = (): JSX.Element => (
-    <div className='bg-delta-50 flex flex-col gap-10 p-6'>
-        <section className='flex flex-col gap-4'>
+    <div className='ui:bg-delta-50 ui:flex ui:flex-col ui:gap-10 ui:p-6'>
+        <section className='ui:flex ui:flex-col ui:gap-4'>
             <GalleryLabel>Info popover — 320px, read-only, no footer rows</GalleryLabel>
-            <div className='flex flex-wrap items-start gap-6'>
-                <div className='flex flex-col gap-2'>
+            <div className='ui:flex ui:flex-wrap ui:items-start ui:gap-6'>
+                <div className='ui:flex ui:flex-col ui:gap-2'>
                     <GalleryCaption>with title</GalleryCaption>
                     <GallerySurface id='gallery-info-title' width={320} withTitle>
                         Løpenummeret tildeles automatisk når søknaden registreres, og kan ikke endres i ettertid.
                     </GallerySurface>
                 </div>
-                <div className='flex flex-col gap-2'>
+                <div className='ui:flex ui:flex-col ui:gap-2'>
                     <GalleryCaption>without title</GalleryCaption>
                     <GallerySurface id='gallery-info-plain' width={320} withTitle={false}>
                         Show supplementary content or a small set of controls anchored to a trigger, without taking
@@ -111,15 +111,15 @@ export const PopoverGallery = (): JSX.Element => (
             </div>
         </section>
 
-        <section className='flex flex-col gap-4'>
+        <section className='ui:flex ui:flex-col ui:gap-4'>
             <GalleryLabel>Action popover — 400px · Title × Reset filter × Actions</GalleryLabel>
-            <div className='flex flex-col gap-6'>
+            <div className='ui:flex ui:flex-col ui:gap-6'>
                 {FOOTER_ROWS.map((row) => (
-                    <div key={row.label} className='flex flex-col gap-2'>
+                    <div key={row.label} className='ui:flex ui:flex-col ui:gap-2'>
                         <GalleryCaption>
                             {row.label} — {row.caption}
                         </GalleryCaption>
-                        <div className='flex flex-wrap items-start gap-6'>
+                        <div className='ui:flex ui:flex-wrap ui:items-start ui:gap-6'>
                             {[true, false].map((withTitle) => (
                                 <GallerySurface
                                     key={String(withTitle)}
@@ -138,7 +138,7 @@ export const PopoverGallery = (): JSX.Element => (
             </div>
         </section>
 
-        <section className='flex flex-col gap-4'>
+        <section className='ui:flex ui:flex-col ui:gap-4'>
             <GalleryLabel>Scrolling — body scrolls, title and footers hold</GalleryLabel>
             <GalleryCaption>capped at 60vh in the live component; pinned here so the grid stays stable</GalleryCaption>
             <GallerySurface
@@ -147,7 +147,7 @@ export const PopoverGallery = (): JSX.Element => (
                 withTitle
                 withResetFilter
                 withActions
-                className='h-[360px]'
+                className='ui:h-[360px]'
             >
                 {Array.from({ length: 5 }, (_unused, index) => (
                     <ChipGroup

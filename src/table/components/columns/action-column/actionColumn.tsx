@@ -43,7 +43,7 @@ function ActionsCell<TData>(cell: CellContext<TData, unknown>): JSX.Element | nu
     if (!actions && !customActionsNode) return null
 
     return (
-        <div className={'flex items-center justify-end gap-x-1'} style={{ height: rowHeight ?? 'auto' }}>
+        <div className={'ui:flex ui:items-center ui:justify-end ui:gap-x-1'} style={{ height: rowHeight ?? 'auto' }}>
             {customActionsNode && <div>{customActionsNode(cell)}</div>}
             {actions && <RowActionMenu tableData={cell} actions={actions} rowActionsState={rowActionsState} />}
         </div>
@@ -54,7 +54,7 @@ function ActionsEmptyHeader<TData>(ctx: HeaderContext<TData, unknown>): JSX.Elem
     // Visually blank by design (no pin menu here), but the <th> must still have an
     // accessible name — an empty header cell leaves screen-reader table navigation unable
     // to announce what this column is (axe `empty-table-header`).
-    return <span className='sr-only'>{localeOf(ctx) === 'no' ? 'Handlinger' : 'Actions'}</span>
+    return <span className='ui:sr-only'>{localeOf(ctx) === 'no' ? 'Handlinger' : 'Actions'}</span>
 }
 
 export function generateActionsColumn<TData>(options: {

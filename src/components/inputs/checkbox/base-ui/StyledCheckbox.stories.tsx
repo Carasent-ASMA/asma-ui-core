@@ -101,14 +101,14 @@ type CheckboxTableProps = {
 
 const CheckboxStateTable = ({ title, checkboxProps }: CheckboxTableProps) => {
     return (
-        <table className='w-full table-fixed border-collapse text-delta-600 font-semibold text-lg'>
-            <thead className='bg-delta-10 h-[96px]'>
+        <table className='ui:w-full ui:table-fixed ui:border-collapse ui:text-delta-600 ui:font-semibold ui:text-lg'>
+            <thead className='ui:bg-delta-10 ui:h-[96px]'>
                 <tr>
-                    <th className='box-border text-delta-800 text-2xl w-[200px] p-6 border border-solid border-delta-200 text-left'>
+                    <th className='ui:box-border ui:text-delta-800 ui:text-2xl ui:w-[200px] ui:p-6 ui:border ui:border-solid ui:border-delta-200 ui:text-left'>
                         {title}
                     </th>
                     {COLUMN_NAMES.map((columnName) => (
-                        <th key={columnName} className='box-border w-[140px] p-6 border border-solid border-delta-200'>
+                        <th key={columnName} className='ui:box-border ui:w-[140px] ui:p-6 ui:border ui:border-solid ui:border-delta-200'>
                             {columnName}
                         </th>
                     ))}
@@ -116,17 +116,17 @@ const CheckboxStateTable = ({ title, checkboxProps }: CheckboxTableProps) => {
             </thead>
             <tbody>
                 {ROW_NAMES.map((rowName) => (
-                    <tr key={rowName} className='h-[96px]'>
-                        <th scope='row' className='box-border p-6 border border-solid border-delta-200 text-left'>
+                    <tr key={rowName} className='ui:h-[96px]'>
+                        <th scope='row' className='ui:box-border ui:p-6 ui:border ui:border-solid ui:border-delta-200 ui:text-left'>
                             {rowName}
                         </th>
                         {COLUMN_NAMES.map((columnName) => (
                             <td
                                 key={`${rowName}-${columnName}`}
-                                className='box-border border border-solid border-delta-200'
+                                className='ui:box-border ui:border ui:border-solid ui:border-delta-200'
                             >
                                 <div
-                                    className='flex items-center justify-center'
+                                    className='ui:flex ui:items-center ui:justify-center'
                                     data-theme={ROW_THEME_BY_NAME[rowName]}
                                 >
                                     {/* The adjacent "Label" span is a visual sample, not an
@@ -141,7 +141,7 @@ const CheckboxStateTable = ({ title, checkboxProps }: CheckboxTableProps) => {
                                             {...COLUMN_CHECKBOX_PROPS[columnName]}
                                         />
                                     </MarkPressed>
-                                    <span className='text-sm font-normal text-delta-800'>Label</span>
+                                    <span className='ui:text-sm ui:font-normal ui:text-delta-800'>Label</span>
                                 </div>
                             </td>
                         ))}
@@ -154,7 +154,7 @@ const CheckboxStateTable = ({ title, checkboxProps }: CheckboxTableProps) => {
 
 const CheckboxTablesExample = () => {
     return (
-        <div className='flex flex-col gap-10'>
+        <div className='ui:flex ui:flex-col ui:gap-10'>
             <CheckboxStateTable title='Unchecked' />
 
             <CheckboxStateTable title='Checked' checkboxProps={{ checked: true }} />

@@ -85,13 +85,13 @@ export const TableV2 = () => {
     // }, [rowSelection])
 
     return (
-        <div className='mx-auto max-w-[1200px] flex flex-col gap-10'>
-            <div className='flex justify-between gap-5'>
+        <div className='ui:mx-auto ui:max-w-[1200px] ui:flex ui:flex-col ui:gap-10'>
+            <div className='ui:flex ui:justify-between ui:gap-5'>
                 <StyledTypography variant='h6'>Standard Table</StyledTypography>
                 <input
                     value={globalFilter ?? ''}
                     onChange={(e) => setGlobalFilter(String(e.target.value))}
-                    className='p-2 font-lg shadow border border-block'
+                    className='ui:p-2 font-lg ui:shadow ui:border border-block'
                     placeholder='Search all columns...'
                 />
                 <StyledButton
@@ -125,7 +125,7 @@ export const TableV2 = () => {
                 focusable
                 data={data}
                 stickyHeader
-                className='h-[calc(100vh-170px)]'
+                className='ui:h-[calc(100vh-170px)]'
                 locale='no'
                 tableInstanceRef={tableRef}
                 actions={(row) => {
@@ -206,8 +206,8 @@ export const TableV2 = () => {
                 renderSubRows={(data) => <RenderSubRows subRows={data.rows} rowHeight={60} />}
                 getRowClassName={(row) => cn(row.original.progress > 50 && style['high-progress'])}
                 noRowsOverlay={
-                    <div className='flex h-full w-full items-center justify-center'>
-                        <div className='flex flex-col items-center'>No recipients found</div>
+                    <div className='ui:flex ui:h-full ui:w-full ui:items-center ui:justify-center'>
+                        <div className='ui:flex ui:flex-col ui:items-center'>No recipients found</div>
                     </div>
                 }
                 rowHeight={48}

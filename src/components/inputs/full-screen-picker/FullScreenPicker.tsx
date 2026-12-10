@@ -128,18 +128,18 @@ const PickerSheet = ({ dataTest, title, closeLabel, search, headerRow, children,
     return (
         // Sized to the visual viewport, not the paper: on iOS the paper stays full height behind the
         // on-screen keyboard, and the list must end above it (REQ-008).
-        <div className='flex min-h-0 flex-col' style={{ height: visibleHeight }}>
+        <div className='ui:flex ui:min-h-0 ui:flex-col' style={{ height: visibleHeight }}>
             <div
                 data-testid={`${dataTest}-header`}
-                className='border-delta-200 flex shrink-0 flex-col border-0 border-b border-solid bg-white'
+                className='ui:border-delta-200 ui:flex ui:shrink-0 ui:flex-col ui:border-0 ui:border-b ui:border-solid ui:bg-white'
             >
-                <div className='flex items-start gap-2'>
+                <div className='ui:flex ui:items-start ui:gap-2'>
                     {title !== undefined && (
-                        <h2 className='text-delta-800 m-0 min-w-0 flex-1 pt-2 pl-4 text-[20px] leading-7 font-semibold wrap-break-word'>
+                        <h2 className='ui:text-delta-800 ui:m-0 ui:min-w-0 ui:flex-1 ui:pt-2 ui:pl-4 ui:text-[20px] ui:leading-7 ui:font-semibold ui:wrap-break-word'>
                             {title}
                         </h2>
                     )}
-                    {isShort && <div className='max-w-[240px] min-w-0 flex-1 pt-2'>{search}</div>}
+                    {isShort && <div className='ui:max-w-[240px] ui:min-w-0 ui:flex-1 ui:pt-2'>{search}</div>}
                     {/* Figma Close: 40 × 40 with a 24 px × in `text-icon/body` (the Quaternary colour).
                         A fixed width, not `px-2`: the button's 1 px border would make it 42 wide. */}
                     <StyledButton
@@ -148,18 +148,18 @@ const PickerSheet = ({ dataTest, title, closeLabel, search, headerRow, children,
                         aria-label={closeLabel}
                         variant='textGray'
                         startIcon={<CloseIcon width={24} height={24} />}
-                        className='ml-auto size-10 min-w-10 shrink-0 px-0'
+                        className='ui:ml-auto ui:size-10 ui:min-w-10 ui:shrink-0 ui:px-0'
                         onClick={() => onClose('closeButton')}
                     />
                 </div>
-                {!isShort && <div className='px-4 pt-2'>{search}</div>}
+                {!isShort && <div className='ui:px-4 ui:pt-2'>{search}</div>}
                 {/* Figma keeps 8 px between the search field and the divider when no row follows. */}
-                {headerRow ?? <div aria-hidden='true' className='h-2' />}
+                {headerRow ?? <div aria-hidden='true' className='ui:h-2' />}
             </div>
             {/* Figma List slot: the list is inset 16 px on both sides, the right inset being the
                 scrollbar's lane — phone scrollbars overlay the content and take no width, so the lane
                 has to be padding or they draw over the rows. Set here, so every picker gets it. */}
-            <div ref={bodyRef} data-testid={`${dataTest}-body`} className='flex min-h-0 flex-1 flex-col overflow-y-auto px-4'>
+            <div ref={bodyRef} data-testid={`${dataTest}-body`} className='ui:flex ui:min-h-0 ui:flex-1 ui:flex-col ui:overflow-y-auto ui:px-4'>
                 {children}
             </div>
             <PickerLiveRegion announcement={announcement} dataTest={`${dataTest}-live`} />

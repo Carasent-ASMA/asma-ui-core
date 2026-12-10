@@ -193,7 +193,7 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
 
     return (
         <>
-            {isFullScreenActive && <div className='fixed inset-0 z-51 bg-[rgb(98,110,126)]/70' />}
+            {isFullScreenActive && <div className='ui:fixed ui:inset-0 ui:z-51 ui:bg-[rgb(98,110,126)]/70' />}
 
             <div
                 ref={minimizedPanelRef}
@@ -202,11 +202,11 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
                     styles['dialog'],
                     !minimized && styles['hidden'],
                     // Narrower than a phone: the minimized bar fits the screen (right-4 + a 16px left gap).
-                    minimized && 'max-xs:w-[calc(100vw-32px)]',
+                    minimized && 'ui:max-xs:w-[calc(100vw-32px)]',
                 )}
             >
                 <div
-                    className={clsx('flex items-center justify-between', !minimized && 'hidden')}
+                    className={clsx('ui:flex ui:items-center ui:justify-between', !minimized && 'ui:hidden')}
                     data-testid={dataTest}
                 >
                     {/* The bar alone stays one line; the full title shows on hover and on keyboard focus. */}
@@ -216,12 +216,12 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
                             tabIndex={0}
                             data-testid='minimized-title'
                             // Inset ring: the bar clips overflow, so an outside outline would be cut off.
-                            className='text-delta-800 min-w-0 truncate text-lg font-semibold focus-visible:-outline-offset-2'
+                            className='ui:text-delta-800 ui:min-w-0 ui:truncate ui:text-lg ui:font-semibold ui:focus-visible:-outline-offset-2'
                         >
                             {title}
                         </div>
                     </StyledTooltip>
-                    <div className='flex items-center gap-x-1'>
+                    <div className='ui:flex ui:items-center ui:gap-x-1'>
                         {showExpandIcon && (
                             <StyledTooltip title={locale === 'en' ? 'Expand' : 'Utvid'}>
                                 <div>
@@ -271,25 +271,25 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
                 aria-modal={isFullScreenActive ? true : undefined}
                 aria-labelledby={isFullScreenActive ? titleId : undefined}
                 className={cn(
-                    'fixed right-4 bottom-4 z-51 rounded-lg bg-white shadow-[0_4px_40px_0px_rgba(34,33,51,0.4)] transition-all duration-300',
+                    'ui:fixed ui:right-4 ui:bottom-4 ui:z-51 ui:rounded-lg ui:bg-white ui:shadow-[0_4px_40px_0px_rgba(34,33,51,0.4)] ui:transition-all ui:duration-300',
                     // Narrower than a phone: the docked panel (shrink-to-fit, pinned right) stays on screen.
-                    'max-xs:max-w-[calc(100vw-32px)]',
+                    'ui:max-xs:max-w-[calc(100vw-32px)]',
                     className && !minimized && !fullScreen ? className : '',
-                    minimized && 'size-0! opacity-0 duration-0',
-                    isFullScreenActive && 'fixed duration-0',
+                    minimized && 'ui:size-0! ui:opacity-0 ui:duration-0',
+                    isFullScreenActive && 'ui:fixed ui:duration-0',
                 )}
                 data-testid={dataTest}
             >
                 <OverlayBackOwnerContext.Provider value={panelRef}>
-                <div className={clsx('flex flex-col', fullScreen && !minimized && 'h-full')}>
+                <div className={clsx('ui:flex ui:flex-col', fullScreen && !minimized && 'ui:h-full')}>
                 {/* ASMA-8737: the header scrolls in here with the content, and is sticky only while it is
                     pinned; the footer below stays put. */}
                 <div
                     ref={bodyRef}
                     data-dialog-body=''
                     className={cn(
-                        'flex min-h-0 grow flex-col overflow-y-auto overscroll-contain',
-                        '**:data-dialog-footer:sticky **:data-dialog-footer:bottom-0 **:data-dialog-footer:z-2 **:data-dialog-footer:bg-white',
+                        'ui:flex ui:min-h-0 ui:grow ui:flex-col ui:overflow-y-auto ui:overscroll-contain',
+                        'ui:**:data-dialog-footer:sticky ui:**:data-dialog-footer:bottom-0 ui:**:data-dialog-footer:z-2 ui:**:data-dialog-footer:bg-white',
                     )}
                     style={dialogScrollerStyle(scrollPaddingTop, scrollPaddingBottom)}
                 >
@@ -301,9 +301,9 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
                     hidden={headerHidden}
                     className={cn(
                         DIALOG_HEADER_CLASSES,
-                        'rounded-t-lg',
-                        pinned && 'sticky top-0 z-2',
-                        headerHidden && 'hidden',
+                        'ui:rounded-t-lg',
+                        pinned && 'ui:sticky ui:top-0 ui:z-2',
+                        headerHidden && 'ui:hidden',
                     )}
                 >
                     <div className={label ? DIALOG_HEADER_ACTIONS_ROW_CLASSES : DIALOG_HEADER_TITLE_ROW_CLASSES}>
@@ -315,7 +315,7 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
                         <div
                             className={cn(
                                 DIALOG_HEADER_BUTTONS_CLASSES,
-                                'max-xs:flex-wrap max-xs:justify-end max-xs:gap-y-1',
+                                'ui:max-xs:flex-wrap ui:max-xs:justify-end ui:max-xs:gap-y-1',
                             )}
                         >
                             {actionNode}
@@ -403,7 +403,7 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
                     {/* Its own full-width row under a label, never truncated or clamped (ASMA-8737). */}
                     {label && titleNode}
                 </div>
-                <div data-dialog-content-flow='' className={pinned ? 'isolate grow' : dialogContentFlowClasses(pinned)}>
+                <div data-dialog-content-flow='' className={pinned ? 'ui:isolate ui:grow' : dialogContentFlowClasses(pinned)}>
                     {typeof children === 'function' ? children({ fullScreen }) : children}
                 </div>
                 </div>
@@ -414,7 +414,7 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
                     footerInfo ? (
                         <div
                             className={cn(
-                                'border-delta-200 flex items-center justify-between border-0 border-t border-solid bg-white p-4',
+                                'ui:border-delta-200 ui:flex ui:items-center ui:justify-between ui:border-0 ui:border-t ui:border-solid ui:bg-white ui:p-4',
                                 footerClassName,
                             )}
                         >
@@ -447,7 +447,7 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
                             )}{' '}
                             {footerInfo}
                             {showButtons ? (
-                                <div className={cn('flex justify-end gap-x-2', btnContainerClassName)}>
+                                <div className={cn('ui:flex ui:justify-end ui:gap-x-2', btnContainerClassName)}>
                                     {footerButtons}
                                 </div>
                             ) : null}
@@ -457,7 +457,7 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
                             {showButtons ? (
                                 <div
                                     className={cn(
-                                        'border-delta-200 flex justify-end gap-x-2 border-t p-4',
+                                        'ui:border-delta-200 ui:flex ui:justify-end ui:gap-x-2 ui:border-t ui:p-4',
                                         btnContainerClassName,
                                     )}
                                 >

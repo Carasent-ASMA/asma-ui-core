@@ -11,7 +11,7 @@ export const MarkPressed = ({ selector, children }: { selector: string; children
         ref.current?.querySelectorAll(selector).forEach((element) => element.setAttribute('data-pressed', ''))
     })
     return (
-        <span ref={ref} className='contents'>
+        <span ref={ref} className='ui:contents'>
             {children}
         </span>
     )

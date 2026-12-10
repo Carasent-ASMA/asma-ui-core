@@ -139,8 +139,8 @@ export const StyledTypography = (props: TypographyProps): JSX.Element => {
             className: clsx(
                 styles['root'],
                 VARIANT_CLASS[variant],
-                noWrap && 'truncate',
-                gutterBottom && 'mb-[0.35em]',
+                noWrap && 'ui:truncate',
+                gutterBottom && 'ui:mb-[0.35em]',
                 className,
             ),
             style: mergedStyle,

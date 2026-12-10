@@ -142,7 +142,7 @@ export const StyledRadio = forwardRef<HTMLInputElement, StyledRadioProps>(
                     {...rest}
                     ref={ref}
                     type='radio'
-                    className='sr-only'
+                    className='ui:sr-only'
                     name={group?.name ?? rest.name}
                     value={value === undefined || value === null ? undefined : String(value)}
                     checked={isChecked}

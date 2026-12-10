@@ -126,7 +126,7 @@ function ListboxRoot<T>({
                     onBlur={(event) => {
                         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close()
                     }}
-                    className='relative w-full'
+                    className='ui:relative ui:w-full'
                 >
                     {children}
                 </div>
@@ -261,7 +261,7 @@ function ListboxOption<T>({
             className={cn(
                 'asma-touch-ready',
                 !disabled &&
-                    'data-[pressed]:text-gama-700 [&[data-pressed][role][aria-selected]]:bg-gama-200 data-press-released:transition-colors data-press-released:duration-150 data-press-released:ease-[ease-out] data-pressed:[--control-pressed-accent:var(--colors-gama-700)] forced-colors:data-pressed:[outline:2px_solid_Highlight]! forced-colors:data-pressed:-outline-offset-2!',
+                    'ui:data-[pressed]:text-gama-700 ui:[&[data-pressed][role][aria-selected]]:bg-gama-200 ui:data-press-released:transition-colors ui:data-press-released:duration-150 ui:data-press-released:ease-[ease-out] ui:data-pressed:[--control-pressed-accent:var(--colors-gama-700)] ui:forced-colors:data-pressed:[outline:2px_solid_Highlight]! ui:forced-colors:data-pressed:-outline-offset-2!',
                 className,
             )}
             {...pressedStateHandlers({ enabled: !disabled })}

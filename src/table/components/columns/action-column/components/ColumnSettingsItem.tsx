@@ -117,14 +117,14 @@ export function ColumnSettingsItem({
                     tabIndex={tabStop === 'row' ? 0 : -1}
                     data-column-part='row'
                     data-testid={`${id}-column-visibility-checkbox`}
-                    className={cn(styles['table-action-item'], hidingDisabled ? 'cursor-default' : 'cursor-pointer')}
+                    className={cn(styles['table-action-item'], hidingDisabled ? 'ui:cursor-default' : 'ui:cursor-pointer')}
                     onClick={toggle}
                     onFocus={() => onFocusPart(id, 'row')}
                     {...rowHandlers}
                     // Restated from the spread so the lint rule sees the row's keyboard listener (Space, Enter).
                     onKeyDown={rowHandlers.onKeyDown}
                 >
-                    <span className='px-1'>
+                    <span className='ui:px-1'>
                         <StyledCheckbox
                             decorative
                             readOnly={hidingDisabled}
@@ -136,7 +136,7 @@ export function ColumnSettingsItem({
                             className={styles['column-checkbox']}
                         />
                     </span>
-                    <span id={labelId} className='font-roboto text-delta-700 text-base'>
+                    <span id={labelId} className='ui:font-roboto ui:text-delta-700 ui:text-base'>
                         {label}
                     </span>
                 </div>

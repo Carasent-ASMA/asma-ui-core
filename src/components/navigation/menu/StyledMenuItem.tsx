@@ -145,8 +145,8 @@ export const StyledMenuItem = ({
             {...pressedStateHandlers({ enabled: !disabled && !ariaBusy })}
             className={cn(
                 // Figma Menus item (node 16073-21583): h40, py8, label Body Base 16px.
-                'box-border flex items-center px-4 text-base outline-none focus-visible:shadow-[inset_3px_0_var(--colors-focus-ring)]',
-                dense ? 'min-h-8 py-1' : 'min-h-10 py-2',
+                'ui:box-border ui:flex ui:items-center ui:px-4 ui:text-base ui:outline-none ui:focus-visible:shadow-[inset_3px_0_var(--colors-focus-ring)]',
+                dense ? 'ui:min-h-8 ui:py-1' : 'ui:min-h-10 ui:py-2',
                 // ASMA-8210: rows under the 44px touch height grow on phones (min-height only); flush rows
                 // cannot take an overlaid hit area, which would steal the neighbour's presses.
                 'asma-touch-ready asma-touch-target',
@@ -157,15 +157,15 @@ export const StyledMenuItem = ({
                 // Figma Menus item: hover bg/hover-default (delta-50); selected bg/selected (gama-25),
                 // hovered bg/hover-selected (gama-50).
                 disabled
-                    ? 'text-delta-300 aria-disabled:text-delta-300 cursor-not-allowed'
+                    ? 'ui:text-delta-300 ui:aria-disabled:text-delta-300 ui:cursor-not-allowed'
                     : cn(
-                          'text-delta-700 cursor-pointer',
-                          selected ? 'hover:bg-gama-50' : 'hover:bg-delta-50',
+                          'ui:text-delta-700 ui:cursor-pointer',
+                          selected ? 'ui:hover:bg-gama-50' : 'ui:hover:bg-delta-50',
                           // ASMA-9003 pressed look; `[role]` lifts the fill over the hover fills.
                           // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
-                          'data-[pressed]:text-gama-700 [&[data-pressed][role]]:bg-gama-200 data-press-released:transition-colors data-press-released:duration-150 data-press-released:ease-[ease-out] data-pressed:[--control-pressed-accent:var(--colors-gama-700)] forced-colors:data-pressed:[outline:2px_solid_Highlight]! forced-colors:data-pressed:-outline-offset-2!',
+                          'ui:data-[pressed]:text-gama-700 ui:[&[data-pressed][role]]:bg-gama-200 ui:data-press-released:transition-colors ui:data-press-released:duration-150 ui:data-press-released:ease-[ease-out] ui:data-pressed:[--control-pressed-accent:var(--colors-gama-700)] ui:forced-colors:data-pressed:[outline:2px_solid_Highlight]! ui:forced-colors:data-pressed:-outline-offset-2!',
                       ),
-                selected && cn('bg-gama-25', classes?.selected),
+                selected && cn('ui:bg-gama-25', classes?.selected),
                 classes?.root,
                 className,
             )}

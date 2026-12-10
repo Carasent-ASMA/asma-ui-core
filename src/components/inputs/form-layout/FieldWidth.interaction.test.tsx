@@ -461,7 +461,7 @@ describe('field width pattern: character counter (WID-2, WID-12)', () => {
 
         const counts = within(container).getAllByText('3 of 50 characters')
         await expect(counts).toHaveLength(2)
-        for (const count of counts) await expect(count).toHaveClass('text-delta-600')
+        for (const count of counts) await expect(count).toHaveClass('ui:text-delta-600')
     })
 
     it('shows no count for a fixed format that opts out', async () => {

@@ -46,7 +46,7 @@ const secondaryActions: PageHeaderAction[] = [
 const OBSERVER_WAIT = { timeout: 5000 }
 
 const Frame = ({ width, children }: { width: number; children: React.ReactNode }) => (
-    <div className='rounded-lg border border-delta-200 bg-white' style={{ width }}>
+    <div className='ui:rounded-lg ui:border ui:border-delta-200 ui:bg-white' style={{ width }}>
         {children}
     </div>
 )
@@ -138,7 +138,7 @@ export const MenuMobile: Story = {
 /** Object detail — many actions; low-priority ones reflow into the More menu. */
 export const ActionsReflow: Story = {
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             <Frame width={1262}>
                 <PageHeader
                     title='Inbox and outbox'
@@ -164,7 +164,7 @@ export const ActionsReflow: Story = {
 /** Long titles wrap to a 2-line max, then truncate — the full string stays the accessible name. */
 export const LongTitle: Story = {
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             <Frame width={744}>
                 <PageHeader
                     title='Physiotherapy follow-up after knee surgery physiotherapy follow-up after knee surgery'
@@ -184,7 +184,7 @@ export const LongTitle: Story = {
 /** Long Norwegian title — verifies wrapping/clamping with long compound words. */
 export const LongTitleNorwegian: Story = {
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             <Frame width={744}>
                 <PageHeader
                     title='Kartleggingsskjema for helseatferd og livsstilsendringer i primærhelsetjenesten'
@@ -222,20 +222,20 @@ export const MinimumWidth320: Story = {
 export const StickyOnScroll: Story = {
     render: () => (
         <Frame width={744}>
-            <div data-testid='sticky-scroll-container' className='h-64 overflow-y-auto'>
+            <div data-testid='sticky-scroll-container' className='ui:h-64 ui:overflow-y-auto'>
                 <PageHeader
                     title='A deliberately long scrolled page title that wraps onto two full lines even when compacted'
                     subtitle='Context line — hidden while the header is stuck'
                     sticky
                     actions={[notificationsAction, primaryAction]}
                 />
-                <div className='flex flex-col gap-3 p-4'>
+                <div className='ui:flex ui:flex-col ui:gap-3 ui:p-4'>
                     {Array.from({ length: 20 }, (_, index) => (
                         <div
                             key={index}
                             tabIndex={0}
                             data-testid={`content-row-${index + 1}`}
-                            className='rounded bg-delta-50 p-3 text-sm text-delta-700'
+                            className='ui:rounded ui:bg-delta-50 ui:p-3 ui:text-sm ui:text-delta-700'
                         >
                             Content row {index + 1}
                         </div>
@@ -293,7 +293,7 @@ export const ErrorOrOffline: Story = {
                 leading='back'
                 onLeadingClick={noop}
                 status={
-                    <span className='rounded-full bg-warning-100 px-2 py-0.5 text-sm font-semibold text-warning-800'>
+                    <span className='ui:rounded-full ui:bg-warning-100 ui:px-2 ui:py-0.5 ui:text-sm ui:font-semibold ui:text-warning-800'>
                         Offline — changes not saved
                     </span>
                 }
@@ -339,7 +339,7 @@ export const SystemSamhandling: Story = {
                 leading='back'
                 onLeadingClick={noop}
                 status={
-                    <span className='rounded-full bg-delta-100 px-2 py-0.5 text-sm font-semibold text-delta-700'>
+                    <span className='ui:rounded-full ui:bg-delta-100 ui:px-2 ui:py-0.5 ui:text-sm ui:font-semibold ui:text-delta-700'>
                         Locked
                     </span>
                 }
@@ -376,7 +376,7 @@ export const SystemGenesis: Story = {
                 leading='back'
                 onLeadingClick={noop}
                 status={
-                    <span className='rounded-full bg-success-100 px-2 py-0.5 text-sm font-semibold text-success-800'>
+                    <span className='ui:rounded-full ui:bg-success-100 ui:px-2 ui:py-0.5 ui:text-sm ui:font-semibold ui:text-success-800'>
                         Valid — all fields mapped
                     </span>
                 }
@@ -412,7 +412,7 @@ export const WithSubtitle: Story = {
 /** Loading — skeleton bars, no actions. */
 export const Loading: Story = {
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             <Frame width={1042}>
                 <PageHeader title='Loading' loading />
             </Frame>
@@ -682,7 +682,7 @@ export const AcceptanceIndependentHeadings: Story = {
 export const AcceptanceStatusIsBudgeted: Story = {
     tags: ['!autodocs'],
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             <Frame width={860}>
                 <PageHeader
                     dataTest='header-with-status'
@@ -690,7 +690,7 @@ export const AcceptanceStatusIsBudgeted: Story = {
                     status={
                         <span
                             data-testid='wide-status'
-                            className='rounded-full border border-solid border-gama-100 bg-white px-3 py-1 text-sm'
+                            className='ui:rounded-full ui:border ui:border-solid ui:border-gama-100 ui:bg-white ui:px-3 ui:py-1 ui:text-sm'
                             style={{ width: 320 }}
                         >
                             Workspace context: Rehabilitation
@@ -734,7 +734,7 @@ export const AcceptanceStatusIsBudgeted: Story = {
 export const AcceptanceTooltipOnlyWhenClamped: Story = {
     tags: ['!autodocs'],
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             <Frame width={320}>
                 <PageHeader
                     title='A page title long enough that the two-line clamp genuinely has to cut it off somewhere'

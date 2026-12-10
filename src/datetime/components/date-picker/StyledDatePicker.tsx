@@ -78,7 +78,7 @@ export const StyledDatePicker = (props: DatePickerProps): JSX.Element => {
                 >
                     {/* Bottom-sheet needs breathing room below the footer (+ device safe-area/home
                         indicator) — otherwise the calendar footer hugs the screen edge. */}
-                    <div className='mx-auto max-w-[360px] px-2 pb-[max(1.5rem,env(safe-area-inset-bottom))]'>
+                    <div className='ui:mx-auto ui:max-w-[360px] ui:px-2 ui:pb-[max(1.5rem,env(safe-area-inset-bottom))]'>
                         <StyledDayPicker
                             datePickerProps={{ ...sharedProps }}
                             popoverProps={{ open: !!anchorEl, anchorEl, onClose }}

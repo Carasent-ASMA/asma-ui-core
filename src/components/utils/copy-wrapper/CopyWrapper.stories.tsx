@@ -20,7 +20,7 @@ function processMessageInfo(messageInfo: string | ReactNode, options?: MessagePr
         variant: 'info',
         message: messageInfo,
         autoHideDuration: 6000,
-        className: 'bg-gama-700 text-white min-w-[100px]! max-w-[400px]! rounded-md p-4 flex items-center',
+        className: 'ui:bg-gama-700 ui:text-white ui:min-w-[100px]! ui:max-w-[400px]! ui:rounded-md ui:p-4 ui:flex ui:items-center',
         anchorOrigin: {
             vertical: 'bottom',
             horizontal: 'center',
@@ -41,7 +41,7 @@ export const CopyWrapperStory: Story = {
 const CopyWrapperExample = () => {
     return (
         <SnackbarProvider>
-            <div className='flex w-full flex-col items-center gap-8'>
+            <div className='ui:flex ui:w-full ui:flex-col ui:items-center ui:gap-8'>
                 <CopyWrapper locale='en' contentToCopy='something' messageInfo={processMessageInfo}>
                     something
                 </CopyWrapper>

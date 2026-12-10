@@ -72,7 +72,7 @@ export const Scrollable: Story = {
 const TAB_COLUMN_NAMES = ['Enabled', 'Hovered', 'Pressed', 'Focused', 'Disabled'] as const
 const TAB_ROW_NAMES = ['Not active', 'Active'] as const
 // Let the component apply the Figma label size (Medium 18px / Small 16px SemiBold); only keep casing.
-const TAB_BASE_CLASS = 'capitalize'
+const TAB_BASE_CLASS = 'ui:capitalize'
 
 type TabColumnName = (typeof TAB_COLUMN_NAMES)[number]
 type AddonType = 'unread-badge' | 'new-label' | 'styled-badge'
@@ -125,7 +125,7 @@ function buildTabAddon(addonType: AddonType, dataTestId: string): ReactNode {
             return (
                 <StyledLabel
                     dataTest={`${dataTestId}-label`}
-                    className='text-gama-700 bg-gama-50 border border-solid border-gama-100'
+                    className='ui:text-gama-700 ui:bg-gama-50 ui:border ui:border-solid ui:border-gama-100'
                 >
                     NEW
                 </StyledLabel>
@@ -133,11 +133,11 @@ function buildTabAddon(addonType: AddonType, dataTestId: string): ReactNode {
         case 'styled-badge':
             return (
                 <StyledBadge dataTest={`${dataTestId}-badge`} badgeContent={3}>
-                    <span className='inline-block w-3' />
+                    <span className='ui:inline-block ui:w-3' />
                 </StyledBadge>
             )
         case 'unread-badge':
-            return <div className='h-2 w-2 rounded-full bg-gama-400' />
+            return <div className='ui:h-2 ui:w-2 ui:rounded-full ui:bg-gama-400' />
     }
 }
 
@@ -145,7 +145,7 @@ function buildTabLabel(addonType: AddonType | undefined, dataTestId: string): Re
     if (!addonType) return 'Tab label'
 
     return (
-        <span className='inline-flex items-center gap-2'>
+        <span className='ui:inline-flex ui:items-center ui:gap-2'>
             <span>Tab label</span>
             {buildTabAddon(addonType, dataTestId)}
         </span>
@@ -156,14 +156,14 @@ function buildTabLabel(addonType: AddonType | undefined, dataTestId: string): Re
 
 const TabsStateTable = ({ title, tabSize }: TabsStateTableProps) => {
     return (
-        <table className='w-full table-fixed border-collapse text-delta-600 text-lg'>
-            <thead className='bg-delta-10 h-[128px]'>
+        <table className='ui:w-full ui:table-fixed ui:border-collapse ui:text-delta-600 ui:text-lg'>
+            <thead className='ui:bg-delta-10 ui:h-[128px]'>
                 <tr>
-                    <th className='box-border text-delta-800 text-2xl w-[200px] p-6 border border-solid border-delta-200 text-left'>
+                    <th className='ui:box-border ui:text-delta-800 ui:text-2xl ui:w-[200px] ui:p-6 ui:border ui:border-solid ui:border-delta-200 ui:text-left'>
                         {title}
                     </th>
                     {TAB_COLUMN_NAMES.map((columnName) => (
-                        <th key={columnName} className='box-border w-[160px] p-6 border border-solid border-delta-200'>
+                        <th key={columnName} className='ui:box-border ui:w-[160px] ui:p-6 ui:border ui:border-solid ui:border-delta-200'>
                             {columnName}
                         </th>
                     ))}
@@ -174,26 +174,26 @@ const TabsStateTable = ({ title, tabSize }: TabsStateTableProps) => {
                     const isActiveRow = rowName === 'Active'
 
                     return (
-                        <tr key={rowName} className='h-[128px]'>
-                            <th scope='row' className='box-border p-6 border border-solid border-delta-200 text-left'>
+                        <tr key={rowName} className='ui:h-[128px]'>
+                            <th scope='row' className='ui:box-border ui:p-6 ui:border ui:border-solid ui:border-delta-200 ui:text-left'>
                                 {rowName}
                             </th>
                             {TAB_COLUMN_NAMES.map((columnName) => (
                                 <td
                                     key={`${rowName}-${columnName}`}
-                                    className='box-border border border-solid border-delta-200'
+                                    className='ui:box-border ui:border ui:border-solid ui:border-delta-200'
                                 >
-                                    <div className='flex items-center justify-center'>
+                                    <div className='ui:flex ui:items-center ui:justify-center'>
                                         <MarkPressed selector={columnName === 'Pressed' ? '[role="tab"]' : ':not(*)'}>
                                             <StyledTabs
-                                                className='max-w-fit'
+                                                className='ui:max-w-fit'
                                                 value={isActiveRow ? 0 : false}
                                                 size={tabSize}
                                             >
                                                 <StyledTab
                                                     label='Tab label'
                                                     {...COLUMN_TAB_PROPS[columnName]}
-                                                    className={`capitalize ${COLUMN_TAB_PROPS[columnName].className ?? ''}`}
+                                                    className={`ui:capitalize ${COLUMN_TAB_PROPS[columnName].className ?? ''}`}
                                                 />
                                             </StyledTabs>
                                         </MarkPressed>
@@ -209,16 +209,16 @@ const TabsStateTable = ({ title, tabSize }: TabsStateTableProps) => {
 }
 
 const TabsExample = () => (
-    <div className='flex flex-col gap-10'>
+    <div className='ui:flex ui:flex-col ui:gap-10'>
         <TabsStateTable title='Default size' tabSize='default' />
         <TabsStateTable title='Small size' tabSize='small' />
     </div>
 )
 
 const TabLabelVariantsExample = () => (
-    <div className='flex flex-row gap-4 overflow-x-auto flex-nowrap'>
+    <div className='ui:flex ui:flex-row ui:gap-4 ui:overflow-x-auto ui:flex-nowrap'>
         {TABS_LABEL_EXAMPLES.map(({ addon }, index) => (
-            <div key={index} className='shrink-0'>
+            <div key={index} className='ui:shrink-0'>
                 <StyledTabs value={1}>
                     <StyledTab label={buildTabLabel(addon, `tabs-example-${index}-first`)} className={TAB_BASE_CLASS} />
                     <StyledTab
@@ -235,7 +235,7 @@ const InteractiveTabs = () => {
     const [value, setValue] = useState<number | false>(0)
 
     return (
-        <StyledTabs value={value} onChange={(_, newValue) => setValue(newValue as number)} className='max-w-fit'>
+        <StyledTabs value={value} onChange={(_, newValue) => setValue(newValue as number)} className='ui:max-w-fit'>
             {INTERACTIVE_TABS.map(({ label, disabled }, index) => (
                 <StyledTab key={index} label={label} disabled={disabled} className={TAB_BASE_CLASS} />
             ))}
@@ -252,7 +252,7 @@ const ScrollableTabs = () => {
             onChange={(_, newValue) => setValue(newValue as number)}
             variant='scrollable'
             scrollButtons='auto'
-            className='max-w-[600px]'
+            className='ui:max-w-[600px]'
         >
             {SCROLLABLE_TAB_LABELS.map((label, index) => (
                 <StyledTab key={index} label={label} className={TAB_BASE_CLASS} />

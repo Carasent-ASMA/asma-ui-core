@@ -19,8 +19,8 @@ export const FixedSize = (): JSX.Element => {
             items={items}
             itemSize={40}
             height={300}
-            className='border border-solid border-[#e0e0e0]'
-            renderItem={(item) => <div className='flex h-10 items-center border-b border-[#eee] px-3'>{item}</div>}
+            className='ui:border ui:border-solid ui:border-[#e0e0e0]'
+            renderItem={(item) => <div className='ui:flex ui:h-10 ui:items-center ui:border-b ui:border-[#eee] ui:px-3'>{item}</div>}
         />
     )
 }
@@ -31,9 +31,9 @@ export const VariableSize = (): JSX.Element => {
             items={items}
             itemSize={(index) => (index === 0 ? 32 : 48)}
             height={300}
-            className='border border-solid border-[#e0e0e0]'
+            className='ui:border ui:border-solid ui:border-[#e0e0e0]'
             renderItem={(item, index) => (
-                <div className={`flex items-center border-b border-[#eee] px-3 ${index === 0 ? 'h-8 font-medium' : 'h-12'}`}>
+                <div className={`ui:flex ui:items-center ui:border-b ui:border-[#eee] ui:px-3 ${index === 0 ? 'ui:h-8 ui:font-medium' : 'ui:h-12'}`}>
                     {index === 0 ? 'Header row (32px)' : item}
                 </div>
             )}
@@ -48,11 +48,11 @@ export const MeasuredRows = (): JSX.Element => {
             itemSize={60}
             measureRows
             height={300}
-            className='border border-solid border-[#e0e0e0]'
+            className='ui:border ui:border-solid ui:border-[#e0e0e0]'
             renderItem={(item, index) => (
-                <div className='border-b border-[#eee] px-3 py-2'>
+                <div className='ui:border-b ui:border-[#eee] ui:px-3 ui:py-2'>
                     <div>{item}</div>
-                    {index % 3 === 0 && <div className='text-[12px] text-[#757575]'>Extra line making this row taller</div>}
+                    {index % 3 === 0 && <div className='ui:text-[12px] ui:text-[#757575]'>Extra line making this row taller</div>}
                 </div>
             )}
         />

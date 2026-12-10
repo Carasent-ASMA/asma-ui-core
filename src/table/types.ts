@@ -136,6 +136,17 @@ export interface TableScrollRestoration {
     scrollRef?: (element: HTMLDivElement | null, owner: TableScrollPosition['owner']) => void
 }
 
+/**
+ * The table options a single row reads: everything but `data` (ASMA-9309).
+ *
+ * React keeps a spare copy of every component with the props of the last render it took part in. A row that
+ * stays on screen without re-rendering keeps those props alive, so when rows received the whole options object,
+ * each such row held the entire `data` array of an earlier render, and every row object in it: reloading a
+ * large table (an Outbox of ~8,700 rows) left one full list behind per reload, until the tab passed a gigabyte.
+ * Rows read their own data from `row.original`; only `TableBody` needs the list.
+ */
+export type StyledTableRowProps<TData, TCustomData> = Omit<StyledTableProps<TData, TCustomData>, 'data' | 'customSubRowData'>
+
 export type StyledTableProps<TData, TCustomData> = {
     scrollRestoration?: TableScrollRestoration
     /** Restore focus once per ID, after loading. Clear to null before requesting the same row again. */

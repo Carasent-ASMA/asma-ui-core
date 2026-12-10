@@ -96,7 +96,7 @@ export function TableHeaderCell<
         <div
             ref={rowRef}
             className={clsx(
-                'flex items-center justify-start',
+                'ui:flex ui:items-center ui:justify-start',
                 hideHeader ? style['hide-table-header'] : style['show-table-header'],
                 canSort && style['sortable-column'],
                 // The handle's 24px zone is reserved on the right, so nothing sits under it.

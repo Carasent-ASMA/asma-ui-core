@@ -53,9 +53,9 @@ export interface SelectAutocompletePickerProps<T> {
     onCancel: () => void
 }
 
-const emptyRowClassName = 'px-3 py-2 text-sm text-delta-600'
+const emptyRowClassName = 'ui:px-3 ui:py-2 ui:text-sm ui:text-delta-600'
 // Figma's Tertiary button here has no label inset: the text starts 8 px in, not 16 px.
-const textButtonClassName = '[&>div]:px-0'
+const textButtonClassName = 'ui:[&>div]:px-0'
 
 /**
  * The body of `StyledSelectAutocomplete` on a small viewport (ASMA-8468): its own search query
@@ -275,7 +275,7 @@ export function SelectAutocompletePicker<T>({
             // a node the caller built (often a `StyledEmptyPage` already) renders as given. The row fills the
             // rest of the sheet, so the empty state sits in its middle.
             return (
-                <li role='presentation' data-testid={`${dataTest}-picker-empty`} className='flex grow'>
+                <li role='presentation' data-testid={`${dataTest}-picker-empty`} className='ui:flex ui:grow'>
                     {typeof emptyText === 'string' ? <StyledEmptyPage emptyText={emptyText} /> : emptyText}
                 </li>
             )
@@ -357,21 +357,21 @@ export function SelectAutocompletePicker<T>({
                 onFocus={placeCursorOnFocus}
                 className={cn(
                     // The 16 px side insets come from the `FullScreenPicker` body.
-                    'm-0 list-none p-0 [&>li:not(:last-child)]:shadow-[inset_0_-1px_0_var(--colors-delta-200)]',
+                    'ui:m-0 ui:list-none ui:p-0 ui:[&>li:not(:last-child)]:shadow-[inset_0_-1px_0_var(--colors-delta-200)]',
                     // Empty: the list fills the picker body's column so its empty state can centre in it.
-                    showsEmptyState && 'flex grow flex-col',
-                    activeIndexes.length > 0 && 'outline-none',
+                    showsEmptyState && 'ui:flex ui:grow ui:flex-col',
+                    activeIndexes.length > 0 && 'ui:outline-none',
                     // Figma picker rows (set on the list, so custom `renderOption` rows follow too; the
                     // *No matches* / loading row keeps its own look): label `text-icon/body` (delta-700),
                     // 16 px after the label (row `pr-8` + label `pr-8`). A pressed row keeps its own
                     // gama-700 label (ASMA-9003), which this stronger selector would otherwise beat.
-                    '[&>li[role=option]:not([data-pressed])]:text-delta-700 [&>li[role=option]]:pr-4',
+                    'ui:[&>li[role=option]:not([data-pressed])]:text-delta-700 ui:[&>li[role=option]]:pr-4',
                     // Several choices: a ticked row stays white, the checkbox carries the state.
                     // One choice: `pl-8 gap-4` around the 20 px check; selected row on `bg/selected`
                     // (#f3fafa = gama-25), also while hovered.
                     multiple
-                        ? '[&>li[aria-selected=true]:not(:hover)]:bg-white'
-                        : '[&>li[aria-selected=true]:not([aria-disabled=true])]:bg-gama-25 [&>li[role=option]]:gap-x-1 [&>li[role=option]]:pl-2',
+                        ? 'ui:[&>li[aria-selected=true]:not(:hover)]:bg-white'
+                        : 'ui:[&>li[aria-selected=true]:not([aria-disabled=true])]:bg-gama-25 ui:[&>li[role=option]]:gap-x-1 ui:[&>li[role=option]]:pl-2',
                 )}
             >
                 {hasSelectAll && (
@@ -392,7 +392,7 @@ export function SelectAutocompletePicker<T>({
                         {activeIndex === -1 && (
                             <span
                                 aria-hidden='true'
-                                className='border-l-solid border-focus-ring pointer-events-none absolute inset-y-0 left-0 border-l-[3px]'
+                                className='ui:border-l-solid ui:border-focus-ring ui:pointer-events-none ui:absolute ui:inset-y-0 ui:left-0 ui:border-l-[3px]'
                             />
                         )}
                         <StyledCheckbox
@@ -400,11 +400,11 @@ export function SelectAutocompletePicker<T>({
                             checked={allSelected}
                             indeterminate={draft.length > 0 && !allSelected}
                             size='medium'
-                            checkboxClassName='!h-4 !w-4'
+                            checkboxClassName='ui:!h-4 ui:!w-4'
                             hideWrapper
                             decorative
                         />
-                        <span className='min-w-0 flex-1 wrap-break-word'>{selectAllLabel}</span>
+                        <span className='ui:min-w-0 ui:flex-1 ui:wrap-break-word'>{selectAllLabel}</span>
                     </li>
                 )}
                 {listContent}
@@ -437,25 +437,25 @@ interface SelectionRowProps {
  * tick must not grow the row, push the list down or move *Done* (AC 10).
  */
 const SelectionRow = ({ dataTest, count, clearAllLabel, clearAllShown, doneLabel, onClearAll, onDone }: SelectionRowProps): JSX.Element => (
-    <div className='flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2' data-testid={`${dataTest}-picker-selection-row`}>
+    <div className='ui:flex ui:flex-wrap ui:items-center ui:gap-x-6 ui:gap-y-2 ui:px-4 ui:py-2' data-testid={`${dataTest}-picker-selection-row`}>
         {/* Basis 0 and a min-content floor: the row breaks before *Done* only when the group cannot
             shrink any further; otherwise the group takes the room left and wraps inside it. */}
-        <div className='flex min-w-min flex-[1_1_0%] flex-wrap items-center gap-x-1'>
-            <span className='text-delta-600 text-base' data-testid={`${dataTest}-picker-count`}>
+        <div className='ui:flex ui:min-w-min ui:flex-[1_1_0%] ui:flex-wrap ui:items-center ui:gap-x-1'>
+            <span className='ui:text-delta-600 ui:text-base' data-testid={`${dataTest}-picker-count`}>
                 {count}
             </span>
             {clearAllLabel !== undefined && (
                 <StyledButton
                     dataTest={`${dataTest}-picker-clear-all`}
                     variant='text'
-                    className={cn(textButtonClassName, !clearAllShown && 'invisible')}
+                    className={cn(textButtonClassName, !clearAllShown && 'ui:invisible')}
                     onClick={onClearAll}
                 >
                     {clearAllLabel}
                 </StyledButton>
             )}
         </div>
-        <StyledButton dataTest={`${dataTest}-picker-done`} variant='contained' className='ml-auto shrink-0 whitespace-nowrap' onClick={onDone}>
+        <StyledButton dataTest={`${dataTest}-picker-done`} variant='contained' className='ui:ml-auto ui:shrink-0 ui:whitespace-nowrap' onClick={onDone}>
             {doneLabel}
         </StyledButton>
     </div>
@@ -463,7 +463,7 @@ const SelectionRow = ({ dataTest, count, clearAllLabel, clearAllShown, doneLabel
 
 /** Figma clear row (one choice, optional field, value chosen): only *Clear selection* (REQ-011). */
 const ClearRow = ({ dataTest, label, onClear }: { dataTest: string; label: string; onClear: (event: SyntheticEvent) => void }): JSX.Element => (
-    <div className='flex px-4 py-2' data-testid={`${dataTest}-picker-clear-row`}>
+    <div className='ui:flex ui:px-4 ui:py-2' data-testid={`${dataTest}-picker-clear-row`}>
         <StyledButton dataTest={`${dataTest}-picker-clear`} variant='text' className={textButtonClassName} onClick={onClear}>
             {label}
         </StyledButton>

@@ -145,7 +145,7 @@ export const DynamicInteractiveChipGroup = forwardRef(
                 aria-labelledby={title ? titleId : undefined}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={showHelper ? helperId : undefined}
-                className='relative flex flex-col gap-y-1'
+                className='ui:relative ui:flex ui:flex-col ui:gap-y-1'
                 data-field-width={width}
                 style={fieldWidthStyle(width)}
             >
@@ -154,14 +154,14 @@ export const DynamicInteractiveChipGroup = forwardRef(
                 <div
                     aria-hidden
                     ref={containerRef}
-                    className='pointer-events-none absolute top-0 left-0 flex flex-wrap gap-2 opacity-0'
+                    className='ui:pointer-events-none ui:absolute ui:top-0 ui:left-0 ui:flex ui:flex-wrap ui:gap-2 ui:opacity-0'
                     style={{ width: '100%' }}
                 >
                     {visibleOptions.map((o) => {
                         return (
                             <StyledInteractiveChip
                                 key={getOptionValueText(o)}
-                                className='w-fit'
+                                className='ui:w-fit'
                                 readOnly={readOnly}
                                 type={multiple ? 'checkbox' : 'radio'}
                                 dataTest={`ic-${getOptionValueText(o)}-hidden`}
@@ -171,12 +171,12 @@ export const DynamicInteractiveChipGroup = forwardRef(
                     })}
                 </div>
 
-                <div className={cn('flex flex-wrap gap-2', wrapDisabled && 'flex-col gap-1')}>
+                <div className={cn('ui:flex ui:flex-wrap ui:gap-2', wrapDisabled && 'ui:flex-col ui:gap-1')}>
                     {loading ? (
-                        <div className='flex flex-wrap gap-2'>
-                            <Skeleton className='h-[32px] w-[60px]' />
-                            <Skeleton className='h-[32px] w-[60px]' />
-                            <Skeleton className='h-[32px] w-[60px]' />
+                        <div className='ui:flex ui:flex-wrap ui:gap-2'>
+                            <Skeleton className='ui:h-[32px] ui:w-[60px]' />
+                            <Skeleton className='ui:h-[32px] ui:w-[60px]' />
+                            <Skeleton className='ui:h-[32px] ui:w-[60px]' />
                         </div>
                     ) : visibleOptions?.length ? (
                         visibleOptions.map((o, index) => {
@@ -194,15 +194,15 @@ export const DynamicInteractiveChipGroup = forwardRef(
 
                             return (
                                 <StyledTooltip key={getOptionValueText(o)} title={tooltipTitle} arrow>
-                                    <span className={cn(optionDisabled && 'cursor-not-allowed')}>
+                                    <span className={cn(optionDisabled && 'ui:cursor-not-allowed')}>
                                         {readOnly && !wrapDisabled ? (
                                             <StyledChip
                                                 ref={inputRef}
                                                 disabled={Boolean(disabled) || optionDisabled}
                                                 classes={{
-                                                    root: 'min-h-[32px] h-full',
+                                                    root: 'ui:min-h-[32px] ui:h-full',
                                                 }}
-                                                className='w-fit'
+                                                className='ui:w-fit'
                                                 dataTest={`ic-${getOptionValueText(o)}`}
                                                 label={renderLabel ? renderLabel(o) : getOptionLabel(o)}
                                             />
@@ -213,14 +213,14 @@ export const DynamicInteractiveChipGroup = forwardRef(
                                                 classes={
                                                     wrapDisabled
                                                         ? {
-                                                              root: 'border-none outline-none bg-transparent w-full flex justify-start h-full min-h-[40px] shadow-none',
-                                                              label: 'block whitespace-normal wrap-break-word overflow-visible',
+                                                              root: 'ui:border-none ui:outline-none ui:bg-transparent ui:w-full ui:flex ui:justify-start ui:h-full ui:min-h-[40px] ui:shadow-none',
+                                                              label: 'ui:block ui:whitespace-normal ui:wrap-break-word ui:overflow-visible',
                                                           }
                                                         : {
-                                                              root: 'min-h-[32px] h-full',
+                                                              root: 'ui:min-h-[32px] ui:h-full',
                                                           }
                                                 }
-                                                className='w-fit'
+                                                className='ui:w-fit'
                                                 readOnly={readOnly}
                                                 type={multiple ? 'checkbox' : 'radio'}
                                                 dataTest={`ic-${getOptionValueText(o)}`}
@@ -246,12 +246,12 @@ export const DynamicInteractiveChipGroup = forwardRef(
                         variant='text'
                         startIcon={
                             size === 'medium' ? (
-                                <CloseIcon height={24} width={24} className='size-6' />
+                                <CloseIcon height={24} width={24} className='ui:size-6' />
                             ) : (
-                                <CloseIcon height={20} width={20} className='size-5' />
+                                <CloseIcon height={20} width={20} className='ui:size-5' />
                             )
                         }
-                        className='w-fit'
+                        className='ui:w-fit'
                         size={size}
                         onClick={() => (multiple ? onChange([]) : onChange(null))}
                     >
@@ -263,12 +263,12 @@ export const DynamicInteractiveChipGroup = forwardRef(
                         id={helperId}
                         role={helperAlertRole}
                         className={cn(
-                            'text-delta-600 flex min-h-[24px] items-center gap-1 pt-1 text-sm/5',
-                            error && 'text-error-500',
+                            'ui:text-delta-600 ui:flex ui:min-h-[24px] ui:items-center ui:gap-1 ui:pt-1 ui:text-sm/5',
+                            error && 'ui:text-error-500',
                         )}
                     >
-                        {error && <ErrorOutlineIcon width={20} height={20} className='min-w-5' />}
-                        <span className='line-clamp-1'>{helperText}</span>
+                        {error && <ErrorOutlineIcon width={20} height={20} className='ui:min-w-5' />}
+                        <span className='ui:line-clamp-1'>{helperText}</span>
                     </div>
                 )}
             </div>

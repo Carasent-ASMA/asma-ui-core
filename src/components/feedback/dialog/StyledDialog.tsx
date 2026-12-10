@@ -193,7 +193,7 @@ export const StyledDialog: React.FC<IStyledDialogProps> = ({
                     {dialogTitle}
                 </div>
             )}
-            <div ref={setTitleSlot} className='contents' />
+            <div ref={setTitleSlot} className='ui:contents' />
         </>
     )
     const labelledBy = dialogTitle ? titleId : (titleChildId ?? (dialogLabel ? labelId : undefined))
@@ -489,8 +489,8 @@ export const StyledDialog: React.FC<IStyledDialogProps> = ({
             }}
             className={cn(
                 style['StyledDialog'],
-                'fixed inset-0 m-0 h-full max-h-none w-full max-w-none items-center justify-center overflow-hidden border-0 bg-transparent p-0 outline-none open:flex',
-                scroll === 'body' && 'overflow-y-auto',
+                'ui:fixed ui:inset-0 ui:m-0 ui:h-full ui:max-h-none ui:w-full ui:max-w-none ui:items-center ui:justify-center ui:overflow-hidden ui:border-0 ui:bg-transparent ui:p-0 ui:outline-none ui:open:flex',
+                scroll === 'body' && 'ui:overflow-y-auto',
                 className,
                 classes?.root,
             )}
@@ -508,7 +508,7 @@ export const StyledDialog: React.FC<IStyledDialogProps> = ({
             <div
                 {...backdropProps}
                 // Figma overlay bg/modal = #626e7eb2 (delta-600 @ ~70%), not plain black.
-                className={cn('absolute inset-0 bg-[#626e7eb2]', backdropClassName)}
+                className={cn('ui:absolute ui:inset-0 ui:bg-[#626e7eb2]', backdropClassName)}
                 style={backdropStyle}
                 onClick={(event) => {
                     backdropOnClick?.(event)
@@ -519,8 +519,8 @@ export const StyledDialog: React.FC<IStyledDialogProps> = ({
                 className={cn(
                     // Figma dialog: radius 8, Dialogue-popup shadow (#22213366, 0 4 40).
                     // `flex-col` is unconditional: `scroll` decides where overflow lives, not the paper's main axis.
-                    'text-delta-800 relative z-1 flex flex-col overflow-hidden rounded-lg border-0 bg-white p-0 shadow-[0px_4px_40px_0px_#22213366]',
-                    isFullScreen && 'rounded-none',
+                    'ui:text-delta-800 ui:relative ui:z-1 ui:flex ui:flex-col ui:overflow-hidden ui:rounded-lg ui:border-0 ui:bg-white ui:p-0 ui:shadow-[0px_4px_40px_0px_#22213366]',
+                    isFullScreen && 'ui:rounded-none',
                     paper.className,
                     classes?.paper,
                 )}
@@ -550,7 +550,7 @@ export const StyledDialog: React.FC<IStyledDialogProps> = ({
                 <div
                     ref={bodyRef}
                     data-dialog-body=''
-                    className='flex min-h-0 w-full min-w-0 flex-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain'
+                    className='ui:flex ui:min-h-0 ui:w-full ui:min-w-0 ui:flex-auto ui:flex-col ui:overflow-x-hidden ui:overflow-y-auto ui:overscroll-contain'
                     style={dialogScrollerStyle(scrollPaddingTop, scrollPaddingBottom)}
                 >
                 {(hasHeaderActions || !!dialogTitle || !!titleChildId) && (
@@ -560,7 +560,7 @@ export const StyledDialog: React.FC<IStyledDialogProps> = ({
                         data-header-pinned={pinned ? 'true' : 'false'}
                         aria-hidden={headerHidden || undefined}
                         hidden={headerHidden}
-                        className={cn(DIALOG_HEADER_CLASSES, pinned && 'sticky top-0 z-2', headerHidden && 'hidden')}
+                        className={cn(DIALOG_HEADER_CLASSES, pinned && 'ui:sticky ui:top-0 ui:z-2', headerHidden && 'ui:hidden')}
                     >
                         {hasHeaderActions && (
                             <div
@@ -588,7 +588,7 @@ export const StyledDialog: React.FC<IStyledDialogProps> = ({
                                     <div
                                         className={cn(
                                             DIALOG_HEADER_BUTTONS_CLASSES,
-                                            'max-xs:flex-wrap max-xs:gap-y-2 max-w-full min-w-0 shrink-0 justify-end',
+                                            'ui:max-xs:flex-wrap ui:max-xs:gap-y-2 ui:max-w-full ui:min-w-0 ui:shrink-0 ui:justify-end',
                                         )}
                                     >
                                         {dialogHeaderNode}
@@ -600,7 +600,7 @@ export const StyledDialog: React.FC<IStyledDialogProps> = ({
                                             size={closeButtonSize}
                                             startIcon={closeIconOnly ? closeIcon : undefined}
                                             endIcon={closeIconOnly ? undefined : closeIcon}
-                                            className='max-w-full shrink-0 whitespace-nowrap'
+                                            className='ui:max-w-full ui:shrink-0 ui:whitespace-nowrap'
                                             disabled={busy}
                                             disabledReason={busyText}
                                             onClick={(event) => void requestEscapeClose(event)}

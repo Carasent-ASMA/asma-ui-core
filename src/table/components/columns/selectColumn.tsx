@@ -84,7 +84,7 @@ export function selectColumn<TData>(isFixed: boolean, rowHeight?: number, locale
                         decorative
                         checked={table.getIsAllRowsSelected()}
                         indeterminate={table.getIsSomeRowsSelected()}
-                        className={cn('pointer-events-none', style['select-checkbox'])}
+                        className={cn('ui:pointer-events-none', style['select-checkbox'])}
                         checkboxClassName={style['select-checkbox-box']}
                         // DO NOT REMOVE needed for layout consistency
                         hideWrapper
@@ -162,7 +162,7 @@ export function selectColumn<TData>(isFixed: boolean, rowHeight?: number, locale
                                 hideWrapper
                                 disabled={disabled}
                                 readOnly={readOnly}
-                                className={cn('pointer-events-none', style['select-checkbox'])}
+                                className={cn('ui:pointer-events-none', style['select-checkbox'])}
                                 checkboxClassName={style['select-checkbox-box']}
                             />
                         </span>

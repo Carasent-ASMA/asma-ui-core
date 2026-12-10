@@ -24,7 +24,7 @@ type Story = StoryObj<typeof StyledFormColumn>
 
 export const Steps: Story = {
     render: () => (
-        <StyledFormColumn className='flex flex-col gap-4'>
+        <StyledFormColumn className='ui:flex ui:flex-col ui:gap-4'>
             <StyledInputField dataTest='postal-code' label='Postnummer' width='xs' required />
             <StyledInputField dataTest='organisation-number' label='Organisasjonsnummer' width='s' required />
             <StyledInputField dataTest='iban' label='IBAN' width='m' />
@@ -35,7 +35,7 @@ export const Steps: Story = {
 
 export const TypedFields: Story = {
     render: () => (
-        <StyledFormColumn className='flex flex-col gap-4'>
+        <StyledFormColumn className='ui:flex ui:flex-col ui:gap-4'>
             <StyledDatePicker mode='single' dataTest='date' title='Dato' selected={undefined} />
             <StyledTimePicker dataTest='time' title='Klokkeslett' onSelect={() => undefined} />
             <StyledTextarea dataTest='note' label='Notat' />
@@ -47,7 +47,7 @@ export const NarrowContainer: Story = {
     name: 'Narrow container (320 px)',
     render: () => (
         <div style={{ width: 320 }}>
-            <StyledFormColumn className='flex flex-col gap-4'>
+            <StyledFormColumn className='ui:flex ui:flex-col ui:gap-4'>
                 <StyledInputField dataTest='iban' label='IBAN' width='m' />
                 <StyledFieldPair>
                     <StyledInputField dataTest='postal-code' label='Postnummer' width='xs' />
@@ -64,7 +64,7 @@ export const NarrowContainer: Story = {
 
 export const Pairs: Story = {
     render: () => (
-        <StyledFormColumn className='flex flex-col gap-4'>
+        <StyledFormColumn className='ui:flex ui:flex-col ui:gap-4'>
             <StyledFieldPair>
                 <StyledInputField dataTest='first-name' label='Fornavn og mellomnavn' />
                 <StyledInputField dataTest='last-name' label='Etternavn' />
@@ -93,7 +93,7 @@ export const UncappedColumn: Story = {
     name: 'Uncapped column (maxWidth none)',
     render: () => (
         <div style={{ width: 1000 }}>
-            <StyledFormColumn maxWidth='none' className='flex flex-col gap-4'>
+            <StyledFormColumn maxWidth='none' className='ui:flex ui:flex-col ui:gap-4'>
                 <StyledInputField dataTest='postal-code' label='Postnummer' width='xs' />
                 <StyledInputField dataTest='comment' label='Kommentar' />
             </StyledFormColumn>
@@ -103,7 +103,7 @@ export const UncappedColumn: Story = {
 
 export const LabelPlacement: Story = {
     render: () => (
-        <StyledFormColumn className='flex flex-col gap-4'>
+        <StyledFormColumn className='ui:flex ui:flex-col ui:gap-4'>
             <StyledInputField dataTest='above' label='Fødselsnummer eller D-nummer' width='m' required />
             <StyledSearchField dataTest='search' label='Søk' />
         </StyledFormColumn>
@@ -115,7 +115,7 @@ const CounterField = (): JSX.Element => {
     const [note, setNote] = useState('')
 
     return (
-        <StyledFormColumn className='flex flex-col gap-4'>
+        <StyledFormColumn className='ui:flex ui:flex-col ui:gap-4'>
             <StyledInputField
                 dataTest='title'
                 label='Tittel'
@@ -182,8 +182,8 @@ const FullScreenDialog = (): JSX.Element => {
             fullScreenState={fullScreen}
             handleFullScreenState={() => setFullScreen(!fullScreen)}
         >
-            <div className='p-4'>
-                <StyledFormColumn className='flex flex-col gap-4'>
+            <div className='ui:p-4'>
+                <StyledFormColumn className='ui:flex ui:flex-col ui:gap-4'>
                     <StyledFieldPair>
                         <StyledDatePicker mode='single' dataTest='date' label='Dato' selected={undefined} />
                         <StyledTimePicker dataTest='time' label='Klokkeslett' onSelect={() => undefined} />

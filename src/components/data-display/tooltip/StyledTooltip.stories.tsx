@@ -40,7 +40,7 @@ const meta: Meta = {
     args: {
         arrow: false,
         children: (
-            <div className='w-fit'>
+            <div className='ui:w-fit'>
                 <StyledButton dataTest='hover-btn'>Hover to see tooltip</StyledButton>
             </div>
         ),
@@ -62,7 +62,7 @@ export const IconButton: Story = {
     args: {
         title: 'Icon button',
         children: (
-            <div className='w-fit'>
+            <div className='ui:w-fit'>
                 {/* An icon-only button's tooltip is a visible-only hint, not an accessible name on
                     its own — it needs its own `aria-label` too (axe `button-name`). */}
                 <StyledButton
@@ -85,7 +85,7 @@ export const Hovered: Story = {
     args: {
         title: 'Tooltip',
         children: (
-            <div className='w-fit'>
+            <div className='ui:w-fit'>
                 <StyledButton dataTest='hovered-btn'>Hovered</StyledButton>
             </div>
         ),
@@ -113,7 +113,7 @@ export const InsideDialog: Story = {
         >
             <div style={{ padding: 24 }}>
                 <StyledTooltip title='Tooltip in dialog'>
-                    <div className='w-fit'>
+                    <div className='ui:w-fit'>
                         <StyledButton dataTest='dialog-hover-btn'>Hover inside dialog</StyledButton>
                     </div>
                 </StyledTooltip>

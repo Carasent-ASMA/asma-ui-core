@@ -126,11 +126,11 @@ export const Playground: Story = {
         const [log, setLog] = useState('Edit something, then leave.')
         const wait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms))
         return (
-            <div className='flex flex-col items-start gap-4 p-6'>
+            <div className='ui:flex ui:flex-col ui:items-start ui:gap-4 ui:p-6'>
                 <StyledButton dataTest='leave' variant='outlined' onClick={() => setOpen(true)}>
                     Leave the page
                 </StyledButton>
-                <p className='m-0 text-delta-700'>{log}</p>
+                <p className='ui:m-0 ui:text-delta-700'>{log}</p>
                 <UnsavedChangesDialog
                     open={open}
                     locale={locale}

@@ -79,19 +79,19 @@ export default {
 
 const HighlightingLabelsTable = (): JSX.Element => {
     return (
-        <table className='w-full table-fixed border-collapse text-delta-700'>
+        <table className='ui:w-full ui:table-fixed ui:border-collapse ui:text-delta-700'>
             <colgroup>
-                <col className='w-[400px]' />
-                <col className='w-[230px]' />
-                <col className='w-[230px]' />
+                <col className='ui:w-[400px]' />
+                <col className='ui:w-[230px]' />
+                <col className='ui:w-[230px]' />
             </colgroup>
             <thead>
-                <tr className='bg-delta-10'>
+                <tr className='ui:bg-delta-10'>
                     {HIGHLIGHTING_TABLE_COLUMNS.map((column, index) => (
                         <th
                             key={column}
-                            className={`border border-solid border-delta-200 p-4 pl-6 font-semibold ${
-                                index === 0 ? 'text-left text-2xl' : 'text-center text-base'
+                            className={`ui:border ui:border-solid ui:border-delta-200 ui:p-4 ui:pl-6 ui:font-semibold ${
+                                index === 0 ? 'ui:text-left ui:text-2xl' : 'ui:text-center ui:text-base'
                             }`}
                         >
                             {column}
@@ -106,25 +106,25 @@ const HighlightingLabelsTable = (): JSX.Element => {
                     return (
                         <tr key={row.title}>
                             <td
-                                className={`border border-solid border-delta-200 p-4 pl-6 align-top ${
-                                    index === 0 ? 'text-lg font-semibold' : 'text-sm'
+                                className={`ui:border ui:border-solid ui:border-delta-200 ui:p-4 ui:pl-6 ui:align-top ${
+                                    index === 0 ? 'ui:text-lg ui:font-semibold' : 'ui:text-sm'
                                 }`}
                             >
                                 {index === 0 ? (
                                     row.title
                                 ) : (
                                     <div className=''>
-                                        <p className='m-0 font-semibold'>{row.title}</p>
-                                        <p className='m-0 whitespace-pre-line'>{row.description}</p>
+                                        <p className='ui:m-0 ui:font-semibold'>{row.title}</p>
+                                        <p className='ui:m-0 ui:whitespace-pre-line'>{row.description}</p>
                                     </div>
                                 )}
                             </td>
-                            <td className='border border-solid border-delta-200 p-4 pl-6'>
+                            <td className='ui:border ui:border-solid ui:border-delta-200 ui:p-4 ui:pl-6'>
                                 {row.english ? (
-                                    <div className='flex items-center justify-center'>
+                                    <div className='ui:flex ui:items-center ui:justify-center'>
                                         <StyledLabel
                                             dataTest={`label-english-${row.english}`}
-                                            className='uppercase text-black'
+                                            className='ui:uppercase ui:text-black'
                                             style={{ background: alertColor }}
                                         >
                                             {row.english}
@@ -132,12 +132,12 @@ const HighlightingLabelsTable = (): JSX.Element => {
                                     </div>
                                 ) : null}
                             </td>
-                            <td className='border border-solid border-delta-200 p-4 pl-6'>
+                            <td className='ui:border ui:border-solid ui:border-delta-200 ui:p-4 ui:pl-6'>
                                 {row.norwegian ? (
-                                    <div className='flex items-center justify-center'>
+                                    <div className='ui:flex ui:items-center ui:justify-center'>
                                         <StyledLabel
                                             dataTest={`label-norwegian-${row.english}`}
-                                            className='uppercase text-black'
+                                            className='ui:uppercase ui:text-black'
                                             style={{ background: alertColor }}
                                         >
                                             {row.norwegian}
@@ -154,24 +154,24 @@ const HighlightingLabelsTable = (): JSX.Element => {
 }
 
 const ALL_GENERAL_LABELS = [
-    { text: 'admin', className: 'text-gama-700 bg-gama-50 border border-solid border-gama-100' },
-    { text: 'NEW', className: 'text-gama-700 bg-gama-50 border border-solid border-gama-100' },
-    { text: 'parent', className: 'text-gama-700 bg-gama-50 border border-solid border-gama-100' },
-    { text: 'Linked', className: 'text-gama-700 bg-gama-50 border border-solid border-gama-100' },
-    { text: 'archived', className: 'text-delta-800 bg-delta-100 border border-solid border-delta-200' },
-    { text: 'multiple', className: 'text-delta-800 bg-delta-100 border border-solid border-delta-200' },
-    { text: 'ongoing', className: 'text-white bg-error-500' },
-    { text: 'Obligatorisk', className: 'text-black bg-warning-300' },
-    { text: 'active', className: 'text-white bg-error-500' },
-    { text: 'draft', className: 'text-gama-600 bg-gama-25 border border-solid border-gama-200' },
-    { text: 'scheduled', className: 'text-white bg-gama-600' },
-    { text: 'sent', className: 'text-delta-800 bg-delta-50 bg-gray-300' },
-    { text: 'template', className: 'bg-warning-300 border border-solid border-warning-500' },
+    { text: 'admin', className: 'ui:text-gama-700 ui:bg-gama-50 ui:border ui:border-solid ui:border-gama-100' },
+    { text: 'NEW', className: 'ui:text-gama-700 ui:bg-gama-50 ui:border ui:border-solid ui:border-gama-100' },
+    { text: 'parent', className: 'ui:text-gama-700 ui:bg-gama-50 ui:border ui:border-solid ui:border-gama-100' },
+    { text: 'Linked', className: 'ui:text-gama-700 ui:bg-gama-50 ui:border ui:border-solid ui:border-gama-100' },
+    { text: 'archived', className: 'ui:text-delta-800 ui:bg-delta-100 ui:border ui:border-solid ui:border-delta-200' },
+    { text: 'multiple', className: 'ui:text-delta-800 ui:bg-delta-100 ui:border ui:border-solid ui:border-delta-200' },
+    { text: 'ongoing', className: 'ui:text-white ui:bg-error-500' },
+    { text: 'Obligatorisk', className: 'ui:text-black ui:bg-warning-300' },
+    { text: 'active', className: 'ui:text-white ui:bg-error-500' },
+    { text: 'draft', className: 'ui:text-gama-600 ui:bg-gama-25 ui:border ui:border-solid ui:border-gama-200' },
+    { text: 'scheduled', className: 'ui:text-white ui:bg-gama-600' },
+    { text: 'sent', className: 'ui:text-delta-800 ui:bg-delta-50 ui:bg-gray-300' },
+    { text: 'template', className: 'ui:bg-warning-300 ui:border ui:border-solid ui:border-warning-500' },
 ] as const
 
 const AllGeneralLabelsBlock = (): JSX.Element => {
     return (
-        <div className='inline-flex flex-col gap-4 rounded border border-dashed border-[#9747FF] p-4'>
+        <div className='ui:inline-flex ui:flex-col ui:gap-4 ui:rounded ui:border ui:border-dashed ui:border-[#9747FF] ui:p-4'>
             {ALL_GENERAL_LABELS.map((row) => (
                 <StyledLabel
                     key={row.text}
@@ -186,18 +186,18 @@ const AllGeneralLabelsBlock = (): JSX.Element => {
 }
 
 const LEGEND_ITEMS = [
-    { color: 'bg-info-500', text: 'Blue' },
-    { color: 'bg-success-500', text: 'Green' },
-    { color: 'bg-warning-500', text: 'Orange' },
-    { color: 'bg-error-500', text: 'Red' },
+    { color: 'ui:bg-info-500', text: 'Blue' },
+    { color: 'ui:bg-success-500', text: 'Green' },
+    { color: 'ui:bg-warning-500', text: 'Orange' },
+    { color: 'ui:bg-error-500', text: 'Red' },
 ]
 
 const LegendBlock = (): JSX.Element => (
-    <div className='inline-flex flex-col gap-2 rounded border border-dashed border-[#9747FF] p-4'>
+    <div className='ui:inline-flex ui:flex-col ui:gap-2 ui:rounded ui:border ui:border-dashed ui:border-[#9747FF] ui:p-4'>
         {LEGEND_ITEMS.map((item) => (
-            <div key={item.text} className='flex items-center gap-2'>
-                <div className={`h-3 w-3 rounded-[2px] ${item.color}`} />
-                <span className='text-sm text-delta-700'>{item.text}</span>
+            <div key={item.text} className='ui:flex ui:items-center ui:gap-2'>
+                <div className={`ui:h-3 ui:w-3 ui:rounded-[2px] ${item.color}`} />
+                <span className='ui:text-sm ui:text-delta-700'>{item.text}</span>
             </div>
         ))}
     </div>
@@ -205,22 +205,22 @@ const LegendBlock = (): JSX.Element => (
 
 const HighlightingLabelsBlock = (): JSX.Element => {
     return (
-        <div className='inline-flex flex-col gap-4 rounded border border-dashed border-[#9747FF] p-4'>
+        <div className='ui:inline-flex ui:flex-col ui:gap-4 ui:rounded ui:border ui:border-dashed ui:border-[#9747FF] ui:p-4'>
             {HIGHLIGHTING_TABLE_ROWS.filter((row) => row.english).map((row) => {
                 const alertColor = ALERT_LABEL_BACKGROUND_BY_COLOR[row.english]
 
                 return (
-                    <div key={row.english} className='flex items-center gap-2'>
+                    <div key={row.english} className='ui:flex ui:items-center ui:gap-2'>
                         <StyledLabel
                             dataTest={`label-english-${row.english}`}
-                            className='uppercase text-black'
+                            className='ui:uppercase ui:text-black'
                             style={{ background: alertColor }}
                         >
                             {row.english}
                         </StyledLabel>
                         <StyledLabel
                             dataTest={`label-norwegian-${row.english}`}
-                            className='uppercase text-black'
+                            className='ui:uppercase ui:text-black'
                             style={{ background: alertColor }}
                         >
                             {row.norwegian}
@@ -234,25 +234,25 @@ const HighlightingLabelsBlock = (): JSX.Element => {
 
 const GroupLabelsBlock = (): JSX.Element => {
     return (
-        <div className='inline-flex flex-col gap-4 rounded border border-dashed border-[#9747FF] p-4'>
+        <div className='ui:inline-flex ui:flex-col ui:gap-4 ui:rounded ui:border ui:border-dashed ui:border-[#9747FF] ui:p-4'>
             <StyledLabel
                 dataTest='label-reference-group'
-                className='text-white'
+                className='ui:text-white'
                 style={{ background: 'var(--colors-delta-700)' }}
             >
                 Group
             </StyledLabel>
-            <StyledLabel dataTest='label-reference-network' className='text-white' style={{ background: '#9067A6' }}>
+            <StyledLabel dataTest='label-reference-network' className='ui:text-white' style={{ background: '#9067A6' }}>
                 network
             </StyledLabel>
             <StyledLabel
                 dataTest='label-reference-org'
-                className='text-delta-800'
+                className='ui:text-delta-800'
                 style={{ background: 'var(--colors-info-300)' }}
             >
                 org
             </StyledLabel>
-            <StyledLabel dataTest='label-reference-nav' className='text-white' style={{ background: '#C30000' }}>
+            <StyledLabel dataTest='label-reference-nav' className='ui:text-white' style={{ background: '#C30000' }}>
                 NAV
             </StyledLabel>
         </div>
@@ -268,19 +268,19 @@ const STATUS_LABELS = [
 
 const StatusLabelsBlock = (): JSX.Element => {
     return (
-        <div className='inline-flex flex-col gap-4 rounded border border-dashed border-[#9747FF] p-4'>
+        <div className='ui:inline-flex ui:flex-col ui:gap-4 ui:rounded ui:border ui:border-dashed ui:border-[#9747FF] ui:p-4'>
             {STATUS_LABELS.map((row) => (
-                <div key={row.english} className='flex items-center gap-2'>
+                <div key={row.english} className='ui:flex ui:items-center ui:gap-2'>
                     <StyledLabel
                         dataTest={`label-status-norwegian-${row.english}`}
-                        className='text-black'
+                        className='ui:text-black'
                         style={{ background: row.background }}
                     >
                         {row.norwegian}
                     </StyledLabel>
                     <StyledLabel
                         dataTest={`label-status-english-${row.english}`}
-                        className='text-black'
+                        className='ui:text-black'
                         style={{ background: row.background }}
                     >
                         {row.english}
@@ -367,11 +367,11 @@ type NotSavedItemProps = SaveStateRow['notSaved']
 
 const NotSavedItem = ({ title, time, retryLabel }: NotSavedItemProps): JSX.Element => {
     return (
-        <div className='flex items-center gap-2 text-delta-700'>
+        <div className='ui:flex ui:items-center ui:gap-2 ui:text-delta-700'>
             <CloudOffOutlineIcon width={20} height={20} />
-            <div className='flex flex-col'>
-                <span className='text-sm whitespace-nowrap'>{title}</span>
-                <span className='text-xs text-delta-500'>{time}</span>
+            <div className='ui:flex ui:flex-col'>
+                <span className='ui:text-sm ui:whitespace-nowrap'>{title}</span>
+                <span className='ui:text-xs ui:text-delta-500'>{time}</span>
             </div>
 
             <StyledButton
@@ -390,10 +390,10 @@ type UnsavedChangesItemProps = SaveStateRow['unsavedChanges']
 
 const UnsavedChangesItem = ({ title, saveLabel }: UnsavedChangesItemProps): JSX.Element => {
     return (
-        <div className='flex items-center gap-2 text-delta-700'>
-            <WarningAmberOutlineIcon width={20} height={20} className='text-warning-700' />
+        <div className='ui:flex ui:items-center ui:gap-2 ui:text-delta-700'>
+            <WarningAmberOutlineIcon width={20} height={20} className='ui:text-warning-700' />
 
-            <span className='text-sm whitespace-nowrap'>{title}</span>
+            <span className='ui:text-sm ui:whitespace-nowrap'>{title}</span>
 
             <StyledButton
                 size='small'
@@ -411,9 +411,9 @@ type SavingItemProps = SaveStateRow['saving']
 
 const SavingItem = ({ title }: SavingItemProps): JSX.Element => {
     return (
-        <div className='flex items-center gap-2'>
-            <LoadingIcon width={20} height={20} className='text-delta-800' />
-            <span className='text-sm text-delta-500'>
+        <div className='ui:flex ui:items-center ui:gap-2'>
+            <LoadingIcon width={20} height={20} className='ui:text-delta-800' />
+            <span className='ui:text-sm ui:text-delta-500'>
                 {title}
             </span>
         </div>
@@ -424,11 +424,11 @@ type SavedInDraftsItemProps = SaveStateRow['savedInDrafts']
 
 const SavedInDraftsItem = ({ title, time }: SavedInDraftsItemProps): JSX.Element => {
     return (
-        <div className='flex items-center gap-2 text-success-700'>
+        <div className='ui:flex ui:items-center ui:gap-2 ui:text-success-700'>
             <CloudDoneOutlineIcon width={20} height={20} />
-            <div className='flex flex-col'>
-                <span className='whitespace-nowrap text-sm'>{title}</span>
-                <span className='text-xs text-delta-500'>
+            <div className='ui:flex ui:flex-col'>
+                <span className='ui:whitespace-nowrap ui:text-sm'>{title}</span>
+                <span className='ui:text-xs ui:text-delta-500'>
                     {time}
                 </span>
             </div>
@@ -440,9 +440,9 @@ type PreviewOnlyItemProps = SaveStateRow['previewOnly']
 
 const PreviewOnlyItem = ({ title }: PreviewOnlyItemProps): JSX.Element => {
     return (
-        <div className='flex items-center gap-2 text-delta-700'>
+        <div className='ui:flex ui:items-center ui:gap-2 ui:text-delta-700'>
             <VisibilityOutlineIcon width={20} height={20} />
-            <span className='text-sm'>
+            <span className='ui:text-sm'>
                 {title}
             </span>
         </div>
@@ -451,10 +451,10 @@ const PreviewOnlyItem = ({ title }: PreviewOnlyItemProps): JSX.Element => {
 
 const SaveStateLabelBlock = (): JSX.Element => {
     return (
-        <div className='inline-flex flex-col gap-4 rounded border border-dashed border-[#9747FF] p-4 w-fit'>
+        <div className='ui:inline-flex ui:flex-col ui:gap-4 ui:rounded ui:border ui:border-dashed ui:border-[#9747FF] ui:p-4 ui:w-fit'>
             {SAVE_STATE_ROWS.map((row) => {
                 return (
-                    <div key={row.id} className='flex items-center gap-10'>
+                    <div key={row.id} className='ui:flex ui:items-center ui:gap-10'>
                         <NotSavedItem {...row.notSaved} />
                         <UnsavedChangesItem {...row.unsavedChanges} />
                         <SavingItem {...row.saving} />
@@ -468,10 +468,10 @@ const SaveStateLabelBlock = (): JSX.Element => {
 }
 
 export const Label = (): JSX.Element => (
-    <div className='flex flex-col gap-8'>
+    <div className='ui:flex ui:flex-col ui:gap-8'>
         <HighlightingLabelsTable />
 
-        <div className='flex items-start gap-10'>
+        <div className='ui:flex ui:items-start ui:gap-10'>
             <AllGeneralLabelsBlock />
             <LegendBlock />
             <HighlightingLabelsBlock />

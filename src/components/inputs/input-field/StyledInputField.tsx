@@ -154,11 +154,11 @@ export interface StyledInputFieldProps {
 // The outline is a later sibling of the `peer` input. A read-only field gets no focused state, so a
 // locked one draws the field focus ring itself (WCAG 2.4.7).
 const LOCKED_FOCUS_RING =
-    'peer-focus-visible:border-focus-ring peer-focus-visible:shadow-[inset_0_0_0_2px_var(--colors-focus-ring)]'
+    'ui:peer-focus-visible:border-focus-ring ui:peer-focus-visible:shadow-[inset_0_0_0_2px_var(--colors-focus-ring)]'
 
 // A read-only value has no outline; only the focus ring shows, a little outside the text.
 const READ_ONLY_VALUE_RING =
-    'pointer-events-none absolute -inset-1 rounded peer-focus-visible:shadow-[inset_0_0_0_2px_var(--colors-focus-ring)]'
+    'ui:pointer-events-none ui:absolute ui:-inset-1 ui:rounded ui:peer-focus-visible:shadow-[inset_0_0_0_2px_var(--colors-focus-ring)]'
 
 const FieldReasonTooltip = ({ reason, children }: { reason: ReactNode; children: ReactElement }): JSX.Element =>
     reason === undefined ? (
@@ -254,7 +254,7 @@ export const StyledInputField = ({
     const userEndAdornment = locked ? (
         <>
             {providedEndAdornment}
-            <LockIcon width={24} height={24} className='text-delta-700' />
+            <LockIcon width={24} height={24} className='ui:text-delta-700' />
         </>
     ) : (
         providedEndAdornment
@@ -536,28 +536,28 @@ export const StyledInputField = ({
 
     const inputClasses = cn(
         styles['Input'],
-        'peer placeholder:text-delta-500 border-0 bg-transparent text-base tracking-[0.00938em] outline-none',
+        'ui:peer ui:placeholder:text-delta-500 ui:border-0 ui:bg-transparent ui:text-base ui:tracking-[0.00938em] ui:outline-none',
         // Figma field text delta/800 #363e4a; a read-only value is Title + data `text-icon/body` delta/700 #49525f.
-        readOnlyValue ? 'text-delta-700' : 'text-delta-800',
+        readOnlyValue ? 'ui:text-delta-700' : 'ui:text-delta-800',
         isAdornmentList
-            ? 'box-border h-8 min-w-[60px] flex-1 py-0 pr-0 pl-0 leading-[23px]'
+            ? 'ui:box-border ui:h-8 ui:min-w-[60px] ui:flex-1 ui:py-0 ui:pr-0 ui:pl-0 ui:leading-[23px]'
             : multiline
-              ? cn('w-full resize-none p-0 pr-0 pl-0', readOnlyValue ? 'leading-6' : 'leading-[23px]', styles['Input--multiline'])
+              ? cn('ui:w-full ui:resize-none ui:p-0 ui:pr-0 ui:pl-0', readOnlyValue ? 'ui:leading-6' : 'ui:leading-[23px]', styles['Input--multiline'])
               : readOnlyValue
-                ? 'm-0 w-full p-0 text-base leading-6'
+                ? 'ui:m-0 ui:w-full ui:p-0 ui:text-base ui:leading-6'
                 : cn(
-                      'w-full',
+                      'ui:w-full',
                       styles['Input--singleLine'],
                       // Narrower than a phone, with nothing at the end: a smaller right inset, so a short
                       // placeholder ("Søk") still fits next to a start icon.
-                      !showClear && !userEndAdornment && 'max-xs:pr-1.5',
+                      !showClear && !userEndAdornment && 'ui:max-xs:pr-1.5',
                   ),
-        'disabled:text-delta-300',
+        'ui:disabled:text-delta-300',
         // Read-only fill lives on the shell (below) so it covers the whole box incl. the multiline
         // padding; keep the field itself transparent to avoid a `bg-transparent`/`bg-delta-50` clash
         // (cn here is plain clsx, no tailwind-merge, so a competing bg is order-dependent/flaky).
-        readOnly && !readOnlyValue && 'text-delta-800',
-        (locked || readOnlyValue) && 'cursor-default',
+        readOnly && !readOnlyValue && 'ui:text-delta-800',
+        (locked || readOnlyValue) && 'ui:cursor-default',
         inputSlotClass,
     )
     const singleLineDataProps =
@@ -575,7 +575,7 @@ export const StyledInputField = ({
         // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
         <div
             ref={rootRef}
-            className={cn('group relative min-w-0 flex-col', className)}
+            className={cn('ui:group ui:relative ui:min-w-0 ui:flex-col', className)}
             onClick={onClick}
             data-field-width={width}
             style={{
@@ -599,7 +599,7 @@ export const StyledInputField = ({
                 </div>
             )}
             <FieldReasonTooltip reason={locked ? lockedReason : readOnlyValue ? readOnlyReason : undefined}>
-                <div className='relative overflow-visible'>
+                <div className='ui:relative ui:overflow-visible'>
                     {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- not independently
                         interactive: this shell wraps the REAL <input>/<textarea> below, which is already
                         keyboard-operable on its own. `onMouseDown` is a passthrough (MUI-parity
@@ -607,9 +607,9 @@ export const StyledInputField = ({
                         StyledFormControl's focus/blur bubbling — not a control needing its own tabIndex. */}
                     <div
                         className={cn(
-                            'relative flex',
+                            'ui:relative ui:flex',
                             isSingleLineShell && styles['InputShell'],
-                            multiline && !readOnlyValue && 'box-border items-center px-[14px] py-[16.5px]',
+                            multiline && !readOnlyValue && 'ui:box-border ui:items-center ui:px-[14px] ui:py-[16.5px]',
                             isAdornmentList &&
                                 cn(
                                     styles['AdornmentList'],
@@ -618,9 +618,9 @@ export const StyledInputField = ({
                                 ),
                             // Read-only surface: fill the whole box (matches the delta-200 border, radius 4).
                             // On the shell (not the input) so it also covers the multiline field's padding.
-                            readOnly && !readOnlyValue && 'bg-delta-50 rounded-[4px]',
+                            readOnly && !readOnlyValue && 'ui:bg-delta-50 ui:rounded-[4px]',
                             // Room for the lock icon, which sits at the end of the multiline box too.
-                            locked && multiline && 'pr-[44px]',
+                            locked && multiline && 'ui:pr-[44px]',
                         )}
                         ref={mergedInputSlotRef}
                         onMouseDown={inputSlotOnMouseDown}
@@ -631,13 +631,13 @@ export const StyledInputField = ({
                         {hasStartAdornment && (
                             <span
                                 className={cn(
-                                    'text-delta-500 items-center',
+                                    'ui:text-delta-500 ui:items-center',
                                     // `flex` must live only in the non-adornment branch: pairing it with
                                     // `contents` puts two `display` utilities on one element, and when a
                                     // consumer's Tailwind marks utilities `!important` (or orders `flex`
                                     // after `contents`), `flex` wins — the wrapper never dissolves and the
                                     // chip adornment list can't flex-wrap. See [[ui-core-adornment-contents-flex-conflict]].
-                                    isAdornmentList ? 'contents' : 'absolute left-3 flex',
+                                    isAdornmentList ? 'ui:contents' : 'ui:absolute ui:left-3 ui:flex',
                                 )}
                             >
                                 {startAdornment}
@@ -680,7 +680,7 @@ export const StyledInputField = ({
                                 // declares no `:active` to preserve). No hit-area: a 44px overlay on this
                                 // ~22px button sits inside the field and would swallow taps meant to place
                                 // the caret in the text it clears.
-                                className='asma-pressable hover:bg-gama-100 absolute right-4 z-40 flex items-center justify-center rounded-full border-0 bg-transparent p-[2px] duration-300'
+                                className='asma-pressable ui:hover:bg-gama-100 ui:absolute ui:right-4 ui:z-40 ui:flex ui:items-center ui:justify-center ui:rounded-full ui:border-0 ui:bg-transparent ui:p-[2px] ui:duration-300'
                                 onClick={(event) => {
                                     event.stopPropagation()
                                     event.preventDefault()
@@ -696,7 +696,7 @@ export const StyledInputField = ({
                                 // even after the chip adornment list grows to multiple rows (Figma icon-right).
                                 <span
                                     ref={endAdornmentRef}
-                                    className='absolute inset-y-0 right-[14px] flex max-w-[calc(100%-28px)] items-center gap-1'
+                                    className='ui:absolute ui:inset-y-0 ui:right-[14px] ui:flex ui:max-w-[calc(100%-28px)] ui:items-center ui:gap-1'
                                 >
                                     {userEndAdornment}
                                 </span>
@@ -714,7 +714,7 @@ export const StyledInputField = ({
                                 )}
                             >
                                 <legend className={notchedLegendClass(shrink)}>
-                                    <span className='inline-block px-[5px]'>
+                                    <span className='ui:inline-block ui:px-[5px]'>
                                         {label}
                                         {required && ' *'}
                                     </span>
@@ -759,7 +759,7 @@ export const StyledInputField = ({
                     error={error}
                     message={helperText}
                     hideErrorIcon={slotProps?.formHelperText?.hideErrorIcon}
-                    className={cn('mr-[14px] box-border items-start', slotProps?.formHelperText?.className)}
+                    className={cn('ui:mr-[14px] ui:box-border ui:items-start', slotProps?.formHelperText?.className)}
                     style={{ ...helperRowStyle, ...resolveSx(slotProps?.formHelperText?.sx) }}
                 />
             )}
@@ -769,7 +769,7 @@ export const StyledInputField = ({
                     length={valueLength}
                     limit={resolvedMaxLength}
                     locale={locale}
-                    className='pt-1'
+                    className='ui:pt-1'
                 />
             ) : null}
         </div>

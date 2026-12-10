@@ -214,7 +214,7 @@ export const StyledTextarea: React.FC<StyledTextAreaProps> = ({
 
     return (
         <div
-            className={`relative flex flex-col gap-1 ${containerClassName}`}
+            className={`ui:relative ui:flex ui:flex-col ui:gap-1 ${containerClassName}`}
             data-testid={dataTest}
             data-field-width={width}
             style={fieldWidthStyle(width)}
@@ -226,15 +226,15 @@ export const StyledTextarea: React.FC<StyledTextAreaProps> = ({
                 <span
                     id={descriptionId}
                     role={helperAlertRole}
-                    className={`${styles['description']} ${styles[textType]} min-h-[24px]`}
+                    className={`${styles['description']} ${styles[textType]} ui:min-h-[24px]`}
                 >
                     {helperMessage}
                 </span>
             )}
             {variant === 'view_only' ? (
-                <div className='font-roboto text-delta-700 pt-3 text-base font-normal'>{value}</div>
+                <div className='ui:font-roboto ui:text-delta-700 ui:pt-3 ui:text-base ui:font-normal'>{value}</div>
             ) : variant === 'not_editable' ? (
-                <div className='bg-delta-50 font-roboto text-delta-700 rounded-[4px] p-3 text-base font-normal'>{value}</div>
+                <div className='ui:bg-delta-50 ui:font-roboto ui:text-delta-700 ui:rounded-[4px] ui:p-3 ui:text-base ui:font-normal'>{value}</div>
             ) : (
                 <textarea
                     {...otherProps}

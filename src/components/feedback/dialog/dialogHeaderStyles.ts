@@ -15,10 +15,10 @@ import type { CSSProperties } from 'react'
  * own `.py-3` / `.text-xl` / `.leading-7`, and a copy loaded after ui-core's stylesheet would beat it.
  */
 export const DIALOG_HEADER_CLASSES =
-    'box-border flex w-full min-w-0 max-w-full shrink-0 flex-col bg-white px-4 shadow-[inset_0_-1px_0_var(--colors-gray-200)] max-dialog:gap-1 max-dialog:py-3 dialog:py-4'
+    'ui:box-border ui:flex ui:w-full ui:min-w-0 ui:max-w-full ui:shrink-0 ui:flex-col ui:bg-white ui:px-4 ui:shadow-[inset_0_-1px_0_var(--colors-gray-200)] ui:max-dialog:gap-1 ui:max-dialog:py-3 ui:dialog:py-4'
 
 /** Figma Helper 14/20 `text-icon/body`, one line with an ellipsis. */
-export const DIALOG_HEADER_LABEL_CLASSES = 'min-w-0 flex-auto truncate text-sm font-normal leading-5 text-delta-700'
+export const DIALOG_HEADER_LABEL_CLASSES = 'ui:min-w-0 ui:flex-auto ui:truncate ui:text-sm ui:font-normal ui:leading-5 ui:text-delta-700'
 
 /**
  * Wraps the consumer content in the dialog body.
@@ -35,8 +35,8 @@ export const DIALOG_HEADER_LABEL_CLASSES = 'min-w-0 flex-auto truncate text-sm f
  */
 export const dialogContentFlowClasses = (pinned: boolean): string =>
     pinned
-        ? 'isolate flex min-h-0 min-w-0 flex-[1_1_0%] flex-col'
-        : 'isolate flex min-w-0 flex-[1_0_auto] flex-col [&>:only-child]:grow'
+        ? 'ui:isolate ui:flex ui:min-h-0 ui:min-w-0 ui:flex-[1_1_0%] ui:flex-col'
+        : 'ui:isolate ui:flex ui:min-w-0 ui:flex-[1_0_auto] ui:flex-col ui:[&>:only-child]:grow'
 
 /**
  * The scroller's inline style: scroll padding for focus, plus the same offsets as CSS variables so a
@@ -60,26 +60,26 @@ export const dialogScrollerStyle = (scrollPaddingTop: number, scrollPaddingBotto
  * of the small header buttons). Wraps rather than overflowing at 320 px.
  */
 export const DIALOG_HEADER_ACTIONS_ROW_CLASSES =
-    'flex min-h-8 w-full min-w-0 items-center justify-between gap-x-4 max-xs:flex-wrap max-xs:gap-y-1'
+    'ui:flex ui:min-h-8 ui:w-full ui:min-w-0 ui:items-center ui:justify-between ui:gap-x-4 ui:max-xs:flex-wrap ui:max-xs:gap-y-1'
 
 /**
  * The actions row when it also holds the title (no label): top-aligned so the actions stay level with
  * the first title line however many lines it wraps to, and never wrapped below the title. Pair the
  * actions group with `min-h-8` so it centres on that first line.
  */
-export const DIALOG_HEADER_TITLE_ROW_CLASSES = 'flex min-h-8 w-full min-w-0 items-start justify-between gap-x-4'
+export const DIALOG_HEADER_TITLE_ROW_CLASSES = 'ui:flex ui:min-h-8 ui:w-full ui:min-w-0 ui:items-start ui:justify-between ui:gap-x-4'
 
 /**
  * The title's box inside that row: takes the free width and centres its first line on the 32 px row
  * (2 px around a 28 px line, none around a 32 px line).
  */
-export const DIALOG_HEADER_ROW_TITLE_BOX_CLASSES = 'min-w-0 flex-auto max-dialog:py-0.5'
+export const DIALOG_HEADER_ROW_TITLE_BOX_CLASSES = 'ui:min-w-0 ui:flex-auto ui:max-dialog:py-0.5'
 
 /** The same box beside a 40 px (medium) Close: 6 px around a 28 px line, 4 px around a 32 px line. */
-export const DIALOG_HEADER_ROW_TITLE_BOX_MEDIUM_CLASSES = 'min-w-0 flex-auto max-dialog:py-1.5 dialog:py-1'
+export const DIALOG_HEADER_ROW_TITLE_BOX_MEDIUM_CLASSES = 'ui:min-w-0 ui:flex-auto ui:max-dialog:py-1.5 ui:dialog:py-1'
 
 /** The header buttons group: 8 px between the 32 px buttons, on the 32 px actions row. */
-export const DIALOG_HEADER_BUTTONS_CLASSES = 'ml-auto flex min-h-8 items-center gap-2'
+export const DIALOG_HEADER_BUTTONS_CLASSES = 'ui:ml-auto ui:flex ui:min-h-8 ui:items-center ui:gap-2'
 
 /**
  * Title type from Figma: Mobile/Page title 20/28 SemiBold below 744 px, Page title 24/32 SemiBold from
@@ -87,4 +87,4 @@ export const DIALOG_HEADER_BUTTONS_CLASSES = 'ml-auto flex min-h-8 items-center 
  * rather than scrolling sideways (WCAG 1.4.10).
  */
 export const DIALOG_TITLE_CLASSES =
-    'my-0 block min-w-0 whitespace-normal font-semibold text-delta-800 [overflow-wrap:anywhere] hyphens-auto max-dialog:text-xl max-dialog:leading-7 dialog:text-2xl dialog:leading-8'
+    'ui:my-0 ui:block ui:min-w-0 ui:whitespace-normal ui:font-semibold ui:text-delta-800 ui:[overflow-wrap:anywhere] ui:hyphens-auto ui:max-dialog:text-xl ui:max-dialog:leading-7 ui:dialog:text-2xl ui:dialog:leading-8'

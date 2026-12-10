@@ -9,7 +9,7 @@ import style from '../StyledTable.module.scss'
  * `empty-table-header`), as `ActionsEmptyHeader` does. Module-level, so rebuilt columns do not remount it.
  */
 function ExpandEmptyHeader<TData>(ctx: HeaderContext<TData, unknown>): JSX.Element {
-    return <span className='sr-only'>{ctx.table.options.meta?.locale === 'no' ? 'Utvid' : 'Expand'}</span>
+    return <span className='ui:sr-only'>{ctx.table.options.meta?.locale === 'no' ? 'Utvid' : 'Expand'}</span>
 }
 
 export function generateExpandColumn<TData>(
@@ -47,14 +47,14 @@ export function generateExpandColumn<TData>(
                     tabIndex={-1}
                     data-table-control=''
                     className={clsx(
-                        'flex w-full items-center justify-center border-0 bg-transparent p-0 outline-none',
+                        'ui:flex ui:w-full ui:items-center ui:justify-center ui:border-0 ui:bg-transparent ui:p-0 ui:outline-none',
                         style['expand-control'],
                     )}
                     onClick={() => cell.row.getToggleExpandedHandler()()}
                     style={{ height: rowHeight ?? 'auto' }}
                 >
                     <ChevronDownIcon
-                        className='block size-6 shrink-0'
+                        className='ui:block ui:size-6 ui:shrink-0'
                         width={24}
                         height={24}
                         style={{

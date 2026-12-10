@@ -40,7 +40,7 @@ export const StyledFilterButton: React.FC<StyledButtonProps & StyledFilterMenuPr
 
     return (
         <>
-            <div className='relative size-fit'>
+            <div className='ui:relative ui:size-fit'>
                 <StyledButton
                     {...props}
                     type='button'
@@ -56,7 +56,7 @@ export const StyledFilterButton: React.FC<StyledButtonProps & StyledFilterMenuPr
                         dataTest='filter-button-active-dot'
                         variant='dot'
                         purpose='filter'
-                        className={clsx('absolute', size === 'large' ? 'top-2 right-2' : 'top-1 right-1')}
+                        className={clsx('ui:absolute', size === 'large' ? 'ui:top-2 ui:right-2' : 'ui:top-1 ui:right-1')}
                     />
                 )}
             </div>

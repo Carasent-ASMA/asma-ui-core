@@ -481,19 +481,39 @@ That covers nested selectors, pseudo-classes, responsive arrays/objects and them
 These explain most "my override doesn't work" reports, so they are worth reading once up front.
 
 **`cn` is plain clsx — it does not dedupe conflicting utilities.** tailwind-merge was deliberately
-removed. If a component hardcodes `px-0` and you pass `p-4`, *both* land in the class list, and
-Tailwind's own output order (axis utilities after shorthands) means the component's `px-0` wins. Your
-override silently does nothing.
+removed. If a component hardcodes `ui:px-0` and you pass `p-4`, *both* land in the class list. The
+component's class is `!important`, so unless your app's utilities are `!important` too and win the
+cascade on your page, the component's `ui:px-0` wins and your override silently does nothing.
 
 Where a default is meant to be overridable, the component gates it with
 [`consumerOverrides`](src/helpers/classOverride.ts) — already applied to `StyledMenuList` padding,
 the `StyledTabs` container inset, and `StyledChip` width. If you hit a default that is not yet gated,
 that is a library fix worth raising, not something to hack around at the call site.
 
-**The library's compiled CSS is `!important`.** Its utilities emit as `min-width: 0 !important` and
-similar, which beat your *inline* `style` / `sx` / `slotProps`. Override with a class, not an inline
-style. (If you are authoring components here: a layout default on an element consumers are expected
-to size inline must be an inline-style default set before `resolveSx(...)`, never a utility class.)
+**The library's compiled CSS is `!important`, and every utility in it is `ui:`-prefixed.** Components
+write `ui:flex`, `ui:min-w-0`, …, and the stylesheet emits `.ui\:min-w-0 { min-width: 0 !important }`,
+so it only matches ui-core's own markup: your app's unprefixed `mt-4` or `flex` never gets a rule from
+ui-core. Keep writing your `className`s unprefixed; they come from your app's own Tailwind build and
+are not affected. On a ui-core element, a library utility still beats your *inline* `style` / `sx` /
+`slotProps`, so override with a class, not an inline style. Keep importing `dist/style.css` before
+Tailwind. (If you are authoring components here: write every utility with `ui:`, and a layout default
+on an element consumers are expected to size inline must be an inline-style default set before
+`resolveSx(...)`, never a utility class.)
+
+### Component class names are stable, but they are not an API
+
+The classes behind the component styles (`asma-ui-core_StyledCheckbox_Checkbox_38661c94`) depend on
+the style file's path and the class name inside it, not on the file's content
+([`scripts/css-module-name.mjs`](scripts/css-module-name.mjs)). They stay the same across builds and
+releases unless the file moves or the class is renamed. A host that already loads
+`asma-ui-core/dist/style.css` therefore also styles the ui-core components inside a widget it renders,
+module classes and `ui:` utilities alike; the widget does not need to embed a second copy. All
+consumers must be on the same ui-core release line for the shared stylesheet contract; mixed versions
+are unsupported.
+
+Do not write selectors against these names in app code. They are implementation details and can change
+in any release. The supported path is sharing the stylesheet; to change how a component looks, pass
+`className` or raise a library change.
 
 ---
 

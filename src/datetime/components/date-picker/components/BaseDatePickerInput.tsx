@@ -198,7 +198,7 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
     }
 
     return (
-        <div className='cursor-default' data-field-width={width} style={fieldWidthStyle(width)} data-helper-room-box=''>
+        <div className='ui:cursor-default' data-field-width={width} style={fieldWidthStyle(width)} data-helper-room-box=''>
             {/* Title and label sit above the whole row, so the calendar button lines up with the input. */}
             {title && (
                 <div id={titleId} className={fieldLabelAboveClass({ disabled: rest.disabled, flush: readOnlyValue })}>
@@ -217,9 +217,9 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
             {/* Figma node 38285-181679: the input and the 40px calendar button, 4px apart, fill the step.
                 Narrower than a phone the input never gets narrower than a whole date, and the calendar button
                 wraps below it when they do not fit side by side. */}
-            <div className='max-xs:flex-wrap max-xs:gap-y-1 flex items-start gap-1'>
-                <div className='max-xs:min-w-min min-w-0 flex-1'>
-                    <div className='relative'>
+            <div className='ui:max-xs:flex-wrap ui:max-xs:gap-y-1 ui:flex ui:items-start ui:gap-1'>
+                <div className='ui:max-xs:min-w-min ui:min-w-0 ui:flex-1'>
+                    <div className='ui:relative'>
                         <StyledInputField
                             {...rest}
                             id={inputId}
@@ -242,7 +242,7 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
                                     rawText
                                 ) : (
                                     <span
-                                        className='block truncate'
+                                        className='ui:block ui:truncate'
                                         title={typeof rawText === 'string' ? rawText : undefined}
                                     >
                                         {rawText}
@@ -265,7 +265,7 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
                                 },
                                 // Narrower than a phone: room for the whole dd/mm/yyyy in the monospace font (`ch`
                                 // is that font's digit), with a smaller inset so it still fits a 160px screen.
-                                input: readOnly ? undefined : { className: 'max-xs:min-w-[calc(10ch+1rem)] max-xs:px-2' },
+                                input: readOnly ? undefined : { className: 'ui:max-xs:min-w-[calc(10ch+1rem)] ui:max-xs:px-2' },
                             }}
                             onChange={onChange}
                         />

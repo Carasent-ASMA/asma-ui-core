@@ -35,7 +35,7 @@ function ShowFullTextCell<TData>({
     const isExpanded = info.row.isExpanded()
 
     return (
-        <div className='flex w-full items-center justify-center' style={{ height: rowHeight ?? 'auto' }}>
+        <div className='ui:flex ui:w-full ui:items-center ui:justify-center' style={{ height: rowHeight ?? 'auto' }}>
             <StyledButton
                 dataTest='expand-text-button'
                 // Consumer picker tests (editor, qnreditor, storage) still query the legacy `data-test` hook.
@@ -68,7 +68,7 @@ function ShowFullTextCell<TData>({
                 }}
                 startIcon={
                     <ChevronDownIcon
-                        className='block size-5 shrink-0'
+                        className='ui:block ui:size-5 ui:shrink-0'
                         width={20}
                         height={20}
                         style={{

@@ -144,14 +144,14 @@ export const StyledTabs: FC<StyledTabsProps> = ({
     const contextValue = useMemo(() => ({ value, size, onSelect, register }), [value, size, onSelect, register])
 
     const scrollButtonClass =
-        'flex h-10 w-10 shrink-0 items-center justify-center self-center rounded-[10%] border border-solid border-delta-500 text-delta-700 transition-colors hover:bg-gama-50 disabled:invisible'
+        'ui:flex ui:h-10 ui:w-10 ui:shrink-0 ui:items-center ui:justify-center ui:self-center ui:rounded-[10%] ui:border ui:border-solid ui:border-delta-500 ui:text-delta-700 ui:transition-colors ui:hover:bg-gama-50 ui:disabled:invisible'
 
     return (
         <TabsContext.Provider value={contextValue}>
             <div
                 className={cn(
-                    'relative flex items-center rounded-t-lg bg-white',
-                    !consumerSetsPadding && 'px-4',
+                    'ui:relative ui:flex ui:items-center ui:rounded-t-lg ui:bg-white',
+                    !consumerSetsPadding && 'ui:px-4',
                     className,
                 )}
                 style={resolveSx(sx)}
@@ -160,7 +160,7 @@ export const StyledTabs: FC<StyledTabsProps> = ({
                     <button
                         type='button'
                         aria-label='scroll tabs left'
-                        className={cn(scrollButtonClass, 'mr-2')}
+                        className={cn(scrollButtonClass, 'ui:mr-2')}
                         disabled={!overflow.left}
                         onClick={() => scrollBy(-SCROLL_STEP)}
                     >
@@ -177,11 +177,11 @@ export const StyledTabs: FC<StyledTabsProps> = ({
                     onKeyDown={handleKeyDown}
                     onScroll={measure}
                     className={cn(
-                        'relative flex scrollbar-none bg-[linear-gradient(to_top,var(--colors-delta-200)_1px,transparent_1px)] [&::-webkit-scrollbar]:hidden',
-                        isScrollable ? 'flex-1 overflow-x-auto' : 'w-full',
-                        variant === 'fullWidth' && '*:flex-1',
-                        centered && 'justify-center',
-                        size === 'small' && 'min-h-9',
+                        'ui:relative ui:flex ui:scrollbar-none ui:bg-[linear-gradient(to_top,var(--colors-delta-200)_1px,transparent_1px)] ui:[&::-webkit-scrollbar]:hidden',
+                        isScrollable ? 'ui:flex-1 ui:overflow-x-auto' : 'ui:w-full',
+                        variant === 'fullWidth' && 'ui:*:flex-1',
+                        centered && 'ui:justify-center',
+                        size === 'small' && 'ui:min-h-9',
                     )}
                 >
                     {Children.map(children, (child, index) =>
@@ -190,8 +190,8 @@ export const StyledTabs: FC<StyledTabsProps> = ({
                     <span
                         aria-hidden
                         className={cn(
-                            'absolute bottom-0 h-[3px] transition-all duration-300',
-                            indicator.disabled ? 'bg-delta-300' : 'bg-gama-500',
+                            'ui:absolute ui:bottom-0 ui:h-[3px] ui:transition-all ui:duration-300',
+                            indicator.disabled ? 'ui:bg-delta-300' : 'ui:bg-gama-500',
                         )}
                         style={{ left: indicator.left, width: indicator.width }}
                     />
@@ -200,7 +200,7 @@ export const StyledTabs: FC<StyledTabsProps> = ({
                     <button
                         type='button'
                         aria-label='scroll tabs right'
-                        className={cn(scrollButtonClass, 'ml-2')}
+                        className={cn(scrollButtonClass, 'ui:ml-2')}
                         disabled={!overflow.right}
                         onClick={() => scrollBy(SCROLL_STEP)}
                     >

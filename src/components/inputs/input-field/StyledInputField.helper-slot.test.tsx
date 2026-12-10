@@ -49,7 +49,7 @@ describe('StyledInputField helper-slot contract', () => {
             const slotTag = /<div[^>]*id="[^"]*-helper-text"[^>]*>/.exec(html)?.[0] ?? ''
             const cls = /class="([^"]*)"/.exec(slotTag)?.[1] ?? ''
             const tokens = cls.split(/\s+/)
-            return ['flex', 'items-start', 'gap-1', 'min-h-[24px]', 'pt-1', 'box-border'].filter((c) =>
+            return ['ui:flex', 'ui:items-start', 'ui:gap-1', 'ui:min-h-[24px]', 'ui:pt-1', 'ui:box-border'].filter((c) =>
                 tokens.includes(c),
             )
         }
@@ -67,8 +67,8 @@ describe('StyledInputField helper-slot contract', () => {
         )
 
         expect(layoutClasses(hint)).toEqual(layoutClasses(errored))
-        expect(layoutClasses(hint)).toContain('flex')
-        expect(layoutClasses(hint)).toContain('min-h-[24px]')
+        expect(layoutClasses(hint)).toContain('ui:flex')
+        expect(layoutClasses(hint)).toContain('ui:min-h-[24px]')
     })
 
     describe('ASMA-8777: helper area with a character counter', () => {

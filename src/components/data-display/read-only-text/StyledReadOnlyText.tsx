@@ -34,8 +34,8 @@ export interface IStyledReadOnlyText {
     dataTest?: string
 }
 
-const ICON_24 = 'flex h-6 w-6 shrink-0 items-center justify-center [&>svg]:h-6 [&>svg]:w-6'
-const ICON_20 = 'flex h-5 w-5 shrink-0 items-center justify-center [&>svg]:h-5 [&>svg]:w-5'
+const ICON_24 = 'ui:flex ui:h-6 ui:w-6 ui:shrink-0 ui:items-center ui:justify-center ui:[&>svg]:h-6 ui:[&>svg]:w-6'
+const ICON_20 = 'ui:flex ui:h-5 ui:w-5 ui:shrink-0 ui:items-center ui:justify-center ui:[&>svg]:h-5 ui:[&>svg]:w-5'
 
 const isEmpty = (value: ReactNode): boolean =>
     value === undefined || value === null || value === false || (typeof value === 'string' && value.trim() === '')
@@ -66,30 +66,30 @@ export const StyledReadOnlyText: React.FC<IStyledReadOnlyText> = ({
     className,
     dataTest,
 }) => (
-    <div className={cn('flex min-w-0', horizontal ? 'items-center gap-1' : 'flex-col', className)}>
+    <div className={cn('ui:flex ui:min-w-0', horizontal ? 'ui:items-center ui:gap-1' : 'ui:flex-col', className)}>
         {title !== undefined && title !== null && (
-            <div className='text-delta-800 flex shrink-0 items-center gap-1'>
+            <div className='ui:text-delta-800 ui:flex ui:shrink-0 ui:items-center ui:gap-1'>
                 {titleIcon && <span className={ICON_24}>{titleIcon}</span>}
-                <StyledFormLabel title={horizontal ? <>{title}:</> : title} className='pb-0' />
+                <StyledFormLabel title={horizontal ? <>{title}:</> : title} className='ui:pb-0' />
                 {titleInfo && <span className={ICON_20}>{titleInfo}</span>}
             </div>
         )}
-        <div className='flex min-w-0 flex-col'>
-            <div className='text-delta-700 flex items-center gap-1'>
+        <div className='ui:flex ui:min-w-0 ui:flex-col'>
+            <div className='ui:text-delta-700 ui:flex ui:items-center ui:gap-1'>
                 {startIcon && <span className={ICON_24}>{startIcon}</span>}
                 <span
                     id={id}
                     data-testid={dataTest}
-                    className={cn('min-w-0 flex-1 text-base wrap-break-word', multiline && 'whitespace-pre-wrap')}
+                    className={cn('ui:min-w-0 ui:flex-1 ui:text-base ui:wrap-break-word', multiline && 'ui:whitespace-pre-wrap')}
                 >
                     {isEmpty(value) ? emptyText : value}
                 </span>
                 {endIcon && <span className={ICON_24}>{endIcon}</span>}
             </div>
             {helperText !== undefined && helperText !== null && (
-                <div className='text-delta-600 flex items-start gap-1 py-0.5'>
+                <div className='ui:text-delta-600 ui:flex ui:items-start ui:gap-1 ui:py-0.5'>
                     {helperIcon && <span className={ICON_20}>{helperIcon}</span>}
-                    <span className='min-w-0 text-sm'>{helperText}</span>
+                    <span className='ui:min-w-0 ui:text-sm'>{helperText}</span>
                 </div>
             )}
         </div>

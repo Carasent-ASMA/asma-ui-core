@@ -122,7 +122,7 @@ export const StyledPhoneField = ({
     const displayValue = formatNationalNumber?.(value, country) ?? value
 
     return (
-        <div className={cn('flex flex-col', className)} data-testid={`${dataTest}-root`}>
+        <div className={cn('ui:flex ui:flex-col', className)} data-testid={`${dataTest}-root`}>
             {label != null && (
                 <div className={fieldLabelAboveClass()}>
                     <label id={labelId} htmlFor={fieldId}>
@@ -135,7 +135,7 @@ export const StyledPhoneField = ({
             {readOnly === true ? (
                 // Figma draws the read-only number as a link (gama-500, underlined), which is
                 // also what makes it dialable on a phone — so it is a real anchor, not styled text.
-                <span className='text-delta-800 py-2 text-base'>
+                <span className='ui:text-delta-800 ui:py-2 ui:text-base'>
                     {readOnlyHref === undefined ? (
                         <span data-testid={`${dataTest}-readonly`}>{readOnlyText ?? displayValue}</span>
                     ) : (
@@ -144,14 +144,14 @@ export const StyledPhoneField = ({
                             href={readOnlyHref}
                             // StyledLink insets its text by 4 px to give the focus outline room.
                             // Pulled back so the number lines up with the label above it.
-                            className='-ml-1'
+                            className='ui:-ml-1'
                             contentNode={readOnlyText ?? displayValue}
                         />
                     )}
                 </span>
             ) : (
                 // 10 px between the two controls (Figma: trigger ends at 128, input starts at 138).
-                <div className='flex items-start gap-2.5'>
+                <div className='ui:flex ui:items-start ui:gap-2.5'>
                     <CountryCodeSelect
                         dataTest={`${dataTest}-country`}
                         countries={countries}

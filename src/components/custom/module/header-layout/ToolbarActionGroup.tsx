@@ -130,7 +130,7 @@ export function ToolbarActionGroup({
     }
 
     return (
-        <div className={cn('flex shrink-0 flex-nowrap items-center gap-2', className)}>
+        <div className={cn('ui:flex ui:shrink-0 ui:flex-nowrap ui:items-center ui:gap-2', className)}>
             {inlineActions.map(({ action, showLabel }) => {
                 const button = (
                     <ToolbarActionButton
@@ -150,7 +150,7 @@ export function ToolbarActionGroup({
                     <span
                         key={action.id}
                         ref={registerActionWidth(action.id, showLabel)}
-                        className='inline-flex shrink-0'
+                        className='ui:inline-flex ui:shrink-0'
                     >
                         {button}
                     </span>
@@ -185,8 +185,8 @@ export function ToolbarActionGroup({
                             >
                                 <div
                                     className={cn(
-                                        'flex items-center gap-2',
-                                        action.tone === 'danger' ? 'text-beta-500' : 'text-delta-700',
+                                        'ui:flex ui:items-center ui:gap-2',
+                                        action.tone === 'danger' ? 'ui:text-beta-500' : 'ui:text-delta-700',
                                     )}
                                 >
                                     {action.icon}

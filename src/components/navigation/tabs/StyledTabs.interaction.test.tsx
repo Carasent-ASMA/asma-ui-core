@@ -176,7 +176,7 @@ describe('StyledTabs keyboard contract', () => {
 
     it('drops the scroll button when shorter labels fit a content-sized tab bar (ASMA-8879)', async () => {
         const RelabelFixture = ({ labels }: { labels: [string, string] }): JSX.Element => (
-            <div className='w-max max-w-full'>
+            <div className='ui:w-max ui:max-w-full'>
                 <StyledTabs value='two' variant='scrollable'>
                     <StyledTab value='one' label={labels[0]} />
                     <StyledTab value='two' label={labels[1]} />

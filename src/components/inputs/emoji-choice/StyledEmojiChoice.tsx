@@ -119,7 +119,7 @@ const RowContent = ({ option, position, text, radio }: RowContentProps): JSX.Ele
             {option.label ? (
                 <span className={styles['text']}>{option.label}</span>
             ) : (
-                <span className='sr-only'>{optionName(option, position, text)}</span>
+                <span className='ui:sr-only'>{optionName(option, position, text)}</span>
             )}
         </span>
     )
@@ -200,7 +200,7 @@ const RadioList = ({
                         >
                             <input
                                 type='radio'
-                                className='sr-only'
+                                className='ui:sr-only'
                                 name={name ?? generatedName}
                                 value={option.value}
                                 checked={checked}
@@ -233,7 +233,7 @@ const RadioList = ({
                     role={helperRole}
                     error={error}
                     message={helperText}
-                    className={cn('m-0', error && 'font-medium')}
+                    className={cn('ui:m-0', error && 'ui:font-medium')}
                 />
             )}
         </fieldset>
@@ -357,7 +357,7 @@ const ReadOnlyAnswer = ({
     return (
         <dl data-testid={dataTest} className={cn(styles['readOnly'], className)}>
             {/* The page already shows the question when `aria-labelledby` points at it. */}
-            <dt id={questionId} className={labelledBy ? 'sr-only' : styles['question']}>
+            <dt id={questionId} className={labelledBy ? 'ui:sr-only' : styles['question']}>
                 {question}
             </dt>
             <dd className={styles['readOnlyAnswer']}>
@@ -376,7 +376,7 @@ const ReadOnlyAnswer = ({
                             aria-expanded={expanded}
                             aria-controls={listId}
                             aria-labelledby={`${toggleTextId} ${questionId}`}
-                            endIcon={<ChevronDownIcon width={24} height={24} className={cn(expanded && 'flip-180')} />}
+                            endIcon={<ChevronDownIcon width={24} height={24} className={cn(expanded && 'ui:flip-180')} />}
                             onClick={() => setExpanded(!expanded)}
                         >
                             <span id={toggleTextId}>
@@ -394,7 +394,7 @@ const ReadOnlyAnswer = ({
                                 text={text}
                                 radio={<StyledRadio decorative readOnly checked={option === selected} />}
                             />
-                            {option === selected && <span className='sr-only'>{`, ${text.selected}`}</span>}
+                            {option === selected && <span className='ui:sr-only'>{`, ${text.selected}`}</span>}
                         </li>
                     ))}
                 </ul>

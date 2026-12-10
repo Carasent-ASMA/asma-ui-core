@@ -139,6 +139,18 @@ const themeAgnosticDeclarations = (property: string): Declaration[] =>
             declaration.property === property && declaration.selectors.some(isThemeAgnosticSelector),
     )
 
+/**
+ * ASMA-9277: Tailwind v3 default colours that apps used through ui-core's leaked utilities. twConfigs.json
+ * gives them to every app's own Tailwind build; ui-core pins the same literals in `@theme inline`.
+ */
+const V3_PALETTE: Record<string, string> = {
+    'gray-100': '#f3f4f6',
+    'gray-200': '#e5e7eb',
+    'gray-500': '#6b7280',
+    'red-500': '#ef4444',
+    'amber-700': '#b45309',
+}
+
 describe('design token layer', () => {
     it('parses the token sources it is meant to guard', () => {
         // Guards against a glob or parser change silently reducing this suite to a no-op.
@@ -251,11 +263,23 @@ describe('design token layer', () => {
         for (const [key, value] of Object.entries(twConfig.colors ?? {})) {
             const semantic = `--colors-${key}`
             if (!declaredProperties.has(semantic)) continue
+            // Tailwind v3's default palette, not ASMA's same-named greys/red (`--colors-gray-500` is #7a899e).
+            if (key in V3_PALETTE) continue
             if (!value.includes(`var(${semantic})`)) {
                 bypassed.push(`${key}: ${value} should reference var(${semantic})`)
             }
         }
 
         expect(bypassed.sort()).toEqual([])
+    })
+    it('shares the v3 palette in twConfigs with the same literals as the @theme inline pins', () => {
+        const indexCss = readFileSync(resolve(repoRoot, 'src/styles/index.css'), 'utf8')
+        const pinned = Object.fromEntries(
+            Object.keys(V3_PALETTE).map((key) => [key, new RegExp(`--color-${key}:\\s*(#[0-9a-f]+);`).exec(indexCss)?.[1]]),
+        )
+        const shared = Object.fromEntries(Object.keys(V3_PALETTE).map((key) => [key, twConfig.colors?.[key]]))
+
+        expect(shared).toEqual(V3_PALETTE)
+        expect(pinned).toEqual(V3_PALETTE)
     })
 })

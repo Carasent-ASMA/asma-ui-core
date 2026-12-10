@@ -4,9 +4,9 @@ import clsx from 'clsx'
 import { resolveSx } from 'src/helpers/sx'
 
 const VARIANT_CLASS: Record<string, string> = {
-    circular: 'rounded-full',
-    rounded: 'rounded-[4px]',
-    square: 'rounded-none',
+    circular: 'ui:rounded-full',
+    rounded: 'ui:rounded-[4px]',
+    square: 'ui:rounded-none',
 }
 
 /**
@@ -46,7 +46,7 @@ export const Avatar = ({
     return (
         <div
             className={clsx(
-                'font-roboto relative flex shrink-0 items-center justify-center overflow-hidden',
+                'ui:font-roboto ui:relative ui:flex ui:shrink-0 ui:items-center ui:justify-center ui:overflow-hidden',
                 VARIANT_CLASS[variant] ?? VARIANT_CLASS['circular'],
                 className,
             )}
@@ -55,7 +55,7 @@ export const Avatar = ({
         >
             {src || srcSet ? (
                 <img
-                    className='size-full object-cover text-transparent'
+                    className='ui:size-full ui:object-cover ui:text-transparent'
                     src={src}
                     srcSet={srcSet}
                     alt={alt}

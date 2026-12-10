@@ -27,9 +27,9 @@ export const Outlined = {
         const [, setIsExpanded] = useState(true)
 
         return (
-            <div className='flex max-w-[600px] flex-col gap-4'>
+            <div className='ui:flex ui:max-w-[600px] ui:flex-col ui:gap-4'>
                 <StyledAccordion onChange={setIsExpanded}>
-                    <div className='flex items-center justify-between pr-4'>
+                    <div className='ui:flex ui:items-center ui:justify-between ui:pr-4'>
                         <StyledAccordionSummary className='' size='large' expandChevronRight>
                             <StyledWidgetTitle>Header lorem ipsum</StyledWidgetTitle>
                         </StyledAccordionSummary>
@@ -59,7 +59,7 @@ export const Text = {
         const [, setIsExpanded] = useState(true)
 
         return (
-            <div className='flex max-w-[600px] flex-col gap-4'>
+            <div className='ui:flex ui:max-w-[600px] ui:flex-col ui:gap-4'>
                 <StyledAccordion variant='text' onChange={setIsExpanded}>
                     <StyledAccordionSummary
                         expandChevronRight
@@ -119,14 +119,14 @@ export const Gallery = {
     // axe: landmark-unique (duplicate landmark without a unique label). ASMA-8136 allowlist - see docs/a11y-allowlist.md
     parameters: { a11y: { test: 'todo' } },
     render: (): JSX.Element => (
-        <div className='flex max-w-[640px] flex-col gap-6'>
+        <div className='ui:flex ui:max-w-[640px] ui:flex-col ui:gap-6'>
             {ACCORDION_VARIANTS.map((v) => (
-                <label key={v.title} className='flex flex-col gap-2 text-sm font-semibold text-delta-800'>
+                <label key={v.title} className='ui:flex ui:flex-col ui:gap-2 ui:text-sm ui:font-semibold ui:text-delta-800'>
                     {v.title}
                     <StyledAccordion
                         defaultExpanded={v.defaultExpanded}
                         disabled={v.disabled}
-                        className='rounded-lg border border-solid border-delta-300'
+                        className='ui:rounded-lg ui:border ui:border-solid ui:border-delta-300'
                     >
                         <StyledAccordionSummary
                             size={v.size}
@@ -186,7 +186,7 @@ const ToolbarHeaderDemo = ({
 
     return (
         <div style={{ width }}>
-            <StyledAccordion defaultExpanded className='rounded-lg border border-solid border-delta-300'>
+            <StyledAccordion defaultExpanded className='ui:rounded-lg ui:border ui:border-solid ui:border-delta-300'>
                 <DynamicToolbar
                     helperText={helperText}
                     title={
@@ -197,7 +197,7 @@ const ToolbarHeaderDemo = ({
                             Consents
                         </StyledAccordionSummary>
                     }
-                    className='px-4'
+                    className='ui:px-4'
                     filter={
                         <StyledFilterButton dataTest='filter' filterIsActive={false} size='medium' label='Filter' />
                     }
@@ -211,7 +211,7 @@ const ToolbarHeaderDemo = ({
                         />
                     }
                 />
-                <StyledAccordionDetails toolbarHeader className='flex flex-col'>
+                <StyledAccordionDetails toolbarHeader className='ui:flex ui:flex-col'>
                     <StyledTable<ToolbarRow> columns={TOOLBAR_COLUMNS} data={TOOLBAR_ROWS} hideFooter locale='en' />
                 </StyledAccordionDetails>
             </StyledAccordion>

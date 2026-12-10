@@ -7,10 +7,10 @@ import { CardListItemContext, type CardListItemContextValue } from './cardModel'
 
 /** Loading placeholder in the card's shape; hidden from assistive technology, the list says it is busy (CARD-17). */
 export const CardSkeleton = (): JSX.Element => (
-    <div aria-hidden='true' className='border-delta-300 box-border flex w-full max-w-150 flex-col gap-3 rounded-xl border border-solid bg-white px-4 py-3'>
-        <div className='bg-delta-100 h-4 w-1/3 animate-pulse rounded-[4px] motion-reduce:animate-none' />
-        <div className='bg-delta-100 h-5 w-4/5 animate-pulse rounded-[4px] motion-reduce:animate-none' />
-        <div className='bg-delta-100 h-4 w-1/2 animate-pulse rounded-[4px] motion-reduce:animate-none' />
+    <div aria-hidden='true' className='ui:border-delta-300 ui:box-border ui:flex ui:w-full ui:max-w-150 ui:flex-col ui:gap-3 ui:rounded-xl ui:border ui:border-solid ui:bg-white ui:px-4 ui:py-3'>
+        <div className='ui:bg-delta-100 ui:h-4 ui:w-1/3 ui:animate-pulse ui:rounded-[4px] ui:motion-reduce:animate-none' />
+        <div className='ui:bg-delta-100 ui:h-5 ui:w-4/5 ui:animate-pulse ui:rounded-[4px] ui:motion-reduce:animate-none' />
+        <div className='ui:bg-delta-100 ui:h-4 ui:w-1/2 ui:animate-pulse ui:rounded-[4px] ui:motion-reduce:animate-none' />
     </div>
 )
 
@@ -114,11 +114,11 @@ export const CardList = <T,>(props: CardListProps<T>): JSX.Element => {
 
     const isEmpty = !loading && items.length === 0
     const listClass =
-        layout === 'grid' ? 'grid grid-cols-[repeat(auto-fill,minmax(min(18rem,100%),1fr))] gap-2' : 'flex flex-col items-start gap-2'
+        layout === 'grid' ? 'ui:grid ui:grid-cols-[repeat(auto-fill,minmax(min(18rem,100%),1fr))] ui:gap-2' : 'ui:flex ui:flex-col ui:items-start ui:gap-2'
 
     return (
-        <div className={cn('flex flex-col gap-2', props.className)} data-testid={dataTest}>
-            <div role='status' className='sr-only'>
+        <div className={cn('ui:flex ui:flex-col ui:gap-2', props.className)} data-testid={dataTest}>
+            <div role='status' className='ui:sr-only'>
                 {props.statusMessage}
             </div>
             {isEmpty ? (
@@ -128,19 +128,19 @@ export const CardList = <T,>(props: CardListProps<T>): JSX.Element => {
                     ref={listRef}
                     aria-label={props.ariaLabel}
                     aria-busy={loading || undefined}
-                    className={cn('m-0 list-none p-0', listClass)}
+                    className={cn('ui:m-0 ui:list-none ui:p-0', listClass)}
                     onFocus={trackFocus}
                 >
                     {loading
                         ? Array.from({ length: props.skeletonCount ?? 3 }, (_, index) => (
-                              <li key={`skeleton-${index}`} className='w-full max-w-150'>
+                              <li key={`skeleton-${index}`} className='ui:w-full ui:max-w-150'>
                                   <CardSkeleton />
                               </li>
                           ))
                         : items.map((item) => {
                               const id = getId(item)
                               return (
-                                  <li key={id} data-card-id={id} className={cn('w-full max-w-150', layout === 'grid' && 'flex')}>
+                                  <li key={id} data-card-id={id} className={cn('ui:w-full ui:max-w-150', layout === 'grid' && 'ui:flex')}>
                                       <CardListItemContext.Provider value={buildItemContext(id, cardHeadingLevel, selection, props.locale)}>
                                           {renderCard(item)}
                                       </CardListItemContext.Provider>

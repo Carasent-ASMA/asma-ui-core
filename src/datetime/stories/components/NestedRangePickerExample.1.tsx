@@ -11,7 +11,7 @@ export const NestedRangePickerExample: React.FC = () => {
     }
 
     return (
-        <div className='pt-4'>
+        <div className='ui:pt-4'>
             <StyledButton dataTest='' variant='contained' onClick={handleClick}>
                 Open
             </StyledButton>
@@ -29,7 +29,7 @@ export const NestedRangePickerExample: React.FC = () => {
                     horizontal: 'left',
                 }}
             >
-                <div className='max-w-[300px]' style={{ padding: '5px', minHeight: '300px' }}>
+                <div className='ui:max-w-[300px]' style={{ padding: '5px', minHeight: '300px' }}>
                     <RangePickerExample />
                 </div>
             </Popover>

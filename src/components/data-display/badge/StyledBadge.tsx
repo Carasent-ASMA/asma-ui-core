@@ -80,12 +80,12 @@ const COLOR_STYLE: Record<string, CSSProperties> = {
 // scanner can only see literal class names.
 const ANCHOR_CLASS = {
     top: {
-        right: 'top-0 right-0 translate-x-1/2 -translate-y-1/2 origin-[100%_0%]',
-        left: 'top-0 left-0 -translate-x-1/2 -translate-y-1/2 origin-[0%_0%]',
+        right: 'ui:top-0 ui:right-0 ui:translate-x-1/2 ui:-translate-y-1/2 ui:origin-[100%_0%]',
+        left: 'ui:top-0 ui:left-0 ui:-translate-x-1/2 ui:-translate-y-1/2 ui:origin-[0%_0%]',
     },
     bottom: {
-        right: 'bottom-0 right-0 translate-x-1/2 translate-y-1/2 origin-[100%_100%]',
-        left: 'bottom-0 left-0 -translate-x-1/2 translate-y-1/2 origin-[0%_100%]',
+        right: 'ui:bottom-0 ui:right-0 ui:translate-x-1/2 ui:translate-y-1/2 ui:origin-[100%_100%]',
+        left: 'ui:bottom-0 ui:left-0 ui:-translate-x-1/2 ui:translate-y-1/2 ui:origin-[0%_100%]',
     },
 } as const
 
@@ -189,8 +189,8 @@ export const StyledBadge = ({
      * an unpredictable win on stylesheet order.
      */
     const rootClassName = isStandalone
-        ? clsx('inline-flex shrink-0 align-middle', className)
-        : 'relative inline-flex shrink-0 align-middle'
+        ? clsx('ui:inline-flex ui:shrink-0 ui:align-middle', className)
+        : 'ui:relative ui:inline-flex ui:shrink-0 ui:align-middle'
 
     return (
         <span
@@ -206,19 +206,19 @@ export const StyledBadge = ({
                 <span
                     aria-hidden='true'
                     className={clsx(
-                        'font-roboto box-border flex items-center justify-center font-semibold whitespace-nowrap',
-                        !isStandalone && 'absolute z-1',
+                        'ui:font-roboto ui:box-border ui:flex ui:items-center ui:justify-center ui:font-semibold ui:whitespace-nowrap',
+                        !isStandalone && 'ui:absolute ui:z-1',
                         !isStandalone && ANCHOR_CLASS[vertical][horizontal],
                         isAccentDot
-                            ? 'size-[8px] min-w-[8px] rounded-full p-0'
+                            ? 'ui:size-[8px] ui:min-w-[8px] ui:rounded-full ui:p-0'
                             : isDot
-                              ? 'size-[12px] min-w-[12px] rounded-full p-0'
+                              ? 'ui:size-[12px] ui:min-w-[12px] ui:rounded-full ui:p-0'
                               : size === 'small'
-                                ? 'h-[16px] w-max min-w-[16px] rounded-[20px] px-[4px] text-[0.75rem]'
-                                : 'h-[20px] min-w-[20px] rounded-[20px] px-[6px] text-sm leading-5',
+                                ? 'ui:h-[16px] ui:w-max ui:min-w-[16px] ui:rounded-[20px] ui:px-[4px] ui:text-[0.75rem]'
+                                : 'ui:h-[20px] ui:min-w-[20px] ui:rounded-[20px] ui:px-[6px] ui:text-sm ui:leading-5',
                         // One digit measures 8.05px, so padding alone leaves the pill 20.05px wide.
                         // Pinning it keeps Figma's exact 20px circle rather than a hair of an oval.
-                        !isDot && size === 'medium' && isSingleDigitCount && 'w-[20px]',
+                        !isDot && size === 'medium' && isSingleDigitCount && 'ui:w-[20px]',
                         !isStandalone && className,
                         slotProps?.badge?.className,
                     )}
@@ -235,7 +235,7 @@ export const StyledBadge = ({
             )}
             {/* Keep contextual status text in the accessibility tree from first render; subsequent
                 changes are announced politely. A hidden badge must not contribute stale status. */}
-            <span aria-atomic='true' aria-live='polite' className='sr-only' role='status'>
+            <span aria-atomic='true' aria-live='polite' className='ui:sr-only' role='status'>
                 {hidden || count === undefined ? '' : (statusMessage ?? '')}
             </span>
         </span>

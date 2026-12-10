@@ -25,16 +25,16 @@ const LONG_LABEL =
 export const LabelClasses: Story = {
     name: 'Label classes',
     render: () => (
-        <div className='flex flex-col gap-4'>
+        <div className='ui:flex ui:flex-col ui:gap-4'>
             <StyledFormControlLabel label='Default label (16 px)' control={<StyledCheckbox dataTest='default' />} />
             <StyledFormControlLabel
                 label='Consumer label override (16 px, semibold)'
-                classes={{ label: 'text-[16px] font-semibold leading-6' }}
+                classes={{ label: 'ui:text-[16px] ui:font-semibold ui:leading-6' }}
                 control={<StyledCheckbox dataTest='override' />}
             />
             <StyledFormControlLabel
                 label='Disabled label keeps its colour'
-                classes={{ label: 'text-[16px] font-semibold leading-6' }}
+                classes={{ label: 'ui:text-[16px] ui:font-semibold ui:leading-6' }}
                 control={<StyledCheckbox dataTest='disabled' disabled />}
             />
         </div>
@@ -48,7 +48,7 @@ export const LabelClasses: Story = {
  */
 export const OneLine: Story = {
     render: () => (
-        <div className='flex flex-col gap-2'>
+        <div className='ui:flex ui:flex-col ui:gap-2'>
             <StyledFormControlLabel
                 label='Receive updates by email'
                 control={<StyledRadio dataTest='one-line-radio' size='small' value='email' />}
@@ -67,7 +67,7 @@ export const OneLine: Story = {
  */
 export const WrappedLabel: Story = {
     render: () => (
-        <div className='flex w-[260px] flex-col gap-4'>
+        <div className='ui:flex ui:w-[260px] ui:flex-col ui:gap-4'>
             <StyledFormControlLabel
                 label={LONG_LABEL}
                 control={<StyledRadio dataTest='wrapped-radio' size='small' value='a' />}
@@ -87,7 +87,7 @@ export const WrappedLabel: Story = {
  */
 export const LabelWithHelper: Story = {
     render: () => (
-        <div className='flex w-[320px] flex-col gap-4'>
+        <div className='ui:flex ui:w-[320px] ui:flex-col ui:gap-4'>
             <StyledFormControlLabel
                 label='Receive updates'
                 helperText='We only send messages about your appointments and results.'

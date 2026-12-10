@@ -202,13 +202,13 @@ export function UnsavedChangesDialog({
                 },
             }}
         >
-            <div className='flex min-w-0 flex-col gap-4 p-4'>
-                <h2 className='text-delta-800 m-0 text-2xl leading-8 font-semibold wrap-anywhere'>
+            <div className='ui:flex ui:min-w-0 ui:flex-col ui:gap-4 ui:p-4'>
+                <h2 className='ui:text-delta-800 ui:m-0 ui:text-2xl ui:leading-8 ui:font-semibold ui:wrap-anywhere'>
                     {withSave ? t.titleWithSave : t.titleWithoutSave}
                 </h2>
-                <div className='text-delta-700 flex flex-col gap-2 text-base leading-6 font-normal'>
-                    <p className='m-0'>{t.unsaved}</p>
-                    <p className='m-0'>{t.consequence}</p>
+                <div className='ui:text-delta-700 ui:flex ui:flex-col ui:gap-2 ui:text-base ui:leading-6 ui:font-normal'>
+                    <p className='ui:m-0'>{t.unsaved}</p>
+                    <p className='ui:m-0'>{t.consequence}</p>
                 </div>
                 {/* Figma: 16 px gap + 16 px top padding = 32 px from the body to the buttons. The DOM order is
                     the visual order in both layouts (WCAG 1.3.2): Delete changes, Keep editing, Save. */}
@@ -217,8 +217,8 @@ export function UnsavedChangesDialog({
                     data-testid={`${dataTest}-buttons`}
                     data-stacked={stacked ? 'true' : 'false'}
                     className={cn(
-                        'flex min-w-0 pt-4',
-                        stacked ? 'flex-col gap-6' : 'flex-nowrap items-start justify-between gap-10',
+                        'ui:flex ui:min-w-0 ui:pt-4',
+                        stacked ? 'ui:flex-col ui:gap-6' : 'ui:flex-nowrap ui:items-start ui:justify-between ui:gap-10',
                     )}
                 >
                     <StyledButton
@@ -227,7 +227,7 @@ export function UnsavedChangesDialog({
                         variant='contained'
                         error
                         size='medium'
-                        className={cn(stacked && 'w-full')}
+                        className={cn(stacked && 'ui:w-full')}
                         startIcon={<DeleteOutlineIcon width={iconSize} height={iconSize} />}
                         loading={deleteBusy}
                         disabled={saveBusy}
@@ -236,14 +236,14 @@ export function UnsavedChangesDialog({
                     >
                         {t.deleteChanges}
                     </StyledButton>
-                    <div className={cn('flex', stacked ? 'flex-col gap-2' : 'flex-nowrap items-center gap-2')}>
+                    <div className={cn('ui:flex', stacked ? 'ui:flex-col ui:gap-2' : 'ui:flex-nowrap ui:items-center ui:gap-2')}>
                         <StyledButton
                             dataTest='keep-editing-button'
                             refLink={keepEditingRef}
                             locale={locale}
                             variant='outlined'
                             size='medium'
-                            className={cn(stacked && 'w-full')}
+                            className={cn(stacked && 'ui:w-full')}
                             startIcon={<EditSquareSharpIcon width={iconSize} height={iconSize} />}
                             disabled={Boolean(busyAction)}
                             disabledReason={busyAction ? busyReason : undefined}
@@ -260,7 +260,7 @@ export function UnsavedChangesDialog({
                                 locale={locale}
                                 variant='contained'
                                 size='medium'
-                                className={cn(stacked && 'w-full')}
+                                className={cn(stacked && 'ui:w-full')}
                                 startIcon={<SaveIcon width={iconSize} height={iconSize} aria-hidden='true' focusable='false' />}
                                 loading={saveBusy}
                                 disabled={deleteBusy}

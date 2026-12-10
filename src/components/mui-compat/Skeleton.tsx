@@ -4,10 +4,10 @@ import clsx from 'clsx'
 import { resolveSx } from 'src/helpers/sx'
 
 const VARIANT_CLASS: Record<string, string> = {
-    text: 'rounded-[4px] origin-[0_55%] scale-y-[0.6] my-0',
-    circular: 'rounded-full',
+    text: 'ui:rounded-[4px] ui:origin-[0_55%] ui:scale-y-[0.6] ui:my-0',
+    circular: 'ui:rounded-full',
     rectangular: '',
-    rounded: 'rounded-[4px]',
+    rounded: 'ui:rounded-[4px]',
 }
 
 /**
@@ -39,8 +39,8 @@ export const Skeleton = ({
     return (
         <span
             className={clsx(
-                'block',
-                animation !== false && 'animate-pulse',
+                'ui:block',
+                animation !== false && 'ui:animate-pulse',
                 VARIANT_CLASS[variant] ?? '',
                 className,
             )}
