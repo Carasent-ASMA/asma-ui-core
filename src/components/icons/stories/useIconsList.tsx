@@ -121,6 +121,7 @@ import {
     SendIcon,
     CardIdIcon,
     OutlineNotificationsIcon,
+    NotificationsActiveIcon,
     SyncIcon,
     OutlineCheckboxIconBlank,
     OutlineCheckboxIconIndeterminate,
@@ -983,6 +984,12 @@ export const useIconsList = ({
             component: <OutlineNotificationsIcon height={height} width={width} />,
             clipboardText: '<OutlineNotificationsIcon />',
             tags: ['notifications icon outlined'],
+        },
+        {
+            name: 'NotificationsActiveIcon',
+            component: <NotificationsActiveIcon height={height} width={width} />,
+            clipboardText: '<NotificationsActiveIcon />',
+            tags: ['notifications active', 'bell', 'ringing', 'reminder', 'alarm'],
         },
         {
             name: 'SyncIcon',
