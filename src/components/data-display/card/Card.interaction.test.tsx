@@ -119,17 +119,34 @@ describe('Card — fully clickable', () => {
         await expect(onOpen).toHaveBeenCalledTimes(1)
     })
 
-    it('marks the item viewed now with aria-current and "Vises nå", and drops the hidden CTA from the name', async () => {
+    it('marks the item viewed now with aria-current and keeps its CTA, out of the name (ASMA-6968)', async () => {
         const { card, link } = renderCard({ selected: true })
 
+        await expect(card).toHaveAttribute('data-selected')
         await expect(link).toHaveAttribute('aria-current', 'true')
         await expect(link).toHaveAccessibleName(TITLE)
-        // Every id the name points at exists: no dangling reference to a CTA that is not rendered.
+        // Every id the name points at exists: no dangling reference.
         for (const id of link!.getAttribute('aria-labelledby')!.split(' ')) {
             await expect(document.getElementById(id)).not.toBeNull()
         }
-        await expect(card).toHaveTextContent('Vises nå')
-        await expect(card).not.toHaveTextContent('Svar')
+        await expect(card.querySelector('[id$="-cta"]')).toHaveTextContent('Svar')
+        await expect(card).toHaveAttribute('data-hit-area', 'card')
+        await expect(card).not.toHaveTextContent('Vises nå')
+        await expect(card).not.toHaveTextContent('Viewing now')
+    })
+
+    it('draws the same footer selected or not; only the link says it is current', async () => {
+        const footerOf = (card: HTMLElement): string => card.lastElementChild!.textContent
+
+        const { card: plain, link: plainLink } = renderCard({ footerAction: <button type='button'>Signer</button> })
+        const plainFooter = footerOf(plain)
+        await expect(plainLink).not.toHaveAttribute('aria-current')
+        await expect(plain).not.toHaveAttribute('data-selected')
+
+        cleanup()
+        const { card: selected } = renderCard({ selected: true, footerAction: <button type='button'>Signer</button> })
+        await expect(footerOf(selected)).toBe(plainFooter)
+        await expect(plainFooter).toBe('SignerSvar')
     })
 
     it('puts the title chevron inside the link only when titleChevron is on, never in the name', async () => {
@@ -158,8 +175,8 @@ describe('Card — fully clickable', () => {
         await expect(document.querySelector('[aria-haspopup="menu"]')).toHaveAccessibleName(`More actions for “${TITLE}”`)
 
         cleanup()
-        const { card } = renderCard({ locale: 'en', selected: true, labels: { viewingNow: 'Open now' } })
-        await expect(card).toHaveTextContent('Open now')
+        const { card } = renderCard({ locale: 'en', unread: { visibleLabel: true }, labels: { unread: 'New' } })
+        await expect(card).toHaveTextContent('New')
     })
 
     it('names its controls from the text of an element title, without titleText', async () => {
@@ -309,6 +326,21 @@ describe('Card — CTA button', () => {
         await expect(card).not.toHaveTextContent('Svar')
         await expect(link).toHaveAccessibleName(TITLE)
         await expect(tabbableWithin(card)).toEqual([link, button])
+
+        await userEvent.click(button)
+        await expect(onAction).toHaveBeenCalledOnce()
+        await expect(noNavigation).not.toHaveBeenCalled()
+    })
+
+    it('stays on a selected card, with its own tab stop (ASMA-6968)', async () => {
+        const onAction = vi.fn()
+        const { card, link } = renderCard({ selected: true, ctaAction: <button type='button' onClick={onAction}>Åpne</button> })
+        const button = card.querySelector<HTMLElement>('[data-card-control] button')!
+
+        await expect(link).toHaveAttribute('aria-current', 'true')
+        await expect(button).toHaveTextContent('Åpne')
+        await expect(tabbableWithin(card)).toEqual([link, button])
+        await expect(card).not.toHaveTextContent('Vises nå')
 
         await userEvent.click(button)
         await expect(onAction).toHaveBeenCalledOnce()

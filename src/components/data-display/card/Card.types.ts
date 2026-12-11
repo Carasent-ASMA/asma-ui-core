@@ -141,7 +141,7 @@ export interface CardProps {
      * "button"), e.g. `<StyledButton variant='text' endIcon={<ChevronRightIcon />}>Open</StyledButton>`, or a
      * "View details" button that opens the app's own popover. Name it with `useCardContext().composeName`.
      * It runs its own action, has its own tab stop and makes the card partially clickable, opening from its
-     * title row only; when passed, `cta` is not shown. Hidden on read-only and disabled cards, and replaced by "Vises nå" while selected.
+     * title row only; when passed, `cta` is not shown. Hidden on read-only and disabled cards; a selected card keeps it.
      */
     ctaAction?: ReactNode
     /** Chevron right after the title text, inside the link. Independent of `cta`. */
@@ -152,7 +152,10 @@ export interface CardProps {
      */
     footerAction?: ReactNode
 
-    /** The item the user is viewing now: `aria-current` and a visible "Vises nå" label (CARD-11). */
+    /**
+     * The item the user is viewing now: `aria-current="true"` on its link and the selected edge and tint (CARD-11).
+     * The footer stays as on any other card, with its `cta` or `ctaAction`; no "Vises nå" label (ASMA-6968).
+     */
     selected?: boolean
     /**
      * The item exists but cannot be opened now, e.g. a module scheduled for later (Figma `7334:33933`). It
@@ -163,7 +166,7 @@ export interface CardProps {
     disabled?: boolean
     /** Leading-edge colour. Decoration only. */
     accentColor?: string
-    /** Language of the built-in strings ("Viewing now", control names). Defaults to the `CardList`'s, else `en`, as in the rest of ui-core. */
+    /** Language of the built-in strings ("Select", "Unread", control names). Defaults to the `CardList`'s, else `en`, as in the rest of ui-core. */
     locale?: UiCoreLocale
     /** Override single strings on top of `locale`. */
     labels?: Partial<CardLabels>
@@ -189,7 +192,6 @@ export interface CardProps {
  */
 export interface CardLabels {
     select: string
-    viewingNow: string
     unread: string
     selectFor: (title: string) => string
     moreActionsFor: (title: string) => string
@@ -200,7 +202,6 @@ export interface CardLabels {
 export const CARD_LABELS: Record<UiCoreLocale, CardLabels> = {
     no: {
         select: 'Velg',
-        viewingNow: 'Vises nå',
         unread: 'Ulest',
         selectFor: (title) => `Velg «${title}»`,
         moreActionsFor: (title) => `Flere handlinger for «${title}»`,
@@ -208,7 +209,6 @@ export const CARD_LABELS: Record<UiCoreLocale, CardLabels> = {
     },
     en: {
         select: 'Select',
-        viewingNow: 'Viewing now',
         unread: 'Unread',
         selectFor: (title) => `Select “${title}”`,
         moreActionsFor: (title) => `More actions for “${title}”`,
