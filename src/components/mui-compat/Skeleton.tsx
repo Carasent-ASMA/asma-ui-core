@@ -1,6 +1,7 @@
 import { type CSSProperties } from 'react'
 import type { SkeletonProps } from './types'
 import clsx from 'clsx'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { resolveSx } from 'src/helpers/sx'
 
 const VARIANT_CLASS: Record<string, string> = {
@@ -28,10 +29,13 @@ export const Skeleton = ({
     component: _component,
     ...rest
 }: SkeletonProps): JSX.Element => {
+    // ASMA-9277: a consumer `h-4` / `w-2/3` / `bg-gray-100` replaces that inline key; the others stay.
     const mergedStyle: CSSProperties = {
-        width,
-        height: height ?? (variant === 'text' ? 'auto' : undefined),
-        backgroundColor: 'rgba(0,0,0,0.11)',
+        ...(consumerOverrides(className, 'width') ? {} : { width }),
+        ...(consumerOverrides(className, 'height')
+            ? {}
+            : { height: height ?? (variant === 'text' ? 'auto' : undefined) }),
+        ...(consumerOverrides(className, 'background') ? {} : { backgroundColor: 'rgba(0,0,0,0.11)' }),
         ...resolveSx(sx),
         ...style,
     }

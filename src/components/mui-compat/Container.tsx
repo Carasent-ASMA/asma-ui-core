@@ -1,6 +1,7 @@
 import { createElement, type CSSProperties } from 'react'
 import type { ContainerProps } from './types'
 import clsx from 'clsx'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { resolveSx } from 'src/helpers/sx'
 
 // MUI default breakpoint max-widths (px).
@@ -27,10 +28,18 @@ export const Container = ({
         ...style,
     }
 
+    // ASMA-9277: a consumer `flex px-6` replaces the display and the gutters. The 16px gutter is set
+    // per side, so a one-sided `pl-0` keeps the right gutter.
     return createElement(
         component as string,
         {
-            className: clsx('ui:mx-auto ui:box-border ui:block ui:w-full', !disableGutters && 'ui:px-4', className),
+            className: clsx(
+                'ui:mx-auto ui:box-border ui:w-full',
+                !consumerOverrides(className, 'display') && 'ui:block',
+                !disableGutters && !consumerOverrides(className, 'padding-left') && 'ui:pl-4',
+                !disableGutters && !consumerOverrides(className, 'padding-right') && 'ui:pr-4',
+                className,
+            ),
             style: mergedStyle,
             ...rest,
         },

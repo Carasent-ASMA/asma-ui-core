@@ -140,6 +140,10 @@ export const StyledTabs: FC<StyledTabsProps> = ({
     // ordering keeps `px-4`. Drop the default when the consumer supplies any horizontal padding so the
     // override is reliable (same pattern as StyledMenuList). See ui-core-mui-free-migration SKILL.
     const consumerSetsPadding = consumerOverrides(className, 'padding-x')
+    // ASMA-9277: likewise a consumer `hidden` or `sticky` (calendar's read-only tabs) replaces the
+    // card's display and position. The underline is positioned against the inner tablist, not this card.
+    const consumerSetsDisplay = consumerOverrides(className, 'display')
+    const consumerSetsPosition = consumerOverrides(className, 'position')
 
     const contextValue = useMemo(() => ({ value, size, onSelect, register }), [value, size, onSelect, register])
 
@@ -150,7 +154,9 @@ export const StyledTabs: FC<StyledTabsProps> = ({
         <TabsContext.Provider value={contextValue}>
             <div
                 className={cn(
-                    'ui:relative ui:flex ui:items-center ui:rounded-t-lg ui:bg-white',
+                    'ui:items-center ui:rounded-t-lg ui:bg-white',
+                    !consumerSetsPosition && 'ui:relative',
+                    !consumerSetsDisplay && 'ui:flex',
                     !consumerSetsPadding && 'ui:px-4',
                     className,
                 )}

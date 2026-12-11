@@ -8,8 +8,9 @@ import {
     type ReactNode,
 } from 'react'
 import { cn } from 'src/helpers/cn'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { resolveSx } from 'src/helpers/sx'
-import { fieldWidthStyle, type FieldSize, type FieldWidth } from '../inputs/field-styles'
+import { consumerSizesField, fieldWidthStyle, type FieldSize, type FieldWidth } from '../inputs/field-styles'
 import { FormControlContext, type FormControlContextValue } from './FormControlContext'
 
 export interface FormControlProps {
@@ -18,7 +19,10 @@ export interface FormControlProps {
     disabled?: boolean
     required?: boolean
     size?: FieldSize
-    /** Field width pattern step of the field it wraps; Full by default. */
+    /**
+     * Field width pattern step of the field it wraps; Full by default. A width or max-width class in
+     * `className` takes precedence over it.
+     */
     width?: FieldWidth
     /** @deprecated Fields are Full by default; use `width`. */
     fullWidth?: boolean
@@ -87,7 +91,13 @@ export const StyledFormControl = ({
             <div
                 className={cn('ui:relative ui:flex-col', className)}
                 data-field-width={width}
-                style={{ display: 'flex', ...fieldWidthStyle(width), ...resolveSx(sx), ...style }}
+                style={{
+                    // ASMA-9277: a consumer display/width class (`hidden`, `w-fit`, `max-w-fit`) replaces these.
+                    ...(consumerOverrides(className, 'display') ? {} : { display: 'flex' }),
+                    ...(consumerSizesField(className) ? {} : fieldWidthStyle(width)),
+                    ...resolveSx(sx),
+                    ...style,
+                }}
                 onFocus={onFocus}
                 onBlur={onBlur}
                 onClick={onClick}
