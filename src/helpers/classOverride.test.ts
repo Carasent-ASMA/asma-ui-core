@@ -318,6 +318,76 @@ describe('consumerOverrides — reliable overrides without tailwind-merge', () =
         })
     })
 
+    describe('border-top / border-bottom (border-* is overloaded: widths only)', () => {
+        it('border-top matches a width on every side, the top or the y axis', () => {
+            for (const c of [
+                'border',
+                'border-0',
+                'border-2',
+                'border-[3px]',
+                'border-[.5px]',
+                'border-[length:var(--w)]',
+                'border-(length:--w)',
+                'border-t',
+                'border-t-0',
+                'border-t-2',
+                'border-t-[3px]',
+                'border-y',
+                'border-y-0',
+                'border-t!',
+                '!border-t',
+            ]) {
+                expect(consumerOverrides(c, 'border-top'), c).toBe(true)
+            }
+        })
+        it('border-bottom matches a width on every side, the bottom or the y axis', () => {
+            for (const c of ['border', 'border-2', 'border-b', 'border-b-0', 'border-b-[2px]', 'border-y', 'border-y-2']) {
+                expect(consumerOverrides(c, 'border-bottom'), c).toBe(true)
+            }
+        })
+        it('keeps the sides apart', () => {
+            for (const c of ['border-b', 'border-b-2', 'border-x', 'border-l', 'border-r', 'border-s', 'border-e']) {
+                expect(consumerOverrides(c, 'border-top'), c).toBe(false)
+            }
+            for (const c of ['border-t', 'border-t-0', 'border-x-2', 'border-l', 'border-r-0']) {
+                expect(consumerOverrides(c, 'border-bottom'), c).toBe(false)
+            }
+        })
+        it('does not match a colour, a style, collapse or spacing', () => {
+            for (const c of [
+                'border-delta-200',
+                'border-black/50',
+                'border-transparent',
+                'border-[#e10700]',
+                'border-[rgba(0,0,0,0.12)]',
+                'border-[var(--colors-delta-200)]',
+                'border-(--my-colour)',
+                'border-t-delta-200',
+                'border-t-[#fff]',
+                'border-b-delta-200',
+                'border-y-gama-500',
+                'border-solid',
+                'border-dashed',
+                'border-none',
+                'border-hidden',
+                'border-collapse',
+                'border-separate',
+                'border-spacing-2',
+            ]) {
+                expect(consumerOverrides(c, 'border-top'), c).toBe(false)
+                expect(consumerOverrides(c, 'border-bottom'), c).toBe(false)
+            }
+        })
+        it('finds the width among colour classes and ignores a variant width', () => {
+            expect(consumerOverrides('border-b border-delta-200', 'border-bottom')).toBe(true)
+            expect(consumerOverrides('border-b border-delta-200', 'border-top')).toBe(false)
+            for (const c of ['hover:border-t', 'md:border-y', 'last:border-b-0']) {
+                expect(consumerOverrides(c, 'border-top'), c).toBe(false)
+                expect(consumerOverrides(c, 'border-bottom'), c).toBe(false)
+            }
+        })
+    })
+
     // ASMA-9277: ui-core's own classes carry `ui:`; one ui-core component passing them to another
     // must gate the default the same way an app's unprefixed class does.
     describe('ui:-prefixed classes', () => {
@@ -334,6 +404,7 @@ describe('consumerOverrides — reliable overrides without tailwind-merge', () =
             expect(consumerOverrides('ui:bg-white', 'background')).toBe(true)
             expect(consumerOverrides('ui:hover:bg-gama-50', 'hover-background')).toBe(true)
             expect(consumerOverrides('ui:pl-0', 'padding-left')).toBe(true)
+            expect(consumerOverrides('ui:border-b', 'border-bottom')).toBe(true)
         })
         it('keeps the axis distinctions', () => {
             expect(consumerOverrides('ui:py-2', 'padding-x')).toBe(false)
@@ -342,6 +413,7 @@ describe('consumerOverrides — reliable overrides without tailwind-merge', () =
             expect(consumerOverrides('ui:text-sm', 'text-color')).toBe(false)
             expect(consumerOverrides('ui:bg-cover', 'background')).toBe(false)
             expect(consumerOverrides('ui:hover:bg-gama-50', 'background')).toBe(false)
+            expect(consumerOverrides('ui:border-delta-200', 'border-bottom')).toBe(false)
         })
     })
 })

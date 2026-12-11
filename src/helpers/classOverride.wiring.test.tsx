@@ -1,24 +1,30 @@
 // @vitest-environment jsdom
 import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
 
+import { StyledDialogContent } from 'src/components/feedback/dialog/StyledDialogContent'
+import { StyledDialogFooter } from 'src/components/feedback/dialog/dialog-footer/StyledDialogFooter'
 import { StyledInputField } from 'src/components/inputs/input-field/StyledInputField'
 import { StyledSelect } from 'src/components/inputs/select/StyledSelect'
 import { StyledSelectItem } from 'src/components/inputs/select/StyledSelectItem'
 import { StyledSelectAutocomplete } from 'src/components/inputs/select-autocomplete/StyledSelectAutocomplete'
 import { StyledTextarea } from 'src/components/inputs/textarea/StyledTextarea'
 import { StyledFormControl } from 'src/components/miscellaneous/StyledFormControl'
+import { StyledFormControlLabel } from 'src/components/miscellaneous/StyledFormControlLabel'
 import { Avatar } from 'src/components/mui-compat/Avatar'
 import { Container } from 'src/components/mui-compat/Container'
+import { FormLabel } from 'src/components/mui-compat/FormLabel'
 import { Skeleton } from 'src/components/mui-compat/Skeleton'
 import { StyledMenuItem } from 'src/components/navigation/menu/StyledMenuItem'
 import { StyledTab } from 'src/components/navigation/tabs/StyledTab'
 import { StyledTabs } from 'src/components/navigation/tabs/StyledTabs'
 
-// ASMA-9277: each Tier 1 component drops a default (class or inline style) on exactly the axes the
+// ASMA-9277: each component drops a default (class or inline style) on exactly the axes the
 // consumer's className sets, and keeps it otherwise. The initial server markup is what the browser
-// paints first and carries no effects, so these read it directly.
+// paints first and carries no effects, so these read it directly; the select listbox exists only
+// while open, so that one is mounted and opened.
 const markup = (ui: ReactElement): HTMLElement => {
     const host = document.createElement('div')
     host.innerHTML = renderToStaticMarkup(ui)
@@ -49,6 +55,44 @@ describe('StyledMenuItem — enabled text colour', () => {
         const disabled = classesOf(item({ disabled: true, className: 'text-error-500' }))
         expect(disabled).toContain('ui:text-delta-300')
         expect(disabled).toContain('ui:aria-disabled:text-delta-300')
+    })
+})
+
+describe('StyledMenuItem — gutters and hover fill', () => {
+    const item = (props: Parameters<typeof StyledMenuItem>[0]): Element | null =>
+        markup(<StyledMenuItem {...props}>Les</StyledMenuItem>).querySelector('[role="menuitem"]')
+
+    it('keeps both 16px gutters and the hover fill without a consumer override', () => {
+        expect(classesOf(item({}))).toEqual(expect.arrayContaining(['ui:pl-4', 'ui:pr-4', 'ui:hover:bg-delta-50']))
+        // Vertical padding, a base background and another variant do not touch them.
+        expect(classesOf(item({ className: 'py-0 bg-gama-50 focus:bg-gama-50' }))).toEqual(
+            expect.arrayContaining(['ui:pl-4', 'ui:pr-4', 'ui:hover:bg-delta-50']),
+        )
+    })
+
+    it('drops only the side a one-sided consumer padding sets', () => {
+        const left = classesOf(item({ className: 'pl-0' }))
+        expect(left).not.toContain('ui:pl-4')
+        expect(left).toContain('ui:pr-4')
+        const right = classesOf(item({ classes: { root: 'pr-3' } }))
+        expect(right).toContain('ui:pl-4')
+        expect(right).not.toContain('ui:pr-4')
+        const both = classesOf(item({ className: 'px-6' }))
+        expect(both).not.toContain('ui:pl-4')
+        expect(both).not.toContain('ui:pr-4')
+    })
+
+    it('drops the hover fill for a consumer hover background', () => {
+        const classes = classesOf(item({ className: 'hover:bg-gama-50' }))
+        expect(classes).not.toContain('ui:hover:bg-delta-50')
+        expect(classes).toContain('hover:bg-gama-50')
+    })
+
+    it('keeps the selected fills and the disabled grey', () => {
+        const selected = classesOf(item({ selected: true, className: 'hover:bg-delta-100' }))
+        expect(selected).toEqual(expect.arrayContaining(['ui:bg-gama-25', 'ui:hover:bg-gama-50']))
+        const disabled = classesOf(item({ disabled: true, className: 'pl-0 hover:bg-gama-50 text-error-500' }))
+        expect(disabled).toEqual(expect.arrayContaining(['ui:text-delta-300', 'ui:aria-disabled:text-delta-300']))
     })
 })
 
@@ -109,7 +153,7 @@ describe('StyledTabs — display and position', () => {
     })
 })
 
-describe('StyledSelectItem — display', () => {
+describe('StyledSelectItem — display and gap', () => {
     const option = (className?: string): Element | null =>
         markup(<StyledSelectItem className={className}>Option</StyledSelectItem>).querySelector('[role="option"]')
 
@@ -117,6 +161,12 @@ describe('StyledSelectItem — display', () => {
         expect(classesOf(option())).toContain('ui:flex')
         expect(classesOf(option('gap-2'))).toContain('ui:flex')
         expect(classesOf(option('hidden'))).not.toContain('ui:flex')
+    })
+
+    it('keeps the 4px gap without a consumer gap and drops it for `gap-2`', () => {
+        expect(classesOf(option())).toContain('ui:gap-1')
+        expect(classesOf(option('hidden'))).toContain('ui:gap-1')
+        expect(classesOf(option('gap-2'))).not.toContain('ui:gap-1')
     })
 })
 
@@ -203,6 +253,38 @@ describe('StyledSelect — display class and inline width', () => {
     })
 })
 
+describe('StyledSelect — listbox padding', () => {
+    afterEach(cleanup)
+
+    const openListbox = (props: Partial<Parameters<typeof StyledSelect>[0]>): string[] => {
+        cleanup()
+        render(
+            <StyledSelect dataTest='s' value='' {...props}>
+                <StyledSelectItem value='a'>A</StyledSelectItem>
+            </StyledSelect>,
+        )
+        fireEvent.click(screen.getByTestId('s'))
+        // jsdom has no top layer, so the popover listbox reads as hidden to `getByRole`.
+        return classesOf(screen.getByRole('listbox', { hidden: true }))
+    }
+
+    it('keeps zero side padding without a menu class, also under a root `pl-2`', () => {
+        expect(openListbox({})).toEqual(expect.arrayContaining(['ui:pl-0', 'ui:pr-0']))
+        // The root className stays on the root; it never reaches the listbox.
+        expect(openListbox({ className: 'h-10 pl-2' })).toEqual(expect.arrayContaining(['ui:pl-0', 'ui:pr-0']))
+    })
+
+    it('drops only the side a MenuProps class pads', () => {
+        const left = openListbox({ MenuProps: { className: 'pl-2' } })
+        expect(left).not.toContain('ui:pl-0')
+        expect(left).toContain('ui:pr-0')
+        expect(left).toContain('pl-2')
+        const both = openListbox({ MenuProps: { className: 'px-2' } })
+        expect(both).not.toContain('ui:pl-0')
+        expect(both).not.toContain('ui:pr-0')
+    })
+})
+
 describe('StyledSelectAutocomplete — inline width', () => {
     const root = (props: { className?: string; wrapperClassName?: string }): Element | null =>
         markup(
@@ -240,6 +322,101 @@ describe('StyledTextarea — containerClassName display and inline width', () =>
         expect(styleOf(root('w-full'))).not.toContain('max-width')
         expect(classesOf(root('w-full'))).toContain('ui:flex')
         expect(classesOf(root('hidden'))).not.toContain('ui:flex')
+    })
+})
+
+describe('FormLabel — text colour', () => {
+    const label = (className?: string): Element | null =>
+        markup(<FormLabel className={className}>Navn</FormLabel>).querySelector('label')
+
+    it("keeps MUI's grey without a consumer colour", () => {
+        expect(classesOf(label())).toContain('ui:text-[rgba(0,0,0,0.6)]')
+        expect(classesOf(label('text-sm text-left'))).toContain('ui:text-[rgba(0,0,0,0.6)]')
+    })
+
+    it('drops it for `text-delta-800` / `text-black`, keeping the font size', () => {
+        for (const className of ['text-delta-800', 'text-black']) {
+            const classes = classesOf(label(className))
+            expect(classes, className).not.toContain('ui:text-[rgba(0,0,0,0.6)]')
+            expect(classes, className).toContain('ui:text-[1rem]')
+        }
+    })
+})
+
+describe('StyledFormControlLabel — text colour', () => {
+    const root = (props: Partial<Parameters<typeof StyledFormControlLabel>[0]>): Element | null =>
+        markup(<StyledFormControlLabel control={<input type='checkbox' />} label='Vis alle' {...props} />).querySelector(
+            'label',
+        )
+
+    it('keeps the body colour without a consumer colour', () => {
+        expect(classesOf(root({}))).toContain('ui:text-delta-700')
+        expect(classesOf(root({ className: 'ui:w-fit text-sm' }))).toContain('ui:text-delta-700')
+    })
+
+    it('drops it for `text-delta-800`', () => {
+        const classes = classesOf(root({ className: 'text-delta-800' }))
+        expect(classes).not.toContain('ui:text-delta-700')
+        expect(classes).toContain('text-delta-800')
+    })
+
+    it('keeps the disabled grey on the label text', () => {
+        const element = root({ disabled: true, className: 'text-delta-800' })
+        expect(classesOf(element?.querySelector('label > span:last-child > span') ?? null)).toContain('ui:text-delta-300')
+    })
+})
+
+describe('StyledDialogFooter — z-index', () => {
+    const footer = (props: Partial<Parameters<typeof StyledDialogFooter>[0]>): Element | null =>
+        markup(<StyledDialogFooter primaryAction={{ label: 'Lagre' }} {...props} />).querySelector('[data-dialog-footer]')
+
+    it('keeps the fixed layer without a consumer z-index', () => {
+        expect(classesOf(footer({ fixed: true }))).toEqual(expect.arrayContaining(['ui:sticky', 'ui:z-1']))
+        expect(classesOf(footer({}))).not.toContain('ui:z-1')
+    })
+
+    it('drops it for `z-10`, keeping sticky', () => {
+        const classes = classesOf(footer({ fixed: true, className: 'z-10' }))
+        expect(classes).not.toContain('ui:z-1')
+        expect(classes).toEqual(expect.arrayContaining(['ui:sticky', 'z-10']))
+    })
+})
+
+describe('StyledDialogContent — overflow, padding and dividers', () => {
+    const content = (props: Parameters<typeof StyledDialogContent>[0]): Element | null =>
+        markup(<StyledDialogContent {...props}>body</StyledDialogContent>).querySelector('[data-dialog-content]')
+    const PADDING = ['ui:pl-6', 'ui:pr-6', 'ui:pt-4', 'ui:pb-4']
+
+    it('keeps overflow, padding and both dividers without a consumer override', () => {
+        expect(classesOf(content({}))).toEqual(expect.arrayContaining(['ui:overflow-auto', ...PADDING]))
+        expect(classesOf(content({}))).not.toContain('ui:border-t')
+        expect(classesOf(content({ dividers: true }))).toEqual(
+            expect.arrayContaining(['ui:border-t', 'ui:border-b', 'ui:border-solid', 'ui:border-[rgba(0,0,0,0.12)]']),
+        )
+    })
+
+    it('drops overflow for `overflow-hidden`', () => {
+        const classes = classesOf(content({ className: 'overflow-hidden' }))
+        expect(classes).not.toContain('ui:overflow-auto')
+        expect(classes).toEqual(expect.arrayContaining(PADDING))
+    })
+
+    it('drops only the padding side a consumer sets', () => {
+        const bottom = classesOf(content({ className: 'pb-2' }))
+        expect(bottom).not.toContain('ui:pb-4')
+        expect(bottom).toEqual(expect.arrayContaining(['ui:pl-6', 'ui:pr-6', 'ui:pt-4']))
+        const all = classesOf(content({ className: 'p-4 pb-2' }))
+        for (const side of PADDING) expect(all).not.toContain(side)
+    })
+
+    it('drops only the divider width a consumer sets, keeping the colour', () => {
+        const classes = classesOf(content({ dividers: true, className: 'border-b border-delta-200' }))
+        expect(classes).not.toContain('ui:border-b')
+        expect(classes).toEqual(expect.arrayContaining(['ui:border-t', 'ui:border-solid', 'ui:border-[rgba(0,0,0,0.12)]']))
+        // A colour alone is not a width.
+        expect(classesOf(content({ dividers: true, className: 'border-delta-200' }))).toEqual(
+            expect.arrayContaining(['ui:border-t', 'ui:border-b']),
+        )
     })
 })
 

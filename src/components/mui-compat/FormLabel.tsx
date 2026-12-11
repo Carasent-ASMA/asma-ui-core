@@ -1,6 +1,7 @@
 import { type CSSProperties } from 'react'
 import type { FormLabelProps } from './types'
 import clsx from 'clsx'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { resolveSx } from 'src/helpers/sx'
 
 /**
@@ -25,7 +26,12 @@ export const FormLabel = ({
 
     return (
         <label
-            className={clsx('ui:font-roboto ui:text-[1rem] ui:leading-[1.4375em] ui:text-[rgba(0,0,0,0.6)]', className)}
+            className={clsx(
+                'ui:font-roboto ui:text-[1rem] ui:leading-[1.4375em]',
+                // ASMA-9277: a consumer text colour (`text-delta-800`) replaces MUI's secondary grey.
+                !consumerOverrides(className, 'text-color') && 'ui:text-[rgba(0,0,0,0.6)]',
+                className,
+            )}
             style={mergedStyle}
             {...rest}
         >

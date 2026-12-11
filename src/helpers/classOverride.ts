@@ -37,6 +37,8 @@ export type ClassAxis =
     | 'text-color'
     | 'background'
     | 'hover-background'
+    | 'border-top'
+    | 'border-bottom'
 
 // `text-*` and `bg-*` are overloaded; whatever is not listed here is a colour.
 const TEXT_NOT_COLOUR = [
@@ -62,11 +64,20 @@ const isTextColour = (utility: string): boolean =>
 const isBackgroundColour = (utility: string): boolean =>
     utility.startsWith('bg-') && !BG_NOT_COLOUR.some((pattern) => pattern.test(utility))
 
+// `border-*` is overloaded as well, so the border axes read a width only: `border`, `border-2`, `border-[3px]`,
+// `border-(length:--w)`, on every side or on the named ones (`border-t`, `border-y-0`). A colour
+// (`border-delta-200`, `border-t-[#fff]`), a style (`border-solid`) or `border-collapse` / `border-spacing-*` is not.
+const borderWidthOn = (sides: string): RegExp =>
+    new RegExp(String.raw`^border(?:-[${sides}])?(?:-(?:\d+|\[(?:length:|\.?\d|calc\()[^\]]*\]|\(length:[^)]+\)))?$`)
+const BORDER_TOP_WIDTH = borderWidthOn('ty')
+const BORDER_BOTTOM_WIDTH = borderWidthOn('by')
+
 // Each matcher reads one utility with its `ui:` prefix and `!` marker removed (see `utilityOf`). The
 // patterns are anchored, so a variant (`hover:`, `md:`, `aria-disabled:`, `[&>svg]:`) never matches a
 // base axis: a base default is gated only by a base consumer class, a `hover:` default only by a
 // `hover:` one. `padding-x` also matches the `p-` shorthand (it sets horizontal padding too); likewise
-// `padding-y` and the per-side axes. `size-*` sets both width and height.
+// `padding-y` and the per-side axes, and `border-top` / `border-bottom` match `border` and `border-y`.
+// `size-*` sets both width and height.
 const AXIS_MATCHER: Record<ClassAxis, (utility: string) => boolean> = {
     padding: (u) => /^p[xytrblse]?-/.test(u), // any padding utility (p / px / py / pt / pr / pb / pl / ps / pe)
     'padding-x': (u) => /^p[xlrse]?-/.test(u), // horizontal-affecting only (p / px / pl / pr / ps / pe)
@@ -88,6 +99,8 @@ const AXIS_MATCHER: Record<ClassAxis, (utility: string) => boolean> = {
     'text-color': isTextColour,
     background: isBackgroundColour,
     'hover-background': (u) => u.startsWith('hover:') && isBackgroundColour(u.slice('hover:'.length).replace(/^!/, '')),
+    'border-top': (u) => BORDER_TOP_WIDTH.test(u),
+    'border-bottom': (u) => BORDER_BOTTOM_WIDTH.test(u),
 }
 
 // The optional `ui:` (ASMA-9277) covers ui-core components that pass their own classes to another

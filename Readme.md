@@ -488,8 +488,11 @@ cascade on your page, the component's `ui:px-0` wins and your override silently 
 Where a default is meant to be overridable, the component gates it with
 [`consumerOverrides`](src/helpers/classOverride.ts) — already applied to `StyledMenuList` padding,
 the `StyledTabs` container inset, display and position, `StyledChip` width, the enabled
-`StyledMenuItem` text colour, `Container` display and gutters, `StyledSelectItem` display, the field
-roots' display and width step (`StyledInputField`, `StyledFormControl`, `StyledSelect`,
+`StyledMenuItem` text colour, gutters and hover fill, `Container` display and gutters,
+`StyledSelectItem` display and gap, the `StyledSelect` listbox side padding (via
+`MenuProps.className`), the `FormLabel` and `StyledFormControlLabel` text colour, the fixed
+`StyledDialogFooter` z-index, `StyledDialogContent` overflow, padding and divider widths (per side),
+the field roots' display and width step (`StyledInputField`, `StyledFormControl`, `StyledSelect`,
 `StyledSelectAutocomplete`, `StyledTextarea`), and the inline size and background of `Skeleton` and
 `Avatar`. A width class on a field root takes precedence over its `width` prop. If you hit a default
 that is not yet gated, that is a library fix worth raising, not something to hack around at the call

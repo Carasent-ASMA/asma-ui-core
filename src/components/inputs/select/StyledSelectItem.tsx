@@ -47,9 +47,11 @@ export const StyledSelectItem = ({
             // ASMA-8220 (TB-14) touch fixes; also covers CountryCodeOptions, which renders this component.
             'asma-touch-ready',
             // h40 = py8 + Body Base lh24.
-            'ui:relative ui:box-border ui:min-h-10 ui:items-center ui:gap-1 ui:py-2 ui:pr-4 ui:pl-2 ui:text-base ui:outline-none ui:not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]',
-            // ASMA-9277: a consumer `hidden` (an option kept only as the empty placeholder) replaces the row's flex.
+            'ui:relative ui:box-border ui:min-h-10 ui:items-center ui:py-2 ui:pr-4 ui:pl-2 ui:text-base ui:outline-none ui:not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]',
+            // ASMA-9277: a consumer `hidden` (an option kept only as the empty placeholder) replaces the row's flex,
+            // and a consumer gap (`gap-2` before an icon) the 4px one.
             !consumerOverrides(className, 'display') && 'ui:flex',
+            !consumerOverrides(className, 'gap') && 'ui:gap-1',
             disabled
                 ? 'ui:text-delta-300 ui:cursor-not-allowed'
                 : cn(

@@ -535,7 +535,11 @@ export const StyledSelect = ({
                             // Figma Menus (node 34522-151497): the list is padded `8px 0` (was 4px)
                             // and separates its rows from the container — see the equivalent rule on
                             // StyledSelectAutocomplete's listbox for why it does not live on the row.
-                            'ui:border-delta-300 ui:z-1300 ui:m-0 ui:max-h-72 ui:list-none ui:overflow-auto ui:rounded-[4px] ui:border ui:border-solid ui:bg-white ui:px-0 ui:py-2 ui:shadow-[0px_2px_4px_0px_rgba(34,33,51,0.15)]',
+                            'ui:border-delta-300 ui:z-1300 ui:m-0 ui:max-h-72 ui:list-none ui:overflow-auto ui:rounded-[4px] ui:border ui:border-solid ui:bg-white ui:py-2 ui:shadow-[0px_2px_4px_0px_rgba(34,33,51,0.15)]',
+                            // ASMA-9277: `MenuProps.className` is the only class that reaches the listbox; a
+                            // side it pads (`pl-2`) replaces that side's zero. The root `className` stays on the root.
+                            !consumerOverrides(MenuProps?.className, 'padding-left') && 'ui:pl-0',
+                            !consumerOverrides(MenuProps?.className, 'padding-right') && 'ui:pr-0',
                             // Inset shadow, not a border, so the separator keeps rows at exactly 40px.
                             'ui:[&>li:not(:last-child)]:shadow-[inset_0_-1px_0_var(--colors-delta-200)]',
                             MenuProps?.className,
