@@ -1,7 +1,6 @@
 import { Fragment, isValidElement, useCallback, useContext, useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { StyledBadge } from 'src/components/data-display/badge/StyledBadge'
 import { ChevronRightIcon } from 'src/components/icons/chevron-right-icon'
-import { VisibilityOutlineIcon } from 'src/components/icons/visibility-outline-icon'
 import { WarningAmberOutlineIcon } from 'src/components/icons/warning-icon'
 import { cn } from 'src/helpers/cn'
 import { CARD_LABELS, type CardCheckbox, type CardHeadingLevel, type CardLabels, type CardLinkRenderProps, type CardModel, type CardOpen, type CardProps } from './Card.types'
@@ -266,12 +265,10 @@ const CardTitle = ({ level, model, open, labelledBy, describedBy, selected, disa
 interface CardFooterProps {
     ctaContent?: ReactNode
     ctaId: string
-    selected: boolean
     overdue: boolean
     footerAction?: ReactNode
     /** A real button in the CTA's place (`ctaAction`); it replaces the CTA label. */
     ctaAction?: ReactNode
-    labels: CardLabels
     className?: string
 }
 
@@ -281,22 +278,11 @@ const CUE_CLASS = 'ui:inline-flex ui:items-center ui:pb-2 ui:text-base ui:font-s
  * Call-to-action label, shown when the app passes one (any product), its content passed by the app: not a
  * button, not focusable, no hover of its own. On a fully clickable card it sits under the stretched link, so
  * a tap on it opens the item. The heading alone names the link (Figma note 5021:142371).
- * While the card is selected, "Vises nå" takes its place (CARD-11, Figma 5981:158778).
+ * A selected card keeps it, as it keeps a CTA button (ASMA-6968).
  *
  * @see asma-modules/_docs/ux/components/component-card.md:134 — CARD-4
  */
-const OpenCue = ({ ctaContent, ctaId, selected, overdue, labels }: Omit<CardFooterProps, 'footerAction' | 'ctaAction' | 'className'>): JSX.Element | null => {
-    if (selected) {
-        // gama-500 as Figma draws it, like the CTA it replaces: about 4.4:1 on the selected tint, the
-        // same accepted Q14 risk as the CTA on hover and selected (user decision, 2026-11-02).
-        return (
-            <span aria-hidden='true' data-card-viewing-now='' className={cn(CUE_CLASS, 'ui:gap-1 ui:pr-3', overdue ? 'ui:text-warning-800' : 'ui:text-gama-500')}>
-                <VisibilityOutlineIcon className='ui:size-6' />
-                {labels.viewingNow}
-            </span>
-        )
-    }
-
+const OpenCue = ({ ctaContent, ctaId, overdue }: Omit<CardFooterProps, 'footerAction' | 'ctaAction' | 'className'>): JSX.Element | null => {
     if (ctaContent === undefined) return null
 
     return (
@@ -308,7 +294,7 @@ const OpenCue = ({ ctaContent, ctaId, selected, overdue, labels }: Omit<CardFoot
 
 /** Footer buttons start the footer at the leading edge; the CTA (label or button, e.g. "View details") sits at its end (CARD-12). */
 const CardFooter = ({ footerAction, ctaAction, className, ...cue }: CardFooterProps): JSX.Element | null => {
-    const hasCue = cue.selected || cue.ctaContent !== undefined || Boolean(ctaAction)
+    const hasCue = cue.ctaContent !== undefined || Boolean(ctaAction)
     if (!hasCue && !footerAction) return null
 
     return (
@@ -317,7 +303,7 @@ const CardFooter = ({ footerAction, ctaAction, className, ...cue }: CardFooterPr
         <div className={cn('ui:mt-auto ui:flex ui:flex-wrap ui:items-end ui:gap-x-4 ui:pl-3', className)}>
             {footerAction && <CardControl className='ui:gap-x-4'>{footerAction}</CardControl>}
             <div className='ui:ml-auto ui:flex ui:flex-wrap ui:items-end ui:justify-end ui:gap-x-4'>
-                {ctaAction && !cue.selected ? <CardControl>{ctaAction}</CardControl> : <OpenCue {...cue} />}
+                {ctaAction ? <CardControl>{ctaAction}</CardControl> : <OpenCue {...cue} />}
             </div>
         </div>
     )
@@ -488,11 +474,9 @@ export const Card = (props: CardProps): JSX.Element => {
                 <CardFooter
                     ctaContent={ctaContent}
                     ctaId={ids.cta}
-                    selected={selected}
                     overdue={Boolean(overdue)}
                     footerAction={isSwitchedOff ? undefined : props.footerAction}
                     ctaAction={ctaAction}
-                    labels={labels}
                     className={props.classes?.footer}
                 />
             </div>

@@ -46,8 +46,8 @@
     }
 
     // Selected: a 2px `border/selected` (gama-400) edge and a gama-25 tint (Figma 5981:158778). The
-    // second pixel is an inset shadow, so the layout does not move. "Vises nå" carries the state;
-    // the edge is decoration (CARD-11).
+    // second pixel is an inset shadow, so the layout does not move. The link's `aria-current` carries
+    // the state; the footer keeps its CTA (CARD-11, ASMA-6968).
     &[data-selected] {
         --card-edge: var(--colors-gama-400);
 

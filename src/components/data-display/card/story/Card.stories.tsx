@@ -34,11 +34,11 @@ const meta = {
     component: Card,
     parameters: {
         layout: 'padded',
-        // "Viewing now" and the Event date are gama-500 as Figma draws them (Figma keeps the date in
-        // text-icon/primary in every state), ~4.3:1 on the selected and overdue tints: the CTA's accepted
-        // Q14 risk (docs/a11y-contrast.md). Only those leave the colour-contrast rule; every other axe
-        // rule and every other element stay enforced.
-        a11y: { config: { rules: [{ id: 'color-contrast', selector: '*:not([data-card-viewing-now], [data-card-event-date] *)' }] } },
+        // The CTA on a selected card and the Event date are gama-500 as Figma draws them (Figma keeps the
+        // date in text-icon/primary in every state), ~4.3:1 on the selected and overdue tints: the CTA's
+        // accepted Q14 risk (docs/a11y-contrast.md). Only those leave the colour-contrast rule; every
+        // other axe rule and every other element stay enforced.
+        a11y: { config: { rules: [{ id: 'color-contrast', selector: '*:not([data-selected] [id$="-cta"], [data-card-event-date] *)' }] } },
         docs: {
             description: {
                 component: [
@@ -104,7 +104,7 @@ const OpensDialogExample = (): JSX.Element => {
 
     return (
         <>
-            {/* While its dialog is open, the card is the item being viewed: `selected` ("Viewing now"). */}
+            {/* While its dialog is open, the card is the item being viewed: `selected`. */}
             <Card {...adVocaCardProps('consent', 'card-dialog')} open={{ onOpen: () => setIsOpen(true) }} selected={isOpen} />
             <MinimizableDialogV2
                 dataTest='card-dialog-consent'
@@ -128,7 +128,7 @@ export const OpensDialog: Story = {
     render: () => <OpensDialogExample />,
 }
 
-/** Viewing now: `aria-current="true"` and a visible "Viewing now" in place of the CTA; never the focus colour. */
+/** Selected, the item viewed now: `aria-current="true"` and the selected edge and tint, never the focus colour. The footer keeps its CTA. */
 export const Selected: Story = {
     args: { ...adVocaCardProps('module', 'card-selected'), selected: true },
 }
@@ -428,7 +428,7 @@ const GALLERY_COLUMNS: { key: string; label: string; props: Partial<CardProps> }
     { key: 'enabled', label: 'Enabled', props: {} },
     { key: 'hovered', label: 'Hovered', props: {} },
     { key: 'focused', label: 'Focused', props: {} },
-    { key: 'selected', label: 'Selected (Viewing now)', props: { selected: true } },
+    { key: 'selected', label: 'Selected', props: { selected: true } },
     { key: 'selected-focused', label: 'Selected + Focused', props: { selected: true } },
     { key: 'selected-hovered', label: 'Selected + Hovered', props: { selected: true } },
     { key: 'overdue', label: 'Overdue', props: { status: undefined, overdue: OVERDUE } },
@@ -446,7 +446,7 @@ const disabledBody = (row: AdVocaTypeKey, column: string): Partial<CardProps> =>
  * forced with `storybook-addon-pseudo-states` on the card and its link.
  *
  * Where the contract differs from the Figma concept, the contract is drawn (§10):
- * - Selected keeps Figma's 2px `border/selected` edge and adds "Viewing now" (Q4).
+ * - Selected keeps Figma's 2px `border/selected` edge and tint, and its CTA; no "Viewing now" (ASMA-6968).
  * - F4: titles wrap in full, no two-line clamp.
  * - Read-only is "Static": no cue, no hover.
  * - Disabled (Figma 7334:33933): opens nothing and shows no CTA; grey fill and leading edge.

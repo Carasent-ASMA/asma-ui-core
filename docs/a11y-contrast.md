@@ -504,10 +504,11 @@ decision (Maxim, ASMA-8318) and not asserted:
 - **Pressed surface (`gama-100`):** helper text `delta-600` is 3.99:1 and the unchecked checkbox border
   `delta-500` is 2.74:1. The state lasts about 100 ms and the title and body stay above 6:1 (2026-10-30).
   The contract asks for 4.5:1 while pressed (CARD-15), so this goes to the UX authority.
-- **`gama-500` text on tinted states:** the call-to-action on hover and selected, *Viewing now* on
-  selected (about 4.3:1), and the Event date in the stories on selected and overdue. This is the
-  contract's accepted Q14 risk (2026-11-02). The card stories exclude only `[data-card-viewing-now]` and
-  `[data-card-event-date]` from axe's `color-contrast` rule.
+- **`gama-500` text on tinted states:** the call-to-action on hover and selected (about 4.3:1 on the
+  selected tint; a selected card keeps its CTA since ASMA-6968), and the Event date in the stories on
+  selected and overdue. This is the contract's accepted Q14 risk (2026-11-02). The card stories exclude
+  only the CTA of a selected card (`[data-selected] [id$="-cta"]`) and `[data-card-event-date]` from
+  axe's `color-contrast` rule.
 
 ### `--colors-cardea--grey-*`
 
