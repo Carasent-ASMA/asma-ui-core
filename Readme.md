@@ -487,8 +487,13 @@ cascade on your page, the component's `ui:px-0` wins and your override silently 
 
 Where a default is meant to be overridable, the component gates it with
 [`consumerOverrides`](src/helpers/classOverride.ts) — already applied to `StyledMenuList` padding,
-the `StyledTabs` container inset, and `StyledChip` width. If you hit a default that is not yet gated,
-that is a library fix worth raising, not something to hack around at the call site.
+the `StyledTabs` container inset, display and position, `StyledChip` width, the enabled
+`StyledMenuItem` text colour, `Container` display and gutters, `StyledSelectItem` display, the field
+roots' display and width step (`StyledInputField`, `StyledFormControl`, `StyledSelect`,
+`StyledSelectAutocomplete`, `StyledTextarea`), and the inline size and background of `Skeleton` and
+`Avatar`. A width class on a field root takes precedence over its `width` prop. If you hit a default
+that is not yet gated, that is a library fix worth raising, not something to hack around at the call
+site.
 
 **The library's compiled CSS is `!important`, and every utility in it is `ui:`-prefixed.** Components
 write `ui:flex`, `ui:min-w-0`, …, and the stylesheet emits `.ui\:min-w-0 { min-width: 0 !important }`,

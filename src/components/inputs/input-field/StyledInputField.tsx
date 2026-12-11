@@ -20,6 +20,7 @@ import { StyledTooltip } from 'src/components/data-display/tooltip/StyledTooltip
 import { CloseIcon, LockIcon } from 'src/components/icons'
 import { cn } from 'src/helpers/cn'
 import { CharacterCounter } from 'src/helpers/CharacterCounter'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { HelperRow } from 'src/helpers/HelperRow'
 import type { UiCoreLocale } from 'src/helpers/uiCoreLocale'
 import { resolveSx } from 'src/helpers/sx'
@@ -27,6 +28,7 @@ import { resizeWithoutScrollJump } from 'src/helpers/resizeWithoutScrollJump'
 import { useHelperRowBudget } from 'src/helpers/useHelperRowBudget'
 import { useHelperSlot } from 'src/helpers/useHelperSlot'
 import {
+    consumerSizesField,
     fieldLabelAboveClass,
     fieldWidthStyle,
     floatingLabelClass,
@@ -130,7 +132,10 @@ export interface StyledInputFieldProps {
     size?: FieldSize
     /** Accepted for API parity; the design always renders outlined. */
     variant?: string
-    /** Field width pattern step, `width: 100%; max-width: <step>`. Full fills the form column. */
+    /**
+     * Field width pattern step, `width: 100%; max-width: <step>`. Full fills the form column. A width or
+     * max-width class in `className` takes precedence over it.
+     */
     width?: FieldWidth
     /** @deprecated Fields are Full by default; use `width`. */
     fullWidth?: boolean
@@ -579,8 +584,9 @@ export const StyledInputField = ({
             onClick={onClick}
             data-field-width={width}
             style={{
-                display: 'flex',
-                ...fieldWidthStyle(width),
+                // ASMA-9277: a consumer display/width class (`hidden`, `w-fit`, `w-[60px]`) replaces these.
+                ...(consumerOverrides(className, 'display') ? {} : { display: 'flex' }),
+                ...(consumerSizesField(className) ? {} : fieldWidthStyle(width)),
                 fontFamily: 'Roboto, Helvetica, Arial, sans-serif',
                 letterSpacing: '0.00938em',
                 ...resolveSx(sx),

@@ -28,7 +28,7 @@ import { flushSync } from 'react-dom'
 import { StyledChip } from 'src/components/data-display/chip'
 import { CheckIcon, ChevronDownIcon, CloseIcon, PlusIconCircle } from 'src/components/icons'
 import { StyledCheckbox } from 'src/components/inputs/checkbox/base-ui/StyledCheckbox'
-import { fieldWidthStyle, type FieldWidth } from 'src/components/inputs/field-styles'
+import { consumerSizesField, fieldWidthStyle, type FieldWidth } from 'src/components/inputs/field-styles'
 import { cn } from 'src/helpers/cn'
 import { pressedStateHandlers } from 'src/helpers/pressedState'
 import { useBackCloses } from 'src/hooks/useBackCloses.hook'
@@ -180,7 +180,10 @@ export interface StyledSelectAutocompleteProps<
     multiple?: Multiple
     allowSelectAll?: boolean
     selectAllLabel?: string
-    /** Field width pattern step; Full by default. */
+    /**
+     * Field width pattern step; Full by default. A width or max-width class in `className` or
+     * `wrapperClassName` takes precedence over it.
+     */
     width?: FieldWidth
     /** @deprecated Fields are Full by default; use `width`. */
     fullWidth?: boolean
@@ -782,7 +785,8 @@ export function StyledSelectAutocomplete<
         <div
             className={cn(style['styledSelectAutocompleteWrapper'], wrapperClassName, className)}
             data-field-width={width}
-            style={fieldWidthStyle(width)}
+            // ASMA-9277: a consumer width class (`w-full`) replaces the width step.
+            style={consumerSizesField(cn(wrapperClassName, className)) ? undefined : fieldWidthStyle(width)}
         >
             {renderInput(renderInputParams)}
             {isPicker && (

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { cn } from 'src/helpers/cn'
+import { consumerOverrides } from 'src/helpers/classOverride'
 
 /** Figma single-line outlined field height — pinned inline so duplicate app CSS cannot resize the box. */
 export const SINGLE_LINE_FIELD_HEIGHT_PX = 40
@@ -47,6 +48,13 @@ export const fieldWidthStyle = (width: FieldWidth): CSSProperties => ({
     width: '100%',
     maxWidth: `var(--field-width-${width})`,
 })
+
+/**
+ * True when a field root's class sets a width or max-width (ASMA-9277). That class takes precedence
+ * over the `width` step, so the root omits `fieldWidthStyle`, an inline style that would beat it.
+ */
+export const consumerSizesField = (className: string | undefined): boolean =>
+    consumerOverrides(className, 'width') || consumerOverrides(className, 'max-width')
 
 /**
  * Full screen is the one place a field may be wider than 600 px (WID-10): Full fields and the form

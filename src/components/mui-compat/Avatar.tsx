@@ -1,6 +1,7 @@
 import { type CSSProperties } from 'react'
 import type { AvatarProps } from './types'
 import clsx from 'clsx'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { resolveSx } from 'src/helpers/sx'
 
 const VARIANT_CLASS: Record<string, string> = {
@@ -33,11 +34,13 @@ export const Avatar = ({
     // 40px / 1.25rem / grey #bdbdbd and ignoring per-instance values (e.g. InitialsAvatar's 24px box, 10px
     // initials and its computed type colour — which is why all avatars rendered grey) — a regression vs
     // MUI's Avatar, whose defaults were overridable. DEC-003.
+    // ASMA-9277: a caller's class can override them too. Inline, they beat a non-important class, so
+    // the size and background keys the class sets (`size-6`, `bg-white`) are left out; the rest stay.
     const mergedStyle: CSSProperties = {
-        width: 40,
-        height: 40,
+        ...(consumerOverrides(className, 'width') ? {} : { width: 40 }),
+        ...(consumerOverrides(className, 'height') ? {} : { height: 40 }),
         fontSize: '1.25rem',
-        backgroundColor: '#bdbdbd',
+        ...(consumerOverrides(className, 'background') ? {} : { backgroundColor: '#bdbdbd' }),
         color: '#fff',
         ...resolveSx(sx),
         ...style,

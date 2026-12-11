@@ -3,7 +3,9 @@ import { useHelperSlot } from 'src/helpers/useHelperSlot'
 import { CharacterCounter } from 'src/helpers/CharacterCounter'
 import { resizeWithoutScrollJump } from 'src/helpers/resizeWithoutScrollJump'
 import type { UiCoreLocale } from 'src/helpers/uiCoreLocale'
-import { fieldWidthStyle, type FieldWidth } from '../field-styles'
+import { cn } from 'src/helpers/cn'
+import { consumerOverrides } from 'src/helpers/classOverride'
+import { consumerSizesField, fieldWidthStyle, type FieldWidth } from '../field-styles'
 import styles from './StyledTextarea.module.scss'
 
 export interface TextareaCommonProps {
@@ -19,7 +21,10 @@ export interface TextareaCommonProps {
     containerClassName?: string
     className?: string
     dataTest?: string
-    /** Field width pattern step; a text area is Full. */
+    /**
+     * Field width pattern step; a text area is Full. A width or max-width class in `containerClassName`
+     * takes precedence over it.
+     */
     width?: FieldWidth
     /** Language of the character counter. */
     locale?: UiCoreLocale
@@ -214,10 +219,15 @@ export const StyledTextarea: React.FC<StyledTextAreaProps> = ({
 
     return (
         <div
-            className={`ui:relative ui:flex ui:flex-col ui:gap-1 ${containerClassName}`}
+            // ASMA-9277: a consumer display/width class in `containerClassName` (`hidden`, `w-full`) replaces these.
+            className={cn(
+                'ui:relative ui:flex-col ui:gap-1',
+                !consumerOverrides(containerClassName, 'display') && 'ui:flex',
+                containerClassName,
+            )}
             data-testid={dataTest}
             data-field-width={width}
-            style={fieldWidthStyle(width)}
+            style={consumerSizesField(containerClassName) ? undefined : fieldWidthStyle(width)}
         >
             <label htmlFor={textAreaId} className={`${styles['label']} ${styles[textType]} ${labelClassName}`}>
                 {label}

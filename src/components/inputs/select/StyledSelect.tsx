@@ -28,6 +28,7 @@ import {
 } from 'react'
 import { ChevronDownIcon, CloseIcon } from 'src/components/icons'
 import { cn } from 'src/helpers/cn'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { HelperRow } from 'src/helpers/HelperRow'
 import { resolveSx } from 'src/helpers/sx'
 import { useHelperRowBudget } from 'src/helpers/useHelperRowBudget'
@@ -41,7 +42,7 @@ import {
     useTopLayerRef,
 } from 'src/hooks/useTopLayer.hook'
 import { useFormControlContext } from '../../miscellaneous/FormControlContext'
-import { fieldWidthStyle, outlineClass, type FieldSize, type FieldWidth } from '../field-styles'
+import { consumerSizesField, fieldWidthStyle, outlineClass, type FieldSize, type FieldWidth } from '../field-styles'
 import type { StyledSelectItemProps } from './StyledSelectItem'
 
 export interface SelectChangeEvent<T = unknown> {
@@ -86,7 +87,10 @@ export interface StyledSelectProps {
     displayEmpty?: boolean
     multiple?: boolean
     renderValue?: (value: unknown) => ReactNode
-    /** Field width pattern step; Full by default. `variant="standard"` keeps its content width. */
+    /**
+     * Field width pattern step; Full by default. `variant="standard"` keeps its content width. A width or
+     * max-width class in `className` takes precedence over it.
+     */
     width?: FieldWidth
     /** @deprecated Fields are Full by default; use `width`. */
     fullWidth?: boolean
@@ -390,10 +394,15 @@ export const StyledSelect = ({
     return (
         <div
             ref={fieldRef}
-            className={cn('ui:group ui:relative ui:flex-col', isStandard ? 'ui:inline-flex' : 'ui:flex', className)}
+            // ASMA-9277: a consumer display/width class (`hidden`, `w-full`) replaces these defaults.
+            className={cn(
+                'ui:group ui:relative ui:flex-col',
+                !consumerOverrides(className, 'display') && (isStandard ? 'ui:inline-flex' : 'ui:flex'),
+                className,
+            )}
             data-field-width={isStandard ? undefined : width}
             style={{
-                ...(isStandard ? {} : fieldWidthStyle(width)),
+                ...(isStandard || consumerSizesField(className) ? {} : fieldWidthStyle(width)),
                 fontFamily: 'Roboto, Helvetica, Arial, sans-serif',
                 ...resolveSx(sx),
                 ...style,

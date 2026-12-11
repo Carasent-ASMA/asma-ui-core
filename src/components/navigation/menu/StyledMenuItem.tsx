@@ -1,5 +1,6 @@
 import { Children, isValidElement, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { cn } from 'src/helpers/cn'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { StyledTooltip, type TooltipProps } from 'src/components/data-display/tooltip'
 import { StyledCheckbox } from 'src/components/inputs/checkbox'
 import { pressedStateHandlers } from 'src/helpers/pressedState'
@@ -123,6 +124,9 @@ export const StyledMenuItem = ({
     }
 
     const reasoned = Boolean(disabled) && Boolean(disabledReason)
+    // ASMA-9277: an enabled row's body colour yields to a consumer text colour (`text-error-500` on a
+    // destructive "Slett"). The disabled grey does not: a disabled row stays grey.
+    const consumerSetsTextColor = consumerOverrides(cn(classes?.root, className), 'text-color')
 
     const row = (
         // False positive: the rule only reads a literal `role`, and every value this prop accepts
@@ -159,7 +163,8 @@ export const StyledMenuItem = ({
                 disabled
                     ? 'ui:text-delta-300 ui:aria-disabled:text-delta-300 ui:cursor-not-allowed'
                     : cn(
-                          'ui:text-delta-700 ui:cursor-pointer',
+                          !consumerSetsTextColor && 'ui:text-delta-700',
+                          'ui:cursor-pointer',
                           selected ? 'ui:hover:bg-gama-50' : 'ui:hover:bg-delta-50',
                           // ASMA-9003 pressed look; `[role]` lifts the fill over the hover fills.
                           // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md

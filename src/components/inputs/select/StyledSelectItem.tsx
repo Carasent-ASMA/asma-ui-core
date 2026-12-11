@@ -1,6 +1,7 @@
 import type { MouseEvent, ReactNode } from 'react'
 import { CheckIcon } from 'src/components/icons'
 import { cn } from 'src/helpers/cn'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { pressedStateHandlers } from 'src/helpers/pressedState'
 
 export interface StyledSelectItemProps {
@@ -46,7 +47,9 @@ export const StyledSelectItem = ({
             // ASMA-8220 (TB-14) touch fixes; also covers CountryCodeOptions, which renders this component.
             'asma-touch-ready',
             // h40 = py8 + Body Base lh24.
-            'ui:relative ui:box-border ui:flex ui:min-h-10 ui:items-center ui:gap-1 ui:py-2 ui:pr-4 ui:pl-2 ui:text-base ui:outline-none ui:not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]',
+            'ui:relative ui:box-border ui:min-h-10 ui:items-center ui:gap-1 ui:py-2 ui:pr-4 ui:pl-2 ui:text-base ui:outline-none ui:not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]',
+            // ASMA-9277: a consumer `hidden` (an option kept only as the empty placeholder) replaces the row's flex.
+            !consumerOverrides(className, 'display') && 'ui:flex',
             disabled
                 ? 'ui:text-delta-300 ui:cursor-not-allowed'
                 : cn(
