@@ -125,8 +125,11 @@ export const StyledMenuItem = ({
 
     const reasoned = Boolean(disabled) && Boolean(disabledReason)
     // ASMA-9277: an enabled row's body colour yields to a consumer text colour (`text-error-500` on a
-    // destructive "Slett"). The disabled grey does not: a disabled row stays grey.
-    const consumerSetsTextColor = consumerOverrides(cn(classes?.root, className), 'text-color')
+    // destructive "Slett"). The disabled grey does not: a disabled row stays grey. Each 16px gutter and
+    // the unselected hover fill yield the same way (`pl-0`, `hover:bg-gama-50`); the selected fills are
+    // the selected state and stay.
+    const consumerClassName = cn(classes?.root, className)
+    const consumerSetsTextColor = consumerOverrides(consumerClassName, 'text-color')
 
     const row = (
         // False positive: the rule only reads a literal `role`, and every value this prop accepts
@@ -149,7 +152,9 @@ export const StyledMenuItem = ({
             {...pressedStateHandlers({ enabled: !disabled && !ariaBusy })}
             className={cn(
                 // Figma Menus item (node 16073-21583): h40, py8, label Body Base 16px.
-                'ui:box-border ui:flex ui:items-center ui:px-4 ui:text-base ui:outline-none ui:focus-visible:shadow-[inset_3px_0_var(--colors-focus-ring)]',
+                'ui:box-border ui:flex ui:items-center ui:text-base ui:outline-none ui:focus-visible:shadow-[inset_3px_0_var(--colors-focus-ring)]',
+                !consumerOverrides(consumerClassName, 'padding-left') && 'ui:pl-4',
+                !consumerOverrides(consumerClassName, 'padding-right') && 'ui:pr-4',
                 dense ? 'ui:min-h-8 ui:py-1' : 'ui:min-h-10 ui:py-2',
                 // ASMA-8210: rows under the 44px touch height grow on phones (min-height only); flush rows
                 // cannot take an overlaid hit area, which would steal the neighbour's presses.
@@ -165,7 +170,9 @@ export const StyledMenuItem = ({
                     : cn(
                           !consumerSetsTextColor && 'ui:text-delta-700',
                           'ui:cursor-pointer',
-                          selected ? 'ui:hover:bg-gama-50' : 'ui:hover:bg-delta-50',
+                          selected
+                              ? 'ui:hover:bg-gama-50'
+                              : !consumerOverrides(consumerClassName, 'hover-background') && 'ui:hover:bg-delta-50',
                           // ASMA-9003 pressed look; `[role]` lifts the fill over the hover fills.
                           // @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
                           'ui:data-[pressed]:text-gama-700 ui:[&[data-pressed][role]]:bg-gama-200 ui:data-press-released:transition-colors ui:data-press-released:duration-150 ui:data-press-released:ease-[ease-out] ui:data-pressed:[--control-pressed-accent:var(--colors-gama-700)] ui:forced-colors:data-pressed:[outline:2px_solid_Highlight]! ui:forced-colors:data-pressed:-outline-offset-2!',

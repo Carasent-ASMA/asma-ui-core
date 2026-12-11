@@ -9,6 +9,7 @@ import {
     type ReactNode,
 } from 'react'
 import { cn } from 'src/helpers/cn'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { resolveSx } from 'src/helpers/sx'
 import { pressedStateHandlers } from 'src/helpers/pressedState'
 import styles from './StyledFormControlLabel.module.scss'
@@ -162,7 +163,10 @@ export const StyledFormControlLabel = ({
             {...pressedStateHandlers({ enabled: !isDisabled && !isReadOnly })}
             className={cn(
                 // Figma Checkbox+Label / Radiobutton / Switch: the label follows the control's target, in text-icon/body.
-                'asma-touch-ready ui:text-delta-700 ui:m-0 ui:inline-flex ui:align-middle',
+                'asma-touch-ready ui:m-0 ui:inline-flex ui:align-middle',
+                // ASMA-9277: a consumer text colour (`text-delta-800`) replaces the body colour. The disabled
+                // grey sits on the label text itself, so it stays.
+                !consumerOverrides(className, 'text-color') && 'ui:text-delta-700',
                 // First-line alignment needs the text column to start at the row's top; the label's
                 // own first-line margin (below) centres that line on the control. Vertical
                 // placements keep the old centred cross-axis alignment.

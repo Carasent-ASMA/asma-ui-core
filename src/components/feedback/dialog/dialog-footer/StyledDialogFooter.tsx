@@ -8,6 +8,7 @@ import { StyledButton, type StyledButtonType } from 'src/components/inputs/butto
 import { StyledMenu } from 'src/components/navigation/menu/StyledMenu'
 import { StyledMenuItem } from 'src/components/navigation/menu/StyledMenuItem'
 import { cn } from 'src/helpers/cn'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { useElementWidthPx } from 'src/hooks/useElementWidthPx'
 import { useMaxXsMediaQuery } from 'src/hooks/useMediaQuery.hook'
 import { useWidthRegistry } from 'src/hooks/useWidthRegistry'
@@ -275,8 +276,9 @@ export function StyledDialogFooter({
                 compact ? 'ui:gap-2 ui:p-2' : 'ui:gap-4 ui:p-4',
                 rounded && 'ui:rounded-b-lg',
                 /* Pinned to the bottom of the scroll container. The ASMA design system separates a
-                 * fixed footer with the top border alone — no drop shadow. */
-                fixed && 'ui:sticky ui:bottom-0 ui:z-1',
+                 * fixed footer with the top border alone — no drop shadow. ASMA-9277: a consumer z-index
+                 * (`z-10` over sticky content) replaces the default layer. */
+                fixed && cn('ui:sticky ui:bottom-0', !consumerOverrides(className, 'z-index') && 'ui:z-1'),
                 className,
             )}
         >

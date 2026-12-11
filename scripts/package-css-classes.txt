@@ -152,7 +152,6 @@ ui:border-t-[1px]
 ui:border-t-solid
 ui:border-transparent
 ui:border-warning-500
-ui:border-y
 ui:bottom-0
 ui:bottom-4
 ui:bottom-6
@@ -501,6 +500,7 @@ ui:p-[2px]
 ui:pb-0
 ui:pb-1
 ui:pb-2
+ui:pb-4
 ui:pb-[max(0.25rem,env(safe-area-inset-bottom))]
 ui:pb-[max(0.5rem,env(safe-area-inset-bottom))]
 ui:pb-[max(0.75rem,env(safe-area-inset-bottom))]
@@ -515,6 +515,7 @@ ui:pl-1
 ui:pl-2
 ui:pl-3
 ui:pl-4
+ui:pl-6
 ui:place-items-center
 ui:placeholder:text-delta-500
 ui:pointer-events-none
@@ -523,6 +524,7 @@ ui:pr-1
 ui:pr-2
 ui:pr-3
 ui:pr-4
+ui:pr-6
 ui:pr-[44px]
 ui:pr-[52px]
 ui:pt-1
@@ -537,7 +539,6 @@ ui:px-1.5
 ui:px-2
 ui:px-3
 ui:px-4
-ui:px-6
 ui:px-[0.375rem]
 ui:px-[14px]
 ui:px-[4px]

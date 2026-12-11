@@ -1,5 +1,6 @@
 import type { CSSProperties, HTMLAttributes } from 'react'
 import clsx from 'clsx'
+import { consumerOverrides } from 'src/helpers/classOverride'
 import { resolveSx } from 'src/helpers/sx'
 
 interface DialogContentProps extends HTMLAttributes<HTMLDivElement> {
@@ -39,8 +40,21 @@ export const StyledDialogContent = ({
                 // `min-w-0` is required so this flex child can shrink to the paper width instead of
                 // growing to its min-content width — otherwise wide content is clipped by the paper's
                 // overflow-hidden and `overflow-x-auto` never shows a horizontal scrollbar.
-                'ui:min-h-0 ui:w-full ui:min-w-0 ui:flex-auto ui:overflow-auto ui:px-6 ui:py-4',
-                dividers && 'ui:border-y ui:border-solid ui:border-[rgba(0,0,0,0.12)]',
+                'ui:min-h-0 ui:w-full ui:min-w-0 ui:flex-auto',
+                // ASMA-9277: each default yields to a consumer class on its axis, padding and divider width
+                // per side, so `pb-2` keeps the top padding and `border-b` keeps the top divider. The divider
+                // colour and style stay: `border-*` colours are not gated.
+                !consumerOverrides(className, 'overflow') && 'ui:overflow-auto',
+                !consumerOverrides(className, 'padding-left') && 'ui:pl-6',
+                !consumerOverrides(className, 'padding-right') && 'ui:pr-6',
+                !consumerOverrides(className, 'padding-top') && 'ui:pt-4',
+                !consumerOverrides(className, 'padding-bottom') && 'ui:pb-4',
+                dividers &&
+                    clsx(
+                        'ui:border-solid ui:border-[rgba(0,0,0,0.12)]',
+                        !consumerOverrides(className, 'border-top') && 'ui:border-t',
+                        !consumerOverrides(className, 'border-bottom') && 'ui:border-b',
+                    ),
                 className,
             )}
             style={mergedStyle}
