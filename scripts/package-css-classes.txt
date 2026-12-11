@@ -522,7 +522,6 @@ ui:pointer-events-none
 ui:pr-0
 ui:pr-1
 ui:pr-2
-ui:pr-3
 ui:pr-4
 ui:pr-6
 ui:pr-[44px]
