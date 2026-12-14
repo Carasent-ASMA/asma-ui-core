@@ -1,8 +1,10 @@
 import { afterEach, describe, it } from 'vitest'
 import { expect, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
+import { StyledDialog } from '../dialog/StyledDialog'
 import { SnackbarProvider } from './SnackbarProvider'
 import { message } from './message'
+import { processAlertSnackBar } from './processAlertSnackBar'
 
 /**
  * Global snackbar routing (ASMA-8414). The shell mounts a host `SnackbarProvider`, and every app
@@ -65,5 +67,46 @@ describe('global snackbar routing', () => {
         close()
 
         await waitFor(() => expect(isShown('Closable')).toBe(false))
+    })
+
+    it('wraps long error toast text inside a nowrap dialog without overlapping the close button', async () => {
+        const longMessage = 'Deadlines can only be recalculated when the application status is approved.'
+        mount(
+            <SnackbarProvider>
+                <div style={{ whiteSpace: 'nowrap' }}>
+                    <StyledDialog open dataTest='toast-dialog' ariaLabel='Toast dialog'>
+                        <span>Dialog content</span>
+                    </StyledDialog>
+                </div>
+            </SnackbarProvider>,
+        )
+
+        const dialog = await waitFor(async () => {
+            const el = document.querySelector<HTMLDialogElement>('dialog[open]')
+            await expect(el?.querySelector('[data-asma-snackbar-host]')).not.toBeNull()
+            return el!
+        })
+
+        processAlertSnackBar(longMessage)
+
+        await waitFor(() => expect(isShown(longMessage)).toBe(true))
+
+        const messageSpan = [...dialog.querySelectorAll('span')].find((el) => el.textContent === longMessage)
+        const alert = messageSpan?.closest<HTMLElement>('[role="alert"]')
+        const closeButton = alert?.querySelector<HTMLButtonElement>('button[aria-label="Close"]')
+
+        await expect(messageSpan).toBeDefined()
+        await expect(alert).not.toBeNull()
+        await expect(closeButton).not.toBeNull()
+
+        const messageRect = messageSpan!.getBoundingClientRect()
+        const alertRect = alert!.getBoundingClientRect()
+        const closeRect = closeButton!.getBoundingClientRect()
+
+        // Text wraps onto multiple lines instead of overflowing past the close button.
+        await expect(getComputedStyle(messageSpan!).whiteSpace).toBe('normal')
+        await expect(messageRect.right).toBeLessThanOrEqual(closeRect.left + 1)
+        await expect(messageSpan!.scrollWidth).toBeLessThanOrEqual(messageSpan!.clientWidth + 1)
+        await expect(alertRect.width).toBeLessThanOrEqual(window.innerWidth)
     })
 })

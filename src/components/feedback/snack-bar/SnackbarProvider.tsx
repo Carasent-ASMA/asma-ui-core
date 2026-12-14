@@ -37,6 +37,7 @@ const useSnackbarPortalHost = (): HTMLElement => {
     const [host] = useState(() => {
         const element = document.createElement('div')
         element.style.display = 'contents'
+        element.style.whiteSpace = 'normal'
         element.setAttribute('data-asma-snackbar-host', '')
 
         return element
