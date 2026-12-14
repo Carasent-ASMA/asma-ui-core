@@ -156,6 +156,7 @@ ui:bottom-0
 ui:bottom-4
 ui:bottom-6
 ui:box-border
+ui:break-words
 ui:capitalize
 ui:contents
 ui:cursor-default
@@ -364,7 +365,6 @@ ui:max-w-[2000px]
 ui:max-w-[240px]
 ui:max-w-[303px]
 ui:max-w-[320px]
-ui:max-w-[350px]
 ui:max-w-[360px]
 ui:max-w-[400px]!
 ui:max-w-[500px]
@@ -372,6 +372,8 @@ ui:max-w-[640px]
 ui:max-w-[calc(100%+14px)]
 ui:max-w-[calc(100%-1.75rem)]
 ui:max-w-[calc(100%-28px)]
+ui:max-w-[calc(100vw-32px)]
+ui:max-w-[min(400px,calc(100vw-32px))]!
 ui:max-w-fit
 ui:max-w-form-column
 ui:max-w-full
@@ -705,6 +707,7 @@ ui:w-80
 ui:w-[18px]
 ui:w-[20px]
 ui:w-[26px]
+ui:w-[350px]
 ui:w-[40px]
 ui:w-[5.25rem]
 ui:w-[60px]

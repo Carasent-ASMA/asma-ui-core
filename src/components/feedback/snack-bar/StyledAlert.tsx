@@ -123,11 +123,16 @@ export const StyledAlert = ({
     return (
         <div
             role={role}
-            className={cn('ui:flex ui:items-center ui:gap-2 ui:rounded-[4px] ui:text-sm', PADDING_CLASS[variant], VARIANT_CLASS[variant][severity], className)}
+            className={cn(
+                'ui:box-border ui:flex ui:max-w-full ui:items-center ui:gap-2 ui:rounded-[4px] ui:text-sm ui:whitespace-normal',
+                PADDING_CLASS[variant],
+                VARIANT_CLASS[variant][severity],
+                className,
+            )}
             style={resolveSx(sx)}
         >
             {shownIcon && <span className={cn('ui:flex ui:shrink-0 ui:items-center', ICON_CLASS[variant][severity])}>{shownIcon}</span>}
-            <span className='ui:max-xs:hyphens-auto ui:max-xs:[overflow-wrap:anywhere]! ui:min-w-0 ui:flex-1'>{children}</span>
+            <span className='ui:min-w-0 ui:flex-1 ui:break-words ui:[overflow-wrap:anywhere] ui:max-xs:hyphens-auto'>{children}</span>
             {action ??
                 (onClose && (
                     <button

@@ -8,6 +8,9 @@
     padding: 12px 8px 12px 16px;
     border-radius: 4px;
     width: 400px;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    white-space: normal;
     height: auto;
     // Figma "Dialogue-popup" elevation: #22213366 (delta @ 40%), offset 0 4, radius 40.
     box-shadow: 0 4px 40px 0 rgba(34, 33, 51, 0.4);
@@ -38,6 +41,7 @@
     font-size: 16px;
     line-height: 24px;
     font-weight: 400;
+    overflow-wrap: anywhere;
 }
 
 /* ---- Severity Variants (bg -50 / border -300, except warning border -500) ---- */
