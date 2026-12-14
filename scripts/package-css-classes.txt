@@ -373,6 +373,7 @@ ui:max-w-[calc(100%+14px)]
 ui:max-w-[calc(100%-1.75rem)]
 ui:max-w-[calc(100%-28px)]
 ui:max-w-[calc(100vw-32px)]
+ui:max-w-[min(400px,calc(100vw-32px))]!
 ui:max-w-fit
 ui:max-w-form-column
 ui:max-w-full
