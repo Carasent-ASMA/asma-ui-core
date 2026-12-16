@@ -203,8 +203,9 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
             containerWidth,
             filterIconOnly,
             trailingIconOnly,
+            locale,
         }),
-        [containerWidth, filterIconOnly, trailingIconOnly],
+        [containerWidth, filterIconOnly, trailingIconOnly, locale],
     )
 
     const titleWidth = resolveTitleAreaWidth(title, measured.titleWidthPx)

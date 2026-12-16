@@ -560,9 +560,9 @@ ui:relative
 ui:resize-none
 ui:right-0
 ui:right-1
-ui:right-2
 ui:right-4
 ui:right-6
+ui:right-[-4px]
 ui:right-[14px]
 ui:rotate-0
 ui:rounded
@@ -661,9 +661,9 @@ ui:text-xs
 ui:top-0
 ui:top-1
 ui:top-1/2
-ui:top-2
 ui:top-6
 ui:top-[-14px]
+ui:top-[-4px]
 ui:top-[-5px]
 ui:top-[calc(50%+6px)]
 ui:top-full
@@ -707,7 +707,9 @@ ui:w-80
 ui:w-[18px]
 ui:w-[20px]
 ui:w-[26px]
+ui:w-[28px]
 ui:w-[350px]
+ui:w-[36px]
 ui:w-[40px]
 ui:w-[5.25rem]
 ui:w-[60px]

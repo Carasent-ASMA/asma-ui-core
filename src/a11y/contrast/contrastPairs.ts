@@ -119,6 +119,13 @@ export const COMPONENT_PAIRS: readonly ContrastPair[] = [
         finding: 'F-02',
     },
     {
+        id: 'badge/filter-count-label',
+        foreground: '#ffffff',
+        background: '--colors-gama-500',
+        requirement: 'text',
+        usedBy: 'src/components/data-display/badge/StyledBadge.tsx',
+    },
+    {
         id: 'menu-item/enabled',
         foreground: '--colors-delta-700',
         background: APP_SURFACE,

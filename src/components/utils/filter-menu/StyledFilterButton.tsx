@@ -2,64 +2,77 @@ import { StyledButton, type StyledButtonProps } from '../../inputs/button'
 import { StyledBadge } from '../../data-display/badge'
 import { FilterIcon } from '../../icons'
 import { useDynamicToolbarLayout } from '../../custom/module/header-layout/DynamicToolbarLayoutContext'
-import clsx from 'clsx'
-import { filterButtonText, isFilterDotShown } from './filterButtonText'
+import type { UiCoreLocale } from 'src/helpers/uiCoreLocale'
+import { resolveFilterButtonState } from './filterButtonState'
 
 /**
  * @figmaNode wXrXt5uKNNzV2DnQCgyYZH#16741-35884 (Design-System · "Filter button") — button-only variant
- * of `StyledFilterMenu` (no popover). Aligned `StyledButton` (Outlined) + the "Filters applied" badge:
- * Figma's `Parent=Filter` dot at top-right when `filterIsActive`.
+ * of `StyledFilterMenu` (no popover). Aligned `StyledButton` (Outlined) + the filter count badge
+ * (gama-500 pill at top-right, top:-4px right:-4px).
  *
  * Custom props:
- * @param filterIsActive - shows the dot in the top right corner indicating some changes were made
- * @param activeCount - the number of filter controls that differ from the page default (the page computes it); shown as `Filter (N)`, dot when N > 0
+ * @param filterIsActive - deprecated and inert; pass `activeCount` instead
+ * @param activeCount - the number of filter controls that differ from the page default (the page computes it)
+ * @param label - visible trigger label; defaults to "Filter"
+ * @param locale - language of the accessible count name; falls back to the surrounding DynamicToolbar, then "en"
  * @param hideLabel - icon-only mode. When omitted, follows the surrounding DynamicToolbar layout (filterIconOnly).
  */
 
 interface StyledFilterMenuProps {
-    /** Ignored when `activeCount` is given. */
+    /** @deprecated No longer draws anything. Pass `activeCount` instead. */
     filterIsActive?: boolean
     activeCount?: number
     label?: string
+    locale?: UiCoreLocale
     hideLabel?: boolean
 }
 
-export const StyledFilterButton: React.FC<StyledButtonProps & StyledFilterMenuProps> = ({
-    filterIsActive,
+type StyledFilterButtonProps = Omit<StyledButtonProps, 'dataTest'> & StyledFilterMenuProps & { dataTest?: string }
+
+export const StyledFilterButton: React.FC<StyledFilterButtonProps> = ({
+    filterIsActive: _filterIsActive,
     activeCount,
     label,
     hideLabel,
+    locale,
+    dataTest,
     size = 'large',
     variant = 'outlined',
     ...props
 }) => {
-    const { filterIconOnly } = useDynamicToolbarLayout()
+    const { filterIconOnly, locale: contextLocale } = useDynamicToolbarLayout()
     const isLabelHidden = hideLabel ?? filterIconOnly
-    const text = filterButtonText(label, activeCount)
-    const isDotShown = isFilterDotShown(filterIsActive, activeCount)
+    const resolvedDataTest = dataTest || 'filter-button'
+    const state = resolveFilterButtonState({
+        label,
+        activeCount,
+        hideLabel: isLabelHidden,
+        locale: locale ?? contextLocale ?? 'en',
+    })
 
     return (
-        <>
-            <div className='ui:relative ui:size-fit'>
-                <StyledButton
-                    {...props}
-                    type='button'
-                    aria-label={isLabelHidden ? text : undefined}
-                    startIcon={<FilterIcon width={size === 'large' ? 24 : 20} height={size === 'large' ? 24 : 20} />}
-                    variant={variant}
-                    size={size}
-                >
-                    {!isLabelHidden && text}
-                </StyledButton>
-                {isDotShown && (
-                    <StyledBadge
-                        dataTest='filter-button-active-dot'
-                        variant='dot'
-                        purpose='filter'
-                        className={clsx('ui:absolute', size === 'large' ? 'ui:top-2 ui:right-2' : 'ui:top-1 ui:right-1')}
-                    />
-                )}
-            </div>
-        </>
+        <div className='ui:relative ui:size-fit'>
+            <StyledButton
+                {...props}
+                dataTest={resolvedDataTest}
+                type='button'
+                {...(state.ariaLabel === undefined ? {} : { 'aria-label': state.ariaLabel })}
+                startIcon={<FilterIcon width={size === 'large' ? 24 : 20} height={size === 'large' ? 24 : 20} />}
+                variant={variant}
+                size={size}
+            >
+                {!isLabelHidden && state.label}
+            </StyledButton>
+            {state.badgeCount !== undefined && (
+                <StyledBadge
+                    dataTest={`${resolvedDataTest}-count`}
+                    variant='standard'
+                    purpose='filter'
+                    badgeContent={state.badgeCount}
+                    aria-hidden='true'
+                    className='ui:absolute ui:top-[-4px] ui:right-[-4px]'
+                />
+            )}
+        </div>
     )
 }
