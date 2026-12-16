@@ -40,7 +40,8 @@ export const resolveFilterButtonState = ({
         return { label: text, ariaLabel: hideLabel ? text : undefined }
     }
 
-    const changed = badgeCount === 1 ? CHANGED_WORDS[locale].one : CHANGED_WORDS[locale].other
+    const words = CHANGED_WORDS[locale] ?? CHANGED_WORDS.en
+    const changed = badgeCount === 1 ? words.one : words.other
 
     return { label: text, badgeCount, ariaLabel: `${text}, ${badgeCount} ${changed}` }
 }

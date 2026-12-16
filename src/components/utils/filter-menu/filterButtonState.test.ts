@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import type { UiCoreLocale } from 'src/helpers/uiCoreLocale'
 import { resolveFilterButtonState } from './filterButtonState'
 
 describe('resolveFilterButtonState', () => {
@@ -65,6 +66,21 @@ describe('resolveFilterButtonState', () => {
             label: 'Filter',
             badgeCount: 4,
             ariaLabel: 'Filter, 4 filtre er endret',
+        })
+    })
+
+    it('falls back to English for an unknown runtime locale', () => {
+        expect(
+            resolveFilterButtonState({
+                label: 'Filter',
+                activeCount: 2,
+                hideLabel: false,
+                locale: 'nb' as UiCoreLocale,
+            }),
+        ).toEqual({
+            label: 'Filter',
+            badgeCount: 2,
+            ariaLabel: 'Filter, 2 filters changed',
         })
     })
 
