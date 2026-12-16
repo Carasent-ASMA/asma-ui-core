@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { afterEach, describe, it } from 'vitest'
 import { expect, fn, userEvent, waitFor } from 'src/test-utils/interaction-api'
-import { cleanup, mount, tabbableWithin } from 'src/test-utils/renderInteraction'
+import { cleanup, mount, resolveTokenColor, tabbableWithin } from 'src/test-utils/renderInteraction'
 import { getOverlayBackStackSize, requestCloseTopOverlayBack } from 'src/hooks/useBackCloses.hook'
 import { nb } from 'date-fns/locale'
 import { StyledDatePicker } from './StyledDatePicker'
@@ -244,6 +244,33 @@ describe('StyledDatePicker keyboard contract', () => {
         await userEvent.keyboard('{Escape}')
         await waitFor(() => expect(calendar()).toBeNull())
         await expect(button).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    it('takes the light button open look on the month and year selects while their list is open (ASMA-9294 U7)', async () => {
+        const openFill = resolveTokenColor('--colors-button-textGray-common-open-bg-color')
+        const openText = resolveTokenColor('--colors-button-textGray-common-open-text-color')
+        const openBorder = resolveTokenColor('--colors-button-textGray-common-open-border-color')
+        const { container } = mount(<DatePickerFixture initial={new Date(2024, 5, 15)} />)
+        calendarButton(container).focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(picker()).not.toBeNull())
+
+        for (const dataTest of ['StyledCalendarPickerSelectMonth', 'StyledCalendarPickerSelectYear']) {
+            const trigger = document.querySelector<HTMLButtonElement>(`[data-testid="${dataTest}"]`)!
+            await userEvent.click(trigger)
+            await waitFor(() => expect(document.querySelector('[role="listbox"]')).not.toBeNull())
+
+            const frame = (): CSSStyleDeclaration => getComputedStyle(trigger.lastElementChild!)
+            await waitFor(() => expect(frame().borderTopColor).toBe(openBorder))
+            await waitFor(() => expect(getComputedStyle(trigger).backgroundColor).toBe(openFill))
+            await waitFor(() => expect(getComputedStyle(trigger).color).toBe(openText))
+            await expect(frame().borderTopWidth).toBe('1px')
+            await expect(frame().boxShadow).toBe('none')
+            await expect(trigger.querySelector('svg')!.getAttribute('class')).toContain('flip-180')
+
+            await userEvent.keyboard('{Escape}')
+            await waitFor(() => expect(document.querySelector('[role="listbox"]')).toBeNull())
+        }
     })
 
     it('closes the calendar on Escape — no keyboard trap (2.1.2, 1.4.13)', async () => {

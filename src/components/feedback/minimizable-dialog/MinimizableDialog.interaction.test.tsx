@@ -228,6 +228,33 @@ describe('MinimizableDialog busy and disabled footer (disabled-states DIS-8, R05
     })
 })
 
+describe('MinimizableDialog minimized state for its opener (ASMA-9294 U6)', () => {
+    afterEach(cleanup)
+
+    it('reports minimize and expand through onMinimizedChange so the opener can bind aria-expanded', async () => {
+        const onMinimizedChange = fn()
+        const { container } = mount(
+            <MinimizableDialog
+                dataTest='dialog'
+                open
+                title='Editor'
+                onClose={() => undefined}
+                onMinimizedChange={onMinimizedChange}
+            >
+                <p>Content</p>
+            </MinimizableDialog>,
+        )
+        const minimizeButtons = (): HTMLButtonElement[] =>
+            Array.from(container.querySelectorAll<HTMLButtonElement>('[data-testid="minimize-button"]'))
+
+        await userEvent.click(minimizeButtons()[1]!)
+        await expect(onMinimizedChange).toHaveBeenLastCalledWith(true)
+
+        await userEvent.click(minimizeButtons()[0]!)
+        await expect(onMinimizedChange).toHaveBeenLastCalledWith(false)
+    })
+})
+
 describe('MinimizableDialog native Back (ASMA-8471)', () => {
     afterEach(cleanup)
     afterEach(() => {

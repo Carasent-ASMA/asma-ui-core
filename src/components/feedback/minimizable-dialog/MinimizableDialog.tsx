@@ -66,10 +66,11 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
     fullscreenLockedReason,
     fullScreenState,
     handleFullScreenState,
+    onMinimizedChange,
 }) => {
     const [minimized, setMinimized] = useState(false)
     const [fullscreen, setFullscreen] = useState(false)
-    const { open: extraActionsOpen, anchorEl, handleOpen, handleClose } = useToggleMenuVisibility()
+    const { open: extraActionsOpen, anchorEl, handleOpen, handleClose, triggerProps: extraActionsTriggerProps } = useToggleMenuVisibility()
     const panelRef = useRef<HTMLDivElement | null>(null)
     const minimizedPanelRef = useRef<HTMLDivElement | null>(null)
     const titleId = useId()
@@ -176,7 +177,9 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
     // `showMinimizeIcon`/`showExpandIcon`.
     const toggleMinimized = (): void => {
         const revealed = minimized ? panelRef : minimizedPanelRef
-        setMinimized(!minimized)
+        const nextMinimized = !minimized
+        setMinimized(nextMinimized)
+        onMinimizedChange?.(nextMinimized)
         requestAnimationFrame(() => {
             const panel = revealed.current
             if (!panel) return
@@ -424,6 +427,7 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
                                         dataTest='extra-actions-button'
                                         variant='textGray'
                                         startIcon={<DotsVerticalIcon width={24} height={24} />}
+                                        {...extraActionsTriggerProps}
                                         onClick={handleOpen}
                                     >
                                         {extraActionsText}

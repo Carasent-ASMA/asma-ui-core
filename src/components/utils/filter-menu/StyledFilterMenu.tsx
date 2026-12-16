@@ -90,15 +90,26 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
     const isLabelHidden = hideLabel ?? filterIconOnly
     const text = filterButtonText(label, activeCount)
     const isDotShown = isFilterDotShown(filterIsActive, activeCount)
-    const customAnchor = anchorNode?.({ isOpen: !!anchorEl, onClose })
     const popoverId = React.useId()
+    const isOpen = !!anchorEl
+    const customAnchor = anchorNode?.({ isOpen, onClose })
 
     return (
         <>
             <div className='ui:relative ui:size-fit'>
                 {anchorNode &&
-                React.isValidElement<{ onClick?: (e: React.MouseEvent<HTMLElement>) => void }>(customAnchor) ? (
-                    React.cloneElement(customAnchor, { onClick: onAnchorClick })
+                React.isValidElement<{
+                    onClick?: (e: React.MouseEvent<HTMLElement>) => void
+                    'aria-haspopup'?: 'true'
+                    'aria-expanded'?: boolean
+                    'aria-controls'?: string
+                }>(customAnchor) ? (
+                    React.cloneElement(customAnchor, {
+                        onClick: onAnchorClick,
+                        'aria-haspopup': 'true',
+                        'aria-expanded': isOpen,
+                        'aria-controls': isOpen ? popoverId : undefined,
+                    })
                 ) : (
                     <StyledButton
                         type='button'
@@ -112,8 +123,8 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
                         dataTest={dataTest}
                         aria-label={isLabelHidden ? text : undefined}
                         aria-haspopup='true'
-                        aria-expanded={!!anchorEl}
-                        aria-controls={anchorEl ? popoverId : undefined}
+                        aria-expanded={isOpen}
+                        aria-controls={isOpen ? popoverId : undefined}
                     >
                         {!isLabelHidden && text}
                     </StyledButton>

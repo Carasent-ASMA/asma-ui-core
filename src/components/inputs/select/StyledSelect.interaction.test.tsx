@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { afterEach, describe, it } from 'vitest'
 import { expect, fn, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { requestCloseTopOverlayBack } from 'src/hooks/useBackCloses.hook'
-import { cleanup, describeFocusIndicator, focusStyleOf, mount } from 'src/test-utils/renderInteraction'
+import { cleanup, describeFocusIndicator, focusStyleOf, mount, resolveTokenColor } from 'src/test-utils/renderInteraction'
 import { StyledFormControl } from 'src/components/miscellaneous/StyledFormControl'
 import { StyledInputLabel } from 'src/components/miscellaneous/StyledInputLabel'
 import { StyledSelect } from './StyledSelect'
@@ -415,7 +415,7 @@ describe('StyledSelect floating label with a helper row', () => {
     })
 })
 
-describe('StyledSelect standard trigger while open (ASMA-9294)', () => {
+describe('StyledSelect standard trigger while open (ASMA-9294 U7)', () => {
     afterEach(cleanup)
 
     const StandardFixture = (): JSX.Element => {
@@ -429,8 +429,12 @@ describe('StyledSelect standard trigger while open (ASMA-9294)', () => {
     }
 
     const outlineOf = (button: HTMLElement): CSSStyleDeclaration => getComputedStyle(button.lastElementChild!)
+    const chevronOf = (button: HTMLElement): SVGElement => button.querySelector('svg')!
 
-    it('keeps the focus border and the resting fill while open: a select has no open look', async () => {
+    it('takes the light-button open look while open and returns to the focus ring when closed', async () => {
+        const openFill = resolveTokenColor('--colors-button-textGray-common-open-bg-color')
+        const openText = resolveTokenColor('--colors-button-textGray-common-open-text-color')
+        const openBorder = resolveTokenColor('--colors-button-textGray-common-open-border-color')
         const { container } = mount(<StandardFixture />)
         const button = trigger(container)
         const rest = {
@@ -438,27 +442,48 @@ describe('StyledSelect standard trigger while open (ASMA-9294)', () => {
             text: getComputedStyle(button).color,
             frame: outlineOf(button).borderTopColor,
         }
-        const ring = (): string => outlineOf(button).borderTopColor
+        const frame = (): string => outlineOf(button).borderTopColor
 
         button.focus()
-        await waitFor(() => expect(ring()).not.toBe(rest.frame))
+        await waitFor(() => expect(frame()).not.toBe(rest.frame))
         await new Promise((resolve) => setTimeout(resolve, 400))
-        const focused = ring()
+        const focused = frame()
         await expect(outlineOf(button).boxShadow).toMatch(/inset/)
 
         await userEvent.keyboard('{ArrowDown}')
         await waitFor(() => expect(listbox()).not.toBeNull())
         await new Promise((resolve) => setTimeout(resolve, 400))
-        await expect(ring()).toBe(focused)
-        await expect(outlineOf(button).boxShadow).toMatch(/inset/)
-        await expect(getComputedStyle(button).backgroundColor).toBe(rest.fill)
-        await expect(getComputedStyle(button).color).toBe(rest.text)
+        await expect(button).toHaveAttribute('aria-expanded', 'true')
+        await expect(frame()).toBe(openBorder)
+        await expect(outlineOf(button).borderTopWidth).toBe('1px')
+        await expect(outlineOf(button).boxShadow).toBe('none')
+        await expect(getComputedStyle(button).backgroundColor).toBe(openFill)
+        await expect(getComputedStyle(button).color).toBe(openText)
+        await expect(getComputedStyle(chevronOf(button)).color).toBe(openText)
+        await expect(chevronOf(button).getAttribute('class')).toContain('flip-180')
 
         await userEvent.keyboard('{Escape}')
         await waitFor(() => expect(listbox()).toBeNull())
         await expect(document.activeElement).toBe(button)
         await new Promise((resolve) => setTimeout(resolve, 400))
-        await expect(ring()).toBe(focused)
+        await expect(frame()).toBe(focused)
         await expect(getComputedStyle(button).backgroundColor).toBe(rest.fill)
+        await expect(getComputedStyle(button).color).toBe(rest.text)
+    })
+
+    it('keeps the focus border and resting fill on a normal select while open', async () => {
+        const { container } = mount(<SelectFixture />)
+        const button = trigger(container)
+        const restFill = getComputedStyle(button).backgroundColor
+        const restText = getComputedStyle(button).color
+        const frame = (): string => outlineOf(button).borderTopColor
+
+        await userEvent.click(button)
+        await waitFor(() => expect(listbox()).not.toBeNull())
+        await new Promise((resolve) => setTimeout(resolve, 400))
+        await expect(frame()).toBe(resolveTokenColor('--colors-focus-ring'))
+        await expect(outlineOf(button).boxShadow).toMatch(/inset/)
+        await expect(getComputedStyle(button).backgroundColor).toBe(restFill)
+        await expect(getComputedStyle(button).color).toBe(restText)
     })
 })

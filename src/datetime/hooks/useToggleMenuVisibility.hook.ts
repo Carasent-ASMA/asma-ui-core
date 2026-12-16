@@ -5,6 +5,7 @@ interface ToggleMenuVisibility {
     anchorEl: HTMLElement | SVGSVGElement | null
     handleOpen: (event: React.MouseEvent<HTMLElement | SVGSVGElement>) => void
     handleClose: () => void
+    triggerProps: { 'aria-haspopup': 'menu'; 'aria-expanded': boolean }
 }
 
 export const useToggleMenuVisibility = (): ToggleMenuVisibility => {
@@ -19,5 +20,11 @@ export const useToggleMenuVisibility = (): ToggleMenuVisibility => {
         setAnchorEl(null)
     }, [])
 
-    return { open, handleClose, handleOpen, anchorEl }
+    return {
+        open,
+        handleClose,
+        handleOpen,
+        anchorEl,
+        triggerProps: { 'aria-haspopup': 'menu', 'aria-expanded': open },
+    }
 }

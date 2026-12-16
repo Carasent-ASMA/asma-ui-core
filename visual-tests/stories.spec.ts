@@ -40,6 +40,7 @@ const DYNAMIC_TOOLBAR_STORIES = [
     'modules-dynamictoolbar--normal-actions-hidden-in-selection',
     'modules-dynamictoolbar--disabled-actions',
     'modules-dynamictoolbar--long-selection-label',
+    'modules-dynamictoolbar--side-panel-action-open',
     // ASMA-8600: accordion header toolbar stories embed a DynamicToolbar, same oscillation.
     'utils-accordion-baseui--toolbar-header-wide',
     'utils-accordion-baseui--toolbar-header-narrow',

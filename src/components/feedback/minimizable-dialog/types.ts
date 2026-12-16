@@ -62,6 +62,11 @@ export interface IMinimizableDialogProps {
      * ignored at runtime — so existing consumers need no change.
      */
     handleFullScreenState?: (fullScreen: boolean) => void
+    /**
+     * Called when the panel is minimized or expanded, so an opener button can bind
+     * `aria-expanded = open && !minimized` and `aria-haspopup='dialog'` (ASMA-9294).
+     */
+    onMinimizedChange?: (minimized: boolean) => void
     locale?: 'no' | 'en'
     dataTest: string
 }

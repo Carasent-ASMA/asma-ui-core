@@ -5,6 +5,7 @@ export const useToggleMenuVisibility = (): {
     handleClose: () => void
     handleOpen: (event: React.MouseEvent<HTMLElement | SVGSVGElement | null>) => void
     anchorEl: HTMLElement | SVGSVGElement | null
+    triggerProps: { 'aria-haspopup': 'menu'; 'aria-expanded': boolean }
 } => {
     const [anchorEl, setAnchorEl] = useState<HTMLElement | SVGSVGElement | null>(null)
     const [open, setOpen] = useState(false)
@@ -18,5 +19,11 @@ export const useToggleMenuVisibility = (): {
         setOpen(false)
     }, [])
 
-    return { open, handleClose, handleOpen, anchorEl }
+    return {
+        open,
+        handleClose,
+        handleOpen,
+        anchorEl,
+        triggerProps: { 'aria-haspopup': 'menu', 'aria-expanded': open },
+    }
 }
