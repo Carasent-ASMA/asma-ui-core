@@ -42,7 +42,7 @@ export const StyledFilterButton: React.FC<StyledFilterButtonProps> = ({
 }) => {
     const { filterIconOnly, locale: contextLocale } = useDynamicToolbarLayout()
     const isLabelHidden = hideLabel ?? filterIconOnly
-    const resolvedDataTest = dataTest || 'filter-button'
+    const resolvedDataTest = dataTest ?? 'filter-button'
     const state = resolveFilterButtonState({
         label,
         activeCount,

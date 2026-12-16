@@ -39,19 +39,19 @@ const clippingAncestor = (element: HTMLElement): HTMLElement | null => {
 }
 
 const expectUnclippedBadge = async (dataTest: string): Promise<void> => {
-    await waitFor(() => {
+    await waitFor(async () => {
         const badge = byTestId(`${dataTest}-count`)
-        expect(badge).toBeTruthy()
-        expect(clippingAncestor(badge)).toBeNull()
+        await expect(badge).toBeTruthy()
+        await expect(clippingAncestor(badge)).toBeNull()
     })
     const badge = byTestId(`${dataTest}-count`)
     const button = byTestId<HTMLButtonElement>(dataTest)
     const badgeRect = badge.getBoundingClientRect()
     const buttonRect = button.getBoundingClientRect()
 
-    expect(badgeRect.width).toBeGreaterThan(0)
-    expect(Math.round(badgeRect.top - buttonRect.top)).toBe(-4)
-    expect(Math.round(badgeRect.right - buttonRect.right)).toBe(4)
+    await expect(badgeRect.width).toBeGreaterThan(0)
+    await expect(Math.round(badgeRect.top - buttonRect.top)).toBe(-4)
+    await expect(Math.round(badgeRect.right - buttonRect.right)).toBe(4)
 }
 
 describe('filter count badge is not clipped by ui-core containers (ASMA-9447 D9)', () => {
