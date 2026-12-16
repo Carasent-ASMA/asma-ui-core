@@ -31,7 +31,7 @@ describe('StyledBadge notification contract', () => {
                 <span>Notifications</span>
             </StyledBadge>,
         )
-        await expect(visualBadge(container)).toHaveTextContent('99')
+        await expect(visualBadge(container)!.textContent).toBe('99')
 
         rerender(
             <StyledBadge dataTest='notifications-badge' badgeContent={120} max={999}>
@@ -309,5 +309,85 @@ describe('StyledBadge notification contract', () => {
 
         await expect(status).toHaveTextContent('3 unread notifications')
         await expect(container.querySelector('[role="alert"]')).toBeNull()
+    })
+})
+
+describe('StyledBadge filter count pill (ASMA-9447)', () => {
+    afterEach(() => {
+        document.documentElement.setAttribute('data-theme', 'default')
+        cleanup()
+    })
+
+    it('draws the filter count as a gama-500 pill with a white semibold 14/20 number and no ring', async () => {
+        const { container } = mount(
+            <>
+                <StyledBadge
+                    dataTest='filter-count'
+                    purpose='filter'
+                    badgeContent={8}
+                    aria-hidden='true'
+                />
+                <span id='gama-probe' style={{ backgroundColor: 'var(--colors-gama-500)' }} />
+            </>,
+        )
+        const root = container.querySelector<HTMLElement>('[data-testid="filter-count"]')!
+        const pill = root.querySelector<HTMLElement>('span[aria-hidden="true"]')!
+        const probe = container.querySelector<HTMLElement>('#gama-probe')!
+        const style = getComputedStyle(pill)
+
+        await expect(root).toHaveAttribute('aria-hidden', 'true')
+        await expect(getComputedStyle(root).pointerEvents).toBe('none')
+        await expect(style.backgroundColor).toBe(getComputedStyle(probe).backgroundColor)
+        await expect(style.color).toBe('rgb(255, 255, 255)')
+        await expect(style.boxShadow).toBe('none')
+        await expect(style.fontSize).toBe('14px')
+        await expect(style.lineHeight).toBe('20px')
+        await expect(style.fontWeight).toBe('600')
+        await expect(style.paddingInline).toBe('6px')
+        await expect(pill.getBoundingClientRect().height).toBe(20)
+        await expect(Math.round(pill.getBoundingClientRect().width)).toBe(20)
+    })
+
+    it('sizes one, two and capped filter counts as 20 / 28 / 36 wide', async () => {
+        const { container, rerender } = mount(<StyledBadge dataTest='filter-count' purpose='filter' badgeContent={8} />)
+        const pill = container.querySelector<HTMLElement>('[data-testid="filter-count"] span[aria-hidden="true"]')!
+
+        await expect(Math.round(pill.getBoundingClientRect().width)).toBe(20)
+
+        await expect(pill.textContent).toBe('8')
+
+        rerender(<StyledBadge dataTest='filter-count' purpose='filter' badgeContent={88} />)
+        await expect(Math.round(pill.getBoundingClientRect().width)).toBe(28)
+        await expect(pill.textContent).toBe('88')
+
+        rerender(<StyledBadge dataTest='filter-count' purpose='filter' badgeContent={99} />)
+        await expect(Math.round(pill.getBoundingClientRect().width)).toBe(28)
+        await expect(pill.textContent).toBe('99')
+
+        rerender(<StyledBadge dataTest='filter-count' purpose='filter' badgeContent={100} />)
+        await expect(Math.round(pill.getBoundingClientRect().width)).toBe(36)
+        await expect(pill.textContent).toBe('99+')
+    })
+
+    it('keeps the filter count free of a status live region', async () => {
+        const { container } = mount(
+            <StyledBadge dataTest='filter-count' purpose='filter' badgeContent={3} aria-hidden='true' />,
+        )
+
+        await expect(container.querySelector('[role="status"]')).toBeNull()
+        await expect(container.querySelector('[aria-live]')).toBeNull()
+    })
+
+    it('leaves the notification count pill unchanged (ring, lime fill and status region)', async () => {
+        const { container } = mount(
+            <StyledBadge dataTest='notification-count' badgeContent={3} statusMessage='3 unread notifications' />,
+        )
+        const pill = container.querySelector<HTMLElement>('[data-testid="notification-count"] span[aria-hidden="true"]')!
+        const style = getComputedStyle(pill)
+
+        await expect(style.boxShadow).toBe('rgb(162, 194, 0) 0px 0px 0px 1px inset')
+        await expect(style.backgroundColor).toBe('rgb(217, 242, 86)')
+        await expect(style.color).toBe('rgb(64, 77, 0)')
+        await expect(container.querySelector('[role="status"]')).toHaveTextContent('3 unread notifications')
     })
 })

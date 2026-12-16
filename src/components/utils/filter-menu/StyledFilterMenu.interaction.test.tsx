@@ -13,7 +13,7 @@ const FilterFixture = (): JSX.Element => (
         <button type='button'>Before</button>
         <StyledFilterMenu
             dataTest='filter'
-            filterIsActive={false}
+            activeCount={0}
             popoverContent={
                 <>
                     <StyledFormControlLabel label='Status' control={<StyledCheckbox dataTest='status' />} />
@@ -29,7 +29,7 @@ const FilterFixture = (): JSX.Element => (
 const FilterWithAutocompleteFixture = (): JSX.Element => (
     <StyledFilterMenu
         dataTest='filter'
-        filterIsActive={false}
+        activeCount={0}
         popoverContent={
             <StyledDynamicSelect
                 dataTest='category'
@@ -46,7 +46,7 @@ const FilterWithAutocompleteFixture = (): JSX.Element => (
 const FilterWithSelectFixture = (): JSX.Element => (
     <StyledFilterMenu
         dataTest='filter'
-        filterIsActive={false}
+        activeCount={0}
         popoverContent={
             <StyledSelect dataTest='status' name='Status'>
                 <StyledSelectItem value='active'>Active</StyledSelectItem>
@@ -116,7 +116,7 @@ describe('StyledFilterMenu keyboard contract', () => {
         const { container } = mount(
             <>
                 <button type='button'>Before</button>
-                <StyledFilterMenu dataTest='filter' filterIsActive={false} popoverContent={<p>Loading…</p>} />
+                <StyledFilterMenu dataTest='filter' activeCount={0} popoverContent={<p>Loading…</p>} />
                 <button type='button'>After</button>
             </>,
         )
