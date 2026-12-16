@@ -70,7 +70,7 @@ export const StyledFilterButton: React.FC<StyledFilterButtonProps> = ({
                     purpose='filter'
                     badgeContent={state.badgeCount}
                     aria-hidden='true'
-                    className='ui:absolute ui:top-[-4px] ui:right-[-4px]'
+                    style={{ position: 'absolute', top: '-4px', right: '-4px' }}
                 />
             )}
         </div>

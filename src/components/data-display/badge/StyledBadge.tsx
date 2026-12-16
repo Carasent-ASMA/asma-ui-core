@@ -156,9 +156,15 @@ export const StyledBadge = ({
           ? '99+'
           : badgeContent
     const isSingleDigitCount = typeof badgeContent === 'number' && badgeContent > 0 && badgeContent < 10
-    const isFilterTwoDigitCount =
-        isFilterCount && typeof badgeContent === 'number' && badgeContent >= 10 && badgeContent <= 99
-    const isFilterCappedCount = isFilterCount && typeof badgeContent === 'number' && badgeContent > 99
+    const filterCountWidth = isFilterCount
+        ? typeof badgeContent === 'number'
+            ? badgeContent > 99
+                ? '36px'
+                : badgeContent >= 10
+                  ? '28px'
+                  : '20px'
+            : undefined
+        : undefined
 
     const vertical = anchorOrigin?.vertical ?? 'top'
     const horizontal = anchorOrigin?.horizontal ?? 'right'
@@ -226,9 +232,7 @@ export const StyledBadge = ({
                                 : 'ui:h-[20px] ui:min-w-[20px] ui:rounded-[20px] ui:px-[6px] ui:text-sm ui:leading-5',
                         // One digit measures 8.05px, so padding alone leaves the pill 20.05px wide.
                         // Pinning it keeps Figma's exact 20px circle rather than a hair of an oval.
-                        !isDot && (size === 'medium' || isFilterCount) && isSingleDigitCount && 'ui:w-[20px]',
-                        isFilterTwoDigitCount && 'ui:w-[28px]',
-                        isFilterCappedCount && 'ui:w-[36px]',
+                        !isDot && size === 'medium' && isSingleDigitCount && 'ui:w-[20px]',
                         !isStandalone && className,
                         slotProps?.badge?.className,
                     )}
@@ -236,6 +240,7 @@ export const StyledBadge = ({
                         ...badgeColorStyle,
                         ...(isAccentDot ? { backgroundColor: 'var(--colors-gama-500)' } : {}),
                         ...primaryRingStyle,
+                        ...(filterCountWidth === undefined ? {} : { width: filterCountWidth }),
                         ...badgeSlotStyle,
                         ...slotProps?.badge?.style,
                     }}
