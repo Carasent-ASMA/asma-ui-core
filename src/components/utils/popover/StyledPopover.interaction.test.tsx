@@ -442,14 +442,14 @@ describe('missing aria-expanded trigger warning (ASMA-9294 U8)', () => {
 
         await userEvent.click(trigger)
         await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).not.toBeNull())
-        expect(missingWarnings(warn)).toHaveLength(1)
+        await expect(missingWarnings(warn)).toHaveLength(1)
 
         await userEvent.keyboard('{Escape}')
         await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).toBeNull())
         await userEvent.click(trigger)
         await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).not.toBeNull())
-        expect(missingWarnings(warn)).toHaveLength(1)
-        expect(String(missingWarnings(warn)[0]?.[0])).toContain('pattern-open-state.md')
+        await expect(missingWarnings(warn)).toHaveLength(1)
+        await expect(String(missingWarnings(warn)[0]?.[0])).toContain('pattern-open-state.md')
     })
 
     it('does not warn when the button carries aria-expanded', async () => {
@@ -465,7 +465,7 @@ describe('missing aria-expanded trigger warning (ASMA-9294 U8)', () => {
                 </StyledPopover>,
             )
             await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
-            expect(missingWarnings(warn)).toHaveLength(0)
+            await expect(missingWarnings(warn)).toHaveLength(0)
         } finally {
             anchor.remove()
         }
@@ -484,7 +484,7 @@ describe('missing aria-expanded trigger warning (ASMA-9294 U8)', () => {
                 </StyledMenu>,
             )
             await waitFor(() => expect(document.querySelector('[role="menu"]')).not.toBeNull())
-            expect(missingWarnings(warn)).toHaveLength(1)
+            await expect(missingWarnings(warn)).toHaveLength(1)
         } finally {
             anchor.remove()
         }
