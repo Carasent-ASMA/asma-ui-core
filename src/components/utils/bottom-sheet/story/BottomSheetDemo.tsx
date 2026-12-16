@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 
 import { StyledButton } from 'src/components/inputs/button/StyledButton'
-import { FilterIcon } from 'src/components/icons/filter-icon/FilterIcon'
+import { StyledFilterButton } from 'src/components/utils/filter-menu/StyledFilterButton'
 import {
     ChipGroup,
     countActive,
@@ -68,19 +68,17 @@ export const FilterSheet = ({
 
     return (
         <>
-            <StyledButton
+            <StyledFilterButton
                 dataTest={`${dataTest}-trigger`}
-                type='button'
                 variant='contained'
-                startIcon={<FilterIcon />}
+                activeCount={active}
+                locale='no'
                 aria-haspopup='dialog'
                 aria-expanded={open}
                 onClick={() => {
                     setOpen(true)
                 }}
-            >
-                {active > 0 ? `Filter (${active})` : 'Filter'}
-            </StyledButton>
+            />
             <StyledBottomSheet
                 dataTest={dataTest}
                 open={open}
