@@ -28,6 +28,7 @@ interface ControlAriaProps {
     'aria-controls': string | undefined
     'aria-describedby': string | undefined
     'aria-haspopup': true | undefined
+    'aria-expanded'?: boolean
 }
 
 type TriggerBindProps = ControlAriaProps & {
@@ -95,6 +96,7 @@ const controlAriaProps = (state: PopupState): ControlAriaProps => ({
     'aria-controls': state.variant === 'popover' && state.isOpen ? state.popupId : undefined,
     'aria-describedby': state.variant === 'popper' && state.isOpen ? state.popupId : undefined,
     'aria-haspopup': state.variant === 'popover' ? (true as const) : undefined,
+    ...(state.variant === 'popover' ? { 'aria-expanded': state.isOpen } : {}),
 })
 
 export const bindTrigger = (state: PopupState): TriggerBindProps => ({

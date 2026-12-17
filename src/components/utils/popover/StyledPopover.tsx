@@ -69,6 +69,35 @@ export interface StyledPopoverProps {
 const DEFAULT_ANCHOR: PopoverOrigin = { vertical: 'bottom', horizontal: 'left' }
 const DEFAULT_TRANSFORM: PopoverOrigin = { vertical: 'top', horizontal: 'left' }
 
+const warnedAnchors = new WeakSet<Element>()
+
+const warnMissingAnchorOpenState = (anchorEl: Element | null): void => {
+    if (!import.meta.env.DEV || !anchorEl) return
+    if (!anchorEl.matches('button, [role="button"]')) return
+    const role = anchorEl.getAttribute('role')
+    const popup = anchorEl.getAttribute('aria-haspopup')
+    if (role?.toLowerCase() === 'combobox' || popup?.toLowerCase() === 'listbox') return
+    const hasExpanded = anchorEl.hasAttribute('aria-expanded')
+    const hasPopup = popup !== null && popup.toLowerCase() !== 'false'
+    const hasPopoverTrigger = anchorEl.hasAttribute('data-popover-trigger')
+    if (hasExpanded && (hasPopup || hasPopoverTrigger)) return
+    if (warnedAnchors.has(anchorEl)) return
+    warnedAnchors.add(anchorEl)
+    if (!hasExpanded) {
+        console.warn(
+            '[asma-ui-core/StyledPopover] The trigger of an open menu or popover is missing aria-expanded. ' +
+                'Set aria-haspopup and aria-expanded={open} on the trigger button so it shows the open state ' +
+                'and screen readers announce it (pattern-open-state.md).',
+        )
+        return
+    }
+    console.warn(
+        '[asma-ui-core/StyledPopover] The trigger of an open menu or popover has aria-expanded but no ' +
+            'non-false aria-haspopup or data-popover-trigger, so the open look will not show. ' +
+            'Add aria-haspopup on the trigger button (pattern-open-state.md).',
+    )
+}
+
 // The viewport cap is a `max-height`, so it bounds the paper's border box only when the paper is
 // border-box. Preflight is off, so the default paper is content-box: its own vertical padding and
 // borders still add to the rendered height and must come out of the available space.
@@ -184,6 +213,10 @@ export const StyledPopover = ({
         escapeKey: !disableEscapeKeyDown,
     })
     const { getFloatingProps } = useInteractions([dismiss])
+
+    useEffect(() => {
+        if (open) warnMissingAnchorOpenState(anchorEl ?? null)
+    }, [open, anchorEl])
 
     // Back is Escape (BACK-3): while Escape is disabled, Back refuses too, instead of closing.
     useBackCloses({

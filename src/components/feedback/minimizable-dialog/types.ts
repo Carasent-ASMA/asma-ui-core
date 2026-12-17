@@ -62,6 +62,8 @@ export interface IMinimizableDialogProps {
      * ignored at runtime — so existing consumers need no change.
      */
     handleFullScreenState?: (fullScreen: boolean) => void
+    minimizedState?: boolean
+    handleMinimizedState?: (minimized: boolean) => void
     locale?: 'no' | 'en'
     dataTest: string
 }

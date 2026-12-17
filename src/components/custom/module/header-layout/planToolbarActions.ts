@@ -46,6 +46,12 @@ export interface DynamicToolbarAction {
     dataTest?: string
     estimatedWidthPx?: number
     ariaLabel?: string
+    /**
+     * Set only for an inline action that opens a non-modal side panel: the button then advertises
+     * `aria-haspopup='dialog'` and `aria-expanded={expanded}`, and takes the open look while true.
+     * Ignored for the action's row in the More overflow menu.
+     */
+    expanded?: boolean
     /** Custom inline renderer for richer actions such as popover triggers. */
     render?: (options: DynamicToolbarActionRenderOptions) => ReactElement
     /**

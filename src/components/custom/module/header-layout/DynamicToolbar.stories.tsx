@@ -417,3 +417,47 @@ export const DisabledActionFocusable: Story = {
         await expect(onNewReferenceEvent).not.toHaveBeenCalled()
     },
 }
+
+/**
+ * A side-panel opener in the toolbar (ASMA-9294 U5): `expanded` makes an inline action a dialog
+ * trigger (`aria-haspopup='dialog'`, `aria-expanded`) and it takes the light-button open look while
+ * true. Overflow menu items ignore it.
+ */
+export const SidePanelActionOpen: Story = {
+    // Open-state label contrast is the accepted momentary allowance (pattern-open-state.md OPEN-4).
+    parameters: { a11y: { context: { include: ['body'], exclude: ['[aria-expanded="true"]'] } } },
+    render: () => (
+        <div className='ui:rounded-lg ui:border ui:border-delta-200 ui:bg-white ui:p-4' style={{ width: 760 }}>
+            <DynamicToolbar
+                dataTest='side-panel-action-toolbar'
+                title='Documents'
+                afterSearchActions={[
+                    {
+                        id: 'open-panel',
+                        label: 'Open panel',
+                        icon: <PlusIcon width={16} height={16} />,
+                        onClick: noop,
+                        priority: 100,
+                        keepVisible: true,
+                        expanded: true,
+                    },
+                    {
+                        id: 'closed-panel',
+                        label: 'Closed panel',
+                        icon: <ArchiveIcon width={16} height={16} />,
+                        onClick: noop,
+                        priority: 90,
+                        keepVisible: true,
+                        expanded: false,
+                    },
+                ]}
+            />
+        </div>
+    ),
+    play: async ({ canvas }) => {
+        const buttons = canvas.getAllByRole('button', { name: 'Open panel' })
+        const visible = buttons.find((candidate) => candidate.checkVisibility())!
+        await expect(visible).toHaveAttribute('aria-haspopup', 'dialog')
+        await expect(visible).toHaveAttribute('aria-expanded', 'true')
+    },
+}

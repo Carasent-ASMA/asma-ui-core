@@ -57,6 +57,28 @@ describe('the toolbar overflow menu', () => {
 
         await waitFor(() => expect(menu()).not.toBeNull())
     })
+
+    it('marks the trigger expanded and points aria-controls at the menu while open (ASMA-9294)', async () => {
+        const { container } = mount(<ToolbarActionGroup plan={plan} overflowMenuLabel='More' />)
+        const button = trigger(container)
+
+        await expect(button).toHaveAttribute('aria-haspopup', 'menu')
+        await expect(button).toHaveAttribute('aria-expanded', 'false')
+        await expect(button).not.toHaveAttribute('aria-controls')
+
+        await userEvent.click(button)
+        await waitFor(() => expect(menu()).not.toBeNull())
+
+        await expect(button).toHaveAttribute('aria-expanded', 'true')
+        const controls = button.getAttribute('aria-controls')
+        await expect(controls).toBeTruthy()
+        await expect(document.getElementById(controls!)).not.toBeNull()
+
+        await userEvent.click(button)
+        await waitFor(() => expect(menu()).toBeNull())
+        await expect(button).toHaveAttribute('aria-expanded', 'false')
+        await expect(button).not.toHaveAttribute('aria-controls')
+    })
 })
 
 describe('a loading toolbar action (disabled-states DIS-8)', () => {
@@ -127,5 +149,67 @@ describe('a disabled toolbar action', () => {
         // Playwright refuses to click an `aria-disabled` element, so the pointer press is dispatched directly.
         button.click()
         await expect(onClick).not.toHaveBeenCalled()
+    })
+})
+
+describe('an inline action that opens a side panel (ASMA-9294 U5)', () => {
+    afterEach(cleanup)
+
+    const inlinePlan = (action: DynamicToolbarAction) => ({
+        inlineActions: [{ action, showLabel: true, width: 120 }],
+        overflowActions: [],
+        showMoreMenu: false,
+    })
+
+    it('marks the inline button as an expanded dialog trigger when expanded is defined', async () => {
+        const { container } = mount(
+            <ToolbarActionGroup plan={inlinePlan({ ...action('panel'), expanded: true })} overflowMenuLabel='More' />,
+        )
+        const button = container.querySelector<HTMLButtonElement>('[data-testid="dynamic-toolbar-action-panel"]')!
+
+        await expect(button).toHaveAttribute('aria-haspopup', 'dialog')
+        await expect(button).toHaveAttribute('aria-expanded', 'true')
+    })
+
+    it('keeps the dialog trigger attrs when expanded is explicitly false', async () => {
+        const { container } = mount(
+            <ToolbarActionGroup plan={inlinePlan({ ...action('panel'), expanded: false })} overflowMenuLabel='More' />,
+        )
+        const button = container.querySelector<HTMLButtonElement>('[data-testid="dynamic-toolbar-action-panel"]')!
+
+        await expect(button).toHaveAttribute('aria-haspopup', 'dialog')
+        await expect(button).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    it('leaves a plain action without popup attributes', async () => {
+        const { container } = mount(
+            <ToolbarActionGroup plan={inlinePlan(action('plain'))} overflowMenuLabel='More' />,
+        )
+        const button = container.querySelector<HTMLButtonElement>('[data-testid="dynamic-toolbar-action-plain"]')!
+
+        await expect(button).not.toHaveAttribute('aria-haspopup')
+        await expect(button).not.toHaveAttribute('aria-expanded')
+    })
+
+    it('ignores expanded on an action that fell into the More overflow menu', async () => {
+        const { container } = mount(
+            <ToolbarActionGroup
+                plan={{
+                    inlineActions: [],
+                    overflowActions: [{ ...action('panel'), expanded: true }],
+                    showMoreMenu: true,
+                }}
+                overflowMenuLabel='More'
+            />,
+        )
+        const more = trigger(container)
+        await userEvent.click(more)
+        await waitFor(() => expect(menu()).not.toBeNull())
+
+        const item = menu()!.querySelector<HTMLElement>('[role="menuitem"]')!
+        await expect(more).toHaveAttribute('aria-haspopup', 'menu')
+        await expect(more).toHaveAttribute('aria-expanded', 'true')
+        await expect(item).not.toHaveAttribute('aria-haspopup')
+        await expect(item).not.toHaveAttribute('aria-expanded')
     })
 })
