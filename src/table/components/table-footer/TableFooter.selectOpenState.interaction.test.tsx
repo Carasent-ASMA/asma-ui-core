@@ -25,10 +25,10 @@ describe('table footer selects never take the open look (ASMA-9294)', () => {
                 uniqueKey='footer-select-open-state'
             />,
         )
-        const [rowCount, page] = await waitFor(() => {
+        const [rowCount, page] = await waitFor(async () => {
             const buttons = footerSelects()
-            expect(buttons[0].isConnected).toBe(true)
-            expect(buttons[1].isConnected).toBe(true)
+            await expect(buttons[0].isConnected).toBe(true)
+            await expect(buttons[1].isConnected).toBe(true)
             return buttons
         })
         const focus = resolveTokenColor('--colors-focus-ring')
