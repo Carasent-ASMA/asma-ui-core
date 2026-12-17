@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, waitFor, within } from 'storybook/test'
+import { expect } from 'storybook/test'
 import { RangePickerExample } from './components/RangePickerCompactExample'
 import { SinglePickerExample } from './components/SinglePickerExample'
 import { NestedRangePickerExample } from './components/NestedRangePickerExample.1'
@@ -95,36 +95,5 @@ export const ErrorFocused: StoryObj<typeof StyledDatePicker> = {
 
         await expect(input).toHaveFocus()
         await expect(input).toHaveAttribute('aria-invalid', 'true')
-    },
-}
-
-const MonthSelectOpenExample = (): JSX.Element => (
-    <StyledDatePicker
-        dataTest='month-select-open'
-        mode='single'
-        selected={new Date(2026, 0, 15)}
-        onSelect={() => undefined}
-        onInputChange={() => undefined}
-        label='Date'
-        dateFormat='dd/MM/yyyy'
-    />
-)
-
-/**
- * Date-picker header month select while its list is open (ASMA-9294 U7): the light-button open
- * look (hover fill + 1px open border from the textGray open tokens) and the chevron turned up.
- */
-export const MonthSelectOpen: StoryObj<typeof StyledDatePicker> = {
-    // Open-state label contrast is the accepted momentary allowance (pattern-open-state.md OPEN-4).
-    parameters: { a11y: { context: { include: ['body'], exclude: ['[aria-expanded="true"]'] } } },
-    render: () => <MonthSelectOpenExample />,
-    play: async ({ canvasElement, userEvent }) => {
-        const canvas = within(canvasElement)
-        await userEvent.click(canvas.getByRole('button', { name: 'Open calendar' }))
-        const body = within(canvasElement.ownerDocument.body)
-        const month = await body.findByTestId('StyledCalendarPickerSelectMonth')
-        await userEvent.click(month)
-        await waitFor(() => expect(body.queryByRole('listbox')).not.toBeNull())
-        await expect(month).toHaveAttribute('aria-expanded', 'true')
     },
 }

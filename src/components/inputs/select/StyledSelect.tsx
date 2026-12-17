@@ -382,22 +382,12 @@ export const StyledSelect = ({
         }
     }
 
-    // `standard` is the date picker header's month/year switcher (DS "Date picker month" 23437:73532). Closed, it
-    // reads as a text button: hover is StyledButton `textGray`'s and focus is the 3px ring. While its list is open
-    // (ASMA-9294 Q2) it takes the light-button open look from the shared open tokens; other selects keep the field
-    // focus border while open.
-    const isOpenLook = isStandard && open && !isDisabled && !readOnly
-    const openTextClass = 'ui:text-[color:var(--colors-button-textGray-common-open-text-color)]'
-    const triggerTextClass = isDisabled
-        ? 'ui:text-delta-300'
-        : isOpenLook
-          ? openTextClass
-          : 'ui:text-delta-800'
-    const chevronRestingClass = isDisabled
-        ? 'ui:text-delta-300'
-        : isOpenLook
-          ? openTextClass
-          : 'ui:text-delta-700'
+    // `standard` reads as a text button (calendar month/year, DS "Date picker month" 23437:73532), so its
+    // focused/open state is the 3px focus ring (outline overlay below) with the chevron turned; fill, label and
+    // chevron colour stay at rest (ASMA-9128). A select is a field-look trigger, not a button: no open look
+    // (pattern-open-state.md, ASMA-9294).
+    const triggerTextClass = isDisabled ? 'ui:text-delta-300' : 'ui:text-delta-800'
+    const chevronRestingClass = isDisabled ? 'ui:text-delta-300' : 'ui:text-delta-700'
     // Its hover is StyledButton `textGray`'s (gama-50 fill, gama-500 text, 300ms ease-in-out).
     const hasTextButtonHover = isStandard && !isDisabled && !readOnly && !open
 
@@ -467,9 +457,7 @@ export const StyledSelect = ({
                     // touch-ready. No `asma-touch-target`: growing 40→44px on a phone would desync
                     // the trigger from StyledInputField's h-10 in a mixed form.
                     'asma-touch-ready',
-                    isOpenLook
-                        ? 'ui:bg-[var(--colors-button-textGray-common-open-bg-color)]'
-                        : 'ui:bg-transparent',
+                    'ui:bg-transparent',
                     triggerTextClass,
                     hasTextButtonHover && 'ui:group/trigger ui:hover:bg-gama-50 ui:hover:text-gama-500 ui:duration-300 ui:ease-in-out',
                     isStandard && 'ui:min-w-0',
@@ -511,17 +499,13 @@ export const StyledSelect = ({
                     />
                 </span>
                 <div
-                    className={
-                        isOpenLook
-                            ? 'ui:pointer-events-none ui:absolute ui:inset-0 ui:rounded-[4px] ui:border ui:border-solid ui:border-[color:var(--colors-button-textGray-common-open-border-color)] ui:forced-colors:[border-color:Highlight] ui:transition-colors'
-                            : outlineClass({
-                                  focused: open || focused,
-                                  error: isError,
-                                  disabled: isDisabled,
-                                  readOnly,
-                                  borderless: isStandard,
-                              })
-                    }
+                    className={outlineClass({
+                        focused: open || focused,
+                        error: isError,
+                        disabled: isDisabled,
+                        readOnly,
+                        borderless: isStandard,
+                    })}
                 />
             </button>
 

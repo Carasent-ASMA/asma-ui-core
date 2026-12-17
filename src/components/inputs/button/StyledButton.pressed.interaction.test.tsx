@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ButtonHTMLAttributes } from 'react'
 import { afterEach, describe, it } from 'vitest'
 import { cdp } from 'vitest/browser'
 import { ChevronDownIcon } from 'src/components/icons/chevron-down-icon/ChevronDownIcon'
@@ -645,5 +645,55 @@ describe('StyledButton open state (ASMA-9294)', () => {
                 await expect(getComputedStyle(trigger).backgroundColor).toBe(systemColor('Highlight'))
             })
         })
+    })
+})
+
+describe('StyledButton select triggers never take the open look (ASMA-9294)', () => {
+    afterEach(cleanup)
+
+    const selectTrigger = (attrs: Partial<ButtonHTMLAttributes<HTMLButtonElement>>): JSX.Element => (
+        <StyledButton dataTest='select-trigger' variant='outlined' aria-expanded {...attrs}>
+            Select
+        </StyledButton>
+    )
+
+    it.each([
+        ['role=combobox', { role: 'combobox' }],
+        ['aria-haspopup=listbox', { 'aria-haspopup': 'listbox' }],
+    ] as const)('takes the focus border and no open fill for %s while expanded', async (_label, attrs) => {
+        mount(selectTrigger(attrs))
+        const trigger = byTest('select-trigger')
+        const base = tokenLook('outlined', 'common', 'base')
+        const open = tokenLook('outlined', 'common', 'open')
+
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+        await expect(look(trigger).background).toBe(base.background)
+        await expect(look(trigger).background).not.toBe(open.background)
+        await expect(look(trigger).border).toBe(tokenColor('--colors-focus-ring'))
+        await expect(look(trigger).border).not.toBe(open.border)
+        await expect(look(trigger).text).toBe(base.text)
+        await expect(getComputedStyle(trigger).boxShadow).toMatch(/inset/)
+    })
+
+    it('still shows pressed feedback while a select trigger is expanded', async () => {
+        mount(selectTrigger({ role: 'combobox', 'aria-haspopup': 'listbox' }))
+        const trigger = byTest('select-trigger')
+
+        await holdPressed(trigger, async () => {
+            await expect(trigger).toHaveAttribute('data-pressed')
+            await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'active'))
+        })
+    })
+
+    it('keeps the open look on a menu button (aria-haspopup=menu)', async () => {
+        mount(
+            <StyledButton dataTest='menu-trigger' variant='outlined' aria-haspopup='menu' aria-expanded>
+                Filter
+            </StyledButton>,
+        )
+        const trigger = byTest('menu-trigger')
+
+        await expect(look(trigger)).toEqual(tokenLook('outlined', 'common', 'open'))
+        await expect(getComputedStyle(trigger).boxShadow).toBe('none')
     })
 })

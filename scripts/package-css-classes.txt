@@ -98,7 +98,6 @@ ui:bg-[#626e7eb2]
 ui:bg-[linear-gradient(to_top,var(--colors-delta-200)_1px,transparent_1px)]
 ui:bg-[rgb(98,110,126)]
 ui:bg-[rgb(98,110,126)]/70
-ui:bg-[var(--colors-button-textGray-common-open-bg-color)]
 ui:bg-[var(--colors-gray-10)]
 ui:bg-delta-100
 ui:bg-delta-200
@@ -129,7 +128,6 @@ ui:border
 ui:border-0
 ui:border-[1px]
 ui:border-[3px]
-ui:border-[color:var(--colors-button-textGray-common-open-border-color)]
 ui:border-[rgba(0,0,0,0.12)]
 ui:border-b
 ui:border-b-solid
@@ -226,7 +224,6 @@ ui:font-normal
 ui:font-roboto
 ui:font-semibold
 ui:font-semibold!
-ui:forced-colors:[border-color:Highlight]
 ui:forced-colors:data-[pressed]:![outline-offset:-2px]
 ui:forced-colors:data-[pressed]:![outline:2px_solid_Highlight]
 ui:forced-colors:data-pressed:-outline-offset-2!
@@ -629,7 +626,6 @@ ui:text-[0.6875rem]
 ui:text-[0.75rem]
 ui:text-[1rem]
 ui:text-[20px]
-ui:text-[color:var(--colors-button-textGray-common-open-text-color)]
 ui:text-[rgba(0,0,0,0.6)]
 ui:text-[rgba(0,0,0,0.87)]
 ui:text-base
