@@ -72,6 +72,9 @@ export function TablePagination<TData>({
                         onClick={handleOpen}
                         onKeyDown={handleKeyDown}
                         role='combobox'
+                        aria-label={
+                            isNo ? `Side ${currentPage} av ${pagesLength}` : `Page ${currentPage} of ${pagesLength}`
+                        }
                         aria-haspopup='listbox'
                         aria-controls={open ? listboxId : undefined}
                         aria-expanded={open}

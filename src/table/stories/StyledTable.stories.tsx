@@ -475,6 +475,41 @@ export const FooterRowCountBoundary: Story = {
     },
 }
 
+/**
+ * ASMA-9455: at phone width the pager ("50 rader", "Side 1 av 2", previous/next) must fit inside the
+ * table footer instead of overflowing its left edge. The wrapper reproduces Notification's SMS
+ * templates layout at 375px (343px column with 16px padding → 311px table); the desktop baseline
+ * (1280px) shows the same table at 900px with the pager still on one right-aligned row.
+ */
+export const PagerAtPhoneWidth: Story = {
+    parameters: { layout: 'fullscreen' },
+    render: () => (
+        <div className='ui:mx-auto ui:box-border ui:w-[343px] ui:p-4 ui:md:w-[900px]' data-test='pager-phone-story'>
+            <StyledTable
+                columns={footerBoundaryColumns}
+                data={makeFooterBoundaryRows(6)}
+                locale='no'
+                manualPagination
+                pageCount={2}
+                pageSize={50}
+                rowCount={120}
+            />
+        </div>
+    ),
+    play: async ({ canvasElement }) => {
+        const footer = canvasElement.querySelector<HTMLElement>('[class*="table-footer--"]')!
+        const pager = canvasElement.querySelector<HTMLElement>('[class*="table-pagination"]')!
+        const footerBox = footer.getBoundingClientRect()
+        const pagerBox = pager.getBoundingClientRect()
+
+        await expect(canvasElement.querySelector('[data-testid="table-rows-count-button"]')).toHaveTextContent('50 rader')
+        await expect(canvasElement.querySelector('[data-testid="current-page-button"]')).toHaveTextContent('Side 1 av 2')
+        await expect(canvasElement.querySelector('[data-testid="current-page-button"]')).toHaveAccessibleName('Side 1 av 2')
+        await expect(pagerBox.left).toBeGreaterThanOrEqual(footerBox.left)
+        await expect(pagerBox.right).toBeLessThanOrEqual(footerBox.right)
+    },
+}
+
 const activeRowData: TableRow[] = data.concat([
     {
         id: '3',
