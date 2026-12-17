@@ -66,6 +66,17 @@ export interface DynamicToolbarProps {
     onClearSelection?: () => void
     bulkActions?: DynamicToolbarAction[]
     maxVisibleBulkActions?: number
+    /**
+     * Toolbar width, in px, below which it drops to the compact layout: the search on a full-width
+     * row of its own and the selection count on a row below it. Defaults to 744, the page-header
+     * breakpoint.
+     *
+     * A toolbar inside a narrow container (a dialog's split pane, a side panel) is below 744px at
+     * any window size, so it would always be compact. Pass `0` there to choose the layout by
+     * measured fit alone: the search keeps its fixed width on the same row as the selection count
+     * for as long as both fit. A mobile viewport stays compact either way.
+     */
+    compactBreakpointPx?: number
     locale?: ToolbarLocale
     className?: string
     style?: CSSProperties
@@ -107,6 +118,7 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
         onClearSelection,
         bulkActions = [],
         maxVisibleBulkActions = DEFAULT_MAX_VISIBLE_BULK_ACTIONS,
+        compactBreakpointPx = DEFAULT_COMPACT_BREAKPOINT_PX,
         locale = 'en',
         className,
         style,
@@ -125,7 +137,7 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
     )
 
     const reserveMaxVisibleBulkActions =
-        !isMobile && containerWidth >= DEFAULT_COMPACT_BREAKPOINT_PX
+        !isMobile && containerWidth >= compactBreakpointPx
             ? maxVisibleBulkActions
             : compactMaxVisibleBulkActions
 
@@ -169,7 +181,7 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
                 containerWidth,
                 isMobile,
                 isSelectionMode,
-                compactBreakpointPx: DEFAULT_COMPACT_BREAKPOINT_PX,
+                compactBreakpointPx,
                 reserveBulkActionsWidthPx: effectiveReserveBulkPx,
                 title,
                 hasLeadingUtility: false,
@@ -183,6 +195,7 @@ export function DynamicToolbar(props: DynamicToolbarProps): ReactElement {
             }),
         [
             bulkActions,
+            compactBreakpointPx,
             containerWidth,
             effectiveReserveBulkPx,
             filter,
