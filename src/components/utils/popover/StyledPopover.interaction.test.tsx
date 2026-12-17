@@ -452,18 +452,75 @@ describe('missing aria-expanded trigger warning (ASMA-9294 U8)', () => {
         await expect(String(missingWarnings(warn)[0]?.[0])).toContain('pattern-open-state.md')
     })
 
-    it('does not warn when the button carries aria-expanded', async () => {
-        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    const mountOn = (anchor: HTMLElement): ReturnType<typeof mount> =>
+        mount(
+            <StyledPopover open anchorEl={anchor} onClose={() => undefined}>
+                <span data-testid='guard-body'>Body</span>
+            </StyledPopover>,
+        )
+
+    const buttonAnchor = (attrs: Record<string, string> = {}): HTMLButtonElement => {
         const anchor = document.createElement('button')
         anchor.type = 'button'
-        anchor.setAttribute('aria-expanded', 'true')
+        for (const [name, value] of Object.entries(attrs)) anchor.setAttribute(name, value)
         document.body.append(anchor)
+        return anchor
+    }
+
+    it.each([
+        ['aria-haspopup', { 'aria-haspopup': 'menu' }],
+        ['data-popover-trigger', { 'data-popover-trigger': 'true' }],
+    ] as const)('does not warn when the button carries aria-expanded and %s', async (_name, attrs) => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const anchor = buttonAnchor({ 'aria-expanded': 'true', ...attrs })
         try {
-            mount(
-                <StyledPopover open anchorEl={anchor} onClose={() => undefined}>
-                    <span data-testid='guard-body'>Body</span>
-                </StyledPopover>,
-            )
+            mountOn(anchor)
+            await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
+            await expect(missingWarnings(warn)).toHaveLength(0)
+        } finally {
+            anchor.remove()
+        }
+    })
+
+    it('warns once when aria-expanded has no popup attribute, so the open look silently fails', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const anchor = buttonAnchor({ 'aria-expanded': 'true' })
+        try {
+            const first = mountOn(anchor)
+            await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
+            await expect(missingWarnings(warn)).toHaveLength(1)
+            await expect(String(missingWarnings(warn)[0]?.[0])).toContain('open look')
+            await expect(String(missingWarnings(warn)[0]?.[0])).toContain('pattern-open-state.md')
+
+            first.unmount()
+            mountOn(anchor)
+            await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
+            await expect(missingWarnings(warn)).toHaveLength(1)
+        } finally {
+            anchor.remove()
+        }
+    })
+
+    it('treats aria-haspopup=false as no popup attribute', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const anchor = buttonAnchor({ 'aria-expanded': 'true', 'aria-haspopup': 'false' })
+        try {
+            mountOn(anchor)
+            await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
+            await expect(missingWarnings(warn)).toHaveLength(1)
+        } finally {
+            anchor.remove()
+        }
+    })
+
+    it.each([
+        ['role=combobox', { role: 'combobox' }],
+        ['aria-haspopup=listbox', { 'aria-haspopup': 'listbox' }],
+    ] as const)('skips select anchors (%s)', async (_name, attrs) => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const anchor = buttonAnchor({ 'aria-expanded': 'true', ...attrs })
+        try {
+            mountOn(anchor)
             await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
             await expect(missingWarnings(warn)).toHaveLength(0)
         } finally {

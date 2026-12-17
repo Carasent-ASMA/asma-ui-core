@@ -231,27 +231,62 @@ describe('MinimizableDialog busy and disabled footer (disabled-states DIS-8, R05
 describe('MinimizableDialog minimized state for its opener (ASMA-9294 U6)', () => {
     afterEach(cleanup)
 
-    it('reports minimize and expand through onMinimizedChange so the opener can bind aria-expanded', async () => {
-        const onMinimizedChange = fn()
-        const { container } = mount(
+    it('follows a controlled minimizedState and reports toggles through handleMinimizedState', async () => {
+        const handleMinimizedState = fn()
+        const { container, rerender } = mount(
             <MinimizableDialog
                 dataTest='dialog'
                 open
                 title='Editor'
+                minimizedState={false}
+                handleMinimizedState={handleMinimizedState}
                 onClose={() => undefined}
-                onMinimizedChange={onMinimizedChange}
             >
                 <p>Content</p>
             </MinimizableDialog>,
         )
         const minimizeButtons = (): HTMLButtonElement[] =>
             Array.from(container.querySelectorAll<HTMLButtonElement>('[data-testid="minimize-button"]'))
+        const minimizedPanel = (): HTMLElement => container.querySelector('[data-testid="dialog"]')!.parentElement!
+        const maximizedPanel = (): HTMLElement => container.querySelectorAll<HTMLElement>('[data-testid="dialog"]')[1]!
+
+        await expect(maximizedPanel()).not.toHaveAttribute('inert')
 
         await userEvent.click(minimizeButtons()[1]!)
-        await expect(onMinimizedChange).toHaveBeenLastCalledWith(true)
+        await expect(handleMinimizedState).toHaveBeenLastCalledWith(true)
+        await expect(maximizedPanel()).not.toHaveAttribute('inert')
+
+        rerender(
+            <MinimizableDialog
+                dataTest='dialog'
+                open
+                title='Editor'
+                minimizedState
+                handleMinimizedState={handleMinimizedState}
+                onClose={() => undefined}
+            >
+                <p>Content</p>
+            </MinimizableDialog>,
+        )
+        await waitFor(() => expect(maximizedPanel()).toHaveAttribute('inert'))
+        await expect(minimizedPanel()).not.toHaveAttribute('inert')
 
         await userEvent.click(minimizeButtons()[0]!)
-        await expect(onMinimizedChange).toHaveBeenLastCalledWith(false)
+        await expect(handleMinimizedState).toHaveBeenLastCalledWith(false)
+
+        rerender(
+            <MinimizableDialog
+                dataTest='dialog'
+                open
+                title='Editor'
+                minimizedState={false}
+                handleMinimizedState={handleMinimizedState}
+                onClose={() => undefined}
+            >
+                <p>Content</p>
+            </MinimizableDialog>,
+        )
+        await waitFor(() => expect(maximizedPanel()).not.toHaveAttribute('inert'))
     })
 })
 

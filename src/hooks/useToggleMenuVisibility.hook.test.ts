@@ -45,8 +45,8 @@ describe.each(hookCases)('useToggleMenuVisibility in %s (ASMA-9294 U3)', (_path,
     })
 })
 
-describe('useKeyboardSelectMenu triggerProps (ASMA-9294 U3)', () => {
-    it('forwards the same menu trigger props', () => {
+describe('useKeyboardSelectMenu trigger props (ASMA-9294 U3)', () => {
+    it('does not expose menu triggerProps: it backs select comboboxes', () => {
         const button = document.createElement('button')
         document.body.append(button)
         const { result } = renderHook(() =>
@@ -57,9 +57,9 @@ describe('useKeyboardSelectMenu triggerProps (ASMA-9294 U3)', () => {
             }),
         )
 
-        expect(result.current.triggerProps).toEqual({ 'aria-haspopup': 'menu', 'aria-expanded': false })
+        expect('triggerProps' in result.current).toBe(false)
 
         act(() => result.current.handleOpen(openEvent(button)))
-        expect(result.current.triggerProps).toEqual({ 'aria-haspopup': 'menu', 'aria-expanded': true })
+        expect('triggerProps' in result.current).toBe(false)
     })
 })

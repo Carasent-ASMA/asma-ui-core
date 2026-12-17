@@ -9,7 +9,7 @@ interface ToggleMenuVisibility {
     triggerProps: { 'aria-haspopup': 'menu'; 'aria-expanded': boolean }
 }
 
-interface KeyboardSelectMenu extends ToggleMenuVisibility {
+interface KeyboardSelectMenu extends Omit<ToggleMenuVisibility, 'triggerProps'> {
     triggerRef: RefObject<HTMLButtonElement>
     activeIndex: number | null
     handleKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void
@@ -68,7 +68,7 @@ export const useKeyboardSelectMenu = ({
     onSelect,
     focusTableOnShiftTab = false,
 }: KeyboardSelectMenuOptions): KeyboardSelectMenu => {
-    const { open, anchorEl, handleOpen, handleClose: closeMenu, triggerProps } = useToggleMenuVisibility()
+    const { open, anchorEl, handleOpen, handleClose: closeMenu } = useToggleMenuVisibility()
     const triggerRef = useRef<HTMLButtonElement>(null)
     const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
@@ -149,5 +149,5 @@ export const useKeyboardSelectMenu = ({
         ],
     )
 
-    return { open, handleClose, handleOpen, anchorEl, triggerProps, triggerRef, activeIndex, handleKeyDown }
+    return { open, handleClose, handleOpen, anchorEl, triggerRef, activeIndex, handleKeyDown }
 }

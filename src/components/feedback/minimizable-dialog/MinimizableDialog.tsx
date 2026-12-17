@@ -66,9 +66,13 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
     fullscreenLockedReason,
     fullScreenState,
     handleFullScreenState,
-    onMinimizedChange,
+    minimizedState,
+    handleMinimizedState,
 }) => {
-    const [minimized, setMinimized] = useState(false)
+    const [internalMinimized, setInternalMinimized] = useState(false)
+    const minimized = minimizedState ?? internalMinimized
+    const setMinimized = (next: boolean) =>
+        handleMinimizedState ? handleMinimizedState(next) : setInternalMinimized(next)
     const [fullscreen, setFullscreen] = useState(false)
     const { open: extraActionsOpen, anchorEl, handleOpen, handleClose, triggerProps: extraActionsTriggerProps } = useToggleMenuVisibility()
     const panelRef = useRef<HTMLDivElement | null>(null)
@@ -177,9 +181,7 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
     // `showMinimizeIcon`/`showExpandIcon`.
     const toggleMinimized = (): void => {
         const revealed = minimized ? panelRef : minimizedPanelRef
-        const nextMinimized = !minimized
-        setMinimized(nextMinimized)
-        onMinimizedChange?.(nextMinimized)
+        setMinimized(!minimized)
         requestAnimationFrame(() => {
             const panel = revealed.current
             if (!panel) return
