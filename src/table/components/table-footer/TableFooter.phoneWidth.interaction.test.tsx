@@ -52,15 +52,15 @@ const controls = (): HTMLElement[] => [
 ]
 
 const waitForPager = async (): Promise<void> => {
-    await waitFor(() => {
-        expect(footer()).not.toBeNull()
-        expect(pager()).not.toBeNull()
-        expect(document.querySelector('[data-testid="table-rows-count-button"]')).not.toBeNull()
-        expect(document.querySelector('[data-testid="current-page-button"]')).not.toBeNull()
+    await waitFor(async () => {
+        await expect(footer()).not.toBeNull()
+        await expect(pager()).not.toBeNull()
+        await expect(document.querySelector('[data-testid="table-rows-count-button"]')).not.toBeNull()
+        await expect(document.querySelector('[data-testid="current-page-button"]')).not.toBeNull()
     })
 }
 
-const expectPagerInsideFooter = (): void => {
+const expectPagerInsideFooter = async (): Promise<void> => {
     const footerBox = footer().getBoundingClientRect()
     const pagerBox = pager().getBoundingClientRect()
     const buttons = controls()
@@ -74,18 +74,18 @@ const expectPagerInsideFooter = (): void => {
         viewport: { width: window.innerWidth, height: window.innerHeight },
     }
 
-    expect(pagerBox.left, JSON.stringify(measurements)).toBeGreaterThanOrEqual(footerBox.left)
-    expect(pagerBox.right, JSON.stringify(measurements)).toBeLessThanOrEqual(footerBox.right)
-    expect(pagerBox.left, JSON.stringify(measurements)).toBeGreaterThanOrEqual(0)
-    expect(pagerBox.right, JSON.stringify(measurements)).toBeLessThanOrEqual(window.innerWidth)
+    await expect(pagerBox.left, JSON.stringify(measurements)).toBeGreaterThanOrEqual(footerBox.left)
+    await expect(pagerBox.right, JSON.stringify(measurements)).toBeLessThanOrEqual(footerBox.right)
+    await expect(pagerBox.left, JSON.stringify(measurements)).toBeGreaterThanOrEqual(0)
+    await expect(pagerBox.right, JSON.stringify(measurements)).toBeLessThanOrEqual(window.innerWidth)
 
     for (const control of buttons) {
         const box = control.getBoundingClientRect()
         const id = control.dataset['testid']
-        expect(box.left, `${id} ${JSON.stringify(measurements)}`).toBeGreaterThanOrEqual(footerBox.left)
-        expect(box.right, `${id} ${JSON.stringify(measurements)}`).toBeLessThanOrEqual(footerBox.right)
-        expect(box.left, `${id} ${JSON.stringify(measurements)}`).toBeGreaterThanOrEqual(0)
-        expect(box.right, `${id} ${JSON.stringify(measurements)}`).toBeLessThanOrEqual(window.innerWidth)
+        await expect(box.left, `${id} ${JSON.stringify(measurements)}`).toBeGreaterThanOrEqual(footerBox.left)
+        await expect(box.right, `${id} ${JSON.stringify(measurements)}`).toBeLessThanOrEqual(footerBox.right)
+        await expect(box.left, `${id} ${JSON.stringify(measurements)}`).toBeGreaterThanOrEqual(0)
+        await expect(box.right, `${id} ${JSON.stringify(measurements)}`).toBeLessThanOrEqual(window.innerWidth)
     }
 }
 
@@ -102,12 +102,12 @@ describe('table pager at phone width (ASMA-9455)', () => {
         await waitForPager()
 
         const footerBox = footer().getBoundingClientRect()
-        expect(footerBox.width).toBe(311)
-        expect(footerBox.left).toBe(32)
+        await expect(footerBox.width).toBe(311)
+        await expect(footerBox.left).toBe(32)
 
-        expectPagerInsideFooter()
-        expect(controls()[0]!.textContent).toBe('50 rader')
-        expect(controls()[1]!.textContent).toContain('Side 1 av 2')
+        await expectPagerInsideFooter()
+        await expect(controls()[0]!.textContent).toBe('50 rader')
+        await expect(controls()[1]!.textContent).toContain('Side 1 av 2')
     })
 
     it('wraps the pager below a wide custom footer node at 375px', async () => {
@@ -127,11 +127,11 @@ describe('table pager at phone width (ASMA-9455)', () => {
         const customFooter = document.querySelector<HTMLElement>('[data-test="custom-footer"]')!
         const footerBox = footer().getBoundingClientRect()
         const customBox = customFooter.getBoundingClientRect()
-        expect(customBox.left).toBeGreaterThanOrEqual(footerBox.left)
-        expect(customBox.right).toBeLessThanOrEqual(footerBox.right)
-        expect(customBox.left).toBeGreaterThanOrEqual(0)
-        expect(customBox.right).toBeLessThanOrEqual(window.innerWidth)
-        expectPagerInsideFooter()
+        await expect(customBox.left).toBeGreaterThanOrEqual(footerBox.left)
+        await expect(customBox.right).toBeLessThanOrEqual(footerBox.right)
+        await expect(customBox.left).toBeGreaterThanOrEqual(0)
+        await expect(customBox.right).toBeLessThanOrEqual(window.innerWidth)
+        await expectPagerInsideFooter()
     })
 
     it('wraps the pager below a wide custom footer node in a sticky footer at a narrow desktop width', async () => {
@@ -149,13 +149,13 @@ describe('table pager at phone width (ASMA-9455)', () => {
         )
         await waitForPager()
 
-        expect(footer().className).toContain('table-footer--sticky')
+        await expect(footer().className).toContain('table-footer--sticky')
         const customFooter = document.querySelector<HTMLElement>('[data-test="custom-footer"]')!
         const footerBox = footer().getBoundingClientRect()
         const customBox = customFooter.getBoundingClientRect()
-        expect(customBox.left).toBeGreaterThanOrEqual(footerBox.left)
-        expect(customBox.right).toBeLessThanOrEqual(footerBox.right)
-        expectPagerInsideFooter()
+        await expect(customBox.left).toBeGreaterThanOrEqual(footerBox.left)
+        await expect(customBox.right).toBeLessThanOrEqual(footerBox.right)
+        await expectPagerInsideFooter()
     })
 
     it('keeps the desktop pager on one right-aligned row', async () => {
@@ -168,12 +168,12 @@ describe('table pager at phone width (ASMA-9455)', () => {
         const buttons = controls()
         const firstTop = buttons[0]!.getBoundingClientRect().top
 
-        expect(pagerBox.width).toBeLessThan(footerBox.width)
-        expect(Math.abs(pagerBox.right - footerBox.right)).toBeLessThanOrEqual(0.5)
-        expect(pagerBox.height).toBeLessThanOrEqual(42)
+        await expect(pagerBox.width).toBeLessThan(footerBox.width)
+        await expect(Math.abs(pagerBox.right - footerBox.right)).toBeLessThanOrEqual(0.5)
+        await expect(pagerBox.height).toBeLessThanOrEqual(42)
         for (const button of buttons) {
-            expect(Math.abs(button.getBoundingClientRect().top - firstTop)).toBeLessThanOrEqual(0.5)
+            await expect(Math.abs(button.getBoundingClientRect().top - firstTop)).toBeLessThanOrEqual(0.5)
         }
-        expectPagerInsideFooter()
+        await expectPagerInsideFooter()
     })
 })
