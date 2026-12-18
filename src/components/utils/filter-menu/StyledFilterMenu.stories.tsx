@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { StyledCheckbox } from '../../inputs/checkbox'
 import { StyledFormControlLabel } from '../../miscellaneous/StyledFormControlLabel'
 import { StyledFilterButton } from './StyledFilterButton'
+import { StyledFilterTitle } from './StyledFilterTitle'
 import { StyledBadge } from '../../data-display/badge'
 import { StyledDialog } from '../../feedback/dialog'
 
@@ -203,5 +204,18 @@ export const DialogTitleBadge: Story = {
         >
             <div className='ui:p-4 ui:text-sm ui:text-delta-700'>Filterinnstillinger</div>
         </StyledDialog>
+    ),
+}
+
+/** `StyledFilterTitle`: the filter surface title with the trigger's count badge (none at 0, 99+ cap). */
+export const FilterTitle: Story = {
+    parameters: { layout: 'padded' },
+    render: () => (
+        <div className='ui:flex ui:flex-col ui:gap-4 ui:text-lg ui:font-semibold ui:text-delta-800'>
+            <StyledFilterTitle dataTest='title-zero' label='Filter' count={0} />
+            <StyledFilterTitle dataTest='title-one' label='Filter' count={1} />
+            <StyledFilterTitle dataTest='title-eighty-eight' label='Filtrer' count={88} />
+            <StyledFilterTitle dataTest='title-capped' label='Filter' count={120} />
+        </div>
     ),
 }

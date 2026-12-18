@@ -240,6 +240,7 @@ exports[`asma-ui-core public API surface > keeps every runtime export of the pac
   "StyledFieldPair",
   "StyledFilterButton",
   "StyledFilterMenu",
+  "StyledFilterTitle",
   "StyledFilteredEmptyState",
   "StyledFormColumn",
   "StyledFormControl",
