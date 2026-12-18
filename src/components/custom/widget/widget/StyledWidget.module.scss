@@ -35,6 +35,12 @@
     }
 
     .widget-content {
+        // Room for the filter badge's 4px overhang; the negative margins keep the visible box in place.
+        box-sizing: content-box;
+        margin-top: -4px;
+        padding-top: 4px;
+        margin-right: -4px;
+        padding-right: 4px;
         height: 100%;
         width: 100%;
         min-height: 50px;
