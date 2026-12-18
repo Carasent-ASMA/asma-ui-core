@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { useReportDialogBusy } from 'src/components/feedback/dialog/DialogBusyContext'
 import { StyledButton } from 'src/components/inputs/button'
 import { DotsVerticalIcon } from 'src/components/icons'
@@ -63,6 +63,8 @@ export function ToolbarActionButton({
             loadingAnnouncement={inProgressLabel}
             startIcon={action.icon}
             onClick={action.disabled ? undefined : action.onClick}
+            aria-haspopup={action.expanded !== undefined ? 'dialog' : undefined}
+            aria-expanded={action.expanded}
             /* An explicit ariaLabel always wins (e.g. a badge count appended to the name);
              * otherwise the visible label is the accessible name and needs no duplication. */
             aria-label={showLabel && action.ariaLabel == null ? undefined : accessibleLabel}
@@ -75,9 +77,13 @@ export function ToolbarActionButton({
 export function MoreTriggerButton({
     overflowMenuLabel,
     onOpen,
+    expanded = false,
+    controls,
 }: {
     overflowMenuLabel: string
     onOpen?: (anchor: HTMLElement) => void
+    expanded?: boolean
+    controls?: string
 }): JSX.Element {
     return (
         <StyledButton
@@ -90,6 +96,8 @@ export function MoreTriggerButton({
             onClick={(event) => onOpen?.(event.currentTarget)}
             aria-label={overflowMenuLabel}
             aria-haspopup='menu'
+            aria-expanded={expanded}
+            aria-controls={expanded ? controls : undefined}
         >
             {overflowMenuLabel}
         </StyledButton>
@@ -119,6 +127,8 @@ export function ToolbarActionGroup({
     registerActionWidth?: (actionId: string, showLabel: boolean) => (element: HTMLElement | null) => void
 }): JSX.Element | null {
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
+    const menuId = useId()
+    const menuOpen = anchorEl != null
     const { inlineActions, overflowActions, showMoreMenu } = plan
     /* A menu item is not a StyledButton, so a running action in the More menu reports itself here. */
     useReportDialogBusy(
@@ -164,12 +174,15 @@ export function ToolbarActionGroup({
                         reaches this button with the anchor still set — dismissal is ours to do. */}
                     <MoreTriggerButton
                         overflowMenuLabel={overflowMenuLabel}
+                        expanded={menuOpen}
+                        controls={menuId}
                         onOpen={(anchor) => setAnchorEl((current) => (current ? null : anchor))}
                     />
 
                     <StyledMenu
+                        id={menuId}
                         anchorEl={anchorEl}
-                        open={Boolean(anchorEl)}
+                        open={menuOpen}
                         onClose={() => setAnchorEl(null)}
                         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
                         transformOrigin={{ vertical: 'top', horizontal: 'right' }}

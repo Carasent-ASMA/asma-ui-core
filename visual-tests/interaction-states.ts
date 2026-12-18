@@ -404,6 +404,17 @@ export const INTERACTION_CAPTURES: InteractionCapture[] = [
             await page.mouse.move(1, 1)
         },
     },
+    // ASMA-9455: the table pager at phone width (375px), where the footer is 311px wide and the
+    // controls previously overflowed 51.6px off the left edge ("50 rader" clipped to "ader").
+    {
+        storyId: 'data-display-styledtable--pager-at-phone-width',
+        screenshot: 'data-display-styledtable--pager-at-phone-width--phone--open.png',
+        act: async (page) => {
+            await page.setViewportSize({ width: 375, height: 812 })
+            await page.mouse.move(1, 1)
+            await page.getByTestId('table-rows-count-button').waitFor({ state: 'visible' })
+        },
+    },
     ...CARD_CAPTURES,
     ...UNSAVED_CHANGES_PHONE_CAPTURES,
 ]

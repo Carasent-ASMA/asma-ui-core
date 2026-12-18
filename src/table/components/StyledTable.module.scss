@@ -785,6 +785,7 @@ $focus-right: inset -3px 0 0 0 $focus-ring;
 
     .table-footer--sticky {
         display: flex;
+        flex-wrap: wrap;
         width: 100%;
         gap: 8px;
         background-color: transparent;
@@ -799,6 +800,7 @@ $focus-right: inset -3px 0 0 0 $focus-ring;
         left: 0;
         width: 100%;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: flex-end;
         gap: 8px;

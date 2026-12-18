@@ -275,6 +275,54 @@ describe('MinimizableDialogV2 keyboard contract', () => {
     })
 })
 
+describe('MinimizableDialogV2 minimized state for its opener (ASMA-9294 U6)', () => {
+    afterEach(cleanup)
+
+    it('lets the opener bind aria-expanded to open && !minimized with the controlled state', async () => {
+        const Fixture = (): JSX.Element => {
+            const [open, setOpen] = useState(false)
+            const [minimized, setMinimized] = useState(false)
+            return (
+                <>
+                    <button
+                        type='button'
+                        data-testid='opener'
+                        aria-haspopup='dialog'
+                        aria-expanded={open && !minimized}
+                        onClick={() => setOpen(true)}
+                    >
+                        Open
+                    </button>
+                    <MinimizableDialogV2
+                        dataTest='dialog-v2'
+                        open={open}
+                        minimizedState={minimized}
+                        handleMinimizedState={setMinimized}
+                        title='Editor'
+                        onClose={() => setOpen(false)}
+                    >
+                        <p>Content</p>
+                    </MinimizableDialogV2>
+                </>
+            )
+        }
+        const { container } = mount(<Fixture />)
+        const opener = container.querySelector<HTMLButtonElement>('[data-testid="opener"]')!
+        const minimizeButtons = (): HTMLButtonElement[] =>
+            Array.from(container.querySelectorAll<HTMLButtonElement>('[data-testid="toggle-minimize-btn"]'))
+
+        await expect(opener).toHaveAttribute('aria-expanded', 'false')
+        await userEvent.click(opener)
+        await waitFor(() => expect(opener).toHaveAttribute('aria-expanded', 'true'))
+
+        await userEvent.click(minimizeButtons()[1]!)
+        await waitFor(() => expect(opener).toHaveAttribute('aria-expanded', 'false'))
+
+        await userEvent.click(minimizeButtons()[0]!)
+        await waitFor(() => expect(opener).toHaveAttribute('aria-expanded', 'true'))
+    })
+})
+
 describe('MinimizableDialogV2 native Back (ASMA-8471)', () => {
     afterEach(cleanup)
     afterEach(() => {

@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { afterEach, describe, it } from 'vitest'
+import { afterEach, describe, it, vi } from 'vitest'
 import { expect, fn, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { requestCloseTopOverlayBack } from 'src/hooks/useBackCloses.hook'
 import { StyledPopover } from './StyledPopover'
+import { StyledMenu } from 'src/components/navigation/menu/StyledMenu'
+import { StyledMenuItem } from 'src/components/navigation/menu/StyledMenuItem'
 
 const PopoverFixture = (): JSX.Element => {
     const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null)
@@ -421,5 +423,127 @@ describe('StyledPopover height', () => {
         const paper = await openTallPopover(3)
 
         await expect(paper.scrollHeight).toBe(paper.clientHeight)
+    })
+})
+
+describe('missing aria-expanded trigger warning (ASMA-9294 U8)', () => {
+    afterEach(() => {
+        cleanup()
+        vi.restoreAllMocks()
+    })
+
+    const missingWarnings = (spy: { mock: { calls: unknown[][] } }): unknown[][] =>
+        spy.mock.calls.filter((call) => typeof call[0] === 'string' && call[0].includes('aria-expanded'))
+
+    it('warns once per button anchor without aria-expanded, across close and reopen', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const { container } = mount(<PopoverFixture />)
+        const trigger = container.querySelector<HTMLButtonElement>('[data-testid="trigger"]')!
+
+        await userEvent.click(trigger)
+        await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).not.toBeNull())
+        await expect(missingWarnings(warn)).toHaveLength(1)
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).toBeNull())
+        await userEvent.click(trigger)
+        await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).not.toBeNull())
+        await expect(missingWarnings(warn)).toHaveLength(1)
+        await expect(String(missingWarnings(warn)[0]?.[0])).toContain('pattern-open-state.md')
+    })
+
+    const mountOn = (anchor: HTMLElement): ReturnType<typeof mount> =>
+        mount(
+            <StyledPopover open anchorEl={anchor} onClose={() => undefined}>
+                <span data-testid='guard-body'>Body</span>
+            </StyledPopover>,
+        )
+
+    const buttonAnchor = (attrs: Record<string, string> = {}): HTMLButtonElement => {
+        const anchor = document.createElement('button')
+        anchor.type = 'button'
+        for (const [name, value] of Object.entries(attrs)) anchor.setAttribute(name, value)
+        document.body.append(anchor)
+        return anchor
+    }
+
+    it.each([
+        ['aria-haspopup', { 'aria-haspopup': 'menu' }],
+        ['data-popover-trigger', { 'data-popover-trigger': 'true' }],
+    ] as const)('does not warn when the button carries aria-expanded and %s', async (_name, attrs) => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const anchor = buttonAnchor({ 'aria-expanded': 'true', ...attrs })
+        try {
+            mountOn(anchor)
+            await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
+            await expect(missingWarnings(warn)).toHaveLength(0)
+        } finally {
+            anchor.remove()
+        }
+    })
+
+    it('warns once when aria-expanded has no popup attribute, so the open look silently fails', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const anchor = buttonAnchor({ 'aria-expanded': 'true' })
+        try {
+            const first = mountOn(anchor)
+            await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
+            await expect(missingWarnings(warn)).toHaveLength(1)
+            await expect(String(missingWarnings(warn)[0]?.[0])).toContain('open look')
+            await expect(String(missingWarnings(warn)[0]?.[0])).toContain('pattern-open-state.md')
+
+            first.unmount()
+            mountOn(anchor)
+            await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
+            await expect(missingWarnings(warn)).toHaveLength(1)
+        } finally {
+            anchor.remove()
+        }
+    })
+
+    it('treats aria-haspopup=false as no popup attribute', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const anchor = buttonAnchor({ 'aria-expanded': 'true', 'aria-haspopup': 'false' })
+        try {
+            mountOn(anchor)
+            await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
+            await expect(missingWarnings(warn)).toHaveLength(1)
+        } finally {
+            anchor.remove()
+        }
+    })
+
+    it.each([
+        ['role=combobox', { role: 'combobox' }],
+        ['aria-haspopup=listbox', { 'aria-haspopup': 'listbox' }],
+    ] as const)('skips select anchors (%s)', async (_name, attrs) => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const anchor = buttonAnchor({ 'aria-expanded': 'true', ...attrs })
+        try {
+            mountOn(anchor)
+            await waitFor(() => expect(document.querySelector('[data-testid="guard-body"]')).not.toBeNull())
+            await expect(missingWarnings(warn)).toHaveLength(0)
+        } finally {
+            anchor.remove()
+        }
+    })
+
+    it('covers StyledMenu and role=button anchors too', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        const anchor = document.createElement('div')
+        anchor.setAttribute('role', 'button')
+        anchor.tabIndex = 0
+        document.body.append(anchor)
+        try {
+            mount(
+                <StyledMenu open anchorEl={anchor} onClose={() => undefined}>
+                    <StyledMenuItem>Action</StyledMenuItem>
+                </StyledMenu>,
+            )
+            await waitFor(() => expect(document.querySelector('[role="menu"]')).not.toBeNull())
+            await expect(missingWarnings(warn)).toHaveLength(1)
+        } finally {
+            anchor.remove()
+        }
     })
 })

@@ -182,3 +182,40 @@ describe('StyledFilterMenu keyboard contract', () => {
         await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     })
 })
+
+describe('StyledFilterMenu custom anchor (ASMA-9294 U4)', () => {
+    afterEach(cleanup)
+
+    const CustomAnchorFixture = (): JSX.Element => (
+        <StyledFilterMenu
+            dataTest='custom-filter'
+            filterIsActive={false}
+            anchorNode={() => (
+                <button type='button' data-testid='custom-anchor'>
+                    Filter
+                </button>
+            )}
+            popoverContent={<p>Body</p>}
+        />
+    )
+
+    it('injects aria-haspopup, aria-expanded and aria-controls into the anchor it clones', async () => {
+        const { container } = mount(<CustomAnchorFixture />)
+        const anchor = container.querySelector<HTMLButtonElement>('[data-testid="custom-anchor"]')!
+
+        await expect(anchor).toHaveAttribute('aria-haspopup', 'true')
+        await expect(anchor).toHaveAttribute('aria-expanded', 'false')
+        await expect(anchor).not.toHaveAttribute('aria-controls')
+
+        await userEvent.click(anchor)
+        await waitFor(() => expect(anchor).toHaveAttribute('aria-expanded', 'true'))
+
+        const controls = anchor.getAttribute('aria-controls')
+        await expect(controls).toBeTruthy()
+        await expect(document.getElementById(controls!)).not.toBeNull()
+
+        await userEvent.click(anchor)
+        await waitFor(() => expect(anchor).toHaveAttribute('aria-expanded', 'false'))
+        await expect(anchor).not.toHaveAttribute('aria-controls')
+    })
+})

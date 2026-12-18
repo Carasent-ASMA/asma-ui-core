@@ -1,5 +1,6 @@
 .table-pagination {
     display: flex;
+    flex-wrap: wrap;
     width: fit-content;
     gap: 8px;
     background-color: transparent;

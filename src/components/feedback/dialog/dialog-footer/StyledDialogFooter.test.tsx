@@ -85,6 +85,26 @@ describe('StyledDialogFooter (ASMA-7099)', () => {
         expect(html).not.toContain('type="submit"')
     })
 
+    it('marks a lone inline left action with expanded as a dialog trigger', () => {
+        const html = renderToStaticMarkup(
+            <StyledDialogFooter
+                leftActions={[
+                    {
+                        id: 'panel',
+                        label: 'Open panel',
+                        onClick: noop,
+                        keepVisible: true,
+                        canOverflow: false,
+                        expanded: true,
+                    },
+                ]}
+            />,
+        )
+
+        expect(html).toContain('aria-haspopup="dialog"')
+        expect(html).toContain('aria-expanded="true"')
+    })
+
     it('never collapses an icon-less action into a blank button', () => {
         /* Collapsing the label of an action with no icon leaves an empty box on screen, so such
          * an action must keep its label (and overflow instead) rather than render as nothing. */

@@ -6,9 +6,10 @@ interface ToggleMenuVisibility {
     anchorEl: HTMLElement | SVGSVGElement | null
     handleOpen: (event: MouseEvent<HTMLElement | SVGSVGElement> | KeyboardEvent<HTMLElement>) => void
     handleClose: () => void
+    triggerProps: { 'aria-haspopup': 'menu'; 'aria-expanded': boolean }
 }
 
-interface KeyboardSelectMenu extends ToggleMenuVisibility {
+interface KeyboardSelectMenu extends Omit<ToggleMenuVisibility, 'triggerProps'> {
     triggerRef: RefObject<HTMLButtonElement>
     activeIndex: number | null
     handleKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void
@@ -52,7 +53,13 @@ export const useToggleMenuVisibility = (): ToggleMenuVisibility => {
     )
     const handleClose = useCallback(() => setOpen(false), [])
 
-    return { open, handleClose, handleOpen, anchorEl }
+    return {
+        open,
+        handleClose,
+        handleOpen,
+        anchorEl,
+        triggerProps: { 'aria-haspopup': 'menu', 'aria-expanded': open },
+    }
 }
 
 export const useKeyboardSelectMenu = ({

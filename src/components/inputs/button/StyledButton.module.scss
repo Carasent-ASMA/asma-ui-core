@@ -42,9 +42,20 @@
 
         // An expanded disclosure (an inline list it shows, no popup) keeps its expanded fill. A trigger whose menu or
         // popover is open takes the open look instead (`_pressed.scss`, ASMA-9294).
-        &[aria-expanded='true'] {
+        &[aria-expanded='true']:not([role='combobox']):not([aria-haspopup='listbox']) {
             color: var(--colors-button-#{$type}-#{$color}-focused-text-color) #{!important};
             background-color: var(--colors-button-#{$type}-#{$color}-focused-bg-color) #{!important};
+        }
+
+        // A select trigger (combobox/listbox) never takes the open look: while open it keeps the field focus border and no fill.
+        &[aria-expanded='true']:is([role='combobox'], [aria-haspopup='listbox']) {
+            color: var(--colors-button-#{$type}-#{$color}-text-color) #{!important};
+            background-color: var(--colors-button-#{$type}-#{$color}-bg-color) #{!important};
+            @if $type == 'contained' {
+                @include focus.focus-ring('filled');
+            } @else {
+                @include focus.focus-ring('inset');
+            }
         }
 
         // textWhite (dark surfaces) has no pressed look yet.

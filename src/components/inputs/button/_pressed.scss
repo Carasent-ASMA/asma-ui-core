@@ -4,7 +4,7 @@ $pressed: '[data-pressed]:not(:disabled):not([aria-disabled="true"]):not([aria-b
 // Open state (ASMA-9294): a trigger whose menu or popover is open, from `aria-expanded` alone. Figma "Open state"
 // 48656:231495. Inline disclosures (no popup) are not triggers and keep their expanded fill.
 // @see asma-modules/_docs/ux/patterns/pattern-open-state.md
-$open: '[aria-expanded="true"]:is([aria-haspopup]:not([aria-haspopup="false"]), [data-popover-trigger]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])';
+$open: '[aria-expanded="true"]:is([aria-haspopup]:not([aria-haspopup="false"]), [data-popover-trigger]):not([role="combobox"]):not([aria-haspopup="listbox"]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])';
 
 @mixin pressed($type, $color) {
     // Released: the pressed colours ease back over 150 ms, to rest or into the open look (beats `:focus-visible`'s

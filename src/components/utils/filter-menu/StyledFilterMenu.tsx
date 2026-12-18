@@ -96,15 +96,26 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
         hideLabel: isLabelHidden,
         locale: locale ?? contextLocale ?? 'en',
     })
-    const customAnchor = anchorNode?.({ isOpen: !!anchorEl, onClose })
     const popoverId = React.useId()
+    const isOpen = !!anchorEl
+    const customAnchor = anchorNode?.({ isOpen, onClose })
 
     return (
         <>
             <div className='ui:relative ui:size-fit'>
                 {anchorNode &&
-                React.isValidElement<{ onClick?: (e: React.MouseEvent<HTMLElement>) => void }>(customAnchor) ? (
-                    React.cloneElement(customAnchor, { onClick: onAnchorClick })
+                React.isValidElement<{
+                    onClick?: (e: React.MouseEvent<HTMLElement>) => void
+                    'aria-haspopup'?: 'true'
+                    'aria-expanded'?: boolean
+                    'aria-controls'?: string
+                }>(customAnchor) ? (
+                    React.cloneElement(customAnchor, {
+                        onClick: onAnchorClick,
+                        'aria-haspopup': 'true',
+                        'aria-expanded': isOpen,
+                        'aria-controls': isOpen ? popoverId : undefined,
+                    })
                 ) : (
                     <StyledButton
                         type='button'
@@ -118,8 +129,8 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
                         dataTest={dataTest}
                         {...(state.ariaLabel === undefined ? {} : { 'aria-label': state.ariaLabel })}
                         aria-haspopup='true'
-                        aria-expanded={!!anchorEl}
-                        aria-controls={anchorEl ? popoverId : undefined}
+                        aria-expanded={isOpen}
+                        aria-controls={isOpen ? popoverId : undefined}
                     >
                         {!isLabelHidden && state.label}
                     </StyledButton>
