@@ -56,7 +56,7 @@ export const StyledFilterButton: React.FC<StyledFilterButtonProps> = ({
         <div className='ui:relative ui:size-fit'>
             <StyledButton
                 {...props}
-                className={clsx(filterTriggerPaddingClass(size), className)}
+                className={clsx(filterTriggerPaddingClass(size, !isLabelHidden), className)}
                 dataTest={resolvedDataTest}
                 type='button'
                 {...(state.ariaLabel === undefined ? {} : { 'aria-label': state.ariaLabel })}

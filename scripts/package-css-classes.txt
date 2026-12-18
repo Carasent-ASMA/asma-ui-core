@@ -518,6 +518,7 @@ ui:pl-2
 ui:pl-3
 ui:pl-4
 ui:pl-6
+ui:pl-[5px]
 ui:place-items-center
 ui:placeholder:text-delta-500
 ui:pointer-events-none
@@ -526,6 +527,7 @@ ui:pr-1
 ui:pr-2
 ui:pr-4
 ui:pr-6
+ui:pr-[11px]
 ui:pr-[44px]
 ui:pr-[52px]
 ui:pt-1

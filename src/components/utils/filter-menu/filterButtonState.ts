@@ -18,11 +18,18 @@ export interface FilterButtonState {
  *
  * Figma strokes the 1px border inside the 40×40 / 93×40 box ("Filter button" examples, node 48927:228368),
  * while StyledButton draws it outside its padding, which makes our trigger 2px wider (42 / 95). Only the
- * Filter trigger is corrected, so the count badge sits where Figma puts it. The utility is `!important`
- * and so beats the button's module padding.
+ * Filter trigger is corrected, so the count badge sits where Figma puts it. The utilities are `!important`
+ * and so beat the button's module padding.
+ *
+ * A small labelled trigger takes 11px on the right, so its right edge is 16px after the label text, as on
+ * Figma's Medium trigger: a one-digit badge then starts where the word ends (operator decision 2026-12-18;
+ * Figma has no small filter example). It depends on the label, never on the badge, so the width does not
+ * jump when a count appears.
  */
-export const filterTriggerPaddingClass = (size: 'small' | 'medium' | 'large'): string =>
-    size === 'small' ? 'ui:px-[5px]' : 'ui:px-[7px]'
+export const filterTriggerPaddingClass = (size: 'small' | 'medium' | 'large', labelled: boolean): string => {
+    if (size !== 'small') return 'ui:px-[7px]'
+    return labelled ? 'ui:pl-[5px] ui:pr-[11px]' : 'ui:px-[5px]'
+}
 
 const CHANGED_WORDS: Record<UiCoreLocale, { one: string; other: string }> = {
     en: { one: 'filter changed', other: 'filters changed' },

@@ -98,7 +98,7 @@ describe('filter trigger matches the Figma inside-stroke box (ASMA-9447)', () =>
         }
     })
 
-    it('takes 5px horizontal padding at the small size', async () => {
+    it('keeps the small icon-only trigger 32×32 with 5px horizontal padding', async () => {
         mount(
             <div style={{ display: 'flex', gap: 24, padding: 24 }}>
                 <StyledFilterButton dataTest='small-button' size='small' hideLabel activeCount={8} />
@@ -106,8 +106,69 @@ describe('filter trigger matches the Figma inside-stroke box (ASMA-9447)', () =>
             </div>,
         )
 
-        await expectPaddingX('small-button', '5px')
-        await expectPaddingX('small-menu', '5px')
+        for (const dataTest of ['small-button', 'small-menu']) {
+            await expectPaddingX(dataTest, '5px')
+            await expectSize(byTestId(dataTest), 32, 32)
+            await expectBadgeAtCorner(dataTest)
+        }
+    })
+
+    it('starts a one-digit badge where the small label ends, in both variants', async () => {
+        mount(
+            <div style={{ display: 'flex', gap: 24, padding: 24 }}>
+                {(['outlined', 'text'] as const).flatMap((variant) => [
+                    <StyledFilterButton
+                        key={`button-${variant}`}
+                        dataTest={`small-label-button-${variant}`}
+                        size='small'
+                        variant={variant}
+                        label='Filter'
+                        hideLabel={false}
+                        activeCount={8}
+                    />,
+                    <StyledFilterMenu
+                        key={`menu-${variant}`}
+                        dataTest={`small-label-menu-${variant}`}
+                        size='small'
+                        variant={variant}
+                        label='Filter'
+                        hideLabel={false}
+                        activeCount={8}
+                        popoverContent='Body'
+                    />,
+                ])}
+                <StyledFilterButton dataTest='small-label-no-count' size='small' label='Filter' hideLabel={false} />
+            </div>,
+        )
+
+        for (const kind of ['button', 'menu']) {
+            for (const variant of ['outlined', 'text']) {
+                const dataTest = `small-label-${kind}-${variant}`
+                const button = byTestId(dataTest)
+                const style = getComputedStyle(button)
+                await expect(style.paddingLeft).toBe('5px')
+                await expect(style.paddingRight).toBe('11px')
+                await expect(Math.abs(button.getBoundingClientRect().height - 32)).toBeLessThanOrEqual(PX_TOLERANCE)
+
+                const range = document.createRange()
+                range.selectNodeContents(button.querySelector('div')!)
+                const textEnd = range.getBoundingClientRect().right
+                const badge = byTestId(`${dataTest}-count`).getBoundingClientRect()
+                await expect(Math.abs(badge.left - textEnd)).toBeLessThanOrEqual(PX_TOLERANCE)
+                await expect(Math.abs(button.getBoundingClientRect().right - (textEnd + 16))).toBeLessThanOrEqual(
+                    PX_TOLERANCE,
+                )
+                await expectBadgeAtCorner(dataTest)
+            }
+        }
+
+        // The padding follows the label, not the badge: no width jump when a count appears.
+        await expect(
+            Math.abs(
+                byTestId('small-label-no-count').getBoundingClientRect().width -
+                    byTestId('small-label-button-outlined').getBoundingClientRect().width,
+            ),
+        ).toBeLessThanOrEqual(PX_TOLERANCE)
     })
 
     it('keeps a caller className on StyledFilterButton next to the padding correction', async () => {

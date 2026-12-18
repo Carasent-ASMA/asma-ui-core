@@ -119,7 +119,7 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
                 ) : (
                     <StyledButton
                         type='button'
-                        className={filterTriggerPaddingClass(size)}
+                        className={filterTriggerPaddingClass(size, !isLabelHidden)}
                         disabled={disabled}
                         variant={variant}
                         startIcon={
