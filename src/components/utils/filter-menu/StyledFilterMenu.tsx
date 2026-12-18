@@ -5,7 +5,7 @@ import { FilterIcon } from '../../icons'
 import { StyledPopover, type StyledPopoverProps } from '../popover'
 import { useDynamicToolbarLayout } from '../../custom/module/header-layout/DynamicToolbarLayoutContext'
 import type { UiCoreLocale } from 'src/helpers/uiCoreLocale'
-import { resolveFilterButtonState } from './filterButtonState'
+import { filterTriggerPaddingClass, resolveFilterButtonState } from './filterButtonState'
 
 /**
  * @figmaNode wXrXt5uKNNzV2DnQCgyYZH#16741-35884 (Design-System · "Filter button")
@@ -119,6 +119,7 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
                 ) : (
                     <StyledButton
                         type='button'
+                        className={filterTriggerPaddingClass(size)}
                         disabled={disabled}
                         variant={variant}
                         startIcon={

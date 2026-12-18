@@ -13,6 +13,17 @@ export interface FilterButtonState {
     ariaLabel?: string
 }
 
+/**
+ * Horizontal padding for the Filter trigger: 1px less than StyledButton's (8px, small 6px).
+ *
+ * Figma strokes the 1px border inside the 40×40 / 93×40 box ("Filter button" examples, node 48927:228368),
+ * while StyledButton draws it outside its padding, which makes our trigger 2px wider (42 / 95). Only the
+ * Filter trigger is corrected, so the count badge sits where Figma puts it. The utility is `!important`
+ * and so beats the button's module padding.
+ */
+export const filterTriggerPaddingClass = (size: 'small' | 'medium' | 'large'): string =>
+    size === 'small' ? 'ui:px-[5px]' : 'ui:px-[7px]'
+
 const CHANGED_WORDS: Record<UiCoreLocale, { one: string; other: string }> = {
     en: { one: 'filter changed', other: 'filters changed' },
     no: { one: 'filter er endret', other: 'filtre er endret' },

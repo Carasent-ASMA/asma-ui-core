@@ -3,7 +3,8 @@ import { StyledBadge } from '../../data-display/badge'
 import { FilterIcon } from '../../icons'
 import { useDynamicToolbarLayout } from '../../custom/module/header-layout/DynamicToolbarLayoutContext'
 import type { UiCoreLocale } from 'src/helpers/uiCoreLocale'
-import { resolveFilterButtonState } from './filterButtonState'
+import clsx from 'clsx'
+import { filterTriggerPaddingClass, resolveFilterButtonState } from './filterButtonState'
 
 /**
  * @figmaNode wXrXt5uKNNzV2DnQCgyYZH#16741-35884 (Design-System · "Filter button") — button-only variant
@@ -38,6 +39,7 @@ export const StyledFilterButton: React.FC<StyledFilterButtonProps> = ({
     dataTest,
     size = 'large',
     variant = 'outlined',
+    className,
     ...props
 }) => {
     const { filterIconOnly, locale: contextLocale } = useDynamicToolbarLayout()
@@ -54,6 +56,7 @@ export const StyledFilterButton: React.FC<StyledFilterButtonProps> = ({
         <div className='ui:relative ui:size-fit'>
             <StyledButton
                 {...props}
+                className={clsx(filterTriggerPaddingClass(size), className)}
                 dataTest={resolvedDataTest}
                 type='button'
                 {...(state.ariaLabel === undefined ? {} : { 'aria-label': state.ariaLabel })}
