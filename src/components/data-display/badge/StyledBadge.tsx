@@ -20,8 +20,9 @@ type StyledBadgePurpose = 'notification' | 'unread' | 'filter'
  * table cell or a marker in a row, and `className` then applies to the badge's own root so the
  * caller can place it.
  *
- * `purpose` selects Figma's `Parent`: the default notification dot, or the 8px solid primary dot
- * that marks something unread or a filter as active.
+ * `purpose` selects Figma's `Parent`: the default notification dot, the 8px solid primary dot
+ * that marks something unread, or the filter count pill (gama-500 fill, white 14/20 semibold
+ * number, no ring).
  */
 interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color'> {
     /** @figmaProp Badge content (the number/label) */
@@ -38,9 +39,9 @@ interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color'> {
      */
     variant?: 'standard' | 'dot'
     /**
-     * @figmaProp Parent = notification→the lime ringed dot | unread/filter→an 8px solid primary dot
-     * `unread` and `filter` are the same mark in Figma and differ only in meaning. Dots only: a
-     * count badge is always the notification pill.
+     * @figmaProp Parent = notification→the lime ringed dot | unread→8px solid primary dot | filter→
+     * the gama-500 count pill (or 8px dot when `variant='dot'`). `unread` and `filter` dots are the
+     * same mark in Figma and differ only in meaning.
      */
     purpose?: StyledBadgePurpose
     /** Polite live-update text. Keep this contextual and include the real, uncapped count. */
@@ -137,6 +138,7 @@ export const StyledBadge = ({
      * where the lime fill needs the contrast to survive sitting over a busy icon.
      */
     const isAccentDot = isDot && purpose !== 'notification'
+    const isFilterCount = !isDot && purpose === 'filter'
     /**
      * A badge with no host to decorate is a legitimate use, not a mistake: Figma's "Size=Dot" is a
      * 12px circle in its own right, and a count pill is just as often anchored to a container the
@@ -154,6 +156,15 @@ export const StyledBadge = ({
           ? '99+'
           : badgeContent
     const isSingleDigitCount = typeof badgeContent === 'number' && badgeContent > 0 && badgeContent < 10
+    const filterCountWidth = isFilterCount
+        ? typeof badgeContent === 'number'
+            ? badgeContent > 99
+                ? '36px'
+                : badgeContent >= 10
+                  ? '28px'
+                  : '20px'
+            : undefined
+        : undefined
 
     const vertical = anchorOrigin?.vertical ?? 'top'
     const horizontal = anchorOrigin?.horizontal ?? 'right'
@@ -163,13 +174,16 @@ export const StyledBadge = ({
      * 6px of content box for an 8px digit. An inset shadow paints the same ring for free.
      */
     const primaryRingStyle: CSSProperties =
-        color === 'primary' && !isAccentDot
+        color === 'primary' && !isAccentDot && !isFilterCount
             ? {
                   boxShadow: isDot
                       ? 'inset 0 0 0 var(--border-badge-dot) var(--colors-badge-border-dot)'
                       : 'inset 0 0 0 var(--border-badge-count) var(--colors-badge-border-count)',
               }
             : {}
+    const badgeColorStyle: CSSProperties = isFilterCount
+        ? { backgroundColor: 'var(--colors-gama-500)', color: '#ffffff' }
+        : (COLOR_STYLE[color] ?? COLOR_STYLE['default'] ?? {})
 
     /**
      * An anchored badge is decoration: the host it wraps already announces the state. A hostless
@@ -189,8 +203,8 @@ export const StyledBadge = ({
      * an unpredictable win on stylesheet order.
      */
     const rootClassName = isStandalone
-        ? clsx('ui:inline-flex ui:shrink-0 ui:align-middle', className)
-        : 'ui:relative ui:inline-flex ui:shrink-0 ui:align-middle'
+        ? clsx('ui:inline-flex ui:shrink-0 ui:align-middle', isFilterCount && 'ui:pointer-events-none', className)
+        : clsx('ui:relative ui:inline-flex ui:shrink-0 ui:align-middle', isFilterCount && 'ui:pointer-events-none')
 
     return (
         <span
@@ -213,7 +227,7 @@ export const StyledBadge = ({
                             ? 'ui:size-[8px] ui:min-w-[8px] ui:rounded-full ui:p-0'
                             : isDot
                               ? 'ui:size-[12px] ui:min-w-[12px] ui:rounded-full ui:p-0'
-                              : size === 'small'
+                              : size === 'small' && !isFilterCount
                                 ? 'ui:h-[16px] ui:w-max ui:min-w-[16px] ui:rounded-[20px] ui:px-[4px] ui:text-[0.75rem]'
                                 : 'ui:h-[20px] ui:min-w-[20px] ui:rounded-[20px] ui:px-[6px] ui:text-sm ui:leading-5',
                         // One digit measures 8.05px, so padding alone leaves the pill 20.05px wide.
@@ -223,9 +237,10 @@ export const StyledBadge = ({
                         slotProps?.badge?.className,
                     )}
                     style={{
-                        ...(COLOR_STYLE[color] ?? COLOR_STYLE['default']),
+                        ...badgeColorStyle,
                         ...(isAccentDot ? { backgroundColor: 'var(--colors-gama-500)' } : {}),
                         ...primaryRingStyle,
+                        ...(filterCountWidth === undefined ? {} : { width: filterCountWidth }),
                         ...badgeSlotStyle,
                         ...slotProps?.badge?.style,
                     }}
@@ -234,10 +249,13 @@ export const StyledBadge = ({
                 </span>
             )}
             {/* Keep contextual status text in the accessibility tree from first render; subsequent
-                changes are announced politely. A hidden badge must not contribute stale status. */}
-            <span aria-atomic='true' aria-live='polite' className='ui:sr-only' role='status'>
-                {hidden || count === undefined ? '' : (statusMessage ?? '')}
-            </span>
+                changes are announced politely. A hidden badge must not contribute stale status.
+                Filter counts are decorative — the trigger owns the count in its accessible name. */}
+            {!isFilterCount && (
+                <span aria-atomic='true' aria-live='polite' className='ui:sr-only' role='status'>
+                    {hidden || count === undefined ? '' : (statusMessage ?? '')}
+                </span>
+            )}
         </span>
     )
 }

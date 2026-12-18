@@ -4,26 +4,26 @@ import { StyledBadge } from '../../data-display/badge'
 import { FilterIcon } from '../../icons'
 import { StyledPopover, type StyledPopoverProps } from '../popover'
 import { useDynamicToolbarLayout } from '../../custom/module/header-layout/DynamicToolbarLayoutContext'
-import clsx from 'clsx'
-import { filterButtonText, isFilterDotShown } from './filterButtonText'
+import type { UiCoreLocale } from 'src/helpers/uiCoreLocale'
+import { filterTriggerPaddingClass, resolveFilterButtonState } from './filterButtonState'
 
 /**
  * @figmaNode wXrXt5uKNNzV2DnQCgyYZH#16741-35884 (Design-System · "Filter button")
  *
  * Composes the aligned `StyledButton` (Secondary/Outlined, filter icon 24/20) + `StyledPopover`
- * (Menus surface). `filterIsActive` shows the DS "Filters applied" badge — Figma's `Parent=Filter`
- * dot at top-right. No own styling beyond that dot; all visuals come from the aligned primitives.
+ * (Menus surface) + the filter count badge (gama-500 pill at top-right, top:-4px right:-4px).
  *
  * Custom props:
- * @param filterIsActive - shows the dot in the top right corner indicating some changes were made
- * @param activeCount - the number of filter controls that differ from the page default (the page computes it); shown as `Filter (N)`, dot when N > 0
+ * @param filterIsActive - deprecated and inert; pass `activeCount` instead
+ * @param activeCount - the number of filter controls that differ from the page default (the page computes it)
+ * @param locale - language of the accessible count name; falls back to the surrounding DynamicToolbar, then "en"
  * @param popoverContent
  * @param hideLabel - icon-only mode. When omitted, follows the surrounding DynamicToolbar layout (filterIconOnly).
  */
 
 interface StyledFilterMenuProps {
     dataTest: string
-    /** Ignored when `activeCount` is given. */
+    /** @deprecated No longer draws anything. Pass `activeCount` instead. */
     filterIsActive?: boolean
     activeCount?: number
     popoverContent: ((props: { isOpen: boolean; onClose: () => void }) => ReactNode) | ReactNode
@@ -33,6 +33,7 @@ interface StyledFilterMenuProps {
     popoverProps?: Omit<StyledPopoverProps, 'open' | 'anchorEl' | 'onClose' | 'children'>
     anchorNode?: (props: { isOpen: boolean; onClose: () => void }) => ReactNode
     label?: string
+    locale?: UiCoreLocale
     hideLabel?: boolean
 }
 
@@ -73,7 +74,7 @@ const isReactNode = (element: unknown): element is ReactNode => {
 }
 
 export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
-    filterIsActive,
+    filterIsActive: _filterIsActive,
     activeCount,
     popoverContent,
     dataTest,
@@ -83,13 +84,18 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
     popoverProps,
     anchorNode,
     label,
+    locale,
     hideLabel,
 }) => {
     const { onAnchorClick, onClose, anchorEl } = useAnchor()
-    const { filterIconOnly } = useDynamicToolbarLayout()
+    const { filterIconOnly, locale: contextLocale } = useDynamicToolbarLayout()
     const isLabelHidden = hideLabel ?? filterIconOnly
-    const text = filterButtonText(label, activeCount)
-    const isDotShown = isFilterDotShown(filterIsActive, activeCount)
+    const state = resolveFilterButtonState({
+        label,
+        activeCount,
+        hideLabel: isLabelHidden,
+        locale: locale ?? contextLocale ?? 'en',
+    })
     const popoverId = React.useId()
     const isOpen = !!anchorEl
     const customAnchor = anchorNode?.({ isOpen, onClose })
@@ -113,6 +119,7 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
                 ) : (
                     <StyledButton
                         type='button'
+                        className={filterTriggerPaddingClass(size, !isLabelHidden)}
                         disabled={disabled}
                         variant={variant}
                         startIcon={
@@ -121,20 +128,22 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
                         onClick={onAnchorClick}
                         size={size}
                         dataTest={dataTest}
-                        aria-label={isLabelHidden ? text : undefined}
+                        {...(state.ariaLabel === undefined ? {} : { 'aria-label': state.ariaLabel })}
                         aria-haspopup='true'
                         aria-expanded={isOpen}
                         aria-controls={isOpen ? popoverId : undefined}
                     >
-                        {!isLabelHidden && text}
+                        {!isLabelHidden && state.label}
                     </StyledButton>
                 )}
-                {isDotShown && (
+                {state.badgeCount !== undefined && (
                     <StyledBadge
-                        dataTest={`${dataTest}-active-dot`}
-                        variant='dot'
+                        dataTest={`${dataTest}-count`}
+                        variant='standard'
                         purpose='filter'
-                        className={clsx('ui:absolute', size === 'large' ? 'ui:top-2 ui:right-2' : 'ui:top-1 ui:right-1')}
+                        badgeContent={state.badgeCount}
+                        aria-hidden='true'
+                        style={{ position: 'absolute', top: '-4px', right: '-4px' }}
                     />
                 )}
             </div>

@@ -37,7 +37,7 @@ const toolbar = (): ReactElement => (
             </StyledAccordionSummary>
         }
         className='ui:px-4'
-        filter={<StyledFilterButton dataTest='filter' filterIsActive={false} size='medium' label='Filter' />}
+        filter={<StyledFilterButton dataTest='filter' activeCount={0} size='medium' label='Filter' />}
         search={
             <StyledSearchField
                 dataTest='search'
@@ -345,7 +345,7 @@ const variantAccordion = (variant: Variant, toolbarHeader: boolean): ReactElemen
                         Consents
                     </StyledAccordionSummary>
                 }
-                filter={<StyledFilterButton dataTest='filter' filterIsActive={false} size='medium' label='Filter' />}
+                filter={<StyledFilterButton dataTest='filter' activeCount={0} size='medium' label='Filter' />}
                 search={
                     <StyledSearchField
                         dataTest='search'

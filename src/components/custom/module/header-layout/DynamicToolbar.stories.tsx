@@ -89,7 +89,7 @@ const ToolbarDemo = ({
                 filter={
                     <StyledFilterButton
                         dataTest='dynamic-toolbar-filter'
-                        filterIsActive={false}
+                        activeCount={0}
                         size='medium'
                         label='Filter'
                     />
@@ -149,7 +149,7 @@ const WorkspacesToolbarDemo = ({ width, selectedCount = 0 }: { width: number; se
                 filter={
                     <StyledFilterButton
                         dataTest='dynamic-toolbar-filter'
-                        filterIsActive={false}
+                        activeCount={0}
                         size='medium'
                         label='Filter'
                     />
@@ -358,7 +358,7 @@ export const LongSelectionLabel: Story = {
                     filter={
                         <StyledFilterButton
                             dataTest='filter'
-                            filterIsActive={false}
+                            activeCount={0}
                             size='medium'
                             label='Filter'
                         />

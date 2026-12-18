@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react'
 
 import { StyledButton } from 'src/components/inputs/button/StyledButton'
+import { StyledFilterButton } from 'src/components/utils/filter-menu/StyledFilterButton'
 import { StyledInputField } from 'src/components/inputs/input-field'
 import { StyledSelectAutocomplete } from 'src/components/inputs/select-autocomplete/StyledSelectAutocomplete'
-import { FilterIcon } from 'src/components/icons/filter-icon/FilterIcon'
 import { InfoOutlineIcon } from 'src/components/icons/info-outline-icon/InfoOutlineIcon'
 import { PopoverSheet, type PopoverTriggerProps } from '../PopoverSheet'
 import {
@@ -67,16 +67,14 @@ const FilterCase = (): JSX.Element => {
             variant='action'
             title='Small set of controls'
             renderTrigger={({ ref, triggerProps }) => (
-                <StyledButton
+                <StyledFilterButton
                     dataTest='case-filter-trigger'
                     refLink={ref}
-                    type='button'
                     variant='contained'
-                    startIcon={<FilterIcon />}
+                    activeCount={activeCount}
+                    locale='no'
                     {...triggerProps}
-                >
-                    {activeCount > 0 ? `Filter (${activeCount})` : 'Filter'}
-                </StyledButton>
+                />
             )}
             viewResultsAction={({ close }) => (
                 <StyledButton dataTest='case-filter-view' type='button' variant='text' onClick={close}>
@@ -192,16 +190,15 @@ const ChipSelectFilterCase = (): JSX.Element => {
             variant='action'
             title='Filter'
             renderTrigger={({ ref, triggerProps }) => (
-                <StyledButton
+                <StyledFilterButton
                     dataTest='case-chip-select-filter-trigger'
                     refLink={ref}
-                    type='button'
                     variant='contained'
-                    startIcon={<FilterIcon />}
+                    label='Filter'
+                    activeCount={roles.length}
+                    locale='no'
                     {...triggerProps}
-                >
-                    {roles.length > 0 ? `Filter (${roles.length})` : 'Chip filter'}
-                </StyledButton>
+                />
             )}
             resetAction={
                 <StyledButton

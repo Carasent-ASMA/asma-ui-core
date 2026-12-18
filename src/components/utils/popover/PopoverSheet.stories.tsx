@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import { StyledButton } from 'src/components/inputs/button/StyledButton'
+import { StyledFilterButton } from 'src/components/utils/filter-menu/StyledFilterButton'
 import { StyledInputField } from 'src/components/inputs/input-field'
 import { StyledSelectAutocomplete } from 'src/components/inputs/select-autocomplete/StyledSelectAutocomplete'
 import { StyledDatePicker } from 'src/datetime/components/date-picker'
@@ -166,16 +167,14 @@ const FilterExample = (): JSX.Element => {
                 variant='action'
                 title='Small set of controls'
                 renderTrigger={({ ref, triggerProps }) => (
-                    <StyledButton
+                    <StyledFilterButton
                         dataTest='filter-popover-trigger'
                         refLink={ref}
-                        type='button'
                         variant='contained'
-                        startIcon={<FilterIcon />}
+                        activeCount={activeCount}
+                        locale='no'
                         {...triggerProps}
-                    >
-                        {activeCount > 0 ? `Filter (${activeCount})` : 'Filter'}
-                    </StyledButton>
+                    />
                 )}
                 viewResultsAction={({ close }) => (
                     <StyledButton dataTest='filter-popover-view' type='button' variant='text' onClick={close}>
@@ -229,8 +228,8 @@ const FilterExample = (): JSX.Element => {
 
 /**
  * Filter pattern: every change applies immediately to the list behind — there is no apply step.
- * `Nullstill` clears every criterion, and the trigger label carries the active count so the state
- * is readable without opening the popover.
+ * `Nullstill` clears every criterion, and the trigger's badge and accessible name carry the active
+ * count so the state is readable without opening the popover.
  */
 export const ActionFilter: Story = {
     render: () => <FilterExample />,
@@ -263,16 +262,15 @@ const ChipSelectFilterExample = (): JSX.Element => {
             variant='action'
             title='Filter'
             renderTrigger={({ ref, triggerProps }) => (
-                <StyledButton
+                <StyledFilterButton
                     dataTest='chip-select-filter-popover-trigger'
                     refLink={ref}
-                    type='button'
                     variant='contained'
-                    startIcon={<FilterIcon />}
+                    label='Filter'
+                    activeCount={roles.length}
+                    locale='no'
                     {...triggerProps}
-                >
-                    {roles.length > 0 ? `Filter (${roles.length})` : 'Chip filter'}
-                </StyledButton>
+                />
             )}
             resetAction={
                 <StyledButton

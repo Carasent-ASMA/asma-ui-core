@@ -66,9 +66,9 @@ const MAX_HEIGHT_RATIO = 0.6
 const MOBILE_WIDTH = 'calc(100vw - 32px)'
 
 /**
- * Keeps the aligned edge where the first positioning of an open put it. Applying a filter grows the
- * trigger label ("Filter (N)"), and a search field beside it gives way, so the trigger's own edge
- * moves and the surface would follow it. The edge is held only while it still falls on the trigger:
+ * Keeps the aligned edge where the first positioning of an open put it. Applying a filter adds the
+ * trigger's count badge and grows its accessible name, and a search field beside it gives way, so
+ * the trigger's own edge moves and the surface would follow it. The edge is held only while it still falls on the trigger:
  * a trigger that wraps to another row, or a viewport resize, re-anchors it. `release` starts over.
  */
 const createHoldAlignedEdge = (): Middleware & { release: () => void } => {

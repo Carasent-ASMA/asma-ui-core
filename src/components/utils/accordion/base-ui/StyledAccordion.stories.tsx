@@ -199,7 +199,7 @@ const ToolbarHeaderDemo = ({
                     }
                     className='ui:px-4'
                     filter={
-                        <StyledFilterButton dataTest='filter' filterIsActive={false} size='medium' label='Filter' />
+                        <StyledFilterButton dataTest='filter' activeCount={0} size='medium' label='Filter' />
                     }
                     search={
                         <StyledSearchField
