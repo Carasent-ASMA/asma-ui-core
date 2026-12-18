@@ -35,12 +35,7 @@
     }
 
     .widget-content {
-        // ASMA-9447: a filter count badge overhangs its trigger by 4px up and right, and this box
-        // clips (overflow-y hidden makes overflow-x auto). Reserve that overhang inside the box's own
-        // padding and give it back with negative margins: the content box, and so everything
-        // visible, stays where it was, while a trigger flush with the top-right corner keeps its
-        // whole badge. content-box keeps width/height 100% meaning the content box, with or without
-        // a global border-box reset; the reserve sits in the card's 16px padding and gap.
+        // Room for the filter badge's 4px overhang; the negative margins keep the visible box in place.
         box-sizing: content-box;
         margin-top: -4px;
         padding-top: 4px;
