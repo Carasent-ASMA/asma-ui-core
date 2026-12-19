@@ -3,6 +3,7 @@ import { afterEach, describe, it, vi } from 'vitest'
 import { expect, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { StyledInteractiveChip } from '../interactive-chip/StyledInteractiveChip'
+import { StyledCheckbox } from '../../inputs/checkbox'
 
 /**
  * Reason contract for the actions that gained `disabledReason` (ASMA-8305).
@@ -32,6 +33,17 @@ const fixtures: Fixture[] = [
         render: (onActivate) => (
             <StyledInteractiveChip dataTest='chip' label='Email' disabled disabledReason={reason} onClick={onActivate} />
         ),
+    },
+    {
+        name: 'checkbox (disabledReason)',
+        selector: 'input[type="checkbox"]',
+        state: ['aria-disabled', 'true'],
+        render: (onActivate) => (
+            <StyledCheckbox dataTest='checkbox' disabled disabledReason={reason} onChange={onActivate} />
+        ),
+        unchanged: async (control) => {
+            await expect(control).not.toBeChecked()
+        },
     },
 ]
 

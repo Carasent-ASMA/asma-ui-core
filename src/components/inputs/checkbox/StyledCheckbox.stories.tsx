@@ -113,3 +113,9 @@ export const Indeterminate_Disabled: Story = {
     args: { checked: true, disabled: true, indeterminate: true },
     render: (args) => <CheckboxWrapper label='Disabled' {...args} />,
 }
+
+/** Disabled with a reason: stays focusable (`aria-disabled`) and explains itself on hover, focus and tap. */
+export const Disabled_With_Reason: Story = {
+    args: { disabled: true, disabledReason: 'Locked until the form is signed' },
+    render: (args) => <CheckboxWrapper label='Locked option' {...args} />,
+}
