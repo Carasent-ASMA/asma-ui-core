@@ -66,6 +66,16 @@ describe('StyledPopover keyboard contract', () => {
         await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).toBeNull())
     })
 
+    it('closes on Escape through its own close path', async () => {
+        const { container } = mount(<PopoverFixture />)
+        await userEvent.click(container.querySelector<HTMLButtonElement>('[data-testid="trigger"]')!)
+        await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).not.toBeNull())
+
+        await userEvent.keyboard('{Escape}')
+
+        await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).toBeNull())
+    })
+
     it('Back refuses while Escape is disabled, as Escape does (BACK-3)', async () => {
         const onClose = fn()
         const anchor = document.createElement('button')

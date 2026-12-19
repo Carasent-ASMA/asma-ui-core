@@ -4,6 +4,7 @@ import { expect, fn, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { MinimizableDialog } from './MinimizableDialog'
 import { StyledDialog } from 'src/components/feedback/dialog/StyledDialog'
+import { StyledSelect, StyledSelectItem } from 'src/components/inputs/select'
 import { getOverlayBackStackSize, requestCloseTopOverlayBack } from 'src/hooks/useBackCloses.hook'
 import { registerOpenModalDialog } from 'src/hooks/useTopLayer.hook'
 
@@ -114,6 +115,246 @@ describe('MinimizableDialog keyboard contract', () => {
         await userEvent.keyboard('{Enter}')
         await waitFor(() => expect(fullscreenButton).toHaveAccessibleName('Exit full screen'))
         await expect(document.activeElement).toBe(fullscreenButton)
+    })
+})
+
+describe('MinimizableDialog Escape closes overlays (ASMA-9446)', () => {
+    afterEach(cleanup)
+
+    it('closes a docked dialog on Escape when focus is inside it (AC 2)', async () => {
+        const onClose = fn()
+        const { container } = mount(
+            <MinimizableDialog dataTest='dialog' open title='Editor' onClose={onClose}>
+                <button type='button' data-testid='inside'>
+                    Inside
+                </button>
+            </MinimizableDialog>,
+        )
+
+        container.querySelector<HTMLButtonElement>('[data-testid="inside"]')!.focus()
+        await userEvent.keyboard('{Escape}')
+        await expect(onClose).toHaveBeenCalledTimes(1)
+    })
+
+    it('closes a minimized dialog on Escape when focus is on its bar (AC 4)', async () => {
+        const onClose = fn()
+        const { container } = mount(
+            <MinimizableDialog dataTest='dialog' open minimizedState title='Editor' onClose={onClose}>
+                <p>Content</p>
+            </MinimizableDialog>,
+        )
+        const minimizedPanel = container.querySelector<HTMLElement>('[data-testid="dialog"]')!.parentElement!
+
+        minimizedPanel.querySelector<HTMLButtonElement>('[data-testid="close-button"]')!.focus()
+        await waitFor(() => expect(document.querySelector('[role="tooltip"]')).not.toBeNull())
+        // The focused bar button's tooltip is the inner layer: it takes the first Escape.
+        await userEvent.keyboard('{Escape}')
+        await expect(onClose).not.toHaveBeenCalled()
+        await userEvent.keyboard('{Escape}')
+        await expect(onClose).toHaveBeenCalledTimes(1)
+    })
+
+    it('closes one dialog per Escape on the page: open before minimized, newest first (AC 3)', async () => {
+        const calls: string[] = []
+        const Fixture = (): JSX.Element => {
+            const [openA, setOpenA] = useState(true)
+            const [openB, setOpenB] = useState(true)
+            const [openC, setOpenC] = useState(true)
+            return (
+                <>
+                    <button type='button' data-testid='page-button'>
+                        Page action
+                    </button>
+                    <MinimizableDialog
+                        dataTest='a'
+                        open={openA}
+                        title='A'
+                        onClose={() => {
+                            calls.push('A')
+                            setOpenA(false)
+                        }}
+                    >
+                        <p>A</p>
+                    </MinimizableDialog>
+                    <MinimizableDialog
+                        dataTest='b'
+                        open={openB}
+                        title='B'
+                        onClose={() => {
+                            calls.push('B')
+                            setOpenB(false)
+                        }}
+                    >
+                        <p>B</p>
+                    </MinimizableDialog>
+                    <MinimizableDialog
+                        dataTest='c'
+                        open={openC}
+                        minimizedState
+                        title='C'
+                        onClose={() => {
+                            calls.push('C')
+                            setOpenC(false)
+                        }}
+                    >
+                        <p>C</p>
+                    </MinimizableDialog>
+                </>
+            )
+        }
+        const { container } = mount(<Fixture />)
+        const pageButton = container.querySelector<HTMLButtonElement>('[data-testid="page-button"]')!
+        pageButton.focus()
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(calls).toEqual(['B']))
+        await expect(document.activeElement).toBe(pageButton)
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(calls).toEqual(['B', 'A']))
+        await expect(document.activeElement).toBe(pageButton)
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(calls).toEqual(['B', 'A', 'C']))
+        await expect(document.activeElement).toBe(pageButton)
+    })
+
+    it('skips a busy dialog on the page and closes nothing when focus is inside a busy dialog (AC 7)', async () => {
+        const onBusyClose = fn()
+        const onOpenClose = fn()
+        const { container } = mount(
+            <>
+                <button type='button' data-testid='page-button'>
+                    Page action
+                </button>
+                <MinimizableDialog
+                    dataTest='busy'
+                    open
+                    title='Busy'
+                    onClose={onBusyClose}
+                    primaryButtonText='Save'
+                    onPrimaryButtonClick={() => undefined}
+                    primaryButtonLoading
+                >
+                    <button type='button' data-testid='busy-body'>
+                        Busy body
+                    </button>
+                </MinimizableDialog>
+                <MinimizableDialog dataTest='open' open title='Open' onClose={onOpenClose}>
+                    <button type='button' data-testid='open-body'>
+                        Open body
+                    </button>
+                </MinimizableDialog>
+            </>,
+        )
+
+        container.querySelector<HTMLButtonElement>('[data-testid="page-button"]')!.focus()
+        await userEvent.keyboard('{Escape}')
+        await expect(onOpenClose).toHaveBeenCalledTimes(1)
+        await expect(onBusyClose).not.toHaveBeenCalled()
+
+        container.querySelector<HTMLButtonElement>('[data-testid="busy-body"]')!.focus()
+        await userEvent.keyboard('{Escape}')
+        await expect(onBusyClose).not.toHaveBeenCalled()
+        await expect(onOpenClose).toHaveBeenCalledTimes(1)
+    })
+
+    it('closes an inner StyledSelect list before the full-screen dialog (AC 5)', async () => {
+        const onClose = fn()
+        const SelectFixture = (): JSX.Element => {
+            const [value, setValue] = useState<unknown>('b')
+            return (
+                <StyledSelect
+                    dataTest='status'
+                    name='Status'
+                    value={value}
+                    onChange={(event) => setValue(event.target.value)}
+                >
+                    <StyledSelectItem value='a'>Active</StyledSelectItem>
+                    <StyledSelectItem value='b'>Paused</StyledSelectItem>
+                </StyledSelect>
+            )
+        }
+        const { container } = mount(
+            <MinimizableDialog dataTest='dialog' open fullScreenState title='Editor' onClose={onClose}>
+                <SelectFixture />
+            </MinimizableDialog>,
+        )
+        const dialog = container.querySelector<HTMLElement>('[role="dialog"]')!
+        await waitFor(() => expect(document.activeElement).toBe(dialog))
+
+        const trigger = container.querySelector<HTMLButtonElement>('[data-testid="status"]')!
+        trigger.focus()
+        await userEvent.keyboard('{ArrowDown}')
+        await waitFor(() => expect(document.querySelector('[role="listbox"]')).not.toBeNull())
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(document.querySelector('[role="listbox"]')).toBeNull())
+        await expect(onClose).not.toHaveBeenCalled()
+
+        await userEvent.keyboard('{Escape}')
+        await expect(onClose).toHaveBeenCalledTimes(1)
+    })
+
+    it('returns focus to the opener after Escape closes a docked dialog that had focus (AC 8)', async () => {
+        const Fixture = (): JSX.Element => {
+            const [open, setOpen] = useState(false)
+            return (
+                <>
+                    <button type='button' data-testid='opener' onClick={() => setOpen(true)}>
+                        Open
+                    </button>
+                    <MinimizableDialog dataTest='dialog' open={open} title='Editor' onClose={() => setOpen(false)}>
+                        <button type='button' data-testid='inside'>
+                            Inside
+                        </button>
+                    </MinimizableDialog>
+                </>
+            )
+        }
+        const { container } = mount(<Fixture />)
+        const opener = container.querySelector<HTMLButtonElement>('[data-testid="opener"]')!
+
+        opener.focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(container.querySelector('[data-testid="inside"]')).not.toBeNull())
+        container.querySelector<HTMLButtonElement>('[data-testid="inside"]')!.focus()
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(document.activeElement).toBe(opener))
+    })
+
+    it('focuses another open docked dialog when the closed one had focus and its opener is gone (AC 8)', async () => {
+        const Fixture = (): JSX.Element => {
+            const [open, setOpen] = useState(false)
+            return (
+                <>
+                    {!open && (
+                        <button type='button' data-testid='opener' onClick={() => setOpen(true)}>
+                            Open
+                        </button>
+                    )}
+                    <MinimizableDialog dataTest='other' open title='Other' onClose={() => undefined}>
+                        <button type='button' data-testid='other-body'>
+                            Other body
+                        </button>
+                    </MinimizableDialog>
+                    <MinimizableDialog dataTest='dialog' open={open} title='Editor' onClose={() => setOpen(false)}>
+                        <button type='button' data-testid='inside'>
+                            Inside
+                        </button>
+                    </MinimizableDialog>
+                </>
+            )
+        }
+        const { container } = mount(<Fixture />)
+        container.querySelector<HTMLButtonElement>('[data-testid="opener"]')!.focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(container.querySelector('[data-testid="inside"]')).not.toBeNull())
+        container.querySelector<HTMLButtonElement>('[data-testid="inside"]')!.focus()
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(document.activeElement?.closest('[data-testid="other"]')).not.toBeNull())
     })
 })
 
