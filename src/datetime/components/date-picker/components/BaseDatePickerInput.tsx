@@ -237,18 +237,7 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
                             onBlur={!readOnly ? handleBlur : undefined}
                             // Render the helper/error through the InputField's own helper row (single
                             // source — don't reinvent it); `rawText` is the resolved default/helper/error.
-                            helperText={
-                                rawText == null || rawText === '' ? (
-                                    rawText
-                                ) : (
-                                    <span
-                                        className='ui:block ui:truncate'
-                                        title={typeof rawText === 'string' ? rawText : undefined}
-                                    >
-                                        {rawText}
-                                    </span>
-                                )
-                            }
+                            helperText={rawText}
                             reserveHelperText={reserveHelperText}
                             slotProps={{
                                 formHelperText: { sx: { marginTop: '4px', marginLeft: 0, marginRight: 0 } },

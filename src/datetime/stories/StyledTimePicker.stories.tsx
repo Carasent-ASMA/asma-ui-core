@@ -358,9 +358,9 @@ export const RequiredOnBlur: StoryObj<typeof StyledTimePicker> = {
 }
 
 /**
- * ASMA-8667: date, start time and end time in one 600px row, each with a reserved helper line.
- * Errors stay on one line: the last field's message runs into the free room on its right, and a
- * message with no room left before the next field is cut with an ellipsis.
+ * ASMA-8667 / ASMA-8073: date, start time and end time in one 600px row, each with a reserved helper
+ * line. An error may run into the free room on its right; a message with no room before the next
+ * field wraps onto more lines and pushes the content down instead of being cut off.
  */
 export const ErrorsInARow: StoryObj<typeof StyledTimePicker> = {
     render: () => (

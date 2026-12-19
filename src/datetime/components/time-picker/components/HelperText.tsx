@@ -52,8 +52,7 @@ export const HelperText: React.FC<{
             </span>
 
             <span
-                className='ui:min-w-0 ui:flex-1 ui:truncate ui:pt-[2px] ui:text-left ui:leading-4'
-                title={typeof text === 'string' ? text : undefined}
+                className='ui:min-w-0 ui:flex-1 ui:wrap-break-word ui:pt-[2px] ui:text-left ui:leading-4'
                 style={{
                     fontFamily: 'roboto, sans-serif',
                     color: hasError ? 'var(--colors-error-500)' : 'var(--colors-delta-600)',
