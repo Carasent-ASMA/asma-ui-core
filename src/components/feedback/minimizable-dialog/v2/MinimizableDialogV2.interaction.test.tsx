@@ -449,14 +449,21 @@ describe('MinimizableDialogV2 Escape closes overlays (ASMA-9446)', () => {
         await expect(onClose).toHaveBeenCalledTimes(1)
     })
 
-    it('leaves a docked dialog open when Escape keeps editing an open StyledDialog (AC 6)', async () => {
-        const onDockedClose = fn()
-        const onKeepEditing = fn()
+    it('keeps a docked dialog through UnsavedChangesDialog and closes it on Delete changes (AC 6)', async () => {
         const Fixture = (): JSX.Element => {
-            const [unsavedOpen, setUnsavedOpen] = useState(true)
+            const [dockedOpen, setDockedOpen] = useState(true)
+            const [unsavedOpen, setUnsavedOpen] = useState(false)
             return (
                 <>
-                    <MinimizableDialogV2 dataTest='dialog-v2' open title='Editor' onClose={onDockedClose}>
+                    <button type='button' data-testid='page-button'>
+                        Page action
+                    </button>
+                    <MinimizableDialogV2
+                        dataTest='dialog-v2'
+                        open={dockedOpen}
+                        title='Editor'
+                        onClose={() => setUnsavedOpen(true)}
+                    >
                         <button type='button' data-testid='docked-action'>
                             Docked action
                         </button>
@@ -464,23 +471,37 @@ describe('MinimizableDialogV2 Escape closes overlays (ASMA-9446)', () => {
                     <UnsavedChangesDialog
                         dataTest='unsaved'
                         open={unsavedOpen}
-                        onKeepEditing={() => {
-                            onKeepEditing()
+                        onKeepEditing={() => setUnsavedOpen(false)}
+                        onDelete={() => {
                             setUnsavedOpen(false)
+                            setDockedOpen(false)
                         }}
-                        onDelete={() => undefined}
                     />
                 </>
             )
         }
-        mount(<Fixture />)
-        await waitFor(() => expect(document.activeElement?.textContent).toBe('Keep editing'))
+        const { container } = mount(<Fixture />)
+        const pageButton = container.querySelector<HTMLButtonElement>('[data-testid="page-button"]')!
+        await waitFor(() => expect(container.querySelector('[data-testid="dialog-v2"]')).not.toBeNull())
+        pageButton.focus()
 
         await userEvent.keyboard('{Escape}')
-        await expect(onKeepEditing).toHaveBeenCalledTimes(1)
-        await expect(onDockedClose).not.toHaveBeenCalled()
+        await waitFor(() => expect(document.querySelector('[data-testid="unsaved"]')).not.toBeNull())
+        await expect(container.querySelector('[data-testid="dialog-v2"]')).not.toBeNull()
+
+        await waitFor(() => expect(document.activeElement?.textContent).toBe('Keep editing'))
+        await userEvent.keyboard('{Escape}')
         await waitFor(() => expect(document.querySelector('[data-testid="unsaved"]')).toBeNull())
-        await expect(document.querySelector('[data-testid="dialog-v2"]')).not.toBeNull()
+        await expect(container.querySelector('[data-testid="dialog-v2"]')).not.toBeNull()
+
+        pageButton.focus()
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(document.querySelector('[data-testid="unsaved"]')).not.toBeNull())
+        await expect(container.querySelector('[data-testid="dialog-v2"]')).not.toBeNull()
+
+        await userEvent.click(document.querySelector<HTMLButtonElement>('[data-testid="delete-changes-button"]')!)
+        await waitFor(() => expect(document.querySelector('[data-testid="unsaved"]')).toBeNull())
+        await waitFor(() => expect(container.querySelector('[data-testid="dialog-v2"]')).toBeNull())
     })
 
     it('closes only the docked dialog that has focus when two are open (AC 9)', async () => {
@@ -505,6 +526,84 @@ describe('MinimizableDialogV2 Escape closes overlays (ASMA-9446)', () => {
         await userEvent.keyboard('{Escape}')
         await expect(onOlderClose).toHaveBeenCalledTimes(1)
         await expect(onNewerClose).not.toHaveBeenCalled()
+    })
+
+    it('keeps focus on <body> when Escape on the page closes a docked dialog (AC 8)', async () => {
+        const onClose = fn()
+        const Fixture = (): JSX.Element => {
+            const [open, setOpen] = useState(false)
+            return (
+                <>
+                    <button type='button' data-testid='opener' onClick={() => setOpen(true)}>
+                        Open
+                    </button>
+                    <MinimizableDialogV2
+                        dataTest='dialog-v2'
+                        open={open}
+                        title='Editor'
+                        onClose={() => {
+                            onClose()
+                            setOpen(false)
+                        }}
+                    >
+                        <button type='button'>Content action</button>
+                    </MinimizableDialogV2>
+                </>
+            )
+        }
+        const { container } = mount(<Fixture />)
+        const opener = container.querySelector<HTMLButtonElement>('[data-testid="opener"]')!
+        opener.focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(document.querySelector('[role="dialog"]')).not.toBeNull())
+        ;(document.activeElement as HTMLElement).blur()
+        await expect(document.activeElement).toBe(document.body)
+
+        await userEvent.keyboard('{Escape}')
+        await expect(onClose).toHaveBeenCalledTimes(1)
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        await expect(document.activeElement).toBe(document.body)
+    })
+
+    it('clears the page-close state when focus enters the panel again (AC 8)', async () => {
+        let closes = 0
+        const Fixture = (): JSX.Element => {
+            const [open, setOpen] = useState(false)
+            return (
+                <>
+                    <button type='button' data-testid='opener' onClick={() => setOpen(true)}>
+                        Open
+                    </button>
+                    <MinimizableDialogV2
+                        dataTest='dialog-v2'
+                        open={open}
+                        title='Editor'
+                        onClose={() => {
+                            closes += 1
+                            if (closes > 1) setOpen(false)
+                        }}
+                    >
+                        <button type='button' data-testid='inside'>
+                            Inside
+                        </button>
+                    </MinimizableDialogV2>
+                </>
+            )
+        }
+        const { container } = mount(<Fixture />)
+        const opener = container.querySelector<HTMLButtonElement>('[data-testid="opener"]')!
+        opener.focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(container.querySelector('[data-testid="inside"]')).not.toBeNull())
+        ;(document.activeElement as HTMLElement).blur()
+        await expect(document.activeElement).toBe(document.body)
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(closes).toBe(1))
+
+        container.querySelector<HTMLButtonElement>('[data-testid="inside"]')!.focus()
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(document.activeElement).toBe(opener))
     })
 
     it('returns focus to the opener after Escape closes a docked dialog that had focus (AC 8)', async () => {

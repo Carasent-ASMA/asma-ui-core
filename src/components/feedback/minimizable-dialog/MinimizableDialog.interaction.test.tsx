@@ -296,6 +296,43 @@ describe('MinimizableDialog Escape closes overlays (ASMA-9446)', () => {
         await expect(onClose).toHaveBeenCalledTimes(1)
     })
 
+    it('keeps focus on <body> when Escape on the page closes a docked dialog (AC 8)', async () => {
+        const onClose = fn()
+        const Fixture = (): JSX.Element => {
+            const [open, setOpen] = useState(false)
+            return (
+                <>
+                    <button type='button' data-testid='opener' onClick={() => setOpen(true)}>
+                        Open
+                    </button>
+                    <MinimizableDialog
+                        dataTest='dialog'
+                        open={open}
+                        title='Editor'
+                        onClose={() => {
+                            onClose()
+                            setOpen(false)
+                        }}
+                    >
+                        <button type='button'>Content action</button>
+                    </MinimizableDialog>
+                </>
+            )
+        }
+        const { container } = mount(<Fixture />)
+        const opener = container.querySelector<HTMLButtonElement>('[data-testid="opener"]')!
+        opener.focus()
+        await userEvent.keyboard('{Enter}')
+        await waitFor(() => expect(container.querySelector('[data-testid="dialog"]')).not.toBeNull())
+        ;(document.activeElement as HTMLElement).blur()
+        await expect(document.activeElement).toBe(document.body)
+
+        await userEvent.keyboard('{Escape}')
+        await expect(onClose).toHaveBeenCalledTimes(1)
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        await expect(document.activeElement).toBe(document.body)
+    })
+
     it('returns focus to the opener after Escape closes a docked dialog that had focus (AC 8)', async () => {
         const Fixture = (): JSX.Element => {
             const [open, setOpen] = useState(false)
