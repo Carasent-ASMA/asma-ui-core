@@ -7,6 +7,7 @@ import styles from './MinimizableDialog.module.scss'
 import { StyledMenu, StyledMenuItem } from 'src/components/navigation/menu'
 import { useToggleMenuVisibility } from 'src/hooks/useToggleMenuVisibility.hook'
 import { useFocusTrap } from 'src/hooks/useFocusTrap.hook'
+import { focusMostRecentDockedDialog, useMinimizableDialogEscape } from 'src/hooks/useMinimizableDialogEscape.hook'
 import { OverlayBackOwnerContext, useBackCloses } from 'src/hooks/useBackCloses.hook'
 import { StyledTooltip } from 'src/components/data-display/tooltip'
 import type { IMinimizableDialogProps } from './types'
@@ -77,6 +78,8 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
     const { open: extraActionsOpen, anchorEl, handleOpen, handleClose, triggerProps: extraActionsTriggerProps } = useToggleMenuVisibility()
     const panelRef = useRef<HTMLDivElement | null>(null)
     const minimizedPanelRef = useRef<HTMLDivElement | null>(null)
+    const wasOpenRef = useRef(false)
+    const returnFocusRef = useRef<HTMLElement | null>(null)
     const titleId = useId()
     // ASMA-8737: header + content scroll together; the header is sticky only while pinned.
     const bodyRef = useRef<HTMLDivElement>(null)
@@ -100,15 +103,50 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
     /** A dialog that only runs fullscreen: the toggle is shown disabled, never taken away. */
     const isFullscreenLocked = Boolean(fullscreenLockedReason)
 
+    // Closing unmounts the panel; unless focus already went somewhere on purpose, hand it back to
+    // whatever opened the dialog instead of dropping it on <body> (WCAG 2.4.3).
+    useLayoutEffect(() => {
+        const justOpened = open && !wasOpenRef.current
+        const justClosed = !open && wasOpenRef.current
+        wasOpenRef.current = open
+
+        if (justClosed) {
+            const opener = returnFocusRef.current
+            returnFocusRef.current = null
+            const focusWasLost = !document.activeElement || document.activeElement === document.body
+            if (focusWasLost) {
+                if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true })
+                else focusMostRecentDockedDialog()
+            }
+            return
+        }
+
+        if (!justOpened) return
+        returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    }, [open])
+
     // Only the fullscreen state shows a page-covering backdrop (below) and is actually modal — the
     // default corner-docked panel is a non-modal floating widget that must NOT trap focus.
-    useFocusTrap(open && isFullScreenActive, panelRef, closeWhenIdle)
+    useFocusTrap(open && isFullScreenActive, panelRef)
 
     // Back closes this panel only in fullscreen, through `closeWhenIdle`, the same callback as ✕
     // (BACK-3). Windowed or minimized it is part of the page, so Back navigates as usual (BACK-1,
     // PAGE-4, ASMA-8471 AC9). The registry skips an entry covered by an open native modal <dialog>,
     // so a `StyledDialog` on top keeps the Back press however late this panel mounted (`panelRef`).
     useBackCloses({ active: open && isFullScreenActive, requestClose: closeWhenIdle, ownerRef: panelRef })
+
+    // Escape follows ✕ in every state: fullscreen it closes the top Back layer (itself or an inner
+    // one), docked or minimized it closes itself when focused and otherwise the newest docked dialog
+    // not busy.
+    useMinimizableDialogEscape({
+        open,
+        coversPage: isFullScreenActive,
+        minimized,
+        busy: primaryButtonLoading,
+        requestClose: closeWhenIdle,
+        panelRef,
+        barRef: minimizedPanelRef,
+    })
 
     // Both panels stay mounted — the `hidden` class is only `h-0 w-0`, so the hidden one's controls
     // would still be tabbable. `inert` is what actually removes it from the tab order, and it is set

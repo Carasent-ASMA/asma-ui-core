@@ -16,6 +16,7 @@ import { makeMediaQueryStore, useMobileMediaQuery } from 'src/hooks/useMediaQuer
 /** Below the `min-width: 640px` breakpoint in `MinimizableDialogV2.module.scss`, where the windowed panel fills the screen. */
 const useWindowedFillsScreenMediaQuery = makeMediaQueryStore('(max-width: 639px)')
 import { useFocusTrap } from 'src/hooks/useFocusTrap.hook'
+import { focusMostRecentDockedDialog, useMinimizableDialogEscape } from 'src/hooks/useMinimizableDialogEscape.hook'
 import { OverlayBackOwnerContext, useBackCloses } from 'src/hooks/useBackCloses.hook'
 import { DialogBusyContext, useDialogBusyBoundary } from 'src/components/feedback/dialog/DialogBusyContext'
 import { useDialogHeaderPinning } from 'src/components/feedback/dialog/useDialogHeaderPinning'
@@ -113,7 +114,10 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
             const opener = returnFocusRef.current
             returnFocusRef.current = null
             const focusWasLost = !document.activeElement || document.activeElement === document.body
-            if (focusWasLost && opener?.isConnected) opener.focus({ preventScroll: true })
+            if (focusWasLost) {
+                if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true })
+                else focusMostRecentDockedDialog()
+            }
             return
         }
 
@@ -144,7 +148,7 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
 
     // Only the fullscreen state shows a page-covering backdrop (below) and is actually modal — the
     // default corner-docked panel is a non-modal floating widget that must NOT trap focus.
-    useFocusTrap(open && isFullScreenActive, modalRef, handleClose)
+    useFocusTrap(open && isFullScreenActive, modalRef)
 
     // Back closes this panel only while it covers the page: in fullscreen, or windowed below 640 px,
     // where the stylesheet makes it fill the screen. It closes through `handleClose`, the same
@@ -154,6 +158,19 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
     // keeps the Back press however late this panel mounted (`modalRef`).
     const coversPage = isFullScreenActive || (windowedFillsScreen && !minimized)
     useBackCloses({ active: open && coversPage, requestClose: handleClose, ownerRef: modalRef })
+
+    // Escape follows ✕ in every state: covering the page it closes the top Back layer (itself or an
+    // inner one), docked or minimized it closes itself when focused and otherwise the newest docked
+    // dialog not busy.
+    useMinimizableDialogEscape({
+        open,
+        coversPage,
+        minimized,
+        busy,
+        requestClose: handleClose,
+        panelRef: modalRef,
+        barRef: minimizedPanelRef,
+    })
 
     const fullScreenDialogStyle: React.CSSProperties | undefined = isFullScreenActive
         ? isMobile
