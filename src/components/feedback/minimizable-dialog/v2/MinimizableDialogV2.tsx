@@ -103,34 +103,6 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
         minimizedPanelRef.current?.toggleAttribute('inert', !minimized)
     }, [minimized])
 
-    useLayoutEffect(() => {
-        const justOpened = open && !wasOpenRef.current
-        const justClosed = !open && wasOpenRef.current
-        wasOpenRef.current = open
-
-        // Closing unmounts the focused Close button; unless focus already went somewhere on purpose,
-        // hand it back to whatever opened the dialog instead of dropping it on <body> (WCAG 2.4.3).
-        if (justClosed) {
-            const opener = returnFocusRef.current
-            returnFocusRef.current = null
-            const focusWasLost = !document.activeElement || document.activeElement === document.body
-            if (focusWasLost) {
-                if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true })
-                else focusMostRecentDockedDialog()
-            }
-            return
-        }
-
-        if (!justOpened) return
-
-        returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-
-        const panel = minimized ? minimizedPanelRef.current : modalRef.current
-        const closeButton = minimized ? minimizedCloseButtonRef.current : closeButtonRef.current
-        const initialFocusTarget = initialFocusRef?.current ?? closeButton ?? (panel ? firstTabbable(panel) : undefined)
-        initialFocusTarget?.focus({ preventScroll: true })
-    }, [initialFocusRef, minimized, open])
-
     // Toggling makes the panel holding the just-pressed button inert, so focus has to be handed to
     // the panel that became visible or it dies there (WCAG 2.4.3). Aim for the counterpart toggle;
     // fall back to whatever is reachable, because that toggle is optional — hidden on mobile, or by
@@ -162,7 +134,7 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
     // Escape follows ✕ in every state: covering the page it closes the top Back layer (itself or an
     // inner one), docked or minimized it closes itself when focused and otherwise the newest docked
     // dialog not busy.
-    useMinimizableDialogEscape({
+    const closedFromPageRef = useMinimizableDialogEscape({
         open,
         coversPage,
         minimized,
@@ -171,6 +143,36 @@ export const MinimizableDialogV2: React.FC<IMinimizableDialogV2Props> = (props) 
         panelRef: modalRef,
         barRef: minimizedPanelRef,
     })
+
+    useLayoutEffect(() => {
+        const justOpened = open && !wasOpenRef.current
+        const justClosed = !open && wasOpenRef.current
+        wasOpenRef.current = open
+
+        // Closing unmounts the focused Close button; unless focus already went somewhere on purpose,
+        // hand it back to whatever opened the dialog instead of dropping it on <body> (WCAG 2.4.3).
+        if (justClosed) {
+            const opener = returnFocusRef.current
+            returnFocusRef.current = null
+            const closedFromPage = closedFromPageRef.current
+            closedFromPageRef.current = false
+            const focusWasLost = !document.activeElement || document.activeElement === document.body
+            if (focusWasLost && !closedFromPage) {
+                if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true })
+                else focusMostRecentDockedDialog()
+            }
+            return
+        }
+
+        if (!justOpened) return
+
+        returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+
+        const panel = minimized ? minimizedPanelRef.current : modalRef.current
+        const closeButton = minimized ? minimizedCloseButtonRef.current : closeButtonRef.current
+        const initialFocusTarget = initialFocusRef?.current ?? closeButton ?? (panel ? firstTabbable(panel) : undefined)
+        initialFocusTarget?.focus({ preventScroll: true })
+    }, [closedFromPageRef, initialFocusRef, minimized, open])
 
     const fullScreenDialogStyle: React.CSSProperties | undefined = isFullScreenActive
         ? isMobile

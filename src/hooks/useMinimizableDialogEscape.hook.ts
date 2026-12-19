@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useRef, type MutableRefObject, type RefObject } from 'react'
 import { firstTabbable } from 'src/helpers/focusable'
 import { getOverlayBackStackSize, requestCloseTopOverlayBack } from 'src/hooks/useBackCloses.hook'
 import { getTopmostOpenModalDialog } from 'src/hooks/useTopLayer.hook'
@@ -22,6 +22,7 @@ interface DockedEscapeEntry {
     isMinimized(): boolean
     isBusy(): boolean
     requestClose(): false | void
+    markClosedFromPage(): void
     focusFirstTabbable(): boolean
 }
 
@@ -84,6 +85,7 @@ function handleDockedEscape(event: KeyboardEvent): void {
 
     event.preventDefault()
     event.stopImmediatePropagation()
+    next.markClosedFromPage()
     next.requestClose()
 }
 
@@ -107,10 +109,11 @@ export function useMinimizableDialogEscape({
     requestClose,
     panelRef,
     barRef,
-}: UseMinimizableDialogEscapeOptions): void {
+}: UseMinimizableDialogEscapeOptions): MutableRefObject<boolean> {
     const minimizedRef = useRef(minimized)
     const busyRef = useRef(busy)
     const requestCloseRef = useRef(requestClose)
+    const closedFromPageRef = useRef(false)
     const seqRef = useRef<number | null>(null)
 
     useEffect(() => {
@@ -128,6 +131,20 @@ export function useMinimizableDialogEscape({
         }
         seqRef.current ??= getDockedEscapeRegistry().seq++
     }, [open])
+
+    // Focus landing inside the panel or bar means the user is working in the dialog again: a later
+    // close should return focus to its opener as usual.
+    useEffect(() => {
+        if (!open) return undefined
+        const onFocusIn = (event: FocusEvent): void => {
+            const target = event.target instanceof Node ? event.target : null
+            if (!target) return
+            if (panelRef.current?.contains(target)) closedFromPageRef.current = false
+            else if (barRef.current?.contains(target)) closedFromPageRef.current = false
+        }
+        document.addEventListener('focusin', onFocusIn)
+        return () => document.removeEventListener('focusin', onFocusIn)
+    }, [open, panelRef, barRef])
 
     useEffect(() => {
         if (!open || !coversPage) return undefined
@@ -158,6 +175,9 @@ export function useMinimizableDialogEscape({
             isMinimized: () => minimizedRef.current,
             isBusy: () => busyRef.current,
             requestClose: () => requestCloseRef.current(),
+            markClosedFromPage: () => {
+                closedFromPageRef.current = true
+            },
             focusFirstTabbable() {
                 const root = minimizedRef.current ? barRef.current : panelRef.current
                 if (!root?.isConnected) return false
@@ -179,6 +199,8 @@ export function useMinimizableDialogEscape({
             if (index !== -1) registry.entries.splice(index, 1)
         }
     }, [open, coversPage, panelRef, barRef])
+
+    return closedFromPageRef
 }
 
 /**

@@ -103,28 +103,6 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
     /** A dialog that only runs fullscreen: the toggle is shown disabled, never taken away. */
     const isFullscreenLocked = Boolean(fullscreenLockedReason)
 
-    // Closing unmounts the panel; unless focus already went somewhere on purpose, hand it back to
-    // whatever opened the dialog instead of dropping it on <body> (WCAG 2.4.3).
-    useLayoutEffect(() => {
-        const justOpened = open && !wasOpenRef.current
-        const justClosed = !open && wasOpenRef.current
-        wasOpenRef.current = open
-
-        if (justClosed) {
-            const opener = returnFocusRef.current
-            returnFocusRef.current = null
-            const focusWasLost = !document.activeElement || document.activeElement === document.body
-            if (focusWasLost) {
-                if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true })
-                else focusMostRecentDockedDialog()
-            }
-            return
-        }
-
-        if (!justOpened) return
-        returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    }, [open])
-
     // Only the fullscreen state shows a page-covering backdrop (below) and is actually modal — the
     // default corner-docked panel is a non-modal floating widget that must NOT trap focus.
     useFocusTrap(open && isFullScreenActive, panelRef)
@@ -138,7 +116,7 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
     // Escape follows ✕ in every state: fullscreen it closes the top Back layer (itself or an inner
     // one), docked or minimized it closes itself when focused and otherwise the newest docked dialog
     // not busy.
-    useMinimizableDialogEscape({
+    const closedFromPageRef = useMinimizableDialogEscape({
         open,
         coversPage: isFullScreenActive,
         minimized,
@@ -147,6 +125,30 @@ export const MinimizableDialog: React.FC<IMinimizableDialogProps> = ({
         panelRef,
         barRef: minimizedPanelRef,
     })
+
+    // Closing unmounts the panel; unless focus already went somewhere on purpose, hand it back to
+    // whatever opened the dialog instead of dropping it on <body> (WCAG 2.4.3).
+    useLayoutEffect(() => {
+        const justOpened = open && !wasOpenRef.current
+        const justClosed = !open && wasOpenRef.current
+        wasOpenRef.current = open
+
+        if (justClosed) {
+            const opener = returnFocusRef.current
+            returnFocusRef.current = null
+            const closedFromPage = closedFromPageRef.current
+            closedFromPageRef.current = false
+            const focusWasLost = !document.activeElement || document.activeElement === document.body
+            if (focusWasLost && !closedFromPage) {
+                if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true })
+                else focusMostRecentDockedDialog()
+            }
+            return
+        }
+
+        if (!justOpened) return
+        returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    }, [closedFromPageRef, open])
 
     // Both panels stay mounted — the `hidden` class is only `h-0 w-0`, so the hidden one's controls
     // would still be tabbable. `inert` is what actually removes it from the tab order, and it is set
