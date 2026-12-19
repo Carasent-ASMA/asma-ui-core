@@ -492,6 +492,14 @@ describe('StyledDatePicker messages', () => {
         await expect(container).toHaveTextContent('Enter a valid date in DD/MM/YYYY format.')
     })
 
+    it('asks for the slash format in Norwegian with the designer wording', async () => {
+        const { container } = mount(<MessagesFixture locale={nb} />)
+
+        await typeAndLeave(container, '2602')
+
+        await expect(container).toHaveTextContent('Oppgi en gyldig dato i formatet DD/MM/ÅÅÅÅ.')
+    })
+
     it('asks for another date in Norwegian when the date is unavailable', async () => {
         const { container } = mount(<MessagesFixture locale={nb} disabledDays={new Date(2024, 5, 15)} />)
 

@@ -41,7 +41,7 @@ export const defaultDatePickerValidationMessages: DatePickerValidationMessageCat
         invalidMonth: 'Skriv inn en gyldig måned.',
         invalidYear: 'Skriv inn et år mellom 1900 og 2100.',
         invalidDate: 'Skriv inn en gyldig dato.',
-        invalidFormat: 'Skriv inn en gyldig dato i formatet DD/MM/ÅÅÅÅ.',
+        invalidFormat: 'Oppgi en gyldig dato i formatet DD/MM/ÅÅÅÅ.',
         dateDisabled: 'Velg en annen dato.',
         pastNotAllowed: 'Velg dagens dato eller en senere dato.',
         futureNotAllowed: 'Velg dagens dato eller en tidligere dato.',
