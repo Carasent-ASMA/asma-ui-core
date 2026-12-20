@@ -30,9 +30,7 @@ export const HelperRow = forwardRef<HTMLDivElement, HelperRowProps>(
             )}
             style={style}
         >
-            {/* The outer row keeps the component's own alignment: centring this one inner flex item
-                leaves a single-line row pixel-identical, while `items-start` inside keeps the icon on
-                the first line once the message wraps onto more lines. */}
+            {/* inner items-start keeps the icon on line 1 when the message wraps */}
             <span className='ui:flex ui:min-w-0 ui:flex-1 ui:items-start ui:gap-1'>
                 {error && !hideErrorIcon && (
                     <ErrorOutlineIcon width={20} height={20} className='ui:min-w-5 ui:shrink-0' />
