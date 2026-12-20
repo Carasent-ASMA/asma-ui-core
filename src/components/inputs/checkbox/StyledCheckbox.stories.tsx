@@ -118,4 +118,10 @@ export const Indeterminate_Disabled: Story = {
 export const Disabled_With_Reason: Story = {
     args: { disabled: true, disabledReason: 'Locked until the form is signed' },
     render: (args) => <CheckboxWrapper label='Locked option' {...args} />,
+    play: async ({ canvas }) => {
+        const checkbox = canvas.getByRole('checkbox', { name: 'Locked option' })
+        await expect(checkbox).not.toBeDisabled()
+        await expect(checkbox).toHaveAttribute('aria-disabled', 'true')
+        await expect(checkbox).toHaveAccessibleDescription('Locked until the form is signed')
+    },
 }
