@@ -539,7 +539,7 @@ export function StyledSlider<T>({
                     role={helperAlertRole}
                     error={error}
                     message={message}
-                    className='ui:m-0 ui:items-start'
+                    className='ui:m-0 ui:items-center'
                 />
             )}
         </div>

@@ -263,12 +263,14 @@ export const DynamicInteractiveChipGroup = forwardRef(
                         id={helperId}
                         role={helperAlertRole}
                         className={cn(
-                            'ui:text-delta-600 ui:flex ui:min-h-[24px] ui:items-start ui:gap-1 ui:pt-1 ui:text-sm/5',
+                            'ui:text-delta-600 ui:flex ui:min-h-[24px] ui:items-center ui:gap-1 ui:pt-1 ui:text-sm/5',
                             error && 'ui:text-error-500',
                         )}
                     >
-                        {error && <ErrorOutlineIcon width={20} height={20} className='ui:min-w-5 ui:shrink-0' />}
-                        <span className='ui:min-w-0 ui:flex-1 ui:wrap-break-word'>{helperText}</span>
+                        <span className='ui:flex ui:min-w-0 ui:flex-1 ui:items-start ui:gap-1'>
+                            {error && <ErrorOutlineIcon width={20} height={20} className='ui:min-w-5 ui:shrink-0' />}
+                            <span className='ui:min-w-0 ui:flex-1 ui:wrap-break-word'>{helperText}</span>
+                        </span>
                     </div>
                 )}
             </div>

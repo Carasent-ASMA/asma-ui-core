@@ -102,7 +102,7 @@ export const StyledRadioGroup = forwardRef<HTMLDivElement, StyledRadioGroupProps
                         role={helperAlertRole}
                         error={error}
                         message={message}
-                        className={cn('ui:m-0 ui:items-start', error && 'ui:font-medium')}
+                        className={cn('ui:m-0 ui:items-center', error && 'ui:font-medium')}
                     />
                 )}
             </div>

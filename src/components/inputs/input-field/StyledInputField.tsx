@@ -765,7 +765,7 @@ export const StyledInputField = ({
                     error={error}
                     message={helperText}
                     hideErrorIcon={slotProps?.formHelperText?.hideErrorIcon}
-                    className={cn('ui:mr-[14px] ui:box-border', slotProps?.formHelperText?.className)}
+                    className={cn('ui:mr-[14px] ui:box-border ui:items-start', slotProps?.formHelperText?.className)}
                     style={{ ...helperRowStyle, ...resolveSx(slotProps?.formHelperText?.sx) }}
                 />
             )}

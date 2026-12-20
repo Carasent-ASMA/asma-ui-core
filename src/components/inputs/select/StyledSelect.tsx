@@ -557,7 +557,7 @@ export const StyledSelect = ({
                     role={helperAlertRole}
                     error={isError}
                     message={message}
-                    className='ui:m-0 ui:mr-[14px] ui:box-border ui:items-start'
+                    className='ui:m-0 ui:mr-[14px] ui:box-border ui:items-center'
                     style={helperRowStyle}
                 />
             )}
