@@ -84,11 +84,7 @@ export function TableRowCountSelect<TData>({
                     paper: {
                         className: 'ui:border ui:border-solid ui:border-delta-200',
                         sx: {
-                            // A floor, not a fixed width: the options carry a check slot the trigger does not,
-                            // so "100 rows" needs more room than "5 rows" (ASMA-9590). The border-box rect
-                            // width keeps the floor exact; integer `clientWidth` fell a fraction short.
-                            boxSizing: 'border-box',
-                            minWidth: anchorEl ? anchorEl.getBoundingClientRect().width : undefined,
+                            width: anchorEl ? anchorEl.clientWidth : undefined,
                             maxHeight: 288,
                             overflowY: 'auto',
                         },
