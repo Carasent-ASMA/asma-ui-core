@@ -66,6 +66,16 @@ describe('StyledPopover keyboard contract', () => {
         await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).toBeNull())
     })
 
+    it('closes on Escape through its own close path', async () => {
+        const { container } = mount(<PopoverFixture />)
+        await userEvent.click(container.querySelector<HTMLButtonElement>('[data-testid="trigger"]')!)
+        await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).not.toBeNull())
+
+        await userEvent.keyboard('{Escape}')
+
+        await waitFor(() => expect(document.querySelector('[data-testid="popover-action"]')).toBeNull())
+    })
+
     it('Back refuses while Escape is disabled, as Escape does (BACK-3)', async () => {
         const onClose = fn()
         const anchor = document.createElement('button')
@@ -545,5 +555,152 @@ describe('missing aria-expanded trigger warning (ASMA-9294 U8)', () => {
         } finally {
             anchor.remove()
         }
+    })
+})
+
+/**
+ * ASMA-9687. The paper sits 8px off its anchor (Figma), on whichever side it lands. The gap used to be a 4px offset
+ * plus a `my-1` margin on the paper: 8px below the anchor, but 0px above it — the top margin pushed an upward paper
+ * back onto its trigger — and 4px for any caller passing a `className`, which replaced the margin. Measured in a real
+ * browser, because the bug was in layout: jsdom has none.
+ */
+const ABOVE = { anchorOrigin: { vertical: 'top', horizontal: 'left' }, transformOrigin: { vertical: 'bottom', horizontal: 'left' } } as const
+
+const TRIGGER_STYLE = { height: 32, boxSizing: 'border-box' } as const
+
+const GapFixture = ({
+    anchorTop,
+    above = false,
+    className,
+}: {
+    anchorTop: number
+    above?: boolean
+    className?: string
+}): JSX.Element => {
+    const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null)
+    const [open, setOpen] = useState(false)
+
+    return (
+        <div style={{ position: 'fixed', top: anchorTop, left: 120 }}>
+            <button
+                ref={setAnchorEl}
+                type='button'
+                data-testid='gap-trigger'
+                // A whole-pixel height, like a real 32px button: a bare one is ~21.4px tall, and the paper lands on a
+                // whole pixel, so the measured gap would read 7.6 for reasons that have nothing to do with the gap.
+                style={TRIGGER_STYLE}
+                aria-haspopup='dialog'
+                aria-expanded={open}
+                onClick={() => setOpen(true)}
+            >
+                Open
+            </button>
+            <StyledPopover
+                id='gap-popover'
+                open={open}
+                anchorEl={anchorEl}
+                onClose={() => setOpen(false)}
+                className={className}
+                {...(above ? ABOVE : {})}
+            >
+                {/* Whole-pixel too: above the anchor, a fractional paper height moves its bottom edge off the pixel grid. */}
+                <p style={{ margin: 0, padding: 8, width: 200, height: 48, boxSizing: 'border-box' }}>Help text</p>
+            </StyledPopover>
+        </div>
+    )
+}
+
+/** The paper's side of the anchor and the space between them, once Floating UI has placed it. */
+const measureGap = (anchor: Element, paper: Element): { side: 'above' | 'below'; gap: number } => {
+    const a = anchor.getBoundingClientRect()
+    const p = paper.getBoundingClientRect()
+    return p.top >= a.bottom ? { side: 'below', gap: p.top - a.bottom } : { side: 'above', gap: a.top - p.bottom }
+}
+
+const openGapFixture = async (props: Parameters<typeof GapFixture>[0]) => {
+    const { container } = mount(<GapFixture {...props} />)
+    const trigger = container.querySelector<HTMLButtonElement>('[data-testid="gap-trigger"]')!
+    await userEvent.click(trigger)
+    const paper = await waitFor(async () => {
+        const element = document.getElementById('gap-popover')
+        await expect(element).not.toBeNull()
+        return element!
+    })
+    return { trigger, paper }
+}
+
+describe('StyledPopover gap to its anchor (ASMA-9687)', () => {
+    afterEach(cleanup)
+
+    it('sits 8px below its anchor by default', async () => {
+        const { trigger, paper } = await openGapFixture({ anchorTop: 200 })
+
+        await waitFor(() => expect(measureGap(trigger, paper)).toEqual({ side: 'below', gap: 8 }))
+    })
+
+    // The regression: the paper's top margin pushed an upward popover back down onto its trigger.
+    it('sits 8px above its anchor when it opens upwards, not flush on it', async () => {
+        const { trigger, paper } = await openGapFixture({ anchorTop: 400, above: true })
+
+        await waitFor(() => expect(measureGap(trigger, paper)).toEqual({ side: 'above', gap: 8 }))
+    })
+
+    it('keeps the 8px when it asks for above but has no room and flips below', async () => {
+        const { trigger, paper } = await openGapFixture({ anchorTop: 4, above: true })
+
+        await waitFor(() => expect(measureGap(trigger, paper)).toEqual({ side: 'below', gap: 8 }))
+    })
+
+    // A `className` used to replace the margin that made up half the gap, leaving such popovers 4px off.
+    it.each([false, true])('keeps the 8px when the caller passes its own className (above: %s)', async (above) => {
+        const { trigger, paper } = await openGapFixture({ anchorTop: 400, above, className: 'caller-class' })
+
+        await waitFor(() => expect(measureGap(trigger, paper).gap).toBe(8))
+        await expect(paper.classList.contains('caller-class')).toBe(true)
+    })
+
+    it('has no vertical margin of its own, so nothing can add to or cancel the gap', async () => {
+        const { paper } = await openGapFixture({ anchorTop: 200 })
+
+        await expect(getComputedStyle(paper).marginTop).toBe('0px')
+        await expect(getComputedStyle(paper).marginBottom).toBe('0px')
+    })
+})
+
+const MenuGapFixture = ({ className }: { className?: string }): JSX.Element => {
+    const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null)
+
+    return (
+        <div style={{ position: 'fixed', top: 200, left: 120 }}>
+            <button
+                ref={setAnchorEl}
+                type='button'
+                data-testid='menu-gap-trigger'
+                style={TRIGGER_STYLE}
+                aria-haspopup='menu'
+                aria-expanded={false}
+            >
+                Menu
+            </button>
+            <StyledMenu id='menu-gap-popover' open={!!anchorEl} anchorEl={anchorEl} className={className}>
+                <StyledMenuItem>One</StyledMenuItem>
+                <StyledMenuItem>Two</StyledMenuItem>
+            </StyledMenu>
+        </div>
+    )
+}
+
+describe('StyledMenu gap to its anchor (ASMA-9687)', () => {
+    afterEach(cleanup)
+
+    it.each([undefined, 'caller-class'])('opens 8px below its trigger (className: %s)', async (className) => {
+        const { container } = mount(<MenuGapFixture className={className} />)
+        const trigger = container.querySelector('[data-testid="menu-gap-trigger"]')!
+
+        await waitFor(async () => {
+            const paper = document.getElementById('menu-gap-popover')
+            await expect(paper).not.toBeNull()
+            await expect(measureGap(trigger, paper!)).toEqual({ side: 'below', gap: 8 })
+        })
     })
 })

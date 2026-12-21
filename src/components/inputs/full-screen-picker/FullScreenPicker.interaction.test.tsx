@@ -1,5 +1,5 @@
 import { afterEach, describe, it } from 'vitest'
-import { expect, page, waitFor } from 'src/test-utils/interaction-api'
+import { expect, fn, page, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { useFullScreenPickerMediaQuery } from 'src/hooks/useMediaQuery.hook'
 // Through the package entry, as a project imports it: the fixture is a consumer's own picker.
@@ -12,12 +12,20 @@ import { FullScreenPicker, StyledSearchField, useAnnouncer } from 'src'
 
 const LONG_TITLE = 'Long title line length is how many characters are on a single line of the picker header'
 
-const Fixture = ({ title = 'User role', rows = 40 }: { title?: string; rows?: number }): JSX.Element => {
+const Fixture = ({
+    title = 'User role',
+    rows = 40,
+    onClose = () => undefined,
+}: {
+    title?: string
+    rows?: number
+    onClose?: () => void
+}): JSX.Element => {
     const [announcement, announce] = useAnnouncer()
     return (
         <FullScreenPicker
             open
-            onClose={() => undefined}
+            onClose={onClose}
             dataTest='fsp'
             title={title}
             closeLabel='Lukk'
@@ -85,6 +93,16 @@ describe('FullScreenPicker (ASMA-8468)', () => {
         await new Promise((resolve) => setTimeout(resolve, 300))
         await expect(document.activeElement?.tagName).not.toBe('INPUT')
         await expect(document.querySelector('[data-testid="fsp-close"]')).toHaveAccessibleName('Lukk')
+    })
+
+    it('closes on Escape, the same as its ✕ (ASMA-9446)', async () => {
+        await page.viewport(390, 844)
+        const onClose = fn()
+        mount(<Fixture onClose={onClose} />)
+        await waitFor(() => expect(dialog()).not.toBeNull())
+
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(onClose).toHaveBeenCalledWith('escapeKeyDown'))
     })
 
     it('wraps a long title in full instead of truncating it (REQ-003)', async () => {
