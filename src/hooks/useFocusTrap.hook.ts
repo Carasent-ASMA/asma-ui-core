@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, type RefObject } from 'react'
 import { tabbableWithin } from 'src/helpers/focusable'
 
 /**
@@ -7,16 +7,9 @@ import { tabbableWithin } from 'src/helpers/focusable'
  * (`MinimizableDialog`'s fullscreen mode), where the rest of the time it's a non-modal floating
  * widget that must NOT trap focus. Moves external focus into the container but retains focus on an
  * in-panel control that activated the trap (such as an Enter Fullscreen button), cycles Tab/Shift+Tab
- * among its focusable descendants while `active`, restores focus to the trigger on deactivation,
- * and calls `onEscape` on the Escape key (mirroring `StyledDialog`'s ESC-to-close).
+ * among its focusable descendants while `active`, and restores focus to the trigger on deactivation.
  */
-export const useFocusTrap = (active: boolean, containerRef: RefObject<HTMLElement | null>, onEscape?: () => void): void => {
-    const onEscapeRef = useRef(onEscape)
-
-    useEffect(() => {
-        onEscapeRef.current = onEscape
-    }, [onEscape])
-
+export const useFocusTrap = (active: boolean, containerRef: RefObject<HTMLElement | null>): void => {
     useEffect(() => {
         if (!active) return
 
@@ -39,10 +32,6 @@ export const useFocusTrap = (active: boolean, containerRef: RefObject<HTMLElemen
         const raf = requestAnimationFrame(focusShell)
 
         const handleKeyDown = (event: KeyboardEvent): void => {
-            if (event.key === 'Escape') {
-                onEscapeRef.current?.()
-                return
-            }
             // A nested layer (a portalled calendar) that already moved focus for this Tab owns it.
             if (event.key !== 'Tab' || event.defaultPrevented) return
 
