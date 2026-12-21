@@ -135,9 +135,12 @@ export const TimePickerInput: React.FC<
                         ),
                     },
                     formHelperText: {
+                        // No top margin: the helper row is 24px with its own 4px top padding, flush under the field,
+                        // as in Figma and every other input. A `mt-1` left over from the MUI FormHelperText (ASMA-7573)
+                        // stacked another 4px on it, so a time picker stood 4px taller than its neighbours (ASMA-9687).
                         className: hasError
-                            ? 'ui:ml-0 ui:mr-[14px] ui:mt-1 ui:leading-[23.24px]'
-                            : 'ui:mx-[14px] ui:mt-1 ui:leading-[23.24px]',
+                            ? 'ui:ml-0 ui:mr-[14px] ui:leading-[23.24px]'
+                            : 'ui:mx-[14px] ui:leading-[23.24px]',
                         hideErrorIcon: true,
                     },
                 }}
