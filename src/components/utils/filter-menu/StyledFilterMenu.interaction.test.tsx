@@ -219,3 +219,33 @@ describe('StyledFilterMenu custom anchor (ASMA-9294 U4)', () => {
         await expect(anchor).not.toHaveAttribute('aria-controls')
     })
 })
+
+/**
+ * ASMA-9687. The filter popover sits 8px under its trigger (Figma), like every `StyledPopover`. It used to pass its own
+ * `my-1` margin as the paper class, so the gap was an offset plus a margin; a `popoverProps.className` replaced that
+ * margin and left the popover 4px off.
+ */
+describe('StyledFilterMenu gap to its trigger (ASMA-9687)', () => {
+    afterEach(cleanup)
+
+    it.each([undefined, 'caller-class'])('opens 8px below its trigger (popoverProps.className: %s)', async (className) => {
+        mount(
+            <div style={{ position: 'fixed', top: 200, left: 400 }}>
+                <StyledFilterMenu
+                    dataTest='gap-filter'
+                    activeCount={0}
+                    popoverProps={className ? { className } : undefined}
+                    popoverContent={<p style={{ margin: 0, padding: 8 }}>Filters</p>}
+                />
+            </div>,
+        )
+        const trigger = document.querySelector<HTMLElement>('[data-testid="gap-filter"]')!
+        await userEvent.click(trigger)
+
+        await waitFor(async () => {
+            const paper = document.getElementById(trigger.getAttribute('aria-controls') ?? '')
+            await expect(paper).not.toBeNull()
+            await expect(paper!.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom).toBe(8)
+        })
+    })
+})

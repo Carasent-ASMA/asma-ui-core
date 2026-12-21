@@ -165,7 +165,7 @@ export const StyledFilterMenu: React.FC<StyledFilterMenuProps> = ({
                         horizontal: 'right',
                     }
                 }
-                className={popoverProps?.className ?? 'ui:my-1'}
+                className={popoverProps?.className}
             >
                 {isReactNode(popoverContent) ? popoverContent : popoverContent({ isOpen: !!anchorEl, onClose })}
             </StyledPopover>

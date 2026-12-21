@@ -69,6 +69,16 @@ export interface StyledPopoverProps {
 const DEFAULT_ANCHOR: PopoverOrigin = { vertical: 'bottom', horizontal: 'left' }
 const DEFAULT_TRANSFORM: PopoverOrigin = { vertical: 'top', horizontal: 'left' }
 
+/**
+ * The gap between the anchor and the paper, on whichever side the paper lands (Figma: 8px).
+ *
+ * All of it is the Floating UI offset. It used to be `offset(4)` plus a `my-1` margin on the paper, which adds up
+ * to 8px below the anchor but cancels out above it — the top margin pushes an upward paper back down onto its
+ * anchor, so every popover opened above its trigger sat flush on it (ASMA-9687). A caller's `className` also
+ * replaced that margin, leaving its popover 4px off instead of 8.
+ */
+const POPOVER_ANCHOR_GAP = 8
+
 const warnedAnchors = new WeakSet<Element>()
 
 const warnMissingAnchorOpenState = (anchorEl: Element | null): void => {
@@ -185,7 +195,7 @@ export const StyledPopover = ({
         whileElementsMounted: autoUpdate,
         elements: { reference: anchorEl ?? undefined },
         middleware: [
-            offset(4),
+            offset(POPOVER_ANCHOR_GAP),
             flip({ padding: 8 }),
             shift({ padding: 8 }),
             // MUI Popover parity: the paper never outgrows the viewport, it scrolls instead. The
@@ -352,7 +362,7 @@ export const StyledPopover = ({
                 className={cn(
                     // Figma DS floating surface: radius 4 (`menus` token) + Float shadow (0 1 12 rgba(0,0,0,.15)).
                     'ui:z-1300 ui:overflow-auto ui:rounded-[4px] ui:bg-white ui:shadow-[0px_1px_12px_0px_rgba(0,0,0,0.15)]',
-                    className ?? 'ui:my-1',
+                    className,
                     slotProps?.paper?.className,
                 )}
             >

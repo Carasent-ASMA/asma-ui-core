@@ -478,7 +478,6 @@ ui:mx-[-7px]
 ui:mx-[14px]
 ui:mx-auto
 ui:my-0
-ui:my-1
 ui:my-[-5px]
 ui:normal-case
 ui:not-last:shadow-[inset_0_-1px_0_0_var(--colors-delta-200)]
