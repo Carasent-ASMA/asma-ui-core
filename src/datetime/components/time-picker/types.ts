@@ -20,7 +20,10 @@ export interface StyledTimePickerProps {
     /** Field width pattern step; defaults to XS. A number (a fixed `px` width) is deprecated: use a step. */
     width?: FieldWidth | number
     error?: boolean
-    /** Shown under the field; with `error`, it replaces the picker's own message (form errors win). */
+    /**
+     * Shown under the field; with `error`, it wins for an empty or valid field. A typed invalid or
+     * before-start time keeps the picker's own message.
+     */
     helperText?: ReactNode
     /** An empty field shows "Required" after blur or the eraser, and the input is `aria-required`. */
     required?: boolean

@@ -68,8 +68,17 @@ type MessageKey = keyof DatePickerValidationMessages
 
 const formatRegex = /^(\d{2})[./](\d{2})[./](\d{4})$/
 
+const TYPED_DATE_ERROR_KEYS: ReadonlySet<MessageKey> = new Set([
+    'invalidFormat',
+    'invalidDay',
+    'invalidMonth',
+    'invalidYear',
+    'invalidDate',
+])
+
 interface DatePickerValidation {
     validationError: boolean
+    isTypedDateError: boolean
     errHelperText: string
     clearValidation: () => void
     handleValidation: (args: {
@@ -180,6 +189,7 @@ export const useDatePickerValidation = (
     )
     return {
         validationError: errorKey !== null,
+        isTypedDateError: errorKey !== null && TYPED_DATE_ERROR_KEYS.has(errorKey),
         handleValidation,
         errHelperText: errorKey ? messages[errorLang][errorKey] : '',
         clearValidation,

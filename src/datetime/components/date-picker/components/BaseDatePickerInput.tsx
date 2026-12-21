@@ -85,7 +85,8 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
     const readOnly = Boolean(readOnlyProp) || Boolean(lockedReason) || Boolean(readOnlyReason)
     const readOnlyValue = !lockedReason && Boolean(readOnlyReason)
     const catalog = useMemo(() => mergeDatePickerMessages(messages), [messages])
-    const { validationError, handleValidation, errHelperText, clearValidation } = useDatePickerValidation(catalog)
+    const { validationError, isTypedDateError, handleValidation, errHelperText, clearValidation } =
+        useDatePickerValidation(catalog)
     const { maskRef } = useDatePickerMask()
     const titleId = useId()
     const inputId = useId()
@@ -108,8 +109,14 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
     const defaultHelper = locale?.code?.startsWith('nb') ? 'DD/MM/ÅÅÅÅ' : 'DD/MM/YYYY'
     const effectiveDefaultHelper = hideDefaultHelperText ? undefined : defaultHelper
 
+    const hasDigits = /\d/.test(value)
+    const typedDateErrorWins = isTypedDateError && hasDigits
     const hasError = !!(validationError || error)
-    const rawText = hasError ? (errorText ?? errHelperText) : helperText ?? effectiveDefaultHelper
+    const rawText = typedDateErrorWins
+        ? errHelperText
+        : hasError
+          ? (errorText ?? errHelperText)
+          : helperText ?? effectiveDefaultHelper
 
     useEffect(() => {
         if (!selected) {
@@ -140,8 +147,6 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
         handleValidation,
         clearValidation,
     ])
-
-    const hasDigits = /\d/.test(value)
 
     const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const raw = e.target.value
