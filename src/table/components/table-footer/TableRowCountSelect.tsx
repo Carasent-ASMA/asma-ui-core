@@ -34,6 +34,10 @@ export function TableRowCountSelect<TData>({
         return Array.from(optionsSet).sort((a, b) => a - b)
     }, [pageSize])
 
+    const rowsLabel = (size: number): string => `${size} ${isNo ? 'rader' : 'rows'}`
+    // The options are sorted, so the last one has the most digits and the longest label ("100 rows").
+    const widestLabel = rowsLabel(amountOfRowsOptions.at(-1) ?? pageSize)
+
     const handleRowsChange = useCallback(
         (size: number) => {
             table.setPageSize(size)
@@ -64,7 +68,7 @@ export function TableRowCountSelect<TData>({
                 aria-controls={open ? listboxId : undefined}
                 aria-expanded={open}
                 aria-activedescendant={activeIndex === null ? undefined : `${listboxId}-option-${activeIndex}`}
-                aria-label={`${pageSize} ${isNo ? 'rader' : 'rows'}`}
+                aria-label={rowsLabel(pageSize)}
                 endIcon={
                     <ChevronDownIcon
                         className={`${open ? 'ui:flip-180' : 'ui:rotate-0'} ui:transition-transform ui:duration-300`}
@@ -73,7 +77,16 @@ export function TableRowCountSelect<TData>({
                     />
                 }
             >
-                {pageSize} {isNo ? 'rader' : 'rows'}
+                {/* ASMA-9590: the trigger always keeps the room of its longest option, so its width does not change
+                    with the choice ("5 rows" was 16px narrower than "100 rows"). The menu copies that width, so
+                    every option fits it, in every table. An invisible CSS layer holds the room, so the button's
+                    text stays the chosen label. */}
+                <span
+                    data-widest-label={widestLabel}
+                    className='ui:inline-grid ui:text-left ui:after:invisible ui:after:col-start-1 ui:after:row-start-1 ui:after:whitespace-nowrap ui:after:content-[attr(data-widest-label)]'
+                >
+                    <span className='ui:col-start-1 ui:row-start-1 ui:whitespace-nowrap'>{rowsLabel(pageSize)}</span>
+                </span>
             </StyledButton>
 
             <Popover
@@ -84,11 +97,8 @@ export function TableRowCountSelect<TData>({
                     paper: {
                         className: 'ui:border ui:border-solid ui:border-delta-200',
                         sx: {
-                            // A floor, not a fixed width: the options carry a check slot the trigger does not,
-                            // so "100 rows" needs more room than "5 rows" (ASMA-9590). The border-box rect
-                            // width keeps the floor exact; integer `clientWidth` fell a fraction short.
-                            boxSizing: 'border-box',
-                            minWidth: anchorEl ? anchorEl.getBoundingClientRect().width : undefined,
+                            // Exactly the trigger's width; the trigger reserves room for the longest option.
+                            width: anchorEl ? anchorEl.clientWidth : undefined,
                             maxHeight: 288,
                             overflowY: 'auto',
                         },
@@ -114,7 +124,7 @@ export function TableRowCountSelect<TData>({
                             selected={pageSize === size}
                         >
                             <span className={'ui:text-delta-700 ui:text-base ui:font-normal ui:whitespace-nowrap'}>
-                                {size} {isNo ? 'rader' : 'rows'}
+                                {rowsLabel(size)}
                             </span>
                         </StyledSelectItem>
                     ))}
