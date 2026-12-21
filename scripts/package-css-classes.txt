@@ -75,6 +75,11 @@ ui:[transition:color_0.2s_ease]
 ui:absolute
 ui:active:bg-gama-500
 ui:active:text-gama-600
+ui:after:col-start-1
+ui:after:content-[attr(data-widest-label)]
+ui:after:invisible
+ui:after:row-start-1
+ui:after:whitespace-nowrap
 ui:align-middle
 ui:align-top
 ui:animate-opacity-appear-3
@@ -158,6 +163,7 @@ ui:bottom-6
 ui:box-border
 ui:break-words
 ui:capitalize
+ui:col-start-1
 ui:contents
 ui:cursor-default
 ui:cursor-grab
@@ -309,6 +315,7 @@ ui:hover:text-gama-500
 ui:hyphens-auto
 ui:inline-block
 ui:inline-flex
+ui:inline-grid
 ui:inset-0
 ui:inset-x-0
 ui:inset-y-0
@@ -582,6 +589,7 @@ ui:rounded-sm
 ui:rounded-t-[28px]
 ui:rounded-t-lg
 ui:rounded-xl
+ui:row-start-1
 ui:scale-100
 ui:scale-75
 ui:scale-y-[0.6]
