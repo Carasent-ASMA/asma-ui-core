@@ -51,6 +51,10 @@
     column-gap: 1rem;
     overflow: hidden;
     white-space: nowrap;
+
+    @media (min-width: 744px) {
+        column-gap: 2rem;
+    }
 }
 
 .compactItemsStacked {
@@ -68,6 +72,10 @@
     column-gap: 1rem;
     row-gap: 0.25rem;
     overflow: visible;
+
+    @media (min-width: 744px) {
+        column-gap: 2rem;
+    }
 }
 
 .measureRow {
@@ -78,6 +86,10 @@
     column-gap: 1rem;
     row-gap: 0.25rem;
     white-space: nowrap;
+
+    @media (min-width: 744px) {
+        column-gap: 2rem;
+    }
 }
 
 .measureLayer {
