@@ -45,7 +45,7 @@ export interface DatePickerSingleFieldProps {
     disallowPast?: boolean
     disallowFuture?: boolean
     hideDefaultHelperText?: boolean
-    /** Keeps the one-line helper row even without a helper or error, so an error never moves the layout. */
+    /** Keeps the reserved helper row (24px while empty) even without a helper or error, so an error never moves the layout. */
     reserveHelperText?: boolean
     /**
      * Extra ARIA attributes for the text input (e.g. `aria-label`, `aria-required`). Without them the

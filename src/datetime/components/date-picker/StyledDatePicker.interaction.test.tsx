@@ -492,6 +492,14 @@ describe('StyledDatePicker messages', () => {
         await expect(container).toHaveTextContent('Enter a valid date in DD/MM/YYYY format.')
     })
 
+    it('asks for the slash format in Norwegian with the designer wording', async () => {
+        const { container } = mount(<MessagesFixture locale={nb} />)
+
+        await typeAndLeave(container, '2602')
+
+        await expect(container).toHaveTextContent('Oppgi en gyldig dato i formatet DD/MM/ÅÅÅÅ.')
+    })
+
     it('asks for another date in Norwegian when the date is unavailable', async () => {
         const { container } = mount(<MessagesFixture locale={nb} disabledDays={new Date(2024, 5, 15)} />)
 
@@ -562,6 +570,169 @@ describe('StyledDatePicker messages', () => {
 
         await expect(input).toHaveAttribute('aria-invalid', 'true')
         await expect(container).toHaveTextContent('Enter a valid date in DD/MM/YYYY format.')
+    })
+})
+
+describe('StyledDatePicker consumer errorText precedence', () => {
+    afterEach(cleanup)
+
+    const PrecedenceFixture = ({
+        locale,
+        error,
+        errorText,
+        required = true,
+    }: {
+        locale?: typeof nb
+        error?: boolean
+        errorText?: string
+        required?: boolean
+    }): JSX.Element => {
+        const [date, setDate] = useState<Date>()
+        return (
+            <StyledDatePicker
+                dataTest='precedence-date'
+                mode='single'
+                label='Date'
+                selected={date}
+                onSelect={setDate}
+                onInputChange={setDate}
+                locale={locale}
+                required={required}
+                error={error}
+                errorText={errorText}
+            />
+        )
+    }
+
+    const precedenceField = (container: HTMLElement): HTMLInputElement =>
+        container.querySelector<HTMLInputElement>('input[data-testid="precedence-date"]')!
+
+    const typeAndLeave = async (container: HTMLElement, digits: string): Promise<HTMLInputElement> => {
+        const field = precedenceField(container)
+        field.focus()
+        await userEvent.keyboard(digits)
+        await userEvent.tab()
+        await waitFor(() => expect(field).toHaveAttribute('aria-invalid', 'true'))
+        return field
+    }
+
+    it.each([
+        ['2602', 'Enter a valid date in DD/MM/YYYY format.'],
+        ['99102024', 'Enter a valid day.'],
+        ['15992024', 'Enter a valid month.'],
+        ['15101899', 'Enter a year between 1900 and 2100.'],
+        ['31042024', 'Enter a valid date.'],
+    ])('shows the picker message for typed "%s" over the consumer errorText', async (digits, message) => {
+        const { container } = mount(<PrecedenceFixture error errorText='Required' />)
+
+        await typeAndLeave(container, digits)
+
+        await expect(container).toHaveTextContent(message)
+        await expect(container).not.toHaveTextContent('Required')
+    })
+
+    it('shows the picker Norwegian format message over the consumer errorText', async () => {
+        const { container } = mount(<PrecedenceFixture locale={nb} error errorText='Obligatorisk' />)
+
+        await typeAndLeave(container, '2602')
+
+        await expect(container).toHaveTextContent('Oppgi en gyldig dato i formatet DD/MM/ÅÅÅÅ.')
+        await expect(container).not.toHaveTextContent('Obligatorisk')
+    })
+
+    it('shows the picker Norwegian day message over the consumer errorText', async () => {
+        const { container } = mount(<PrecedenceFixture locale={nb} error errorText='Obligatorisk' />)
+
+        await typeAndLeave(container, '99102024')
+
+        await expect(container).toHaveTextContent('Skriv inn en gyldig dag.')
+        await expect(container).not.toHaveTextContent('Obligatorisk')
+    })
+
+    it('keeps the consumer errorText for an empty field in English', async () => {
+        const { container } = mount(<PrecedenceFixture error errorText='Fill the date' />)
+        const field = precedenceField(container)
+
+        await expect(container).toHaveTextContent('Fill the date')
+        field.focus()
+        await userEvent.tab()
+
+        await waitFor(() => expect(field).toHaveAttribute('aria-invalid', 'true'))
+        await expect(container).toHaveTextContent('Fill the date')
+        await expect(container).not.toHaveTextContent('Required')
+    })
+
+    it('keeps the consumer errorText for an empty field in Norwegian', async () => {
+        const { container } = mount(<PrecedenceFixture locale={nb} error errorText='Velg en dato' />)
+        const field = precedenceField(container)
+
+        field.focus()
+        await userEvent.tab()
+
+        await waitFor(() => expect(field).toHaveAttribute('aria-invalid', 'true'))
+        await expect(container).toHaveTextContent('Velg en dato')
+        await expect(container).not.toHaveTextContent('Obligatorisk')
+    })
+
+    it('shows no picker validation message for a valid typed date', async () => {
+        const { container } = mount(<PrecedenceFixture error={false} />)
+        const field = precedenceField(container)
+
+        field.focus()
+        await userEvent.keyboard('15062024')
+        await waitFor(() => expect(field).toHaveValue('15/06/2024'))
+        await userEvent.tab()
+
+        await expect(field).not.toHaveAttribute('aria-invalid')
+        await expect(container).not.toHaveTextContent('Enter a valid')
+        await expect(container).not.toHaveTextContent('Required')
+    })
+
+    it('keeps the consumer errorText for a valid typed date', async () => {
+        const { container } = mount(<PrecedenceFixture error errorText='Fill the date' />)
+        const field = precedenceField(container)
+
+        field.focus()
+        await userEvent.keyboard('15062024')
+        await waitFor(() => expect(field).toHaveValue('15/06/2024'))
+        await userEvent.tab()
+
+        await expect(container).toHaveTextContent('Fill the date')
+        await expect(container).not.toHaveTextContent('Enter a valid')
+    })
+
+    it('applies the precedence independently to each range input', async () => {
+        const { container } = mount(
+            <StyledDatePicker
+                dataTest='range-precedence'
+                mode='range'
+                errorFrom
+                errorTo
+                errorTextFrom='Required from'
+                errorTextTo='Required to'
+                selected={undefined}
+                onSelect={() => undefined}
+                onInputChange={() => undefined}
+            />,
+        )
+        const alerts = (): (string | null)[] =>
+            [...container.querySelectorAll('[role="alert"]')].map((el) => el.textContent?.trim() ?? null)
+
+        await expect(alerts()).toEqual(['Required from', 'Required to'])
+
+        const from = container.querySelector<HTMLInputElement>('input[data-testid="styled-date-picker-input-range-from"]')!
+        from.focus()
+        await userEvent.keyboard('99102024')
+        await userEvent.tab()
+        await waitFor(() => expect(from).toHaveAttribute('aria-invalid', 'true'))
+        await waitFor(() => expect(alerts()).toEqual(['Enter a valid day.', 'Required to']))
+
+        const to = container.querySelector<HTMLInputElement>('input[data-testid="styled-date-picker-input-range-to"]')!
+        to.focus()
+        await userEvent.keyboard('31042024')
+        await userEvent.tab()
+        await waitFor(() => expect(to).toHaveAttribute('aria-invalid', 'true'))
+        await waitFor(() => expect(alerts()).toEqual(['Enter a valid day.', 'Enter a valid date.']))
     })
 })
 

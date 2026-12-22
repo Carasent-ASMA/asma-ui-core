@@ -35,6 +35,18 @@ describe('DynamicInteractiveChipGroup', () => {
         expect(html).toContain('Pick one')
     })
 
+    it('lets a long helper message wrap instead of clamping it to one line', () => {
+        const html = renderToStaticMarkup(
+            createElement(DynamicInteractiveChipGroup, {
+                ...baseProps,
+                error: true,
+                helperText: 'Choose at least one option before continuing with this schedule',
+            }),
+        )
+        expect(html).not.toContain('line-clamp-1')
+        expect(html).toContain('ui:wrap-break-word')
+    })
+
     /*
      * The row used to render unconditionally, so a chip group with nothing to say still parked 28px
      * of empty space under the chips — visible as a gap between a chip row and whatever followed it.

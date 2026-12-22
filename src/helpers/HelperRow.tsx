@@ -30,8 +30,13 @@ export const HelperRow = forwardRef<HTMLDivElement, HelperRowProps>(
             )}
             style={style}
         >
-            {error && !hideErrorIcon && <ErrorOutlineIcon width={20} height={20} className='ui:min-w-5 ui:shrink-0' />}
-            <span className='ui:min-w-0'>{message}</span>
+            {/* inner items-start keeps the icon on line 1 when the message wraps */}
+            <span className='ui:flex ui:min-w-0 ui:flex-1 ui:items-start ui:gap-1'>
+                {error && !hideErrorIcon && (
+                    <ErrorOutlineIcon width={20} height={20} className='ui:min-w-5 ui:shrink-0' />
+                )}
+                <span className='ui:min-w-0 ui:wrap-break-word'>{message}</span>
+            </span>
         </div>
     ),
 )

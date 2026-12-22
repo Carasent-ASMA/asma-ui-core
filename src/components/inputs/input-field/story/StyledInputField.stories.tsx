@@ -104,7 +104,7 @@ export const Error: Story = {
     play: async ({ canvas }) => {
         const input = canvas.getByTestId('storybook-input')
         const shell = canvas.getByTestId('storybook-input-shell')
-        const helper = canvas.getByText('Required field').parentElement!
+        const helper = canvas.getByRole('alert')
 
         await expect(shell.getBoundingClientRect().height).toBe(40)
         await expect(input.getBoundingClientRect().height).toBe(40)

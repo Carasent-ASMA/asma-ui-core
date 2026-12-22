@@ -267,8 +267,10 @@ export const DynamicInteractiveChipGroup = forwardRef(
                             error && 'ui:text-error-500',
                         )}
                     >
-                        {error && <ErrorOutlineIcon width={20} height={20} className='ui:min-w-5' />}
-                        <span className='ui:line-clamp-1'>{helperText}</span>
+                        <span className='ui:flex ui:min-w-0 ui:flex-1 ui:items-start ui:gap-1'>
+                            {error && <ErrorOutlineIcon width={20} height={20} className='ui:min-w-5 ui:shrink-0' />}
+                            <span className='ui:min-w-0 ui:flex-1 ui:wrap-break-word'>{helperText}</span>
+                        </span>
                     </div>
                 )}
             </div>

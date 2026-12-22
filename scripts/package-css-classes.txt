@@ -339,7 +339,6 @@ ui:left-6
 ui:left-[-3px]
 ui:left-[14px]
 ui:left-[37px]
-ui:line-clamp-1
 ui:line-clamp-2
 ui:list-none
 ui:m-0
@@ -521,6 +520,7 @@ ui:pl-6
 ui:pl-[5px]
 ui:place-items-center
 ui:placeholder:text-delta-500
+ui:pointer-events-auto
 ui:pointer-events-none
 ui:pr-0
 ui:pr-1
