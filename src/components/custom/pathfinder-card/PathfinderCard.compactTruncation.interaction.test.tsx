@@ -2,6 +2,7 @@ import { afterEach, describe, it } from 'vitest'
 import { expect, page, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, mount } from 'src/test-utils/renderInteraction'
 import { PathfinderCard, type PathfinderCardItem } from './PathfinderCard'
+import styles from './Pathfinder.module.scss'
 
 /**
  * ASMA-8427 — collapsed, the card shows one line beside an absolutely positioned chevron. A value
@@ -206,5 +207,86 @@ describe('PathfinderCard — collapsed stacked items', () => {
         })
         // A 1px tolerance for sub-pixel rounding.
         await expect(Math.abs(processId.getBoundingClientRect().left - name.getBoundingClientRect().left)).toBeLessThanOrEqual(1)
+    })
+})
+
+describe('PathfinderCard — desktop gap beats stale ui-core CSS', () => {
+    afterEach(cleanup)
+
+    const gapItems: PathfinderCardItem[] = [
+        { id: 'a', order: 1, render: () => <span style={{ display: 'inline-block', width: 40 }}>A</span> },
+        { id: 'b', order: 2, render: () => <span style={{ display: 'inline-block', width: 40 }}>B</span> },
+    ]
+
+    const injectStaleOneRemGap = () => {
+        const tag = document.createElement('style')
+        tag.setAttribute('data-test', 'stale-pathfinder-gap')
+        tag.textContent = `
+.${styles['compactItems']} { column-gap: 1rem; }
+.${styles['expandedItems']} { column-gap: 1rem; }
+.${styles['measureRow']} { column-gap: 1rem; }
+`
+        document.head.appendChild(tag)
+    }
+
+    const findVisibleCompactRow = (): HTMLElement => {
+        const row = [...document.querySelectorAll<HTMLElement>(`.${styles['compactItems']}`)].find(
+            (el) => !el.closest('[aria-hidden]'),
+        )
+        if (!row) throw new Error('compact row not rendered yet')
+        return row
+    }
+
+    const findMeasureRow = (): HTMLElement => {
+        const row = document.querySelector<HTMLElement>(`[aria-hidden] .${styles['measureRow']}`)
+        if (!row) throw new Error('measure row not rendered yet')
+        return row
+    }
+
+    it('keeps a 32px column gap at desktop when a later 1rem override loads', async () => {
+        mount(
+            <div style={{ width: 900 }}>
+                <PathfinderCard items={gapItems} expanded={false} onToggleExpanded={() => undefined} />
+            </div>,
+        )
+
+        await waitFor(() => {
+            findVisibleCompactRow()
+            findMeasureRow()
+        })
+
+        injectStaleOneRemGap()
+
+        await waitFor(() => {
+            const compactGap = parseFloat(getComputedStyle(findVisibleCompactRow()).columnGap)
+            const measureGap = parseFloat(getComputedStyle(findMeasureRow()).columnGap)
+            if (compactGap !== 32 || measureGap !== 32) {
+                throw new Error(`expected 32px gaps, got compact=${compactGap} measure=${measureGap}`)
+            }
+        })
+    })
+
+    it('keeps a 16px column gap below 744px when a later 1rem override loads', async () => {
+        await page.viewport(390, 700)
+        try {
+            mount(
+                <div style={{ width: 360 }}>
+                    <PathfinderCard items={gapItems} expanded={false} onToggleExpanded={() => undefined} />
+                </div>,
+            )
+
+            await waitFor(() => {
+                findVisibleCompactRow()
+            })
+
+            injectStaleOneRemGap()
+
+            await waitFor(() => {
+                const compactGap = parseFloat(getComputedStyle(findVisibleCompactRow()).columnGap)
+                if (compactGap !== 16) throw new Error(`expected 16px compact gap, got ${compactGap}`)
+            })
+        } finally {
+            await page.viewport(1280, 720)
+        }
     })
 })
