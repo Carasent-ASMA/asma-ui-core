@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { afterEach, describe, it } from 'vitest'
 import { cdp } from 'vitest/browser'
-import { expect, userEvent } from 'src/test-utils/interaction-api'
+import { expect, fn, userEvent, waitFor } from 'src/test-utils/interaction-api'
 import { cleanup, isEntirelyObscured, mount, parkPointer, resolveTokenColor } from 'src/test-utils/renderInteraction'
 import { mouse, settle, space, systemColor, transitionOf } from 'src/test-utils/pressedInteraction'
 import { StyledFormControlLabel } from 'src/components/miscellaneous/StyledFormControlLabel'
@@ -383,5 +383,94 @@ describe('StyledCheckbox read-only state (Figma State=Read only)', () => {
         await expect(indicatorColor(container, 'checked')).toBe('rgb(98, 110, 126)')
         await expect(box('unchecked').borderTopColor).toBe('rgb(189, 196, 207)')
         await expect(box('checked').borderTopColor).toBe('rgb(98, 110, 126)')
+    })
+})
+
+const REASON = 'Locked until the form is signed'
+
+const ReasonFixture = ({
+    disabled = true,
+    disabledReason = REASON,
+    onChange = fn(),
+}: {
+    disabled?: boolean
+    disabledReason?: string
+    onChange?: (event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => void
+}): JSX.Element => (
+    <StyledFormControlLabel
+        label='Locked option'
+        control={
+            <StyledCheckbox
+                dataTest='reasoned'
+                disabled={disabled}
+                disabledReason={disabledReason}
+                onChange={onChange}
+            />
+        }
+    />
+)
+
+describe('StyledCheckbox disabledReason', () => {
+    afterEach(cleanup)
+
+    it('stays focusable, describes the reason and ignores click, Space and Enter', async () => {
+        const onChange = fn()
+        const { container } = mount(<ReasonFixture onChange={onChange} />)
+        const input = container.querySelector<HTMLInputElement>('input')!
+        const wrapper = wrapperOf(container, 'reasoned')
+
+        await expect(input).toHaveAccessibleName('Locked option')
+        await expect(input).toHaveAttribute('aria-disabled', 'true')
+        await expect(input).not.toHaveAttribute('disabled')
+        await expect(wrapper).toHaveAttribute('data-disabled', '')
+        await waitFor(() => expect(input).toHaveAccessibleDescription(REASON))
+
+        await userEvent.tab()
+        await expect(document.activeElement).toBe(input)
+
+        await userEvent.keyboard(' ')
+        await userEvent.keyboard('{Enter}')
+        const label = wrapper as HTMLElement
+        label.click()
+        input.click()
+        await expect(onChange).not.toHaveBeenCalled()
+        await expect(input).not.toBeChecked()
+    })
+
+    it('opens the reason on hover and on a touch tap', async () => {
+        const { container } = mount(<ReasonFixture />)
+        const wrapper = wrapperOf(container, 'reasoned')
+
+        await userEvent.hover(wrapper)
+        await waitFor(() => expect(document.querySelector('[role="tooltip"]')).toHaveTextContent(REASON))
+        await userEvent.unhover(wrapper)
+
+        wrapper.dispatchEvent(new PointerEvent('pointerup', { pointerType: 'touch', bubbles: true }))
+        await waitFor(() => expect(document.querySelector('[role="tooltip"]')).toHaveTextContent(REASON))
+    })
+
+    it('keeps a disabled checkbox without a reason natively disabled', async () => {
+        const { container } = mount(
+            <StyledFormControlLabel label='Unavailable' control={<StyledCheckbox dataTest='plain' disabled />} />,
+        )
+        const input = container.querySelector<HTMLInputElement>('input')!
+
+        await expect(input).toHaveAttribute('disabled')
+        await expect(input).not.toHaveAttribute('aria-disabled')
+        await expect(document.querySelector('[role="tooltip"]')).toBeNull()
+    })
+
+    it('has no effect without disabled', async () => {
+        const onChange = fn()
+        const { container } = mount(<ReasonFixture disabled={false} onChange={onChange} />)
+        const input = container.querySelector<HTMLInputElement>('input')!
+
+        await expect(input).not.toHaveAttribute('aria-disabled')
+        await expect(input).not.toHaveAttribute('disabled')
+        await waitFor(() => expect(input).not.toHaveAccessibleDescription(REASON))
+
+        await userEvent.click(input, { force: true })
+        await expect(onChange).toHaveBeenCalledTimes(1)
+        await expect(document.querySelector('[role="tooltip"]')).toBeNull()
     })
 })

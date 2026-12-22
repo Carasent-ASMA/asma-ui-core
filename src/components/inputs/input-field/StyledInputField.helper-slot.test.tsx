@@ -30,6 +30,21 @@ describe('StyledInputField helper-slot contract', () => {
         expect(html).toContain('-helper-text')
     })
 
+    it('ASMA-8073: wraps the helper message instead of truncating or nowrapping it', () => {
+        const html = renderToStaticMarkup(
+            createElement(StyledInputField, {
+                dataTest: 'f',
+                error: true,
+                helperText: 'Enter a valid phone number, like +47 12 34 56 78.',
+                label: 'Phone',
+            }),
+        )
+        expect(html).toContain('ui:wrap-break-word')
+        expect(html).not.toContain('ui:truncate')
+        expect(html).not.toContain('whitespace-nowrap')
+        expect(html).not.toContain('text-ellipsis')
+    })
+
     it('MUT-003: error appearance uses role=alert', () => {
         const html = renderToStaticMarkup(
             createElement(StyledInputField, {

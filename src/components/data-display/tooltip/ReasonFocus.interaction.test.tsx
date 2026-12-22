@@ -6,6 +6,7 @@ import { StyledChip } from '../chip/StyledChip'
 import { StyledMenuItem } from '../../navigation/menu/StyledMenuItem'
 import { StyledTab } from '../../navigation/tabs/StyledTab'
 import { StyledButton } from '../../inputs/button/StyledButton'
+import { StyledCheckbox } from '../../inputs/checkbox'
 import { StyledLink } from '../../navigation/link/StyledLink'
 import { StyledInteractiveChip } from '../interactive-chip/StyledInteractiveChip'
 
@@ -29,6 +30,13 @@ const fixtures: [string, string, (active: boolean, reason?: string) => ReactElem
         'tab',
         'button',
         (disabled, disabledReason) => <StyledTab label='Tab' disabled={disabled} disabledReason={disabledReason} />,
+    ],
+    [
+        'checkbox',
+        'input[type="checkbox"]',
+        (disabled, disabledReason) => (
+            <StyledCheckbox dataTest='checkbox' disabled={disabled} disabledReason={disabledReason} />
+        ),
     ],
     [
         'menu item',

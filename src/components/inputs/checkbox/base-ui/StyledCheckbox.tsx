@@ -2,6 +2,7 @@ import React, { useEffect, useRef, type ChangeEvent, type SVGProps } from 'react
 import styles from './StyledCheckbox.module.scss'
 import { cn } from 'src/helpers/cn'
 import { composeHandlers, pressedStateHandlers } from 'src/helpers/pressedState'
+import { StyledTooltip } from 'src/components/data-display/tooltip/StyledTooltip'
 
 /**
  * @figmaNode wXrXt5uKNNzV2DnQCgyYZH#15385-19713
@@ -11,7 +12,7 @@ import { composeHandlers, pressedStateHandlers } from 'src/helpers/pressedState'
  * unchecked border = `delta-500`; Error = box border `error-500` #e10700 (node 41325-207511/207527).
  * Pressed (47847:229830): circle `gama-200`, box `gama-800`. @see asma-modules/_docs/ux/patterns/pattern-pressed-state.md
  */
-type StyledCheckboxProps = {
+export type StyledCheckboxProps = {
     /** @figmaProp none — test hook */
     dataTest: string
     /**
@@ -27,6 +28,13 @@ type StyledCheckboxProps = {
     indeterminate?: boolean
     /** @figmaProp State = true→"Error" (box border → error-500) */
     error?: boolean
+    /**
+     * @figmaProp none — behavioral. Why the checkbox is unavailable. Together with `disabled` the
+     * checkbox stays focusable (`aria-disabled` instead of the native attribute), ignores activation
+     * and shows the reason on hover, focus and tap (disabled-states DIS-1…DIS-4). Without
+     * `disabled` it has no effect.
+     */
+    disabledReason?: string
     /** No own hover circle or pressed look, for a row or chip that draws its own (the name predates ASMA-9003's ripple removal). */
     disableRipple?: boolean
     hideWrapper?: boolean
@@ -93,6 +101,7 @@ export const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
     dataTest,
     size = 'small',
     disabled,
+    disabledReason,
     readOnly,
     error,
     indeterminate = false,
@@ -105,10 +114,13 @@ export const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
     onClick,
     onKeyDown,
     decorative,
+    'aria-disabled': ariaDisabled,
     'data-test': legacyDataTest,
     ...props
 }): JSX.Element => {
     const isHideWrapper = !!hideWrapper
+    // A reasoned disabled checkbox stays focusable (`aria-disabled`) so its reason is reachable.
+    const softDisabled = Boolean(disabled) && Boolean(disabledReason)
     // The 40px hover/pressed circle; a decorative box is pressed only through its widget.
     const hasCircle = !disableRipple && !isHideWrapper && !disabled && !readOnly
     const inputRef = useRef<HTMLInputElement>(null)
@@ -127,6 +139,9 @@ export const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
         hasCircle && styles['CheckboxHover'],
         hasCircle && !decorative && styles['Pressable'],
         !decorative && 'asma-touch-ready',
+        // A focusable disabled checkbox keeps pointer events so its reason opens on hover and tap
+        // (activation is blocked in the handlers below); the not-allowed cursor matches other controls.
+        softDisabled && 'ui:pointer-events-auto ui:cursor-not-allowed',
         className,
     )
     const checkboxClasses = cn(
@@ -141,13 +156,18 @@ export const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
     const pressed = pressedStateHandlers({ enabled: !disabled && !readOnly, keyboard: true })
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-        if (readOnly) return
+        if (readOnly || disabled) return
         onChange?.(event, event.target.checked)
     }
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
         onKeyDown?.(event)
-        if (event.defaultPrevented || event.key !== 'Enter' || readOnly) return
+        if (event.defaultPrevented) return
+        if (disabled) {
+            if (event.key === 'Enter' || event.key === ' ') event.preventDefault()
+            return
+        }
+        if (event.key !== 'Enter' || readOnly) return
 
         event.preventDefault()
         event.currentTarget.click()
@@ -194,7 +214,7 @@ export const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
         )
     }
 
-    return (
+    const checkbox = (
         // False positive: this is the native <label>-wraps-<input> pattern. The wrapped real
         // <input type='checkbox'> below is the actual interactive/keyboard-operable element (Tab
         // reaches it, Space toggles it); the browser natively delegates a label click to it. The
@@ -207,7 +227,11 @@ export const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
             data-test={legacyDataTest}
             {...pressed}
             onPointerDown={composeHandlers(pressed.onPointerDown, (event) => event.stopPropagation())}
-            onClick={onClick as React.MouseEventHandler<HTMLLabelElement> | undefined}
+            onClick={
+                disabled
+                    ? (event) => event.preventDefault()
+                    : (onClick as React.MouseEventHandler<HTMLLabelElement> | undefined)
+            }
             {...stateAttrs}
         >
             <input
@@ -215,13 +239,31 @@ export const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
                 type='checkbox'
                 className='ui:sr-only'
                 checked={checked}
-                disabled={disabled}
+                disabled={disabled && !softDisabled}
+                aria-disabled={softDisabled ? true : ariaDisabled}
                 readOnly={readOnly}
+                onClick={(event) => {
+                    if (disabled) event.preventDefault()
+                }}
                 onChange={handleChange}
                 onKeyDown={handleKeyDown}
                 {...props}
             />
             {visual}
         </label>
+    )
+
+    // Keep the tooltip tree mounted even when the reason is removed, so the checkbox retains focus.
+    // Without a reason (or without `disabled`) it stays closed and the label renders unchanged.
+    return (
+        <StyledTooltip
+            arrow
+            title={disabledReason}
+            open={softDisabled ? undefined : false}
+            openOnTap={softDisabled}
+            persistentDescription={softDisabled}
+        >
+            {checkbox}
+        </StyledTooltip>
     )
 }

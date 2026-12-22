@@ -85,7 +85,8 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
     const readOnly = Boolean(readOnlyProp) || Boolean(lockedReason) || Boolean(readOnlyReason)
     const readOnlyValue = !lockedReason && Boolean(readOnlyReason)
     const catalog = useMemo(() => mergeDatePickerMessages(messages), [messages])
-    const { validationError, handleValidation, errHelperText, clearValidation } = useDatePickerValidation(catalog)
+    const { validationError, isTypedDateError, handleValidation, errHelperText, clearValidation } =
+        useDatePickerValidation(catalog)
     const { maskRef } = useDatePickerMask()
     const titleId = useId()
     const inputId = useId()
@@ -108,8 +109,14 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
     const defaultHelper = locale?.code?.startsWith('nb') ? 'DD/MM/ÅÅÅÅ' : 'DD/MM/YYYY'
     const effectiveDefaultHelper = hideDefaultHelperText ? undefined : defaultHelper
 
+    const hasDigits = /\d/.test(value)
+    const typedDateErrorWins = isTypedDateError && hasDigits
     const hasError = !!(validationError || error)
-    const rawText = hasError ? (errorText ?? errHelperText) : helperText ?? effectiveDefaultHelper
+    const rawText = typedDateErrorWins
+        ? errHelperText
+        : hasError
+          ? (errorText ?? errHelperText)
+          : helperText ?? effectiveDefaultHelper
 
     useEffect(() => {
         if (!selected) {
@@ -140,8 +147,6 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
         handleValidation,
         clearValidation,
     ])
-
-    const hasDigits = /\d/.test(value)
 
     const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const raw = e.target.value
@@ -237,18 +242,7 @@ export const BaseDatePickerInput: React.FC<IBaseDatePickerInput> = (props) => {
                             onBlur={!readOnly ? handleBlur : undefined}
                             // Render the helper/error through the InputField's own helper row (single
                             // source — don't reinvent it); `rawText` is the resolved default/helper/error.
-                            helperText={
-                                rawText == null || rawText === '' ? (
-                                    rawText
-                                ) : (
-                                    <span
-                                        className='ui:block ui:truncate'
-                                        title={typeof rawText === 'string' ? rawText : undefined}
-                                    >
-                                        {rawText}
-                                    </span>
-                                )
-                            }
+                            helperText={rawText}
                             reserveHelperText={reserveHelperText}
                             slotProps={{
                                 formHelperText: { sx: { marginTop: '4px', marginLeft: 0, marginRight: 0 } },

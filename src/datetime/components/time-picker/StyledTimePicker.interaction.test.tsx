@@ -605,11 +605,13 @@ describe('StyledTimePicker required', () => {
         initial,
         error,
         helperText,
+        locale,
         onSelect = () => undefined,
     }: {
         initial?: Date
         error?: boolean
         helperText?: string
+        locale?: 'no' | 'en'
         onSelect?: (date?: Date) => void
     }): JSX.Element => {
         const [value, setValue] = useState<Date | undefined>(initial)
@@ -619,6 +621,7 @@ describe('StyledTimePicker required', () => {
                     dataTest='required-time'
                     label='Start time'
                     required
+                    locale={locale}
                     error={error}
                     helperText={helperText}
                     value={value}
@@ -746,6 +749,61 @@ describe('StyledTimePicker required', () => {
 
         await waitFor(() => expect(container).toHaveTextContent('Select a time at or after the start time.'))
         await expect(container).not.toHaveTextContent('Required')
+    })
+
+    it.each([
+        ['en', 'Enter a valid time in HH:mm format.', 'Required'],
+        ['no', 'Skriv inn et gyldig klokkeslett i formatet TT:mm.', 'Obligatorisk'],
+    ] as const)(
+        'shows the picker invalid-time message over the consumer errorText when typing garbage (%s)',
+        async (locale, message, consumerMessage) => {
+            const { container } = mount(
+                <RequiredFixture locale={locale} error helperText={consumerMessage} />,
+            )
+            const input = requiredField(container)
+
+            input.focus()
+            await userEvent.keyboard('9999')
+            await waitFor(() => expect(input).toHaveValue('99:99'))
+            await userEvent.tab()
+
+            await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'))
+            await expect(container).toHaveTextContent(message)
+            await expect(container).not.toHaveTextContent(consumerMessage)
+        },
+    )
+
+    it.each([
+        ['en', 'Fill the time', 'Required'],
+        ['no', 'Velg et tidspunkt', 'Obligatorisk'],
+    ] as const)(
+        'keeps the consumer errorText for an empty field (%s)',
+        async (locale, consumerMessage, pickerMessage) => {
+            const { container } = mount(
+                <RequiredFixture locale={locale} error helperText={consumerMessage} />,
+            )
+            const input = requiredField(container)
+
+            input.focus()
+            await userEvent.tab()
+
+            await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'))
+            await expect(container).toHaveTextContent(consumerMessage)
+            await expect(container).not.toHaveTextContent(pickerMessage)
+        },
+    )
+
+    it('keeps the consumer errorText for a valid typed time', async () => {
+        const { container } = mount(<RequiredFixture error helperText='Fill the time' />)
+        const input = requiredField(container)
+
+        input.focus()
+        await userEvent.keyboard('1200')
+        await waitFor(() => expect(input).toHaveValue('12:00'))
+        await userEvent.tab()
+
+        await expect(container).toHaveTextContent('Fill the time')
+        await expect(container).not.toHaveTextContent('Enter a valid time in HH:mm format.')
     })
 
     it('shows no error for an empty optional field', async () => {

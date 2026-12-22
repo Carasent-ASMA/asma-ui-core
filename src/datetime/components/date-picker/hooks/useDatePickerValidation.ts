@@ -41,7 +41,7 @@ export const defaultDatePickerValidationMessages: DatePickerValidationMessageCat
         invalidMonth: 'Skriv inn en gyldig måned.',
         invalidYear: 'Skriv inn et år mellom 1900 og 2100.',
         invalidDate: 'Skriv inn en gyldig dato.',
-        invalidFormat: 'Skriv inn en gyldig dato i formatet DD/MM/ÅÅÅÅ.',
+        invalidFormat: 'Oppgi en gyldig dato i formatet DD/MM/ÅÅÅÅ.',
         dateDisabled: 'Velg en annen dato.',
         pastNotAllowed: 'Velg dagens dato eller en senere dato.',
         futureNotAllowed: 'Velg dagens dato eller en tidligere dato.',
@@ -68,8 +68,17 @@ type MessageKey = keyof DatePickerValidationMessages
 
 const formatRegex = /^(\d{2})[./](\d{2})[./](\d{4})$/
 
+const TYPED_DATE_ERROR_KEYS: ReadonlySet<MessageKey> = new Set([
+    'invalidFormat',
+    'invalidDay',
+    'invalidMonth',
+    'invalidYear',
+    'invalidDate',
+])
+
 interface DatePickerValidation {
     validationError: boolean
+    isTypedDateError: boolean
     errHelperText: string
     clearValidation: () => void
     handleValidation: (args: {
@@ -180,6 +189,7 @@ export const useDatePickerValidation = (
     )
     return {
         validationError: errorKey !== null,
+        isTypedDateError: errorKey !== null && TYPED_DATE_ERROR_KEYS.has(errorKey),
         handleValidation,
         errHelperText: errorKey ? messages[errorLang][errorKey] : '',
         clearValidation,
