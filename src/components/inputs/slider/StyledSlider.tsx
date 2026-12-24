@@ -74,6 +74,12 @@ export interface StyledSliderProps<T = unknown> {
      * thumb of a range slider can get a distinct name. */
     ariaLabel?: string | ((thumbIndex: number) => string)
     ariaLabelledBy?: string
+    /**
+     * What a screen reader says for a thumb's value (`aria-valuetext`), for a value the number alone
+     * does not describe — e.g. the empty step a scale shows as "-". Without it, a mark's plain-text
+     * label at that value is read, so the screen and the screen reader agree; otherwise the number.
+     */
+    getAriaValueText?: (value: number, thumbIndex: number) => string | undefined
     onChange?: (event: SyntheticEvent, value: SliderValue, activeThumb: number) => void
     onChangeCommitted?: (event: SyntheticEvent, value: SliderValue) => void
 
@@ -139,6 +145,7 @@ export function StyledSlider<T>({
     showButtons = true,
     ariaLabel,
     ariaLabelledBy,
+    getAriaValueText,
     onChange,
     onChangeCommitted,
 
@@ -336,6 +343,17 @@ export function StyledSlider<T>({
         handler(event, nextValue, thumbIndex)
     }
 
+    // WCAG 4.1.2: a range input announces its number, so a step drawn as "-" (an unanswered scale) was
+    // read as "0". The consumer's text wins; else the visible mark label at that value, when it is text.
+    const valueTextOf = (thumbValue: number, thumbIndex: number): string | undefined => {
+        const custom = getAriaValueText?.(thumbValue, thumbIndex)
+        if (custom) return custom
+
+        const label = markList.find((mark) => mark.value === thumbValue)?.label
+        const text = typeof label === 'string' || typeof label === 'number' ? String(label).trim() : ''
+        return text && text !== String(thumbValue) ? text : undefined
+    }
+
     const renderInput = (thumbIndex: number, thumbValue: number): JSX.Element => (
         <input
             key={thumbIndex}
@@ -350,6 +368,7 @@ export function StyledSlider<T>({
             aria-orientation={orientation}
             aria-label={typeof ariaLabel === 'function' ? ariaLabel(thumbIndex) : ariaLabel}
             aria-labelledby={ariaLabelledBy}
+            aria-valuetext={valueTextOf(thumbValue, thumbIndex)}
             aria-invalid={error ? true : undefined}
             aria-describedby={showHelperSlot ? helperId : undefined}
             className={cn(

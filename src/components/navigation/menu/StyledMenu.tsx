@@ -23,6 +23,27 @@ export interface MenuProps {
     children?: ReactNode
     /** MUI `Menu` `keepMounted` parity — see `StyledPopover.keepMounted`. */
     keepMounted?: boolean
+    /** The menu's accessible name. Without it (and `aria-labelledby`), the menu is named by `anchorEl`. */
+    'aria-label'?: string
+    /** Ids of the element(s) that name the menu. Without it (and `aria-label`), the menu is named by `anchorEl`. */
+    'aria-labelledby'?: string
+}
+
+/**
+ * The name a menu takes from the button that opened it (WAI-ARIA APG Menu Button; WCAG 4.1.2), so a
+ * screen reader says which menu it is in — "Language", "Row actions" — instead of an unnamed menu: the
+ * trigger's own `aria-labelledby`, else its id, else its `aria-label`, else its text.
+ */
+const menuNameFromAnchor = (anchorEl?: Element | null): { 'aria-label'?: string; 'aria-labelledby'?: string } => {
+    // A context menu may anchor to a point (a virtual element with only a rect): nothing to name it by.
+    if (!(anchorEl instanceof Element)) return {}
+
+    const labelledBy = anchorEl.getAttribute('aria-labelledby')?.trim()
+    if (labelledBy) return { 'aria-labelledby': labelledBy }
+    if (anchorEl.id) return { 'aria-labelledby': anchorEl.id }
+
+    const label = (anchorEl.getAttribute('aria-label') ?? anchorEl.textContent ?? '').trim()
+    return label ? { 'aria-label': label } : {}
 }
 
 // Menu outline; Float elevation and white background come from StyledPopover.
@@ -50,6 +71,8 @@ export const StyledMenu = ({
     onClick,
     children,
     keepMounted,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
 }: MenuProps): JSX.Element => (
     <StyledPopover
         open={open}
@@ -78,6 +101,9 @@ export const StyledMenu = ({
             // eslint-disable-next-line jsx-a11y/no-autofocus
             autoFocus={autoFocus}
             className={cn(styles['anchoredList'], classes?.list)}
+            {...(ariaLabel || ariaLabelledBy
+                ? { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy }
+                : menuNameFromAnchor(anchorEl))}
             onClick={onClick}
             // WAI-ARIA Menu pattern, Tab: "When focus is on a menuitem ... move focus out of the
             // menu and close all menus". The condition is load-bearing, not decoration — `StyledMenu`
