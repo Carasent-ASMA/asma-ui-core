@@ -160,6 +160,7 @@ import {
     WandStarsIcon,
     ResetSettingsIcon,
     HistoryToggleOffIcon,
+    HourglassDisabledIcon,
     EditNotesIcon,
     FileXlsIcon,
     FileImageIcon,
@@ -1195,6 +1196,12 @@ export const useIconsList = ({
             component: <HistoryToggleOffIcon height={height} width={width} />,
             clipboardText: '<HistoryToggleOffIcon />',
             tags: ['history toggle off icon'],
+        },
+        {
+            name: 'HourglassDisabledIcon',
+            component: <HourglassDisabledIcon height={height} width={width} />,
+            clipboardText: '<HourglassDisabledIcon />',
+            tags: ['hourglass disabled', 'expired', 'closed'],
         },
         {
             name: 'CheckReadIcon',
