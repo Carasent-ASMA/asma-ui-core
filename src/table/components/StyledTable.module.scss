@@ -36,9 +36,37 @@ $focus-right: inset -3px 0 0 0 $focus-ring;
     // edge (ASMA-8597, comment 94738), as the Figma "Resize" frame draws it.
     --resizer-bar-offset: 0px;
 
-    &[data-x-overflow='true'] {
+    // The overflow shadows are set on the cells that draw them, never on the table itself. A custom property changed on
+    // the table is inherited by every element inside it, so the `data-x-overflow` flip after the first measurement
+    // restyled the whole table: ~85 ms for 50 rows x 24 columns, on every mount of a wide table. Set on these cells,
+    // the flip restyles only them. A nested table (a sub-row's own StyledTable) that does not overflow keeps no shadow.
+    &[data-x-overflow='true']
+        :is(
+            .action-cell,
+            .fixed-cell,
+            .fixed-right-cell,
+            .shadowed-right,
+            .t-cell__actions,
+            .t-cell__fixed,
+            .t-cell__fixed-right
+        ) {
         --action-cell-shadow: -15px 0px 15px rgba(0, 0, 0, 0.1);
         --fixed-cell-shadow: 15px 0px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    &[data-x-overflow='true']
+        [data-x-overflow='false']
+        :is(
+            .action-cell,
+            .fixed-cell,
+            .fixed-right-cell,
+            .shadowed-right,
+            .t-cell__actions,
+            .t-cell__fixed,
+            .t-cell__fixed-right
+        ) {
+        --action-cell-shadow: 0 0 transparent;
+        --fixed-cell-shadow: 0 0 transparent;
     }
 
     *,
