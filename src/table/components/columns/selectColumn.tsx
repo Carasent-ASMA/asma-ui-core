@@ -1,6 +1,6 @@
-import type { CellContext, ColumnDef, HeaderContext } from '@tanstack/react-table'
+import type { CellContext, ColumnDef, HeaderContext, Row, Table } from '@tanstack/react-table'
 import type { KeyboardEvent, MouseEvent } from 'react'
-import { SELECT_COLUMN_ID } from '../../types'
+import { INTERNAL_COLUMN_IDS, SELECT_COLUMN_ID } from '../../types'
 import style from '../StyledTable.module.scss'
 import { cn } from 'src/table/helpers/cn'
 import { StyledCheckbox } from 'src/components/inputs/checkbox/base-ui/StyledCheckbox'
@@ -31,14 +31,40 @@ const getSelectionLabels = (locale?: 'en' | 'no') => {
     if (locale === 'no') {
         return {
             selectAll: 'Velg alle rader',
-            selectRow: (rowNumber: number) => `Velg rad ${rowNumber}`,
+            selectRow: (rowNumber: number, rowName: string) => (rowName ? `Velg ${rowName}` : `Velg rad ${rowNumber}`),
         }
     }
 
     return {
         selectAll: 'Select all rows',
-        selectRow: (rowNumber: number) => `Select row ${rowNumber}`,
+        selectRow: (rowNumber: number, rowName: string) => (rowName ? `Select ${rowName}` : `Select row ${rowNumber}`),
     }
+}
+
+/**
+ * What the row is called, so each row checkbox says which row it selects rather than `Select row 3`
+ * (WCAG 2.4.6, 4.1.2): the table's `getRowSelectionLabel`, else the text of its first data column in the
+ * consumer's column definitions (a workspace's name, a document's title). Skipped on the way: the table's
+ * own checkbox, chevron, full-text, drag and actions columns; a consumer's display-only column (a custom
+ * checkbox, chevron or icon has no accessor); and a column with an empty header, a spacer that may keep the
+ * row id but shows nothing. The definition order, not the user's column order or visibility: a moved or
+ * hidden column does not rename the rows. Empty when that value is not plain text: the row number is used.
+ */
+const getRowName = <TData,>(row: Row<TData>, table: Table<TData>): string => {
+    const label = row.getRowSelectionLabel()?.trim()
+    if (label) return label
+
+    const nameColumn = table
+        .getAllFlatColumns()
+        .find(
+            (column) =>
+                !INTERNAL_COLUMN_IDS.includes(column.id) &&
+                column.accessorFn !== undefined &&
+                (typeof column.columnDef.header !== 'string' || column.columnDef.header.trim() !== ''),
+        )
+    const value: unknown = nameColumn ? row.getValue(nameColumn.id) : undefined
+
+    return typeof value === 'string' || typeof value === 'number' ? String(value).trim() : ''
 }
 
 export function selectColumn<TData>(isFixed: boolean, rowHeight?: number, locale?: 'en' | 'no'): ColumnDef<TData, unknown> {
@@ -92,7 +118,7 @@ export function selectColumn<TData>(isFixed: boolean, rowHeight?: number, locale
                 </div>
             )
         },
-        cell: ({ cell }: CellContext<TData, unknown>) => {
+        cell: ({ cell, table }: CellContext<TData, unknown>) => {
             const locked = !cell.row.getCanSelect()
             const checked = cell.row.getIsSelected()
             /*
@@ -124,7 +150,7 @@ export function selectColumn<TData>(isFixed: boolean, rowHeight?: number, locale
                         // not a control at all: no marker, so the arrows pass it.
                         tabIndex={-1}
                         data-table-control={locked ? undefined : ''}
-                        aria-label={labels.selectRow(cell.row.index + 1)}
+                        aria-label={labels.selectRow(cell.row.index + 1, getRowName(cell.row, table))}
                         aria-checked={cell.row.getIsSelected()}
                         aria-disabled={locked}
                         style={{ height: rowHeight ?? 'auto' }}

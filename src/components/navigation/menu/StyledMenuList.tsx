@@ -23,6 +23,10 @@ export interface StyledMenuListProps {
     disablePadding?: boolean
     onClick?: (event: MouseEvent<HTMLUListElement>) => void
     onKeyDown?: (event: KeyboardEvent<HTMLUListElement>) => void
+    /** The list's accessible name (WCAG 4.1.2). A popup menu is named by its trigger — `StyledMenu` passes it. */
+    'aria-label'?: string
+    /** Ids of the element(s) that name the list, usually the button that opens it (WAI-ARIA APG Menu Button). */
+    'aria-labelledby'?: string
 }
 
 const LIST_SELECTOR = '[role="menu"], [role="listbox"]'
@@ -86,6 +90,8 @@ export const StyledMenuList = ({
     disablePadding,
     onClick,
     onKeyDown,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
 }: StyledMenuListProps): JSX.Element => {
     const listRef = useRef<HTMLUListElement>(null)
 
@@ -153,6 +159,8 @@ export const StyledMenuList = ({
 
     const listProps = {
         id,
+        'aria-label': ariaLabel,
+        'aria-labelledby': ariaLabelledBy,
         className: cn(
             styles['list'],
             'ui:m-0 ui:list-none ui:outline-none',

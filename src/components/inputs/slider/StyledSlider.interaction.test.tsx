@@ -49,6 +49,40 @@ describe('StyledSlider keyboard contract', () => {
         await expect(input).toHaveAttribute('aria-orientation', 'horizontal')
     })
 
+    it('reads a mark label as the value text, so an empty "-" step is not read as a number (4.1.2)', async () => {
+        const marks = [{ value: 0, label: '-' }, { value: 1, label: '1' }, { value: 2, label: '2' }]
+        const { container } = mount(<SliderFixture initial={0} min={0} max={2} marks={marks} />)
+        const input = thumb(container)
+
+        await expect(input).toHaveAttribute('aria-valuetext', '-')
+
+        input.focus()
+        await userEvent.keyboard('{ArrowRight}')
+        // A label that only repeats the number adds nothing: the number is read.
+        await waitFor(() => expect(input).not.toHaveAttribute('aria-valuetext'))
+    })
+
+    it('reads the consumer\'s value text before a mark label (4.1.2)', async () => {
+        const marks = [{ value: 0, label: '-' }, { value: 1, label: '1' }]
+        const { container } = mount(
+            <SliderFixture
+                initial={0}
+                min={0}
+                max={1}
+                marks={marks}
+                getAriaValueText={(value) => (value === 0 ? 'Not answered' : undefined)}
+            />,
+        )
+
+        await expect(thumb(container)).toHaveAttribute('aria-valuetext', 'Not answered')
+    })
+
+    it('has no value text without marks or a consumer text: the number is read', async () => {
+        const { container } = mount(<SliderFixture />)
+
+        await expect(thumb(container)).not.toHaveAttribute('aria-valuetext')
+    })
+
     it('is reachable by Tab (2.1.1)', async () => {
         const { container } = mount(<SliderFixture />)
 

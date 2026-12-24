@@ -115,13 +115,13 @@ describe('ASMA-8875 body rows (AC 1–8)', () => {
 
         const forwards = [await press('{ArrowRight}'), await press('{ArrowRight}'), await press('{ArrowRight}'), await press('{ArrowRight}')]
 
-        await expect(forwards).toEqual(['Select row 2 (r-2)', 'Expand row 2 (r-2)', 'Open r-2 (r-2)', 'Row actions (r-2)'])
+        await expect(forwards).toEqual(['Select Second (r-2)', 'Expand row 2 (r-2)', 'Open r-2 (r-2)', 'Row actions (r-2)'])
         // The last control keeps the focus: no wrap, no jump to the next row.
         await expect(await press('{ArrowRight}')).toBe('Row actions (r-2)')
 
         const backwards = [await press('{ArrowLeft}'), await press('{ArrowLeft}'), await press('{ArrowLeft}'), await press('{ArrowLeft}')]
 
-        await expect(backwards).toEqual(['Open r-2 (r-2)', 'Expand row 2 (r-2)', 'Select row 2 (r-2)', 'row r-2'])
+        await expect(backwards).toEqual(['Open r-2 (r-2)', 'Expand row 2 (r-2)', 'Select Second (r-2)', 'row r-2'])
         // On the row, Left Arrow does nothing.
         await expect(await press('{ArrowLeft}')).toBe('row r-2')
     })
@@ -222,7 +222,7 @@ describe('ASMA-8875 body rows (AC 1–8)', () => {
 
         await press('{ArrowRight}')
         await userEvent.keyboard('{Enter}')
-        await expect(rowControl('r-2', 'Select row 2')).toHaveAttribute('aria-checked', 'true')
+        await expect(rowControl('r-2', 'Select Second')).toHaveAttribute('aria-checked', 'true')
 
         await expect(await press('{ArrowRight}{ArrowRight}')).toBe('Open r-2 (r-2)')
         await userEvent.keyboard('{Enter}')
@@ -236,9 +236,9 @@ describe('ASMA-8875 body rows (AC 1–8)', () => {
 
         await press('{ArrowRight}')
         await userEvent.keyboard('{ }')
-        await expect(rowControl('r-1', 'Select row 1')).toHaveAttribute('aria-checked', 'true')
+        await expect(rowControl('r-1', 'Select First')).toHaveAttribute('aria-checked', 'true')
         await userEvent.keyboard('{ }')
-        await expect(rowControl('r-1', 'Select row 1')).toHaveAttribute('aria-checked', 'false')
+        await expect(rowControl('r-1', 'Select First')).toHaveAttribute('aria-checked', 'false')
 
         await expect(await press('{ArrowRight}')).toBe('Expand row 1 (r-1)')
         await userEvent.keyboard('{ }')
@@ -272,17 +272,17 @@ describe('ASMA-8875 body rows (AC 1–8)', () => {
     })
 
     it.each([
-        ['Select row 1', 1],
-        ['Expand row 1', 2],
-        ['Open r-1', 3],
-        ['Row actions', 4],
-    ] as const)('AC 6: Down and Up move row to row from the control "%s", back at row level', async (label, steps) => {
+        ['Select First', 'Select Second', 1],
+        ['Expand row 1', 'Expand row 2', 2],
+        ['Open r-1', 'Open r-2', 3],
+        ['Row actions', 'Row actions', 4],
+    ] as const)('AC 6: Down and Up move row to row from the control "%s", back at row level', async (label, nextLabel, steps) => {
         mountGrid()
         await enterBody()
 
         await expect(await press('{ArrowRight}'.repeat(steps))).toBe(`${label} (r-1)`)
         await expect(await press('{ArrowDown}')).toBe('row r-2')
-        await expect(await press('{ArrowRight}'.repeat(steps))).toBe(`${label.replace('1', '2')} (r-2)`)
+        await expect(await press('{ArrowRight}'.repeat(steps))).toBe(`${nextLabel} (r-2)`)
         await expect(await press('{ArrowUp}')).toBe('row r-1')
     })
 
@@ -307,7 +307,7 @@ describe('ASMA-8875 body rows (AC 1–8)', () => {
         await expect(await press('{Home}')).toBe('row r-1')
         await expect(await press('{ArrowDown}{ArrowRight}{ArrowRight}{ArrowRight}')).toBe('Open r-2 (r-2)')
         await expect(await press('{End}')).toBe('row r-3')
-        await expect(await press('{ArrowRight}')).toBe('Select row 3 (r-3)')
+        await expect(await press('{ArrowRight}')).toBe('Select Third (r-3)')
         await expect(await press('{Home}')).toBe('row r-1')
     })
 
@@ -514,7 +514,7 @@ describe('ASMA-8875 focus indicator and scroll (AC 11)', () => {
         await expect(isClear(rowControlAt('t-6', 1))).toBe(false)
 
         await press('{ArrowRight}')
-        await expect(focusName()).toBe('Select row 7 (t-6)')
+        await expect(focusName()).toBe('Select Row 6 (t-6)')
         await expect(isClear(document.activeElement as HTMLElement)).toBe(true)
     })
 

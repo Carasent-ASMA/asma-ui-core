@@ -1,6 +1,14 @@
 import { ChevronDownIcon } from 'src/table/shared-components/ChevronDownIcon'
 import { StyledButton } from 'src/components/inputs/button/StyledButton'
-import { SHOW_FULL_TEXT_ID, type CellContext, type ColumnDef } from 'src/table/types'
+import { SHOW_FULL_TEXT_ID, type CellContext, type ColumnDef, type HeaderContext } from 'src/table/types'
+
+/**
+ * Visually blank, but the header cell names the column for a screen reader's table navigation (axe
+ * `empty-table-header`, WCAG 1.3.1), as `ExpandEmptyHeader` does. Module-level, so rebuilt columns do not remount it.
+ */
+function ShowFullTextEmptyHeader<TData>(ctx: HeaderContext<TData, unknown>): JSX.Element {
+    return <span className='ui:sr-only'>{ctx.table.options.meta?.locale === 'no' ? 'Vis full tekst' : 'Show full text'}</span>
+}
 
 export function generateShowFullTextColumn<TData>(
     isFixed: boolean,
@@ -14,7 +22,7 @@ export function generateShowFullTextColumn<TData>(
         size: 38,
         enableHiding: false,
         enableSorting: false,
-        header: () => null,
+        header: ShowFullTextEmptyHeader,
         cell: (info: CellContext<TData, unknown>) => {
             return <ShowFullTextCell info={info} locale={locale} rowHeight={rowHeight} />
         },

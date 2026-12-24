@@ -45,6 +45,24 @@ describe('StyledTabs keyboard contract', () => {
         await expect(one).toHaveAccessibleName('One')
     })
 
+    it('names the tablist with aria-label or aria-labelledby (4.1.2)', async () => {
+        const { container } = mount(
+            <>
+                <StyledTabs value='one' aria-label='Module content'>
+                    <StyledTab value='one' label='One' />
+                </StyledTabs>
+                <h2 id='tabs-heading'>Notifications</h2>
+                <StyledTabs value='one' aria-labelledby='tabs-heading'>
+                    <StyledTab value='one' label='All' />
+                </StyledTabs>
+            </>,
+        )
+        const [byLabel, byHeading] = Array.from(container.querySelectorAll<HTMLElement>('[role="tablist"]'))
+
+        await expect(byLabel).toHaveAccessibleName('Module content')
+        await expect(byHeading).toHaveAccessibleName('Notifications')
+    })
+
     it('is a single tab stop — roving tabindex, not one stop per tab (2.4.3)', async () => {
         const { container } = mount(<TabsFixture initial='two' />)
         const tabs = tabsOf(container)

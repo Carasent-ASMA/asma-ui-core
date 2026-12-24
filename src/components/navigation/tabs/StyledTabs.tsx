@@ -39,6 +39,13 @@ export interface StyledTabsProps {
     className?: string
     sx?: unknown
     children?: ReactNode
+    /**
+     * @figmaProp none — a11y. The tablist's accessible name (WCAG 4.1.2), e.g. "Module content". MUI `Tabs`
+     * parity (DEC-003). Use `aria-labelledby` instead when a visible heading names the tabs.
+     */
+    'aria-label'?: string
+    /** @figmaProp none — a11y. Id(s) of the visible heading that names the tablist. MUI `Tabs` parity. */
+    'aria-labelledby'?: string
 }
 
 const SCROLL_STEP = 120
@@ -59,6 +66,8 @@ export const StyledTabs: FC<StyledTabsProps> = ({
     className,
     sx,
     children,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
 }) => {
     const scrollerRef = useRef<HTMLDivElement>(null)
     const nodesRef = useRef<Map<TabValue, HTMLButtonElement>>(new Map())
@@ -179,6 +188,8 @@ export const StyledTabs: FC<StyledTabsProps> = ({
                 <div
                     ref={scrollerRef}
                     role='tablist'
+                    aria-label={ariaLabel}
+                    aria-labelledby={ariaLabelledBy}
                     aria-orientation='horizontal'
                     onKeyDown={handleKeyDown}
                     onScroll={measure}

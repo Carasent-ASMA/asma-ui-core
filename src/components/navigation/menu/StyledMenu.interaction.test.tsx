@@ -86,6 +86,56 @@ describe('StyledMenu keyboard contract', () => {
         await expect(items()[0]).not.toHaveAttribute('aria-disabled')
     })
 
+    it('is named by the button that opened it (4.1.2)', async () => {
+        const { container } = mount(<MenuFixture />)
+        await openMenu(container)
+
+        await expect(menu()).toHaveAccessibleName('Actions')
+    })
+
+    it('takes the name it is given over its trigger\'s (4.1.2)', async () => {
+        const Named = (): JSX.Element => {
+            const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
+            return (
+                <>
+                    <button type='button' id='lang-trigger' aria-label='Language' onClick={(e) => setAnchorEl(e.currentTarget)}>
+                        EN
+                    </button>
+                    <StyledMenu open={!!anchorEl} anchorEl={anchorEl} aria-label='Choose language' onClose={() => setAnchorEl(null)}>
+                        <StyledMenuItem>English</StyledMenuItem>
+                    </StyledMenu>
+                </>
+            )
+        }
+        mount(<Named />)
+        await userEvent.click(document.getElementById('lang-trigger')!)
+        await waitFor(() => expect(menu()).not.toBeNull())
+
+        await expect(menu()).toHaveAccessibleName('Choose language')
+    })
+
+    it('points at a trigger with an id, so the trigger\'s own name is read (4.1.2)', async () => {
+        const WithId = (): JSX.Element => {
+            const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
+            return (
+                <>
+                    <button type='button' id='lang-trigger' aria-label='Language' onClick={(e) => setAnchorEl(e.currentTarget)}>
+                        EN
+                    </button>
+                    <StyledMenu open={!!anchorEl} anchorEl={anchorEl} onClose={() => setAnchorEl(null)}>
+                        <StyledMenuItem>English</StyledMenuItem>
+                    </StyledMenu>
+                </>
+            )
+        }
+        mount(<WithId />)
+        await userEvent.click(document.getElementById('lang-trigger')!)
+        await waitFor(() => expect(menu()).not.toBeNull())
+
+        await expect(menu()).toHaveAttribute('aria-labelledby', 'lang-trigger')
+        await expect(menu()).toHaveAccessibleName('Language')
+    })
+
     it('focuses the first enabled item when the menu opens (2.4.3)', async () => {
         const { container } = mount(<MenuFixture />)
         await openMenu(container)
