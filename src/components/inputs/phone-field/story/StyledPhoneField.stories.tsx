@@ -372,7 +372,23 @@ export const MobileSearchClears: Story = {
         const dialog = await waitFor(() => body.getByRole('dialog'))
         const search = within(dialog).getByRole('combobox')
 
-        await userEvent.type(search, '22')
+        // Let the sheet settle before typing. `StyledDialog` parks focus on its shell when it opens
+        // and again a frame later, and the sheet moves focus to its shell when the viewport grows
+        // (`useReleaseFieldOnKeyboardDismiss`), which the switch to the phone viewport can trigger.
+        // On CI no key reached the search once (every row stayed: "expected 7 to be less than 7"),
+        // most likely because one of these landed between the click and the keys; it has not
+        // reproduced locally. Frame callbacks run in order, so once this one has run the dialog's has.
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+        await userEvent.click(search)
+        await userEvent.keyboard('22')
+        // Says where the keys went if they miss again, instead of failing on the row count.
+        const focusState = (): string => {
+            const active = document.activeElement
+            const viewport = window.visualViewport
+            return `focus on <${active?.tagName.toLowerCase() ?? 'none'} data-testid="${active?.getAttribute('data-testid') ?? ''}">, inner ${window.innerWidth}x${window.innerHeight}, visual viewport height ${viewport?.height ?? 'n/a'}`
+        }
+        // A plain value check: jest-dom's `toHaveValue` drops the message.
+        await expect((search as HTMLInputElement).value, focusState()).toBe('22')
         await waitFor(async () => {
             await expect(within(dialog).queryAllByRole('option').length).toBeLessThan(countries.length)
         })
