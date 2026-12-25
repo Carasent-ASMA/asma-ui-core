@@ -42,6 +42,9 @@ const meta = {
                     '  list behind is inert, so its own live region cannot announce.',
                     "- **`locale`** sets the language of that label and of the close button's name; pass the",
                     "  app's `i18n.code`. English (*View results*, *No matches*, *Close*) is the default.",
+                    "- **`titleCount`** repeats the Filter button's number badge after the title (none at 0, `99+`",
+                    '  above 99), hidden from screen readers. `PopoverSheet` takes it from a `StyledFilterButton`',
+                    "  trigger, so the sheet always shows the button's own number; the popover form shows none.",
                     '- The title must name the object: `Handlinger — søknad 4417`, not just `Handlinger`.',
                 ].join('\n'),
             },
@@ -67,6 +70,18 @@ export const Filter: Story = {
     render: () => (
         <Screen>
             <FilterSheet initiallyOpen />
+        </Screen>
+    ),
+}
+
+/**
+ * Filter with changed filters: the title repeats the Filter button's number badge, because the sheet covers
+ * the button (ASMA-9698). The badge is `aria-hidden`; the sheet's name stays its title. Nullstill removes both.
+ */
+export const FilterWithCount: Story = {
+    render: () => (
+        <Screen>
+            <FilterSheet initiallyOpen initialFilter={{ kartlegging: ['Art'], egenrapportering: undefined }} />
         </Screen>
     ),
 }

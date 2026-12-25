@@ -11,6 +11,7 @@ import {
 } from 'react'
 
 import { useMergeRefs } from '@floating-ui/react'
+import { StyledBadge } from 'src/components/data-display/badge/StyledBadge'
 import { CloseIcon } from 'src/components/icons/close-icon/CloseIcon'
 import { BackIcon } from 'src/components/icons/back-icon/BackIcon'
 import { StyledButton } from 'src/components/inputs/button/StyledButton'
@@ -61,6 +62,13 @@ export interface StyledBottomSheetProps {
      * @figmaProp Title = ReactNode→true | undefined→false
      */
     title?: ReactNode
+    /**
+     * A Filter sheet covers its Filter button, so the title repeats the button's number badge (ASMA-9698):
+     * the same count, none at 0, `99+` above 99. Hidden from assistive technology; the name stays the title.
+     * `PopoverSheet` fills it from its `StyledFilterButton` trigger.
+     * @figmaProp none — the filter count badge after the title
+     */
+    titleCount?: number
     /** @figmaProp none — a11y: the dialog's name when there is no `title` */
     ariaLabel?: string
     /** @figmaProp Icon = ReactNode→true | undefined→false — the 20px icon before the title */
@@ -136,6 +144,7 @@ export const StyledBottomSheet = ({
     open,
     onClose,
     title,
+    titleCount,
     ariaLabel,
     titleIcon,
     onBack,
@@ -523,9 +532,17 @@ export const StyledBottomSheet = ({
                                     {titleIcon}
                                 </span>
                             )}
-                            <div id={titleId} className='ui:text-delta-800 ui:min-w-0 ui:flex-1 ui:truncate ui:text-lg ui:leading-7 ui:font-semibold'>
+                            <div id={titleId} className='ui:text-delta-800 ui:min-w-0 ui:truncate ui:text-lg ui:leading-7 ui:font-semibold'>
                                 {title}
                             </div>
+                            {titleCount !== undefined && titleCount > 0 && (
+                                <StyledBadge
+                                    dataTest={`${dataTest}-title-count`}
+                                    purpose='filter'
+                                    badgeContent={titleCount}
+                                    aria-hidden='true'
+                                />
+                            )}
                         </div>
                     )}
                 </div>

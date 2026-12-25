@@ -57,13 +57,15 @@ export const SheetDemo = ({ label, initiallyOpen = false, children, ...sheetProp
 /** The Filter pattern with live state: ticking a chip applies at once and the footer count follows. */
 export const FilterSheet = ({
     initiallyOpen,
+    initialFilter = EMPTY_FILTER,
     dataTest = 'filter-sheet',
 }: {
     initiallyOpen?: boolean
+    initialFilter?: FilterState
     dataTest?: string
 }): JSX.Element => {
     const [open, setOpen] = useState(Boolean(initiallyOpen))
-    const [filter, setFilter] = useState<FilterState>(EMPTY_FILTER)
+    const [filter, setFilter] = useState<FilterState>(initialFilter)
     const active = countActive(filter)
 
     return (
@@ -86,6 +88,7 @@ export const FilterSheet = ({
                     setOpen(false)
                 }}
                 title='Filtrer søknader'
+                titleCount={active}
                 resultCount={filteredTotal(active)}
                 locale='no'
                 resetAction={
