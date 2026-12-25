@@ -25,6 +25,7 @@ import type { UiCoreLocale } from 'src/helpers/uiCoreLocale'
 import { formatResultsLabel } from '../bottom-sheet/formatResultsLabel'
 import { SHEET_TEXT } from '../bottom-sheet/sheetCopy'
 import { StyledBottomSheet } from '../bottom-sheet/StyledBottomSheet'
+import { FilterTriggerCountContext } from './filterTriggerCount'
 import { PopoverAnatomy, POPOVER_SURFACE_CLASSNAME } from './PopoverAnatomy'
 import {
     getOpenModalDialogAncestor,
@@ -169,6 +170,7 @@ type Side = 'top' | 'bottom'
  *
  * Below 744px `action` renders as a {@link StyledBottomSheet} (ASMA-8184) — same props, same content;
  * `info` stays anchored at every size, because for an explanation the link to its term is the point.
+ * A sheet opened from a `StyledFilterButton` repeats that button's count badge in its title (ASMA-9698).
  *
  * Separate from {@link StyledPopover}, which stays as the MUI-parity positioning primitive its eight
  * internal consumers still depend on; those migrate here gradually.
@@ -205,6 +207,9 @@ export const PopoverSheet = ({
     const [lockedSide, setLockedSide] = useState<Side>()
     const [minWidthPx, setMinWidthPx] = useState(MIN_WIDTH_PX)
     const [holdAlignedEdge] = useState(createHoldAlignedEdge)
+
+    // Only the sheet shows it: the popover leaves its trigger, and the trigger's badge, in view.
+    const [triggerFilterCount, setTriggerFilterCount] = useState<number>()
 
     const isMobile = useMobileMediaQuery()
     const isDialog = variant === 'action'
@@ -475,6 +480,9 @@ export const PopoverSheet = ({
     }
 
     const resolveSlot = (slot: PopoverSlot): ReactNode => (typeof slot === 'function' ? slot({ close }) : slot)
+    const triggerNode = (
+        <FilterTriggerCountContext.Provider value={setTriggerFilterCount}>{renderTrigger(trigger)}</FilterTriggerCountContext.Provider>
+    )
 
     const displayedCount = useDebouncedValue(resultCount, 500)
     const viewResults: PopoverSlot | undefined =
@@ -493,7 +501,7 @@ export const PopoverSheet = ({
     if (isSheet) {
         return (
             <>
-                {renderTrigger(trigger)}
+                {triggerNode}
                 {/* `onClose={close}` discards the sheet's own dismiss reason (closeButton/scrim/
                     escape/drag/viewResults/action) — `close` is `() => void`. Deliberate, not an
                     oversight: the desktop path has never exposed a dismiss reason either (floating-ui's
@@ -509,6 +517,7 @@ export const PopoverSheet = ({
                     ownerRef={panelRef}
                     triggerRef={triggerRef}
                     title={title}
+                    titleCount={triggerFilterCount}
                     ariaLabel={ariaLabel}
                     viewResultsAction={viewResultsAction}
                     resetAction={resetAction}
@@ -526,7 +535,7 @@ export const PopoverSheet = ({
 
     return (
         <>
-            {renderTrigger(trigger)}
+            {triggerNode}
             {isOpen && (
                 <FloatingPortal root={portalRoot}>
                     <div
