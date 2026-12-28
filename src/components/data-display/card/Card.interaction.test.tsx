@@ -224,13 +224,36 @@ describe('Card — fully clickable', () => {
 
     it('keeps the pressed look at least ~100 ms after a fast tap', async () => {
         const { card } = renderCard()
+        // Time the hold from the real pointerdown, as the card does, and record `data-pressed` as it
+        // changes. Sampling it a fixed delay after the click returns raced the click's own round trip:
+        // on a loaded runner that alone could outlast the hold.
+        const timeline = { down: Number.NaN, pressed: Number.NaN, released: Number.NaN, pressedBackground: '' }
+        card.addEventListener('pointerdown', (event) => (timeline.down = event.timeStamp), { capture: true })
+        const observer = new MutationObserver(() => {
+            if (card.hasAttribute('data-pressed') && Number.isNaN(timeline.pressed)) {
+                timeline.pressed = performance.now()
+                // Pressed comes in without a transition, so this is the settled look.
+                timeline.pressedBackground = backgroundOf(card)
+            } else if (!card.hasAttribute('data-pressed') && !Number.isNaN(timeline.pressed) && Number.isNaN(timeline.released)) {
+                timeline.released = performance.now()
+            }
+        })
+        observer.observe(card, { attributes: true, attributeFilter: ['data-pressed'] })
+        const report = (): string =>
+            `pointerdown ${timeline.down.toFixed(1)} ms, data-pressed set ${timeline.pressed.toFixed(1)} ms and ` +
+            `removed ${timeline.released.toFixed(1)} ms (held ${(timeline.released - timeline.down).toFixed(1)} ms), ` +
+            `background while pressed ${timeline.pressedBackground || 'never sampled'}, data-pressed now ` +
+            `${card.hasAttribute('data-pressed') ? 'present' : 'absent'}`
 
         await clickAt(card, 8, 8)
-        // A real click releases within a few ms; the look must outlast it.
-        await new Promise((resolve) => setTimeout(resolve, 50))
-        await expect(card).toHaveAttribute('data-pressed')
-        await expect(backgroundOf(card)).toBe(GAMA_100)
-        await waitFor(() => expect(card).not.toHaveAttribute('data-pressed'), { timeout: 500 })
+        await waitFor(() => expect(timeline.released, report()).not.toBeNaN(), { timeout: 500 })
+        observer.disconnect()
+
+        await expect(timeline.pressed - timeline.down, report()).toBeGreaterThanOrEqual(0)
+        await expect(timeline.pressedBackground, report()).toBe(GAMA_100)
+        // A real click releases within a few ms; the look must outlast it. The card measures its hold
+        // with whole-millisecond Date.now(), hence the 2 ms of slack.
+        await expect(timeline.released - timeline.down, report()).toBeGreaterThanOrEqual(98)
     })
 
     it('draws the focus ring around the whole card on keyboard focus only, without moving anything', async () => {
