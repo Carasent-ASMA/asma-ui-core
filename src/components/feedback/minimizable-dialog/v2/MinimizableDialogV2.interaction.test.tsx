@@ -302,8 +302,17 @@ describe('MinimizableDialogV2 Escape closes overlays (ASMA-9446)', () => {
             </MinimizableDialogV2>,
         )
 
-        container.querySelector<HTMLButtonElement>('[data-testid="toggle-minimize-btn"]')!.focus()
-        await waitFor(() => expect(document.querySelector('[role="tooltip"]')).not.toBeNull())
+        const expandButton = container.querySelector<HTMLButtonElement>('[data-testid="toggle-minimize-btn"]')!
+
+        // Tab onto Expand, never .focus() it: the tooltip opens on focus only while `:focus-visible`
+        // matches, which Chromium grants a programmatic focus only after keyboard input. A pointer test
+        // earlier in a shuffled run would leave no tooltip to take the first Escape.
+        container.querySelector<HTMLElement>('[data-testid="minimized-title"]')!.focus()
+        await userEvent.tab()
+        await expect(document.activeElement).toBe(expandButton)
+        await waitFor(() =>
+            expect(document.querySelector('[role="tooltip"]')?.id).toBe(expandButton.getAttribute('aria-describedby')),
+        )
         // The focused bar button's tooltip is the inner layer: it takes the first Escape.
         await userEvent.keyboard('{Escape}')
         await expect(onClose).not.toHaveBeenCalled()
