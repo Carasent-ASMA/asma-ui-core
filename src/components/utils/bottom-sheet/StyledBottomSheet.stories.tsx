@@ -86,6 +86,19 @@ export const FilterWithCount: Story = {
     ),
 }
 
+/** A long title wraps instead of being cut, and the badge follows its last word, down to 320px (ASMA-9698). */
+export const FilterWithCountLongTitle: Story = {
+    render: () => (
+        <Screen>
+            <FilterSheet
+                initiallyOpen
+                title='Filtrer søknader om tilrettelegging etter oppstart'
+                initialFilter={{ kartlegging: ['Art'], egenrapportering: undefined }}
+            />
+        </Screen>
+    ),
+}
+
 type RoleOption = { value: string; label: string }
 const ROLE_OPTIONS: RoleOption[] = [
     'Initial function assessment',

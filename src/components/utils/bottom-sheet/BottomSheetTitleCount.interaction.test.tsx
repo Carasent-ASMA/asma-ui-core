@@ -66,7 +66,7 @@ describe('StyledBottomSheet — the filter count badge in the title', () => {
         const badge = byTestId('s-title-count')!
         const title = titleOf('s')
         await expect(title.contains(badge)).toBe(false)
-        await expect(badge.previousElementSibling).toBe(title)
+        await expect(badge.parentElement!.previousElementSibling).toBe(title)
         const titleBox = title.getBoundingClientRect()
         const text = document.createRange()
         text.selectNodeContents(title)
@@ -84,16 +84,45 @@ describe('StyledBottomSheet — the filter count badge in the title', () => {
         await expect(dialog('s').querySelectorAll('[role="status"], [aria-live]')).toHaveLength(1)
     })
 
-    it('keeps the whole badge in view beside a long title at 320px', async () => {
+    it.each([
+        ['a long title', 'Filtrer søknader om tilrettelegging etter oppstart'],
+        ['one long word', 'Tilretteleggingsbehovsvurderingsskjemaoversikten'],
+    ])('wraps %s at 320px instead of cutting it, and the whole badge follows its last word', async (_, title) => {
         await page.viewport(320, PHONE.height)
-        mount(<Sheet title='Filtrer søknader om tilrettelegging i arbeidslivet etter oppstart' titleCount={120} />)
+        mount(<Sheet title={title} titleCount={120} />)
         await waitFor(() => expect(byTestId('s-title-count')).not.toBeNull())
+        const titleEl = titleOf('s')
+        await expect(titleEl).toHaveTextContent(title)
+        const lines = [...titleEl.getClientRects()]
+        await expect(lines.length).toBeGreaterThan(1)
+        for (const line of lines) await expect(line.right).toBeLessThanOrEqual(320 - 16)
+        const last = lines.at(-1)!
         const pill = byTestId('s-title-count')!.firstElementChild as HTMLElement
         const pillBox = pill.getBoundingClientRect()
+        await expect(pill).toHaveTextContent('99+')
         await expect(pillBox.width).toBe(36)
         await expect(pillBox.right).toBeLessThanOrEqual(320 - 16)
-        await expect(pill).toHaveTextContent('99+')
+        await expect(Math.round(pillBox.left - last.right)).toBe(4)
+        await expect(Math.abs(pillBox.top + pillBox.height / 2 - (last.top + last.height / 2))).toBeLessThanOrEqual(0.5)
         await expect(document.documentElement.scrollWidth).toBe(320)
+    })
+
+    it('wraps a long title at 0 too, so the header keeps its lines when the first filter changes', async () => {
+        await page.viewport(320, PHONE.height)
+        mount(<Sheet title='Filtrer søknader om tilrettelegging etter oppstart' titleCount={0} />)
+        await waitFor(() => expect(titleOf('s')).toHaveTextContent('Filtrer'))
+        await expect(titleOf('s').getClientRects().length).toBeGreaterThan(1)
+        await expect(byTestId('s-title-count')).toBeNull()
+    })
+
+    it('still cuts a long title with an ellipsis on a sheet without a filter count', async () => {
+        await page.viewport(320, PHONE.height)
+        mount(<Sheet title='Handlinger — søknad 4417 om tilrettelegging etter oppstart' />)
+        await waitFor(() => expect(titleOf('s')).toHaveTextContent('Handlinger'))
+        const title = titleOf('s')
+        await expect(getComputedStyle(title).textOverflow).toBe('ellipsis')
+        await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth)
+        await expect(title.getBoundingClientRect().height).toBe(28)
     })
 })
 

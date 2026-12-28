@@ -65,6 +65,7 @@ export interface StyledBottomSheetProps {
     /**
      * A Filter sheet covers its Filter button, so the title repeats the button's number badge (ASMA-9698):
      * the same count, none at 0, `99+` above 99. Hidden from assistive technology; the name stays the title.
+     * While it is set, even to 0, a long title wraps instead of being cut, and the badge follows its last word.
      * `PopoverSheet` fills it from its `StyledFilterButton` trigger.
      * @figmaProp none — the filter count badge after the title
      */
@@ -532,16 +533,24 @@ export const StyledBottomSheet = ({
                                     {titleIcon}
                                 </span>
                             )}
-                            <div id={titleId} className='ui:text-delta-800 ui:min-w-0 ui:truncate ui:text-lg ui:leading-7 ui:font-semibold'>
-                                {title}
-                            </div>
-                            {titleCount !== undefined && titleCount > 0 && (
-                                <StyledBadge
-                                    dataTest={`${dataTest}-title-count`}
-                                    purpose='filter'
-                                    badgeContent={titleCount}
-                                    aria-hidden='true'
-                                />
+                            {titleCount === undefined ? (
+                                <div id={titleId} className='ui:text-delta-800 ui:min-w-0 ui:truncate ui:text-lg ui:leading-7 ui:font-semibold'>
+                                    {title}
+                                </div>
+                            ) : (
+                                <div className='ui:text-delta-800 ui:wrap-break-word ui:min-w-0 ui:text-lg ui:leading-7 ui:font-semibold'>
+                                    <span id={titleId}>{title}</span>
+                                    {titleCount > 0 && (
+                                        <span className='ui:ml-1 ui:inline-flex ui:h-7 ui:items-center ui:align-top'>
+                                            <StyledBadge
+                                                dataTest={`${dataTest}-title-count`}
+                                                purpose='filter'
+                                                badgeContent={titleCount}
+                                                aria-hidden='true'
+                                            />
+                                        </span>
+                                    )}
+                                </div>
                             )}
                         </div>
                     )}

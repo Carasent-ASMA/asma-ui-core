@@ -58,10 +58,12 @@ export const SheetDemo = ({ label, initiallyOpen = false, children, ...sheetProp
 export const FilterSheet = ({
     initiallyOpen,
     initialFilter = EMPTY_FILTER,
+    title = 'Filtrer søknader',
     dataTest = 'filter-sheet',
 }: {
     initiallyOpen?: boolean
     initialFilter?: FilterState
+    title?: string
     dataTest?: string
 }): JSX.Element => {
     const [open, setOpen] = useState(Boolean(initiallyOpen))
@@ -87,7 +89,7 @@ export const FilterSheet = ({
                 onClose={() => {
                     setOpen(false)
                 }}
-                title='Filtrer søknader'
+                title={title}
                 titleCount={active}
                 resultCount={filteredTotal(active)}
                 locale='no'

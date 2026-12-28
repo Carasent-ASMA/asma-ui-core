@@ -404,6 +404,18 @@ export const INTERACTION_CAPTURES: InteractionCapture[] = [
             await page.mouse.move(1, 1)
         },
     },
+    // ASMA-9698: a Filter sheet's long title wraps at 320px instead of being cut, and the count badge
+    // follows its last word. The story capture runs at 1280 × 720, where the title fits on one line.
+    {
+        storyId: 'utils-styled-bottom-sheet--filter-with-count-long-title',
+        screenshot: 'utils-styled-bottom-sheet--filter-with-count-long-title--phone--open.png',
+        act: async (page) => {
+            await page.setViewportSize({ width: 320, height: 640 })
+            await page.mouse.move(1, 1)
+            await page.locator('[data-state="open"]').first().waitFor({ state: 'visible' })
+            await page.getByTestId('filter-sheet-title-count').waitFor({ state: 'visible' })
+        },
+    },
     // ASMA-9455: the table pager at phone width (375px), where the footer is 311px wide and the
     // controls previously overflowed 51.6px off the left edge ("50 rader" clipped to "ader").
     {

@@ -288,6 +288,7 @@ ui:h-2
 ui:h-4
 ui:h-5
 ui:h-6
+ui:h-7
 ui:h-8
 ui:h-[100lvh]
 ui:h-[11px]
@@ -454,6 +455,7 @@ ui:min-w-min
 ui:min-w-px
 ui:ml-0
 ui:ml-0.5
+ui:ml-1
 ui:ml-2
 ui:ml-auto
 ui:motion-reduce:animate-none
