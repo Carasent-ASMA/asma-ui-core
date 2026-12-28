@@ -4,6 +4,7 @@ import { FilterIcon } from '../../icons'
 import { useDynamicToolbarLayout } from '../../custom/module/header-layout/DynamicToolbarLayoutContext'
 import type { UiCoreLocale } from 'src/helpers/uiCoreLocale'
 import clsx from 'clsx'
+import { useReportFilterTriggerCount } from '../popover/filterTriggerCount'
 import { filterTriggerPaddingClass, resolveFilterButtonState } from './filterButtonState'
 
 /**
@@ -43,6 +44,7 @@ export const StyledFilterButton: React.FC<StyledFilterButtonProps> = ({
     ...props
 }) => {
     const { filterIconOnly, locale: contextLocale } = useDynamicToolbarLayout()
+    useReportFilterTriggerCount(activeCount)
     const isLabelHidden = hideLabel ?? filterIconOnly
     const resolvedDataTest = dataTest ?? 'filter-button'
     const state = resolveFilterButtonState({
