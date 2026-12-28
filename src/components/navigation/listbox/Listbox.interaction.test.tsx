@@ -254,7 +254,10 @@ describe('Listbox keyboard contract', () => {
         await waitFor(() => expect(document.querySelector('[role="listbox"]')).toBeNull())
         await expect(document.activeElement).toBe(trigger)
         await expect(onChange).not.toHaveBeenCalled()
-        await expect(getOverlayBackStackSize()).toBe(0)
+        // The list leaves the back stack in a useEffect cleanup. React flushes that after the DOM
+        // removal, and in a later task when the commit outruns its 5 ms slice (a loaded runner), so
+        // the stack can still hold the entry when the list has just disappeared. Wait for it to drain.
+        await waitFor(() => expect(getOverlayBackStackSize()).toBe(0))
     })
 
     it('leaves no dangling aria-activedescendant when nothing is selectable (4.1.2)', async () => {
