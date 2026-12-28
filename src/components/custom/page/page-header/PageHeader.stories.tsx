@@ -45,6 +45,27 @@ const secondaryActions: PageHeaderAction[] = [
 
 const OBSERVER_WAIT = { timeout: 5000 }
 
+const rectOf = (element: Element | null): string => {
+    if (element == null) return 'missing'
+    const { top, bottom, height } = element.getBoundingClientRect()
+    return `top ${top.toFixed(1)} bottom ${bottom.toFixed(1)} height ${height.toFixed(1)}`
+}
+
+/** Everything `data-stuck` depends on, for the message of an observer-driven wait that times out
+ * (Sticky On Scroll failed once on a nightly flaky run without saying why). */
+const describeStickyState = (scroller: HTMLElement, header: HTMLElement): string =>
+    [
+        `data-stuck ${header.getAttribute('data-stuck')}`,
+        `scrollTop ${scroller.scrollTop}`,
+        `scrollHeight ${scroller.scrollHeight}`,
+        `clientHeight ${scroller.clientHeight}`,
+        `overflow-y ${getComputedStyle(scroller).overflowY}`,
+        `scroller ${rectOf(scroller)}`,
+        `sentinel ${rectOf(header.previousElementSibling)}`,
+        `header ${rectOf(header)}`,
+        `visibilityState ${document.visibilityState}`,
+    ].join(', ')
+
 const Frame = ({ width, children }: { width: number; children: React.ReactNode }) => (
     <div className='ui:rounded-lg ui:border ui:border-delta-200 ui:bg-white' style={{ width }}>
         {children}
@@ -263,7 +284,10 @@ export const StickyOnScroll: Story = {
         /* `data-stuck` flips from an IntersectionObserver callback, which Chromium delivers only
          * after a rendering frame. On a loaded CI runner that took longer than waitFor's default
          * 1000 ms (failed on PR #242), so the observer-driven waits get more headroom. */
-        await waitFor(async () => expect(header).toHaveAttribute('data-stuck', 'true'), OBSERVER_WAIT)
+        await waitFor(
+            async () => expect(header.getAttribute('data-stuck'), describeStickyState(scroller, header)).toBe('true'),
+            OBSERVER_WAIT,
+        )
         await expect(
             canvas.queryByText('Context line — hidden while the header is stuck'),
         ).not.toBeInTheDocument()
@@ -280,7 +304,10 @@ export const StickyOnScroll: Story = {
         })
 
         scroller.scrollTop = 0
-        await waitFor(async () => expect(header).toHaveAttribute('data-stuck', 'false'), OBSERVER_WAIT)
+        await waitFor(
+            async () => expect(header.getAttribute('data-stuck'), describeStickyState(scroller, header)).toBe('false'),
+            OBSERVER_WAIT,
+        )
     },
 }
 
