@@ -629,6 +629,8 @@ ui:size-full
 ui:sm:rounded-t-lg
 ui:sr-only
 ui:sticky
+ui:stroke-delta-300
+ui:stroke-delta-800
 ui:text-(--colors-link-text-standart)!
 ui:text-2xl
 ui:text-[#d32f2f]
