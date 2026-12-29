@@ -41,7 +41,12 @@ export function useSaveStatus({ isDirty }: { isDirty: boolean }): SaveStatusCont
         <T,>(save: Promise<T> | (() => Promise<T>), options: TrackSaveOptions<T> = {}): Promise<T> => {
             const attempt = ++latest.current
             setPhase('saving')
-            const running = typeof save === 'function' ? save() : save
+            let running: Promise<T>
+            try {
+                running = typeof save === 'function' ? save() : save
+            } catch (error) {
+                running = Promise.reject(error instanceof Error ? error : new Error(String(error)))
+            }
             const settled = running.then(
                 (result) => (options.succeeded ? options.succeeded(result) : true),
                 () => false,

@@ -193,6 +193,18 @@ describe('useSaveStatus', () => {
         await waitFor(() => expect(controller.status).toBe('not-saved'))
     })
 
+    it('treats a save that throws before it starts as a failed save', async () => {
+        mount(<Editor />)
+        await act(async () => {
+            await controller
+                .track(() => {
+                    throw new Error('refused')
+                })
+                .catch(() => undefined)
+        })
+        await waitFor(() => expect(controller.status).toBe('not-saved'))
+    })
+
     it('lets leaving wait for a running save and learn whether it worked', async () => {
         mount(<Editor />)
         const save = deferred()
