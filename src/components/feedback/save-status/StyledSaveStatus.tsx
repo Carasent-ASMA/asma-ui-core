@@ -83,7 +83,8 @@ const shownFor = (status: SaveStatusValue, previous: Shown | undefined, locale: 
     status,
     beforeSaving:
         status !== 'saving' ? status : previous?.status === 'saving' ? previous.beforeSaving : (previous?.status ?? 'no-changes'),
-    savingShown: false,
+    // Mounted during a save there is no earlier status to keep.
+    savingShown: !previous && status === 'saving',
     announcement: previous && ANNOUNCED.has(status) ? SAVE_STATUS_TEXT[locale][status] : '',
 })
 

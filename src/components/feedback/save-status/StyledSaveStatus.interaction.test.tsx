@@ -59,6 +59,11 @@ describe('StyledSaveStatus', () => {
         await expect(root(container).querySelector('svg')).not.toBeNull()
     })
 
+    it('shows "Saving..." at once when it mounts during a save', async () => {
+        const { container } = mount(<StyledSaveStatus status='saving' dataTest='status' />)
+        await expect(visibleText(container)).toBe('Saving...')
+    })
+
     it('goes straight to the result of a fast save, without "Saving..."', async () => {
         const { container, rerender } = mount(<StyledSaveStatus status='unsaved' dataTest='status' />)
         rerender(<StyledSaveStatus status='saving' dataTest='status' />)
